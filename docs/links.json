@@ -1,0 +1,297 @@
+{
+ "generated": "2026-12-10",
+ "theorem_count": 211,
+ "lean_files": 19,
+ "specs_linked": 13,
+ "ledger_specs_linked": 13,
+ "ledger_specs_total": 196,
+ "problems": [],
+ "specs": [
+  {
+   "spec": "freely-jointed-chain-extension",
+   "field": "biophysics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Feasibility/Biology.lean",
+     "theorems": [
+      "Stoodfast.Feasibility.Biology.meanExtension_fjcForce",
+      "Stoodfast.Feasibility.Biology.force_unique",
+      "Stoodfast.Feasibility.Biology.langevin_bijOn"
+     ],
+     "kind": "derived",
+     "proved": "The spec's force (k_B T/b times the inverse Langevin function of u) is the unique positive force giving fractional extension u; the inverse is well defined.",
+     "assumed": "Freely jointed chain at fixed force; sphere integral reduced to cos(theta) by hand.",
+     "not_proved": "The spec's two limits; numerical values.",
+     "fragment": "core.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "vant-hoff-equilibrium-constant",
+   "field": "chemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Feasibility/Chemistry.lean",
+     "theorems": [
+      "Stoodfast.Feasibility.Chemistry.vant_hoff_integrated",
+      "Stoodfast.Feasibility.Chemistry.spec_integral_eq",
+      "Stoodfast.Feasibility.Chemistry.gibbs_helmholtz_vant_hoff"
+     ],
+     "kind": "derived",
+     "proved": "ln(K2/K1) in the spec's closed and integral forms follows from Delta G = -RT ln K, G = H - TS and the heat-capacity relations.",
+     "assumed": "Constant Delta Cp over the temperature range.",
+     "not_proved": "Activities and standard-state conventions behind K.",
+     "fragment": "core.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "annular-poiseuille-flow",
+   "field": "fluids",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Feasibility/Fluids.lean",
+     "theorems": [
+      "Stoodfast.Feasibility.Fluids.annulus_flowRate_eq",
+      "Stoodfast.Feasibility.Fluids.solution_unique",
+      "Stoodfast.Feasibility.Fluids.narrowGap_limit"
+     ],
+     "kind": "solves-model",
+     "proved": "Every no-slip solution of the axial momentum equation carries the spec's flow rate; the narrow-gap limit.",
+     "assumed": "The reduction of Navier-Stokes to the 1-D axial equation (stated as the definition).",
+     "not_proved": "The reduction from Navier-Stokes.",
+     "fragment": "core.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "solves-model",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "barometric-pressure-lapse-rate",
+   "field": "geophysics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Feasibility/EarthScience.lean",
+     "theorems": [
+      "Stoodfast.Feasibility.EarthScience.pressure_solves_hydrostatic",
+      "Stoodfast.Feasibility.EarthScience.pressure_unique",
+      "Stoodfast.Feasibility.EarthScience.pressure_tendsto_isothermal"
+     ],
+     "kind": "solves-model",
+     "proved": "The spec's formula is the unique solution of hydrostatic balance for an ideal gas with a linear lapse rate; the isothermal limit.",
+     "assumed": "Hydrostatic balance, ideal gas, constant lapse rate and gravity.",
+     "not_proved": "The small-height limit; table values.",
+     "fragment": "core.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "solves-model",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "einstein-solid-heat-capacity",
+   "field": "materials",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Feasibility/Materials.lean",
+     "theorems": [
+      "Stoodfast.Feasibility.Materials.heatCapacity_eq",
+      "Stoodfast.Feasibility.Materials.heatCapacity_eq_SI",
+      "Stoodfast.Feasibility.Materials.dulong_petit"
+     ],
+     "kind": "derived",
+     "proved": "C_V = 3R x^2 e^x/(e^x-1)^2 from the oscillator partition function; high-temperature limit 3R.",
+     "assumed": "3N independent quantum oscillators of one frequency (Einstein model).",
+     "not_proved": "The spec's low-temperature limit.",
+     "fragment": "core.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "hall-factor",
+   "field": "thermoelectrics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+     "theorems": [
+      "Stoodfast.Transport.Thermoelectrics.spec_hall_factor_target",
+      "Stoodfast.Transport.hallFactor_eq",
+      "Stoodfast.Physics.FermiDirac.hall_factor_tendsto_atBot",
+      "Stoodfast.Physics.FermiDirac.hall_factor_tendsto_atTop"
+     ],
+     "kind": "derived",
+     "proved": "r_H = <tau^2><1>/<tau>^2 for acoustic scattering equals 3F_{1/2}F_{-1/2}/(4F_0^2); limits 3pi/8 (non-degenerate) and 1 (metal) both proved.",
+     "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
+     "not_proved": "That S is strictly monotone in eta (S is the spec's input).",
+     "fragment": "thermoelectrics.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "lorenz-impurity",
+   "field": "thermoelectrics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+     "theorems": [
+      "Stoodfast.Transport.Thermoelectrics.spec_lorenz_impurity_input",
+      "Stoodfast.Transport.Thermoelectrics.spec_lorenz_impurity_target",
+      "Stoodfast.Physics.FermiDirac.lorenz_r2_tendsto_atBot"
+     ],
+     "kind": "derived",
+     "proved": "Both sides of the parametric definition derived for s = 3 (ionised-impurity scattering, r = 3/2); non-degenerate limit L -> 4 (k_B/e)^2.",
+     "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
+     "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); the degenerate (metal) limit pi^2/3 (needs the Sommerfeld pi^2/6 term, not yet proved).",
+     "fragment": "thermoelectrics.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "lorenz-polar",
+   "field": "thermoelectrics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+     "theorems": [
+      "Stoodfast.Transport.Thermoelectrics.spec_lorenz_polar_input",
+      "Stoodfast.Transport.Thermoelectrics.spec_lorenz_polar_target",
+      "Stoodfast.Physics.FermiDirac.lorenz_r1_tendsto_atBot"
+     ],
+     "kind": "derived",
+     "proved": "Both sides of the parametric definition derived for s = 2 (polar-optical scattering, r = 1/2); non-degenerate limit L -> 3 (k_B/e)^2.",
+     "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
+     "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); the degenerate (metal) limit pi^2/3 (needs the Sommerfeld pi^2/6 term, not yet proved).",
+     "fragment": "thermoelectrics.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "lorenz-seebeck",
+   "field": "thermoelectrics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+     "theorems": [
+      "Stoodfast.Transport.Thermoelectrics.spec_lorenz_seebeck_input",
+      "Stoodfast.Transport.Thermoelectrics.spec_lorenz_seebeck_target",
+      "Stoodfast.Physics.FermiDirac.lorenz_acoustic_tendsto_atBot"
+     ],
+     "kind": "derived",
+     "proved": "Both sides of the spec's parametric definition (S and L as functions of eta, s = 1) are derived from the Boltzmann kinetic integrals, which are reduced to Fermi-Dirac integrals; the non-degenerate limit L -> 2 (k_B/e)^2.",
+     "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
+     "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); the degenerate (metal) limit pi^2/3 (needs the Sommerfeld pi^2/6 term, not yet proved).",
+     "fragment": "thermoelectrics.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "pisarenko",
+   "field": "thermoelectrics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+     "theorems": [
+      "Stoodfast.Transport.Thermoelectrics.spec_pisarenko_input",
+      "Stoodfast.Transport.Thermoelectrics.spec_pisarenko_target",
+      "Stoodfast.Transport.Thermoelectrics.carrierDensity_strictMono",
+      "Stoodfast.Physics.FermiDirac.seebeck_ratio_tendsto_atBot"
+     ],
+     "kind": "derived",
+     "proved": "S(eta) derived for acoustic scattering; the density n(eta) is strictly increasing so eta is determined by n; 2F_1/F_0 -> 2 in the non-degenerate limit.",
+     "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
+     "not_proved": "The spec's full non-degenerate form k_B/e (2 - ln(n/N_c)) as a single limit statement (pieces proved, not yet assembled).",
+     "fragment": "thermoelectrics.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "seebeck-mass",
+   "field": "thermoelectrics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+     "theorems": [
+      "Stoodfast.Transport.Thermoelectrics.spec_seebeck_mass_target",
+      "Stoodfast.Transport.Thermoelectrics.density_mass_eq"
+     ],
+     "kind": "derived",
+     "proved": "With n_H = n/r_H (parabolic band of mass m, acoustic Hall factor), m equals the spec's expression exactly.",
+     "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4). Definition of the Seebeck mass via n_H = n/r_H (Snyder et al. 2022, to check).",
+     "not_proved": "The spec's stated non-degenerate limit (it contains exp(20), a scaling convention of the spec, not checked); monotonicity of S.",
+     "fragment": "thermoelectrics.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "weighted-mobility",
+   "field": "thermoelectrics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+     "theorems": [
+      "Stoodfast.Transport.Thermoelectrics.spec_weighted_mobility_target"
+     ],
+     "kind": "identity",
+     "proved": "Inverting the defining relation sigma = [8 pi e (2 m_e k_B T)^{3/2}/(3h^3)] mu_w F_0(eta) gives the spec's expression.",
+     "assumed": "The defining relation of the weighted mobility (Snyder et al., Adv. Mater. 2020, to check), which itself rests on the acoustic-scattering Boltzmann model.",
+     "not_proved": "The spec's non-degenerate limit (contains exp(30), a scaling convention, not checked).",
+     "fragment": "thermoelectrics.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "identity",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "einstein-relation",
+   "field": "transport",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Feasibility/Thermo.lean",
+     "theorems": [
+      "Stoodfast.Feasibility.Thermo.einstein_fermi_dirac",
+      "Stoodfast.Feasibility.Thermo.einstein_boltzmann",
+      "Stoodfast.Physics.FermiDirac.fermi_hasDerivAt",
+      "Stoodfast.Physics.FermiDirac.einstein_ratio_tendsto_atBot"
+     ],
+     "kind": "derived",
+     "proved": "The spec's exact formula (factor 2 included) follows from zero drift-diffusion current and Fermi-Dirac statistics; the Boltzmann case gives k_B T/e. Non-degenerate limit 2F_{1/2}/F_{-1/2} -> 1 (so D/mu -> k_B T/e) proved.",
+     "assumed": "Drift-diffusion current law; parabolic band n = N_c (2/sqrt(pi)) F_{1/2}(eta); thermal equilibrium (zero current) at a point of non-zero field.",
+     "not_proved": "That real semiconductors obey the model.",
+     "fragment": "core.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  }
+ ]
+}
