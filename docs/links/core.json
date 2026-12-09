@@ -25,7 +25,7 @@
    "Stoodfast.Feasibility.Chemistry.gibbs_helmholtz_vant_hoff"
   ],
   "kind": "derived",
-  "proved": "ln(K2/K1) in the spec's closed and integral forms follows from Delta G = -RT ln K, G = H - TS and the heat-capacity relations.",
+  "proved": "ln(K2/K1) in the spec's closed and integral forms follows from Delta G = -RT ln K, G = H - TS and the heat-capacity relations. (First proof; superseded by the chemistry-layer proof in Stoodfast/Chemistry/Equilibrium.lean, see thermo-chem.json.)",
   "assumed": "Constant Delta Cp over the temperature range.",
   "not_proved": "Activities and standard-state conventions behind K."
  },

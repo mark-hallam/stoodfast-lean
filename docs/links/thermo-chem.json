@@ -325,5 +325,21 @@
   "proved": "From the spec's exact expression: very short fin eta -> 1 as L -> 0; very long fin eta/(k t m/(h(2L + t))) -> 1 as L -> infinity.",
   "assumed": "Positive h, k, t.",
   "not_proved": "The thin-fin (adiabatic-tip) limit; the derivation from the fin equation."
+ },
+ {
+  "spec": "van-der-waals-compressibility",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/VanDerWaals.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.vdwRoot_existsUnique",
+   "Stoodfast.Physics.Thermo.vdwCubic_eq_zero_iff",
+   "Stoodfast.Physics.Thermo.vdw_pressure_eq",
+   "Stoodfast.Physics.Thermo.tendsto_vdwZ_low_p",
+   "Stoodfast.Physics.Thermo.tendsto_vdwZ_high_p"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's cubic is the van der Waals equation p = RT/(V-b) - a/V^2 written for Z = pV/(RT); above the critical temperature (T > 8a/(27Rb)) it has exactly one real root, in (B, 1 + B]. Limits: (Z - 1)/p -> (b - a/(RT))/(RT) as p -> 0+ (second virial coefficient), and Z/(1 + bp/(RT)) -> 1 as p -> infinity.",
+  "assumed": "Van der Waals model; a, b, R, T > 0; T above the critical temperature.",
+  "not_proved": "The subcritical three-root region."
  }
 ]

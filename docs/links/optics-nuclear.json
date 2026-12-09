@@ -1,0 +1,189 @@
+[
+ {
+  "spec": "fabry-perot-airy-transmission",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/Interference.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.Interference.airy_resonance",
+   "Stoodfast.Fields.Optics.Interference.airy_antiresonance",
+   "Stoodfast.Fields.Optics.Interference.airy_pos",
+   "Stoodfast.Fields.Optics.Interference.airy_le_one"
+  ],
+  "kind": "identity",
+  "proved": "T = 1 at every resonance delta = 2 pi m; T = (1-R)^2/(1+R)^2 exactly at delta = pi (for every R, not only high reflectance); 0 < T <= 1 for 0 <= R < 1.",
+  "assumed": "The Airy transmission formula for identical lossless mirrors (Hecht, Optics, 5th ed.).",
+  "not_proved": "The multiple-beam summation."
+ },
+ {
+  "spec": "thin-film-reflectance",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/Interference.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.Interference.filmReflectance_zero_thickness",
+   "Stoodfast.Fields.Optics.Interference.filmReflectance_quarter_wave",
+   "Stoodfast.Fields.Optics.Interference.filmReflectance_antireflection"
+  ],
+  "kind": "identity",
+  "proved": "At d = 0 the reflectance is exactly ((n0-n2)/(n0+n2))^2; at d = lam/(4 n1) it is exactly ((n0 n2 - n1^2)/(n0 n2 + n1^2))^2, so n1 = sqrt(n0 n2) gives zero reflectance.",
+  "assumed": "Normal-incidence single-film reflectance with Fresnel amplitudes (Born and Wolf, section 1.6.4, to check); positive indices.",
+  "not_proved": "The multiple-beam summation; absorbing films; oblique incidence."
+ },
+ {
+  "spec": "frantz-nodvik-pulse-amplification",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/Amplifiers.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.Amplifiers.hasDerivAt_output_zero",
+   "Stoodfast.Fields.Optics.Amplifiers.output_small_signal",
+   "Stoodfast.Fields.Optics.Amplifiers.output_deep_saturation",
+   "Stoodfast.Fields.Optics.Amplifiers.output_pos"
+  ],
+  "kind": "limits",
+  "proved": "Small signal: F_out/(G0 F_in) -> 1 as F_in -> 0; deep saturation: F_out - (F_in + F_sat ln G0) -> 0 as F_in -> oo.",
+  "assumed": "The Frantz-Nodvik solution (J. Appl. Phys. 34, 2346 (1963)) as a definition.",
+  "not_proved": "The rate-equation derivation."
+ },
+ {
+  "spec": "relativistic-doppler-shift",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/Doppler.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.Doppler.hasDerivAt_ratio_zero",
+   "Stoodfast.Fields.Optics.Doppler.doppler_low_speed",
+   "Stoodfast.Fields.Optics.Doppler.doppler_head_on",
+   "Stoodfast.Fields.Optics.Doppler.doppler_ultrarelativistic",
+   "Stoodfast.Fields.Optics.Doppler.doppler_transverse"
+  ],
+  "kind": "limits",
+  "proved": "Low speed: (f/f0 - 1)/beta -> cos(theta) as beta -> 0; head-on: f/(2 f0/sqrt(1-beta^2)) = (1+beta)/2 exactly, so -> 1 as beta -> 1-; transverse f = f0 sqrt(1-beta^2).",
+  "assumed": "Einstein's Doppler formula (Ann. Phys. 17, 891 (1905), section 7) as a definition.",
+  "not_proved": "The Lorentz-transformation derivation."
+ },
+ {
+  "spec": "strehl-ratio-defocus",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/Diffraction.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.Diffraction.strehl_small_defocus",
+   "Stoodfast.Fields.Optics.Diffraction.strehl_envelope",
+   "Stoodfast.Fields.Optics.Diffraction.strehl_le_one"
+  ],
+  "kind": "limits",
+  "proved": "Small defocus: (1 - S)/(u^2/48) -> 1 as u -> 0; the large-defocus envelope form 16 sin^2(u/4)/u^2 equals S exactly; 0 <= S <= 1.",
+  "assumed": "The defocused circular-pupil on-axis intensity (sin(u/4)/(u/4))^2 as a definition (Born and Wolf, section 8.8, to check).",
+  "not_proved": "The pupil-integral derivation."
+ },
+ {
+  "spec": "thick-lens-focal-length",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/Geometric.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.Geometric.focal_thin",
+   "Stoodfast.Fields.Optics.Geometric.focal_tendsto_thin",
+   "Stoodfast.Fields.Optics.Geometric.focal_ball"
+  ],
+  "kind": "limits",
+  "proved": "Thin lens: f(0) is the lensmaker's equation and f -> 1/((n-1)(1/R1 - 1/R2)) as d -> 0; ball lens (R2 = -R1, d = 2 R1): f = n R1/(2(n-1)) exactly.",
+  "assumed": "The paraxial thick-lens formula (Gauss 1841; Hecht) as a definition.",
+  "not_proved": "The paraxial derivation."
+ },
+ {
+  "spec": "prism-minimum-deviation",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/Geometric.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.Geometric.deviation_symmetric",
+   "Stoodfast.Fields.Optics.Geometric.deviation_thin_prism"
+  ],
+  "kind": "limits",
+  "proved": "At the symmetric incidence theta_i = asin(n sin(A/2)) (0 <= A <= pi, n sin(A/2) <= 1) the deviation is exactly 2 asin(n sin(A/2)) - A; at normal incidence D/((n-1)A) -> 1 as A -> 0.",
+  "assumed": "Snell's law at both faces, as the spec's signed-angle deviation formula.",
+  "not_proved": "That the symmetric passage is the minimum of D; the thin-prism law away from normal incidence."
+ },
+ {
+  "spec": "directional-coupler-power-transfer",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/GuidedWaves.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.GuidedWaves.coupler_phase_matched",
+   "Stoodfast.Fields.Optics.GuidedWaves.coupler_short",
+   "Stoodfast.Fields.Optics.GuidedWaves.coupler_mismatch"
+  ],
+  "kind": "limits",
+  "proved": "Phase matched: P = sin^2(kappa z) exactly at dbeta = 0; short coupler: P/(kappa^2 z^2) -> 1 as z -> 0; strong mismatch: (P - (2 kappa/dbeta)^2 sin^2(dbeta z/2))/(2 kappa/dbeta)^2 -> 0 as dbeta -> oo.",
+  "assumed": "Coupled-mode theory result (Yariv, IEEE J. Quantum Electron. 9, 919 (1973)) as a definition.",
+  "not_proved": "The coupled-mode derivation; the strong-mismatch form as a plain ratio (see spec findings)."
+ },
+ {
+  "spec": "gaussian-fiber-coupling-efficiency",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/GuidedWaves.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.GuidedWaves.coupling_aligned_mismatch",
+   "Stoodfast.Fields.Optics.GuidedWaves.coupling_offset_small",
+   "Stoodfast.Fields.Optics.GuidedWaves.coupling_tilt_small"
+  ],
+  "kind": "limits",
+  "proved": "Aligned with w2 -> oo: eta/(4 w1^2/w2^2) -> 1; equal waists: (1 - eta)/(d^2/w^2) -> 1 as d -> 0 (no tilt) and (1 - eta)/(pi w theta/lam)^2 -> 1 as theta -> 0 (no offset).",
+  "assumed": "The Gaussian-mode overlap formula as a definition (source to trace).",
+  "not_proved": "The joint small-misalignment limit in (d, theta) together; the overlap-integral derivation."
+ },
+ {
+  "spec": "goos-hanchen-shift",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/GuidedWaves.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.GuidedWaves.goosHanchen_grazing",
+   "Stoodfast.Fields.Optics.GuidedWaves.goosHanchen_critical"
+  ],
+  "kind": "limits",
+  "proved": "Grazing: D -> lam0/(pi n1 sqrt(1 - nr^2)) as theta -> pi/2; critical angle: D/(lam0 nr/(pi n1 sqrt(2 nr sqrt(1-nr^2)(theta - asin nr)))) -> 1 as theta -> asin(nr)+.",
+  "assumed": "Artmann's stationary-phase formula for the TE shift as a definition (to check).",
+  "not_proved": "The stationary-phase derivation; TM polarisation."
+ },
+ {
+  "spec": "relativistic-reaction-threshold",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/Kinematics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.Kinematics.threshold_invariant",
+   "Stoodfast.Fields.Nuclear.Kinematics.threshold_unique",
+   "Stoodfast.Fields.Nuclear.Kinematics.threshold_nonrel",
+   "Stoodfast.Fields.Nuclear.Kinematics.threshold_heavy_target",
+   "Stoodfast.Fields.Nuclear.Kinematics.threshold_heavy_products"
+  ],
+  "kind": "derived",
+  "proved": "The spec's T is the unique solution of the invariant-mass threshold condition s = (m_a + m_A + dm)^2 c^4; all three limits as ratios tending to 1 (dm -> 0, m_A -> oo, dm -> oo).",
+  "assumed": "The invariant s = (m_a^2 + m_A^2) c^4 + 2 (T + m_a c^2) m_A c^2 of special relativity.",
+  "not_proved": "Lorentz invariance of s itself."
+ },
+ {
+  "spec": "alpha-decay-half-life-gamow",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/AlphaDecay.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.AlphaDecay.bracket_thin",
+   "Stoodfast.Fields.Nuclear.AlphaDecay.bracket_top",
+   "Stoodfast.Fields.Nuclear.AlphaDecay.halfLife_thin",
+   "Stoodfast.Fields.Nuclear.AlphaDecay.halfLife_top"
+  ],
+  "kind": "limits",
+  "proved": "With B(x) = arccos sqrt x - sqrt(x(1-x)): (pi/2 - B)/(2 sqrt x) -> 1 as x -> 0+ and B/((2/3)(1-x)^(3/2)) -> 1 as x -> 1-; the exact half-life over each of the spec's limit forms tends to 1 (R -> 0 and R -> b).",
+  "assumed": "The Gamow WKB half-life (Gamow 1928; Gurney and Condon 1929) as a definition.",
+  "not_proved": "The WKB integral; that the half-life ratio tends to 1 is weaker than an asymptotic expansion of the half-life itself (the bracket statements are the substantive ones)."
+ },
+ {
+  "spec": "breit-wigner-doppler-broadening",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/DopplerBroadening.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.DopplerBroadening.psi_cold",
+   "Stoodfast.Fields.Nuclear.DopplerBroadening.integral_subst",
+   "Stoodfast.Fields.Nuclear.DopplerBroadening.psi_hot"
+  ],
+  "kind": "limits",
+  "proved": "Cold target: psi(x, xi) -> 1/(1 + x^2) as xi -> oo; hot target: psi/((sqrt(pi) xi/2) exp(-x^2 xi^2/4)) -> 1 as xi -> 0+ (dominated convergence, Gaussian integral, integral of 1/(1+v^2) = pi).",
+  "assumed": "The Bethe-Placzek psi function as a definition.",
+  "not_proved": "The free-gas derivation; the next-order correction."
+ }
+]

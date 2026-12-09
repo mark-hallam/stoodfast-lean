@@ -46,5 +46,59 @@
   "proved": "The spec's summand equals (sqrt(m^2+y) - m)^2/sqrt(m^2+y) and the target squares to 4 e^(2 gamma) t^2 sum[...] (the notes' form); the series converges and is positive for y > 0, H_c = 0 at T = T_c; both stated limits hold as ratios tending to 1: H_c / (H_c0 e^gamma sqrt(8/(7 zeta(3))) (1 - T/T_c)) -> 1 as y -> 0+, and H_c / H_c0 -> 1 as y -> oo (via |Q(s^2) - s^2/4| <= s), which confirms the normalisation 2 e^gamma.",
   "assumed": "The condensation-energy series for (H_c/H_c0)^2 and the gap equation are cited definitions (Bardeen, Cooper and Schrieffer, Phys. Rev. 108, 1175 (1957); Tinkham 2nd ed., section 3.6, to check).",
   "not_proved": "The condensation-energy series is not derived from the BCS free energy; the numerical slope 1.74; the H versus B (mu0) convention of the absolute field (only the ratio to H_c0 is used)."
+ },
+ {
+  "spec": "stoner-wohlfarth-switching-field",
+  "field": "materials",
+  "lean_file": "Stoodfast/Materials/Magnetism.lean",
+  "theorems": [
+   "Stoodfast.Materials.Magnetism.hasDerivAt_energy",
+   "Stoodfast.Materials.Magnetism.hasDerivAt_dEnergy",
+   "Stoodfast.Materials.Magnetism.astroid",
+   "Stoodfast.Materials.Magnetism.switchingField_tendsto_easy",
+   "Stoodfast.Materials.Magnetism.switchingField_correction",
+   "Stoodfast.Materials.Magnetism.switchingField_tendsto_hard",
+   "Stoodfast.Materials.Magnetism.dim_switchingField"
+  ],
+  "kind": "solves-model",
+  "proved": "At the spec's H_sw, for every 0 < psi < pi/2, there is an angle theta with E'(theta) = E''(theta) = 0 for the Stoner-Wohlfarth energy E = K sin^2 theta - mu0 Ms H cos(theta - psi) (the astroid switching condition); all three stated limits: H_sw -> 2K/(mu0 Ms) as psi -> 0+ and psi -> pi/2-, and (H_sw - H_K)/(H_K psi^(2/3)) -> -3/2 as psi -> 0+; K/(mu0 Ms) is a field (A/m).",
+  "assumed": "The Stoner-Wohlfarth energy density (coherent rotation, uniaxial anisotropy; Stoner and Wohlfarth, Phil. Trans. R. Soc. A 240, 599 (1948)).",
+  "not_proved": "That H_sw is the smallest field at which the metastable minimum disappears (only that the degenerate critical point exists at H_sw); thermal activation."
+ },
+ {
+  "spec": "kronig-penney-band-edges",
+  "field": "materials",
+  "lean_file": "Stoodfast/Materials/Bands.lean",
+  "theorems": [
+   "Stoodfast.Materials.Bands.kp_edge_lower",
+   "Stoodfast.Materials.Bands.kp_edge_upper",
+   "Stoodfast.Materials.Bands.barrierStrength_strictMonoOn",
+   "Stoodfast.Materials.Bands.barrierStrength_tendsto",
+   "Stoodfast.Materials.Bands.exists_unique_x",
+   "Stoodfast.Materials.Bands.bandGap_weak",
+   "Stoodfast.Materials.Bands.bandGap_strong",
+   "Stoodfast.Materials.Bands.dim_bandGap"
+  ],
+  "kind": "solves-model",
+  "proved": "x = pi and the spec's x(P) (P = -x cos(x/2)/sin(x/2)) both satisfy the Kronig-Penney condition cos x + P sin x/x = cos(pi) at the zone boundary; P(x) is continuous and strictly increasing on [pi, 2 pi) from 0 to +infinity, so each P >= 0 has exactly one x; weak-potential limit E_g/(2 P hbar^2/(m_e a^2)) -> 1 as x -> pi+; strong-barrier limit E_g -> 3 pi^2 hbar^2/(2 m_e a^2) as x -> 2 pi-; hbar^2/(m a^2) is an energy.",
+  "assumed": "The Kronig-Penney condition with delta-function barriers (Kronig and Penney, Proc. R. Soc. A 130, 499 (1931)) as the definition of the band structure.",
+  "not_proved": "The transfer-matrix derivation from the Schroedinger equation; that no other root of the condition lies between pi and x (that this is the first gap)."
+ },
+ {
+  "spec": "fuchs-sondheimer-thin-film-resistivity",
+  "field": "materials",
+  "lean_file": "Stoodfast/Materials/ThinFilm.lean",
+  "theorems": [
+   "Stoodfast.Materials.ThinFilm.integral_weight",
+   "Stoodfast.Materials.ThinFilm.integrable_kernel",
+   "Stoodfast.Materials.ThinFilm.fsIntegral_le",
+   "Stoodfast.Materials.ThinFilm.fsIntegral_tendsto",
+   "Stoodfast.Materials.ThinFilm.resistivity_thick",
+   "Stoodfast.Materials.ThinFilm.dim_ratio"
+  ],
+  "kind": "limits",
+  "proved": "For 0 <= p < 1 the Fuchs-Sondheimer integral converges with 0 <= J(d) <= 1/4 = integral_1^oo (1/t^3 - 1/t^5) dt, J(d) -> 1/4 as d -> oo (dominated convergence), and the thick-film limit holds as (rho - rho0)/(rho0 * 3 lam (1-p)/(8d)) -> 1.",
+  "assumed": "The Fuchs-Sondheimer formula as a cited definition (Fuchs 1938; Sondheimer, Adv. Phys. 1, 1 (1952)).",
+  "not_proved": "The very-thin-film limit rho0 4 lam/(3 d (ln(lam/d) + 1 - gamma)) (needs the logarithmic asymptotics of J as d -> 0); positivity of the denominator for every d; the Boltzmann derivation."
  }
 ]

@@ -1,9 +1,9 @@
 {
  "generated": "2026-12-10",
- "theorem_count": 564,
- "lean_files": 57,
- "specs_linked": 42,
- "ledger_specs_linked": 42,
+ "theorem_count": 732,
+ "lean_files": 73,
+ "specs_linked": 64,
+ "ledger_specs_linked": 64,
  "ledger_specs_total": 196,
  "problems": [],
  "pending_not_counted": [
@@ -43,6 +43,45 @@
     "Stoodfast.Physics.BCS.criticalField_nearTc",
     "Stoodfast.Physics.BCS.cfSum_asymptotic",
     "Stoodfast.Physics.BCS.criticalField_zeroTemperature"
+   ]
+  },
+  {
+   "spec": "stoner-wohlfarth-switching-field",
+   "fragment": "bcs-condensed.json",
+   "missing": [
+    "Stoodfast.Materials.Magnetism.hasDerivAt_energy",
+    "Stoodfast.Materials.Magnetism.hasDerivAt_dEnergy",
+    "Stoodfast.Materials.Magnetism.astroid",
+    "Stoodfast.Materials.Magnetism.switchingField_tendsto_easy",
+    "Stoodfast.Materials.Magnetism.switchingField_correction",
+    "Stoodfast.Materials.Magnetism.switchingField_tendsto_hard",
+    "Stoodfast.Materials.Magnetism.dim_switchingField"
+   ]
+  },
+  {
+   "spec": "kronig-penney-band-edges",
+   "fragment": "bcs-condensed.json",
+   "missing": [
+    "Stoodfast.Materials.Bands.kp_edge_lower",
+    "Stoodfast.Materials.Bands.kp_edge_upper",
+    "Stoodfast.Materials.Bands.barrierStrength_strictMonoOn",
+    "Stoodfast.Materials.Bands.barrierStrength_tendsto",
+    "Stoodfast.Materials.Bands.exists_unique_x",
+    "Stoodfast.Materials.Bands.bandGap_weak",
+    "Stoodfast.Materials.Bands.bandGap_strong",
+    "Stoodfast.Materials.Bands.dim_bandGap"
+   ]
+  },
+  {
+   "spec": "fuchs-sondheimer-thin-film-resistivity",
+   "fragment": "bcs-condensed.json",
+   "missing": [
+    "Stoodfast.Materials.ThinFilm.integral_weight",
+    "Stoodfast.Materials.ThinFilm.integrable_kernel",
+    "Stoodfast.Materials.ThinFilm.fsIntegral_le",
+    "Stoodfast.Materials.ThinFilm.fsIntegral_tendsto",
+    "Stoodfast.Materials.ThinFilm.resistivity_thick",
+    "Stoodfast.Materials.ThinFilm.dim_ratio"
    ]
   },
   {
@@ -308,220 +347,189 @@
    ]
   },
   {
-   "spec": "vant-hoff-equilibrium-constant",
-   "fragment": "thermo-chem.json",
+   "spec": "lame-thick-walled-cylinder",
+   "fragment": "mechanics-astro-quantum.json",
    "missing": [
-    "Stoodfast.Chemistry.vantHoffK_of_gibbs",
-    "Stoodfast.Chemistry.vantHoffK_eq",
-    "Stoodfast.Chemistry.vantHoffK_unique",
-    "Stoodfast.Chemistry.vant_hoff",
-    "Stoodfast.Chemistry.vantHoffK_const_enthalpy",
-    "Stoodfast.Chemistry.tendsto_vantHoffK_dCp",
-    "Stoodfast.Physics.Thermo.neg_gibbs_div_RT_hasDerivAt"
+    "Stoodfast.Fields.Mechanics.lame_equilibrium",
+    "Stoodfast.Fields.Mechanics.lame_bore_hoop",
+    "Stoodfast.Fields.Mechanics.lame_thin",
+    "Stoodfast.Fields.Mechanics.lame_thick"
    ]
   },
   {
-   "spec": "clausius-clapeyron-vapour-pressure",
-   "fragment": "thermo-chem.json",
+   "spec": "secant-formula-eccentric-column",
+   "fragment": "mechanics-astro-quantum.json",
    "missing": [
-    "Stoodfast.Physics.Thermo.vapourPressure_of_coexistence",
-    "Stoodfast.Physics.Thermo.clausius_clapeyron",
-    "Stoodfast.Physics.Thermo.vapourPressureCC_eq",
-    "Stoodfast.Physics.Thermo.clausius_clapeyron_unique",
-    "Stoodfast.Physics.Thermo.vapourPressureCC_const_latent",
-    "Stoodfast.Physics.Thermo.tendsto_vapourPressureCC_dCp",
-    "Stoodfast.Physics.Thermo.vapourPressureCC_near_ref"
+    "Stoodfast.Fields.Mechanics.secant_deflection_solves",
+    "Stoodfast.Fields.Mechanics.secant_stress",
+    "Stoodfast.Fields.Mechanics.secant_small_load",
+    "Stoodfast.Fields.Mechanics.secant_no_eccentricity"
    ]
   },
   {
-   "spec": "kirchhoff-reaction-enthalpy",
-   "fragment": "thermo-chem.json",
+   "spec": "rotating-disk-stress",
+   "fragment": "mechanics-astro-quantum.json",
    "missing": [
-    "Stoodfast.Chemistry.kirchhoffH_eq",
-    "Stoodfast.Chemistry.kirchhoffH_unique",
-    "Stoodfast.Chemistry.kirchhoffH_const_cp",
-    "Stoodfast.Chemistry.kirchhoffH_zero_cp",
-    "Stoodfast.Physics.Thermo.integral_cpMK",
-    "Stoodfast.Physics.Thermo.enthalpyMK_unique"
+    "Stoodfast.Fields.Mechanics.disk_thin_ring",
+    "Stoodfast.Fields.Mechanics.disk_pinhole"
    ]
   },
   {
-   "spec": "nernst-electrode-potential",
-   "fragment": "thermo-chem.json",
+   "spec": "belleville-spring-load",
+   "fragment": "mechanics-astro-quantum.json",
    "missing": [
-    "Stoodfast.Chemistry.nernst",
-    "Stoodfast.Chemistry.nernst_standard",
-    "Stoodfast.Chemistry.nernst_slope_form"
+    "Stoodfast.Fields.Mechanics.belleville_small"
    ]
   },
   {
-   "spec": "reversible-cell-voltage-temperature",
-   "fragment": "thermo-chem.json",
+   "spec": "saint-venant-rectangular-torsion",
+   "fragment": "mechanics-astro-quantum.json",
    "missing": [
-    "Stoodfast.Chemistry.cellVoltage_of_gibbs",
-    "Stoodfast.Chemistry.cellVoltage_eq",
-    "Stoodfast.Chemistry.cellVoltage_hasDerivAt",
-    "Stoodfast.Chemistry.cellVoltage_no_cp",
-    "Stoodfast.Chemistry.cellVoltage_near_ref",
-    "Stoodfast.Physics.Thermo.gibbs_unique"
+    "Stoodfast.Fields.Mechanics.sv_thin_strip",
+    "Stoodfast.Fields.Mechanics.svTerm_le",
+    "Stoodfast.Fields.Mechanics.summable_bound"
    ]
   },
   {
-   "spec": "eyring-transition-state-rate",
-   "fragment": "thermo-chem.json",
+   "spec": "heavy-top-steady-precession",
+   "fragment": "mechanics-astro-quantum.json",
    "missing": [
-    "Stoodfast.Chemistry.eyringRate_eq_tst",
-    "Stoodfast.Chemistry.eyring_no_barrier",
-    "Stoodfast.Chemistry.tendsto_eyring_high_T",
-    "Stoodfast.Chemistry.eyring_activation_energy",
-    "Stoodfast.Chemistry.log_eyringRate_hasDerivAt"
+    "Stoodfast.Fields.Mechanics.heavy_top_solves",
+    "Stoodfast.Fields.Mechanics.heavy_top_horizontal",
+    "Stoodfast.Fields.Mechanics.heavy_top_fast"
    ]
   },
   {
-   "spec": "freezing-point-depression",
-   "fragment": "thermo-chem.json",
+   "spec": "spring-effective-mass",
+   "fragment": "mechanics-astro-quantum.json",
    "missing": [
-    "Stoodfast.Chemistry.freezing_of_equilibrium",
-    "Stoodfast.Chemistry.freezing_dilute"
+    "Stoodfast.Fields.Mechanics.spring_root_existsUnique",
+    "Stoodfast.Fields.Mechanics.springRoot_bounds",
+    "Stoodfast.Fields.Mechanics.springRoot_small",
+    "Stoodfast.Fields.Mechanics.spring_light",
+    "Stoodfast.Fields.Mechanics.spring_massless_end"
    ]
   },
   {
-   "spec": "transference-concentration-cell-emf",
-   "fragment": "thermo-chem.json",
+   "spec": "fabry-perot-airy-transmission",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Chemistry.transferenceEMF_eq",
-    "Stoodfast.Chemistry.transferenceEMF_hasDerivAt",
-    "Stoodfast.Chemistry.transferenceEMF_self",
-    "Stoodfast.Chemistry.transferenceEMF_const",
-    "Stoodfast.Chemistry.tendsto_transferenceEMF_b"
+    "Stoodfast.Fields.Optics.Interference.airy_resonance",
+    "Stoodfast.Fields.Optics.Interference.airy_antiresonance",
+    "Stoodfast.Fields.Optics.Interference.airy_pos",
+    "Stoodfast.Fields.Optics.Interference.airy_le_one"
    ]
   },
   {
-   "spec": "adiabatic-flame-temperature",
-   "fragment": "thermo-chem.json",
+   "spec": "thin-film-reflectance",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Chemistry.flameRoot_existsUnique",
-    "Stoodfast.Chemistry.flameResidual_eq",
-    "Stoodfast.Chemistry.flame_energy_balance",
-    "Stoodfast.Chemistry.flame_rise",
-    "Stoodfast.Chemistry.tendsto_flame_b",
-    "Stoodfast.Chemistry.tendsto_flame_small_q"
+    "Stoodfast.Fields.Optics.Interference.filmReflectance_zero_thickness",
+    "Stoodfast.Fields.Optics.Interference.filmReflectance_quarter_wave",
+    "Stoodfast.Fields.Optics.Interference.filmReflectance_antireflection"
    ]
   },
   {
-   "spec": "flory-huggins-osmotic-pressure",
-   "fragment": "thermo-chem.json",
+   "spec": "frantz-nodvik-pulse-amplification",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Chemistry.floryHuggins_of_mixing",
-    "Stoodfast.Chemistry.floryHuggins_hasDerivAt",
-    "Stoodfast.Chemistry.floryHuggins_dilute",
-    "Stoodfast.Chemistry.floryHuggins_virial"
+    "Stoodfast.Fields.Optics.Amplifiers.hasDerivAt_output_zero",
+    "Stoodfast.Fields.Optics.Amplifiers.output_small_signal",
+    "Stoodfast.Fields.Optics.Amplifiers.output_deep_saturation",
+    "Stoodfast.Fields.Optics.Amplifiers.output_pos"
    ]
   },
   {
-   "spec": "boiling-point-elevation",
-   "fragment": "thermo-chem.json",
+   "spec": "relativistic-doppler-shift",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Chemistry.boiling_of_equilibrium",
-    "Stoodfast.Chemistry.boiling_dilute"
+    "Stoodfast.Fields.Optics.Doppler.hasDerivAt_ratio_zero",
+    "Stoodfast.Fields.Optics.Doppler.doppler_low_speed",
+    "Stoodfast.Fields.Optics.Doppler.doppler_head_on",
+    "Stoodfast.Fields.Optics.Doppler.doppler_ultrarelativistic",
+    "Stoodfast.Fields.Optics.Doppler.doppler_transverse"
    ]
   },
   {
-   "spec": "osmotic-pressure-exact",
-   "fragment": "thermo-chem.json",
+   "spec": "strehl-ratio-defocus",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Chemistry.osmotic_of_equilibrium",
-    "Stoodfast.Chemistry.osmotic_dilute"
+    "Stoodfast.Fields.Optics.Diffraction.strehl_small_defocus",
+    "Stoodfast.Fields.Optics.Diffraction.strehl_envelope",
+    "Stoodfast.Fields.Optics.Diffraction.strehl_le_one"
    ]
   },
   {
-   "spec": "kelvin-droplet-vapour-pressure",
-   "fragment": "thermo-chem.json",
+   "spec": "thick-lens-focal-length",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Physics.Thermo.kelvin_of_equilibrium",
-    "Stoodfast.Physics.Thermo.kelvin_flat",
-    "Stoodfast.Physics.Thermo.kelvin_large_droplet"
+    "Stoodfast.Fields.Optics.Geometric.focal_thin",
+    "Stoodfast.Fields.Optics.Geometric.focal_tendsto_thin",
+    "Stoodfast.Fields.Optics.Geometric.focal_ball"
    ]
   },
   {
-   "spec": "diesel-cycle-efficiency",
-   "fragment": "thermo-chem.json",
+   "spec": "prism-minimum-deviation",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Physics.Thermo.diesel_efficiency",
-    "Stoodfast.Physics.Thermo.tendsto_diesel_otto",
-    "Stoodfast.Physics.Thermo.tendsto_diesel_large_r",
-    "Stoodfast.Physics.Thermo.adiabat_TV_const"
+    "Stoodfast.Fields.Optics.Geometric.deviation_symmetric",
+    "Stoodfast.Fields.Optics.Geometric.deviation_thin_prism"
    ]
   },
   {
-   "spec": "log-mean-temperature-difference",
-   "fragment": "thermo-chem.json",
+   "spec": "directional-coupler-power-transfer",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Physics.Thermo.mean_exp_eq_lmtd",
-    "Stoodfast.Physics.Thermo.exp_profile_unique",
-    "Stoodfast.Physics.Thermo.tendsto_lmtd_balanced",
-    "Stoodfast.Physics.Thermo.tendsto_lmtd_pinched"
+    "Stoodfast.Fields.Optics.GuidedWaves.coupler_phase_matched",
+    "Stoodfast.Fields.Optics.GuidedWaves.coupler_short",
+    "Stoodfast.Fields.Optics.GuidedWaves.coupler_mismatch"
    ]
   },
   {
-   "spec": "effectiveness-ntu-counterflow",
-   "fragment": "thermo-chem.json",
+   "spec": "gaussian-fiber-coupling-efficiency",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Physics.Thermo.tendsto_effectiveness_small",
-    "Stoodfast.Physics.Thermo.tendsto_effectiveness_large"
+    "Stoodfast.Fields.Optics.GuidedWaves.coupling_aligned_mismatch",
+    "Stoodfast.Fields.Optics.GuidedWaves.coupling_offset_small",
+    "Stoodfast.Fields.Optics.GuidedWaves.coupling_tilt_small"
    ]
   },
   {
-   "spec": "radiative-cooling-time",
-   "fragment": "thermo-chem.json",
+   "spec": "goos-hanchen-shift",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Physics.Thermo.coolingTime_hasDerivAt",
-    "Stoodfast.Physics.Thermo.coolingTime_initial",
-    "Stoodfast.Physics.Thermo.coolingTime_of_curve"
+    "Stoodfast.Fields.Optics.GuidedWaves.goosHanchen_grazing",
+    "Stoodfast.Fields.Optics.GuidedWaves.goosHanchen_critical"
    ]
   },
   {
-   "spec": "rigid-rotor-partition-function",
-   "fragment": "thermo-chem.json",
+   "spec": "relativistic-reaction-threshold",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Physics.Thermo.rotorPartition_summable",
-    "Stoodfast.Physics.Thermo.tendsto_rotor_high_T",
-    "Stoodfast.Physics.Thermo.tendsto_rotor_low_T",
-    "Stoodfast.Physics.Thermo.rotor_bounds"
+    "Stoodfast.Fields.Nuclear.Kinematics.threshold_invariant",
+    "Stoodfast.Fields.Nuclear.Kinematics.threshold_unique",
+    "Stoodfast.Fields.Nuclear.Kinematics.threshold_nonrel",
+    "Stoodfast.Fields.Nuclear.Kinematics.threshold_heavy_target",
+    "Stoodfast.Fields.Nuclear.Kinematics.threshold_heavy_products"
    ]
   },
   {
-   "spec": "particle-in-box-partition-function",
-   "fragment": "thermo-chem.json",
+   "spec": "alpha-decay-half-life-gamow",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Physics.Thermo.boxPartition_summable",
-    "Stoodfast.Physics.Thermo.tendsto_box_low_T"
+    "Stoodfast.Fields.Nuclear.AlphaDecay.bracket_thin",
+    "Stoodfast.Fields.Nuclear.AlphaDecay.bracket_top",
+    "Stoodfast.Fields.Nuclear.AlphaDecay.halfLife_thin",
+    "Stoodfast.Fields.Nuclear.AlphaDecay.halfLife_top"
    ]
   },
   {
-   "spec": "sackur-tetrode-entropy",
-   "fragment": "thermo-chem.json",
+   "spec": "breit-wigner-doppler-broadening",
+   "fragment": "optics-nuclear.json",
    "missing": [
-    "Stoodfast.Physics.Thermo.sackurTetrode_boltzmann_form",
-    "Stoodfast.Physics.Thermo.dim_sackur_tetrode"
-   ]
-  },
-  {
-   "spec": "coaxial-disk-view-factor",
-   "fragment": "thermo-chem.json",
-   "missing": [
-    "Stoodfast.Physics.Thermo.viewFactor_far",
-    "Stoodfast.Physics.Thermo.viewFactor_small_emitter",
-    "Stoodfast.Physics.Thermo.viewFactor_close",
-    "Stoodfast.Physics.Thermo.viewFactor_eq"
-   ]
-  },
-  {
-   "spec": "fin-efficiency-convective-tip",
-   "fragment": "thermo-chem.json",
-   "missing": [
-    "Stoodfast.Physics.Thermo.finEfficiency_short",
-    "Stoodfast.Physics.Thermo.finEfficiency_long"
+    "Stoodfast.Fields.Nuclear.DopplerBroadening.psi_cold",
+    "Stoodfast.Fields.Nuclear.DopplerBroadening.integral_subst",
+    "Stoodfast.Fields.Nuclear.DopplerBroadening.psi_hot"
    ]
   }
  ],
@@ -546,6 +554,31 @@
     }
    ],
    "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "adiabatic-flame-temperature",
+   "field": "chemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/FlameTemperature.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.flameRoot_existsUnique",
+      "Stoodfast.Chemistry.flameResidual_eq",
+      "Stoodfast.Chemistry.flame_energy_balance",
+      "Stoodfast.Chemistry.flame_rise",
+      "Stoodfast.Chemistry.tendsto_flame_b",
+      "Stoodfast.Chemistry.tendsto_flame_small_q"
+     ],
+     "kind": "solves-model",
+     "proved": "The spec's residual has exactly one positive root for a > 0, b >= 0, T0 > 0, q > 0 (it lies in [1, 1 + q/(a T0)]); T0 times it satisfies the energy balance integral_{T0}^{T_ad}(a + bT)dT = q. Limits: T_ad -> T0 + q/a as b -> 0+, and (T_ad - T0)/(q/(a + b T0)) -> 1 as q -> 0+.",
+     "assumed": "Adiabatic complete combustion; products' cp = a + bT.",
+     "not_proved": "Dissociation and heat losses.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "solves-model",
    "spec_source": "ledger"
   },
   {
@@ -589,6 +622,99 @@
      "assumed": "Complete dissociation; activities equal to concentrations relative to c0 = 1 mol/L.",
      "not_proved": "Activity corrections at higher ionic strength.",
      "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "eyring-transition-state-rate",
+   "field": "chemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/TransitionState.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.eyringRate_eq_tst",
+      "Stoodfast.Chemistry.eyring_no_barrier",
+      "Stoodfast.Chemistry.tendsto_eyring_high_T",
+      "Stoodfast.Chemistry.eyring_activation_energy",
+      "Stoodfast.Chemistry.log_eyringRate_hasDerivAt"
+     ],
+     "kind": "limits",
+     "proved": "The spec's expression equals (k_B T/h) K-double-dagger with K from the chemistry-layer equilibrium constant; no-barrier limit k_B T/h exactly; high-temperature limit k/((k_B T/h) exp(dS/R)) -> 1 as T -> infinity; Arrhenius activation energy Ea = dH + RT.",
+     "assumed": "Transition-state theory with unit transmission coefficient; temperature-independent activation enthalpy and entropy.",
+     "not_proved": "Transition-state theory itself.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "flory-huggins-osmotic-pressure",
+   "field": "chemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Colligative.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.floryHuggins_of_mixing",
+      "Stoodfast.Chemistry.floryHuggins_hasDerivAt",
+      "Stoodfast.Chemistry.floryHuggins_dilute",
+      "Stoodfast.Chemistry.floryHuggins_virial"
+     ],
+     "kind": "derived",
+     "proved": "The spec's expression is -(1/V1) dDelta G_mix/dn1 for the Flory-Huggins free energy of mixing RT[n1 ln phi1 + n2 ln phi2 + chi n1 phi2]. Dilute limit Pi/(RT phi/(N V1)) -> 1 as phi -> 0; difference from the third-order virial form is o(phi^3).",
+     "assumed": "Flory-Huggins lattice free energy; osmotic equilibrium V1 Pi = -Delta mu1.",
+     "not_proved": "Validity of the lattice model for real polymer solutions.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "freezing-point-depression",
+   "field": "chemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Colligative.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.freezing_of_equilibrium",
+      "Stoodfast.Chemistry.freezing_dilute"
+     ],
+     "kind": "derived",
+     "proved": "T = 1/(1/T_m - R ln x/dH) follows from mu_solid = mu*_liq + RT ln x with Delta_fus G = dH - T dS vanishing at T_m. Dilute limit: (T_m - T)/(R T_m^2 (1-x)/dH) -> 1 as x -> 1.",
+     "assumed": "Ideal solution; pure solid solvent; constant enthalpy and entropy of fusion.",
+     "not_proved": "Non-ideal solutions; solid solutions.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "kirchhoff-reaction-enthalpy",
+   "field": "chemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Equilibrium.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.kirchhoffH_eq",
+      "Stoodfast.Chemistry.kirchhoffH_unique",
+      "Stoodfast.Chemistry.kirchhoffH_const_cp",
+      "Stoodfast.Chemistry.kirchhoffH_zero_cp",
+      "Stoodfast.Physics.Thermo.integral_cpMK",
+      "Stoodfast.Physics.Thermo.enthalpyMK_unique"
+     ],
+     "kind": "derived",
+     "proved": "The spec's integral is evaluated to the Maier-Kelley closed form, and any reaction enthalpy with dH/dT = da + db T + dc/T^2 and H(T0) = dH0 equals it (uniqueness). Both stated limits (constant and zero heat-capacity change) proved exactly.",
+     "assumed": "Maier-Kelley heat-capacity form; no phase change between T0 and T.",
+     "not_proved": "That real reactions follow the Maier-Kelley fit.",
+     "fragment": "thermo-chem.json",
      "theorems_checked": true
     }
    ],
@@ -657,10 +783,28 @@
       "Stoodfast.Feasibility.Chemistry.gibbs_helmholtz_vant_hoff"
      ],
      "kind": "derived",
-     "proved": "ln(K2/K1) in the spec's closed and integral forms follows from Delta G = -RT ln K, G = H - TS and the heat-capacity relations.",
+     "proved": "ln(K2/K1) in the spec's closed and integral forms follows from Delta G = -RT ln K, G = H - TS and the heat-capacity relations. (First proof; superseded by the chemistry-layer proof in Stoodfast/Chemistry/Equilibrium.lean, see thermo-chem.json.)",
      "assumed": "Constant Delta Cp over the temperature range.",
      "not_proved": "Activities and standard-state conventions behind K.",
      "fragment": "core.json",
+     "theorems_checked": true
+    },
+    {
+     "lean_file": "Stoodfast/Chemistry/Equilibrium.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.vantHoffK_of_gibbs",
+      "Stoodfast.Chemistry.vantHoffK_eq",
+      "Stoodfast.Chemistry.vantHoffK_unique",
+      "Stoodfast.Chemistry.vant_hoff",
+      "Stoodfast.Chemistry.vantHoffK_const_enthalpy",
+      "Stoodfast.Chemistry.tendsto_vantHoffK_dCp",
+      "Stoodfast.Physics.Thermo.neg_gibbs_div_RT_hasDerivAt"
+     ],
+     "kind": "derived",
+     "proved": "The spec's exact expression K1*exp(integral) follows from K = exp(-Delta G/(RT)), G = H - TS and the heat-capacity relations with constant dCp; the integral is evaluated; it is the unique solution of the van 't Hoff equation d ln K/dT = Delta H/(RT^2), which is proved in general from the physics-layer Gibbs-Helmholtz relation. Limit dCp -> 0 proved exactly and as a Tendsto.",
+     "assumed": "Constant Delta Cp over the temperature range; Delta G = -RT ln K as the definition of K.",
+     "not_proved": "Activity and standard-state conventions behind K.",
+     "fragment": "thermo-chem.json",
      "theorems_checked": true
     }
    ],
@@ -875,6 +1019,53 @@
    "spec_source": "ledger"
   },
   {
+   "spec": "nernst-electrode-potential",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Electrochemistry.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.nernst",
+      "Stoodfast.Chemistry.nernst_standard",
+      "Stoodfast.Chemistry.nernst_slope_form"
+     ],
+     "kind": "derived",
+     "proved": "E = E_standard - RT/(nF) ln Q follows from Delta_r G = Delta_r G0 + RT ln Q, Delta_r G = -nFE and Delta_r G0 = -nFE0 (Atkins 11th ed. 6A, 6C). Standard-state limit Q = 1 and the slope form proved as identities.",
+     "assumed": "The three thermodynamic relations; reversible cell.",
+     "not_proved": "Activity models for Q.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "reversible-cell-voltage-temperature",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Electrochemistry.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.cellVoltage_of_gibbs",
+      "Stoodfast.Chemistry.cellVoltage_eq",
+      "Stoodfast.Chemistry.cellVoltage_hasDerivAt",
+      "Stoodfast.Chemistry.cellVoltage_no_cp",
+      "Stoodfast.Chemistry.cellVoltage_near_ref",
+      "Stoodfast.Physics.Thermo.gibbs_unique"
+     ],
+     "kind": "derived",
+     "proved": "Both integrals evaluated; the spec's expression equals -Delta G(T)/(nF) for any Delta H, Delta S obeying the heat-capacity relations with Maier-Kelley Delta Cp (uniqueness through the physics layer); dE/dT = Delta S(T)/(nF). Limits: no heat-capacity change gives the linear form exactly; E - [E(T0) + dS0 (T-T0)/(nF)] = o(T - T0).",
+     "assumed": "E = -Delta G/(nF); Maier-Kelley Delta Cp; no phase change.",
+     "not_proved": "Real cells' Delta Cp.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
    "spec": "shoup-szabo-microdisk-current",
    "field": "electrochemistry",
    "links": [
@@ -916,6 +1107,30 @@
     }
    ],
    "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "transference-concentration-cell-emf",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Electrochemistry.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.transferenceEMF_eq",
+      "Stoodfast.Chemistry.transferenceEMF_hasDerivAt",
+      "Stoodfast.Chemistry.transferenceEMF_self",
+      "Stoodfast.Chemistry.transferenceEMF_const",
+      "Stoodfast.Chemistry.tendsto_transferenceEMF_b"
+     ],
+     "kind": "solves-model",
+     "proved": "Integral evaluated: (2RT/F)(t0 ln(a2/a1) + 2b(sqrt a2 - sqrt a1)); as a function of ln a2 it solves dE/d ln a2 = (2RT/F) t_-(a2) with E = 0 at a2 = a1. Limit b = 0 (constant transference number) exactly and as b -> 0.",
+     "assumed": "dE = (2RT/F) t_- d ln a for a 1:1 electrolyte; empirical t_-(a) = t0 + b sqrt(a).",
+     "not_proved": "The transference-number model itself.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "solves-model",
    "spec_source": "ledger"
   },
   {
@@ -1263,6 +1478,318 @@
     }
    ],
    "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "boiling-point-elevation",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Colligative.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.boiling_of_equilibrium",
+      "Stoodfast.Chemistry.boiling_dilute"
+     ],
+     "kind": "derived",
+     "proved": "1/(1/T + R ln x/Hvap) follows from mu_vap = mu*_liq + RT ln x with Delta_vap G = Hvap - T dS vanishing at the pure boiling point. Dilute limit: (T_b - T)/(-R T^2 ln x/Hvap) -> 1 as x -> 1.",
+     "assumed": "Ideal solution; involatile solute; constant enthalpy of vaporisation.",
+     "not_proved": "Non-ideal solutions.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "clausius-clapeyron-vapour-pressure",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/PhaseEquilibrium.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.vapourPressure_of_coexistence",
+      "Stoodfast.Physics.Thermo.clausius_clapeyron",
+      "Stoodfast.Physics.Thermo.vapourPressureCC_eq",
+      "Stoodfast.Physics.Thermo.clausius_clapeyron_unique",
+      "Stoodfast.Physics.Thermo.vapourPressureCC_const_latent",
+      "Stoodfast.Physics.Thermo.tendsto_vapourPressureCC_dCp",
+      "Stoodfast.Physics.Thermo.vapourPressureCC_near_ref"
+     ],
+     "kind": "derived",
+     "proved": "From equal chemical potentials mu_liq(T) = mu_vap(T) + RT ln(p/p0) and the Gibbs-Helmholtz relation: d ln p/dT = L(T)/(RT^2); with L = L0 + dCp(T - T0) the coexistence pressure is the spec's exact expression, the integral is evaluated, and the solution is unique. Limits: dCp -> 0 (exact and as a limit) and p - p0(1 + L0(T-T0)/(R T0^2)) = o(T - T0).",
+     "assumed": "Perfect-gas vapour; liquid chemical potential independent of pressure (negligible liquid volume); linear L(T).",
+     "not_proved": "Non-ideal vapour; finite liquid molar volume.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "coaxial-disk-view-factor",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/HeatTransfer.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.viewFactor_far",
+      "Stoodfast.Physics.Thermo.viewFactor_small_emitter",
+      "Stoodfast.Physics.Thermo.viewFactor_close",
+      "Stoodfast.Physics.Thermo.viewFactor_eq"
+     ],
+     "kind": "limits",
+     "proved": "From the spec's exact expression: far field F/(r2^2/h^2) -> 1 as h -> infinity; small emitter F -> r2^2/(h^2 + r2^2) as r1 -> 0+; close disks with r2 > r1, F -> 1 as h -> 0. Also the rationalised form 2c/(X + sqrt(X^2 - 4c)).",
+     "assumed": "Positive radii and separation.",
+     "not_proved": "The derivation of the view factor from the view-factor integral.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "diesel-cycle-efficiency",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/HeatEngines.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.diesel_efficiency",
+      "Stoodfast.Physics.Thermo.tendsto_diesel_otto",
+      "Stoodfast.Physics.Thermo.tendsto_diesel_large_r",
+      "Stoodfast.Physics.Thermo.adiabat_TV_const"
+     ],
+     "kind": "derived",
+     "proved": "For the air-standard Diesel cycle of an ideal gas, with both adiabats any solutions of dT/dV = -(gam-1)T/V (unique, T V^(gam-1) constant) and the isobar from pV = nRT, 1 - Q_out/Q_in equals the spec's exact expression. Limits: rc -> 1 gives the Otto value 1 - r^(1-gam); r -> infinity gives 1 (gam > 1).",
+     "assumed": "Ideal gas with constant heat capacities; reversible adiabats; air-standard idealisation.",
+     "not_proved": "Real engines.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "effectiveness-ntu-counterflow",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/HeatExchanger.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.tendsto_effectiveness_small",
+      "Stoodfast.Physics.Thermo.tendsto_effectiveness_large"
+     ],
+     "kind": "limits",
+     "proved": "From the spec's exact expression: eps/NTU -> 1 as NTU -> 0 (Cr != 1) and eps -> 1 as NTU -> infinity (Cr < 1).",
+     "assumed": "None beyond the formula.",
+     "not_proved": "The derivation of the effectiveness formula from the counter-flow equations; the balanced case Cr = 1.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "fin-efficiency-convective-tip",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/HeatTransfer.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.finEfficiency_short",
+      "Stoodfast.Physics.Thermo.finEfficiency_long"
+     ],
+     "kind": "limits",
+     "proved": "From the spec's exact expression: very short fin eta -> 1 as L -> 0; very long fin eta/(k t m/(h(2L + t))) -> 1 as L -> infinity.",
+     "assumed": "Positive h, k, t.",
+     "not_proved": "The thin-fin (adiabatic-tip) limit; the derivation from the fin equation.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "kelvin-droplet-vapour-pressure",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/PhaseEquilibrium.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.kelvin_of_equilibrium",
+      "Stoodfast.Physics.Thermo.kelvin_flat",
+      "Stoodfast.Physics.Thermo.kelvin_large_droplet"
+     ],
+     "kind": "derived",
+     "proved": "p = p0 exp(2 gam Vm/(r R T)) follows from RT ln(p/p0) = Vm (2 gam/r); flat-surface limit p -> p0 and large-droplet linearisation (p - p0)/(p0 2 gam Vm/(rRT)) -> 1 as r -> infinity.",
+     "assumed": "Perfect-gas vapour; incompressible liquid; Laplace excess pressure 2 gam/r.",
+     "not_proved": "Curvature dependence of the surface tension (Tolman correction).",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "log-mean-temperature-difference",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/HeatExchanger.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.mean_exp_eq_lmtd",
+      "Stoodfast.Physics.Thermo.exp_profile_unique",
+      "Stoodfast.Physics.Thermo.tendsto_lmtd_balanced",
+      "Stoodfast.Physics.Thermo.tendsto_lmtd_pinched"
+     ],
+     "kind": "derived",
+     "proved": "The area-mean of the stream temperature difference, whose profile is the unique solution of dDeltaT/dA = -k DeltaT, equals (dT1 - dT2)/ln(dT1/dT2). Limits: LMTD/((dT1+dT2)/2) -> 1 as dT1 -> dT2, and LMTD/(dT1/ln(dT1/dT2)) -> 1 as dT2 -> 0+.",
+     "assumed": "Constant overall coefficient and heat-capacity rates (exponential profile).",
+     "not_proved": "Variable U or heat-capacity rates.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "osmotic-pressure-exact",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Colligative.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.osmotic_of_equilibrium",
+      "Stoodfast.Chemistry.osmotic_dilute"
+     ],
+     "kind": "derived",
+     "proved": "Pi = -(RT/Vm) ln aw follows from the osmotic equilibrium RT ln aw + Vm Pi = 0; Pi/(RT(1-aw)/Vm) -> 1 as aw -> 1.",
+     "assumed": "Incompressible solvent (constant partial molar volume).",
+     "not_proved": "Compressibility corrections.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "particle-in-box-partition-function",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/PartitionFunctions.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.boxPartition_summable",
+      "Stoodfast.Physics.Thermo.tendsto_box_low_T"
+     ],
+     "kind": "limits",
+     "proved": "The series converges for Theta/T > 0; low-temperature limit q/exp(-Theta/T) -> 1 as T -> 0+.",
+     "assumed": "Level scheme n^2 k_B Theta, n >= 1.",
+     "not_proved": "The high-temperature Poisson-summation form.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "radiative-cooling-time",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/RadiativeCooling.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.coolingTime_hasDerivAt",
+      "Stoodfast.Physics.Thermo.coolingTime_initial",
+      "Stoodfast.Physics.Thermo.coolingTime_of_curve"
+     ],
+     "kind": "solves-model",
+     "proved": "The spec's t(T) satisfies dt/dT = -C/(eps sigma A (T^4 - T_inf^4)) and t(Ti) = 0; for any cooling curve C T' = -eps sigma A (T^4 - T_inf^4) staying above T_inf, the elapsed time equals t(T(t)).",
+     "assumed": "Lumped grey-body model with constant C, eps, A, T_inf.",
+     "not_proved": "The two stated limits (cold surroundings; small temperature differences).",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "solves-model",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "rigid-rotor-partition-function",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/PartitionFunctions.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.rotorPartition_summable",
+      "Stoodfast.Physics.Thermo.tendsto_rotor_high_T",
+      "Stoodfast.Physics.Thermo.tendsto_rotor_low_T",
+      "Stoodfast.Physics.Thermo.rotor_bounds"
+     ],
+     "kind": "limits",
+     "proved": "The series converges for Theta_r/T > 0; high-temperature (classical rotor) limit q/(T/Theta_r) -> 1 as T -> infinity, via the telescoping bound a(q - S) <= 1 <= a(q + S) with a S -> 0; low-temperature limit (q - 1)/(3 exp(-2 Theta_r/T)) -> 1 as T -> 0+ (dominated convergence).",
+     "assumed": "Rigid-rotor level scheme J(J+1) k_B Theta_r with degeneracy 2J+1.",
+     "not_proved": "The Mulholland expansion beyond leading order.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "sackur-tetrode-entropy",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/PartitionFunctions.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.sackurTetrode_boltzmann_form",
+      "Stoodfast.Physics.Thermo.dim_sackur_tetrode"
+     ],
+     "kind": "identity",
+     "proved": "The spec's exact expression equals the Boltzmann form R ln(e^(5/2)(k_B T/p)/Lambda^3) with Lambda = h/sqrt(2 pi (M/N_A) k_B T); the logarithm's argument is dimensionless.",
+     "assumed": "Positive constants and state variables.",
+     "not_proved": "The derivation from the canonical ensemble of a monatomic perfect gas.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "identity",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "van-der-waals-compressibility",
+   "field": "thermodynamics",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Thermodynamics/VanDerWaals.lean",
+     "theorems": [
+      "Stoodfast.Physics.Thermo.vdwRoot_existsUnique",
+      "Stoodfast.Physics.Thermo.vdwCubic_eq_zero_iff",
+      "Stoodfast.Physics.Thermo.vdw_pressure_eq",
+      "Stoodfast.Physics.Thermo.tendsto_vdwZ_low_p",
+      "Stoodfast.Physics.Thermo.tendsto_vdwZ_high_p"
+     ],
+     "kind": "solves-model",
+     "proved": "The spec's cubic is the van der Waals equation p = RT/(V-b) - a/V^2 written for Z = pV/(RT); above the critical temperature (T > 8a/(27Rb)) it has exactly one real root, in (B, 1 + B]. Limits: (Z - 1)/p -> (b - a/(RT))/(RT) as p -> 0+ (second virial coefficient), and Z/(1 + bp/(RT)) -> 1 as p -> infinity.",
+     "assumed": "Van der Waals model; a, b, R, T > 0; T above the critical temperature.",
+     "not_proved": "The subcritical three-root region.",
+     "fragment": "thermo-chem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "solves-model",
    "spec_source": "ledger"
   },
   {

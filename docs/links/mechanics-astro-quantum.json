@@ -383,5 +383,104 @@
   "proved": "t(a) = 2/(3 H0 sqrt(1-Om)) arsinh(sqrt((1-Om)/Om) a^(3/2)) satisfies dt/da = 1/(a H(a)) with H = H0 sqrt(Om a^-3 + 1 - Om) and t -> 0 as a -> 0+, uniquely; at a = 1/(1+z) it is the spec. Limits: high-z ratio -> 1; Om -> 1- gives 2/(3 H0)(1+z)^(-3/2).",
   "assumed": "Flat Friedmann equation with matter and Lambda (radiation neglected).",
   "not_proved": "The Friedmann equation from general relativity."
+ },
+ {
+  "spec": "lame-thick-walled-cylinder",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Structures.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.lame_equilibrium",
+   "Stoodfast.Fields.Mechanics.lame_bore_hoop",
+   "Stoodfast.Fields.Mechanics.lame_thin",
+   "Stoodfast.Fields.Mechanics.lame_thick"
+  ],
+  "kind": "derived",
+  "proved": "The Lame field sigma_r = A - B/r^2, sigma_theta = A + B/r^2 satisfies radial equilibrium; the boundary conditions sigma_r(a) = -p, sigma_r(a+t) = 0 fix A and B uniquely and give the bore hoop stress p*((a+t)^2 + a^2)/((a+t)^2 - a^2). Limits: ratio to p a/t -> 1 as t -> 0+; -> p as t -> infinity.",
+  "assumed": "Plane linear elasticity: the Lame stress family (from equilibrium plus compatibility).",
+  "not_proved": "That the Lame family is the general axisymmetric solution."
+ },
+ {
+  "spec": "secant-formula-eccentric-column",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Structures.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.secant_deflection_solves",
+   "Stoodfast.Fields.Mechanics.secant_stress",
+   "Stoodfast.Fields.Mechanics.secant_small_load",
+   "Stoodfast.Fields.Mechanics.secant_no_eccentricity"
+  ],
+  "kind": "derived",
+  "proved": "y = e(cos(k(x - L/2))/cos(kL/2) - 1) solves E I y'' + P(y + e) = 0 with y(0) = y(L) = 0 (k^2 = P/(E I)); the mid-height moment P(e + y(L/2)) = P e sec(kL/2) and sigma = P/A + M c/I with I = A r^2 give the spec's expression. Limits: ratio to P/A(1 + e c/r^2) -> 1 as P -> 0+; -> P/A as e -> 0.",
+  "assumed": "Pin-ended beam-column equation with end moments P e; load below the buckling load.",
+  "not_proved": "Material yielding; large deflections."
+ },
+ {
+  "spec": "rotating-disk-stress",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Structures.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.disk_thin_ring",
+   "Stoodfast.Fields.Mechanics.disk_pinhole"
+  ],
+  "kind": "limits",
+  "proved": "Thin ring: hoop stress minus rho omega^2 b^2 s^2 -> 0 as (alpha, s) -> (1, 1); pinhole bore: -> the solid-disk field as alpha -> 0.",
+  "assumed": "The spec's plane-stress formula.",
+  "not_proved": "Its derivation from equilibrium, compatibility and Hooke's law."
+ },
+ {
+  "spec": "belleville-spring-load",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Structures.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.belleville_small"
+  ],
+  "kind": "limits",
+  "proved": "Small deflection: the ratio of the spec's load to the linear-rate (h^2) form tends to 1 as delta -> 0.",
+  "assumed": "The Almen-Laszlo formula.",
+  "not_proved": "Its derivation."
+ },
+ {
+  "spec": "saint-venant-rectangular-torsion",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Structures.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.sv_thin_strip",
+   "Stoodfast.Fields.Mechanics.svTerm_le",
+   "Stoodfast.Fields.Mechanics.summable_bound"
+  ],
+  "kind": "limits",
+  "proved": "Thin strip: J/(a b^3/3) -> 1 as a -> infinity (the tanh series is summable and bounded).",
+  "assumed": "The Saint-Venant series.",
+  "not_proved": "The end-correction limit with zeta(5); the series' derivation."
+ },
+ {
+  "spec": "heavy-top-steady-precession",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Rigid.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.heavy_top_solves",
+   "Stoodfast.Fields.Mechanics.heavy_top_horizontal",
+   "Stoodfast.Fields.Mechanics.heavy_top_fast"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's Omega is a root of the steady-precession condition I1 Omega^2 cos(theta) - I3 omega3 Omega + m g l = 0; at theta = pi/2 it is exactly m g l/(I3 omega3); fast-top ratio to m g l/(I3 omega3) -> 1 as omega3 -> infinity.",
+  "assumed": "The steady-precession condition of the Lagrange top.",
+  "not_proved": "Its derivation from the Lagrangian; stability."
+ },
+ {
+  "spec": "spring-effective-mass",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Rigid.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.spring_root_existsUnique",
+   "Stoodfast.Fields.Mechanics.springRoot_bounds",
+   "Stoodfast.Fields.Mechanics.springRoot_small",
+   "Stoodfast.Fields.Mechanics.spring_light",
+   "Stoodfast.Fields.Mechanics.spring_massless_end"
+  ],
+  "kind": "limits",
+  "proved": "x sin x = rho cos x has exactly one root in (0, pi/2) for rho > 0; omega/sqrt(k/(M + m_s/3)) -> 1 as m_s -> 0 (Rayleigh's one-third rule) and omega/((pi/2) sqrt(k/m_s)) -> 1 as M -> 0.",
+  "assumed": "The frequency equation of a uniform spring with an end mass.",
+  "not_proved": "Its derivation from the wave equation."
  }
 ]
