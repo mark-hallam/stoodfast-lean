@@ -41,3 +41,4 @@ for each. Newest last.
     resuming from their partial files rather than starting over.
 11. **Library-build specs** (formulas not yet in the ledger) may be linked, but are marked
     `"spec_source": "library-build"`, so nobody mistakes them for verified ledger entries.
+12. **Commit only what is in the verified build** (`scripts/commit-verified.sh`): files that parallel workers have not finished stay untracked until they compile and are imported.
