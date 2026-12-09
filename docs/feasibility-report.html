@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stoodfast Lean Feasibility</title>
+<style>
+:root{--bg:#f5f5f7;--card:#ffffff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#0071e3;--ok:#1a7f37;--okbg:#e8f5ec;--warn:#9a6700;--warnbg:#fff4d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--accent:#2997ff;--ok:#4cc26b;--okbg:#12301b;--warn:#e3b341;--warnbg:#3a2e0b}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--accent:#2997ff;--ok:#4cc26b;--okbg:#12301b;--warn:#e3b341;--warnbg:#3a2e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:22px;letter-spacing:-.01em;margin:40px 0 12px}
+.sub{color:var(--muted);margin:0 0 28px}
+.card{background:var(--card);border-radius:14px;padding:20px 22px;margin:12px 0;border:1px solid var(--line)}
+.hero{display:flex;gap:16px;align-items:center}
+.big{font-size:44px;font-weight:700;color:var(--ok);line-height:1}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--okbg);color:var(--ok)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:0}
+.row h3{margin:0;font-size:17px}
+.row p{grid-column:1 / -1;margin:2px 0 0;color:var(--muted);font-size:15px}
+.row .meta{grid-column:1 / -1;font-size:13px;color:var(--muted)}
+ul{padding-left:20px;margin:8px 0}
+li{margin:6px 0}
+code{font:14px ui-monospace,"SF Mono",Menlo,monospace;background:var(--bg);padding:1px 5px;border-radius:5px}
+.gloss dt{font-weight:600;margin-top:10px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+<h1>Can the Stoodfast science libraries be built in Lean?</h1>
+<p class="sub">Feasibility proof by example, 9 December 2026. Lean (a computer proof checker) version 4.36, with Mathlib (its shared maths library).</p>
+
+<div class="card hero">
+  <div class="big">7/7</div>
+  <div><strong>Yes.</strong> One real formula from each of seven fields was written into Lean and proved from its textbook definitions, with its units checked. No step was skipped and no extra assumption was slipped in. Each took 5 to 35 minutes against a two-hour time box.</div>
+</div>
+
+<h2>Field by field</h2>
+<div class="card">
+  <div class="row"><h3>Thermodynamics and electron transport</h3><span class="pill">Worked</span>
+    <p>Einstein relation for electrons in a doped semiconductor (how fast they spread out compared with how easily they move). Proved from the current equation and Fermi–Dirac statistics.</p>
+    <p><strong>Bonus:</strong> an AI reviewer had marked this spec "wrong" over a factor of 2. Lean proved the factor is correct for the convention Nullius uses, so the spec stands.</p>
+    <div class="meta">About 35 min, 7 rounds. Limit: Mathlib has no polylogarithm (a special function), so we worked from the integral definition instead.</div></div>
+  <div class="row"><h3>Fluids</h3><span class="pill">Worked</span>
+    <p>Flow of a liquid through the ring-shaped gap between a pipe and a rod. Proved that the velocity profile solves the flow equation, is the only solution, and gives the stated flow rate. Also proved the thin-gap approximation.</p>
+    <div class="meta">About 10 min, 6 rounds. Limit: the step from the full Navier–Stokes equations to this one-line equation is taken as the definition.</div></div>
+  <div class="row"><h3>Materials</h3><span class="pill">Worked</span>
+    <p>Heat capacity of a solid (Einstein model). Proved from the quantum oscillator's energy levels through the partition function, plus the high-temperature value of 3R.</p>
+    <div class="meta">About 15 min, 4 rounds. Limit: the low-temperature form is not proved yet.</div></div>
+  <div class="row"><h3>Chemistry</h3><span class="pill">Worked</span>
+    <p>How a reaction's equilibrium constant changes with temperature (van 't Hoff). Proved from the definition of Gibbs energy. The integral written in the Stoodfast spec gives exactly the same answer.</p>
+    <div class="meta">About 15 min, 3 rounds. Limit: a constant heat-capacity change is assumed, as the spec says.</div></div>
+  <div class="row"><h3>Biology</h3><span class="pill">Worked</span>
+    <p>Force needed to stretch a flexible polymer chain such as DNA. Proved the averaging step, and that the inverse function the formula needs always has exactly one answer.</p>
+    <div class="meta">About 20 min, 5 rounds. Limit: the integral over a sphere was reduced to one variable by hand. Mathlib lacks the Langevin function, so we wrote it.</div></div>
+  <div class="row"><h3>Medicine</h3><span class="pill warn">Worked, as a fitted model</span>
+    <p>How a drug's blood level falls after an injection (one-compartment model). Proved the formula solves the model and is the only solution, plus half-life, area under the curve = dose ÷ clearance, and that all the drug is accounted for.</p>
+    <div class="meta">About 10 min, 2 rounds. Limit: this is a fitted model, so Lean can prove it is consistent but not that a patient obeys it.</div></div>
+  <div class="row"><h3>Earth science</h3><span class="pill">Worked</span>
+    <p>Air pressure as you climb when the air cools steadily with height. Proved the formula satisfies the balance between pressure and weight, is the only solution, and reduces to the constant-temperature formula.</p>
+    <div class="meta">About 5 min, 3 rounds. Limit: the profile must be smooth at ground level.</div></div>
+</div>
+
+<h2>The limits for the whole library</h2>
+<div class="card">
+<ul>
+<li><strong>Missing special functions (about 10 of 165 specs).</strong> The polylogarithm, Lambert W, the error function, the exponential integral and some Bessel functions are not in Mathlib yet. We should write these first, ideally for Mathlib itself.</li>
+<li><strong>Partial differential equations (PDEs: equations in space and time).</strong> Mathlib has little PDE theory. For now the reduction to a simpler equation is stated and cited, not derived.</li>
+<li><strong>Empirical laws</strong> (fitted to measurements) cannot be proved true. Lean proves their units, consistency and limits only.</li>
+</ul>
+</div>
+
+<h2>Plain-English glossary</h2>
+<div class="card gloss"><dl>
+<dt>Lean</dt><dd>A programming language and proof checker. A computer verifies every step of a proof.</dd>
+<dt>Mathlib</dt><dd>The community's shared maths library for Lean: calculus, integrals and more.</dd>
+<dt><code>sorry</code></dt><dd>Lean's placeholder for an unfinished proof. There are none here.</dd>
+<dt>Axiom</dt><dd>A statement accepted without proof. Only Lean's three standard logical ones are used.</dd>
+<dt>Compile round</dt><dd>One run of the checker over a file, followed by a fix.</dd>
+</dl></div>
+
+<footer>Evidence: <code>Stoodfast/Feasibility/*.lean</code>, <code>FEASIBILITY.md</code>, <code>docs/feasibility/*.md</code> in the stoodfast-lean repository (local only, not pushed).</footer>
+</main>
+</body>
+</html>
