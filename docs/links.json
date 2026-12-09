@@ -1,9 +1,9 @@
 {
  "generated": "2026-12-10",
- "theorem_count": 442,
- "lean_files": 38,
- "specs_linked": 26,
- "ledger_specs_linked": 26,
+ "theorem_count": 564,
+ "lean_files": 57,
+ "specs_linked": 42,
+ "ledger_specs_linked": 42,
  "ledger_specs_total": 196,
  "problems": [],
  "pending_not_counted": [
@@ -43,6 +43,268 @@
     "Stoodfast.Physics.BCS.criticalField_nearTc",
     "Stoodfast.Physics.BCS.cfSum_asymptotic",
     "Stoodfast.Physics.BCS.criticalField_zeroTemperature"
+   ]
+  },
+  {
+   "spec": "donnan-membrane-potential",
+   "fragment": "kinetics-electrochem.json",
+   "missing": [
+    "Stoodfast.Chemistry.Electrolyte.ionConc"
+   ]
+  },
+  {
+   "spec": "kepler",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.kepler_spec",
+    "Stoodfast.Fields.Mechanics.kepler_orbit_exists",
+    "Stoodfast.Fields.Mechanics.kepler_spec_light_body",
+    "Stoodfast.Physics.Mechanics.circular_twoBody_iff_kepler",
+    "Stoodfast.Physics.Mechanics.kepler_third_law_circular"
+   ]
+  },
+  {
+   "spec": "gravity-with-altitude",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.gravity_with_altitude_spec",
+    "Stoodfast.Fields.Mechanics.gravity_low_altitude_spec",
+    "Stoodfast.Fields.Mechanics.gravity_far_field_spec",
+    "Stoodfast.Physics.Mechanics.gravity_with_altitude",
+    "Stoodfast.Physics.Mechanics.gravity_low_altitude_deriv"
+   ]
+  },
+  {
+   "spec": "kepler-equation-orbit-position",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.kepler_eq_existsUnique",
+    "Stoodfast.Fields.Mechanics.keplerAnomaly_spec",
+    "Stoodfast.Fields.Mechanics.keplerAnomaly_circular_limit",
+    "Stoodfast.Fields.Mechanics.keplerAnomaly_small_ecc"
+   ]
+  },
+  {
+   "spec": "driven-oscillator-resonance-peak",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.resonance_peak_spec",
+    "Stoodfast.Fields.Mechanics.resonancePeak_closed",
+    "Stoodfast.Fields.Mechanics.resonancePeak_light_damping",
+    "Stoodfast.Fields.Mechanics.resonancePeak_edge",
+    "Stoodfast.Physics.Mechanics.driven_steady_solves",
+    "Stoodfast.Physics.Mechanics.driven_amplitude_sq",
+    "Stoodfast.Physics.Mechanics.D_normalised",
+    "Stoodfast.Physics.Mechanics.resonance_max"
+   ]
+  },
+  {
+   "spec": "pendulum-period-large-amplitude",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.pendulum_small_amplitude",
+    "Stoodfast.Fields.Mechanics.pendulum_first_correction",
+    "Stoodfast.Physics.Mechanics.ellipticK_tendsto_zero",
+    "Stoodfast.Physics.Mechanics.ellipticK_first_order"
+   ]
+  },
+  {
+   "spec": "physical-pendulum-large-amplitude",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.physPendulum_small_amplitude",
+    "Stoodfast.Fields.Mechanics.physPendulum_eq_simple",
+    "Stoodfast.Physics.Mechanics.ellipticK_tendsto_zero"
+   ]
+  },
+  {
+   "spec": "duffing-oscillator-frequency",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.duffing_small_amplitude",
+    "Stoodfast.Physics.Mechanics.ellipticK_first_order"
+   ]
+  },
+  {
+   "spec": "euler-elastica-postbuckling",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.elastica_euler_load",
+    "Stoodfast.Fields.Mechanics.elastica_koiter"
+   ]
+  },
+  {
+   "spec": "tsiolkovsky-gravity-loss",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.tsiolkovsky_gravity_loss",
+    "Stoodfast.Fields.Mechanics.tsiolkovsky_short_burn",
+    "Stoodfast.Fields.Mechanics.tsiolkovsky_small_fraction"
+   ]
+  },
+  {
+   "spec": "relativistic-velocity-addition",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.boost_comp",
+    "Stoodfast.Fields.Mechanics.one_sub_velAdd_sq",
+    "Stoodfast.Fields.Mechanics.velAdd_galilean",
+    "Stoodfast.Fields.Mechanics.velAdd_first_order"
+   ]
+  },
+  {
+   "spec": "relativistic-rocket-equation",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.photon_rocket",
+    "Stoodfast.Fields.Mechanics.relativistic_rocket_tsiolkovsky",
+    "Stoodfast.Fields.Mechanics.tendsto_mul_tanh_div"
+   ]
+  },
+  {
+   "spec": "falling-body-quadratic-drag",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.falling_solves",
+    "Stoodfast.Fields.Mechanics.falling_unique",
+    "Stoodfast.Fields.Mechanics.falling_early",
+    "Stoodfast.Fields.Mechanics.falling_late",
+    "Stoodfast.Fields.Mechanics.linear_unique"
+   ]
+  },
+  {
+   "spec": "capstan-belt-friction",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.capstan",
+    "Stoodfast.Fields.Mechanics.capstan_small",
+    "Stoodfast.Fields.Mechanics.capstan_frictionless"
+   ]
+  },
+  {
+   "spec": "hydrogen",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Quantum.hydrogen_bohr",
+    "Stoodfast.Fields.Quantum.hydrogen_infinite_nuclear_mass",
+    "Stoodfast.Physics.Mechanics.circular_twoBody_iff",
+    "Stoodfast.Physics.Mechanics.balances_iff",
+    "Stoodfast.Physics.Mechanics.circular_energy",
+    "Stoodfast.Physics.Mechanics.circular_angular_momentum",
+    "Stoodfast.Physics.Mechanics.bohr_energy",
+    "Stoodfast.Fields.Quantum.dim_hydrogen_level"
+   ]
+  },
+  {
+   "spec": "relativistic-electron-wavelength",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Quantum.electron_wavelength",
+    "Stoodfast.Fields.Quantum.electron_lambda_low",
+    "Stoodfast.Fields.Quantum.electron_lambda_high"
+   ]
+  },
+  {
+   "spec": "morse-oscillator-energy-levels",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Quantum.morse_harmonic",
+    "Stoodfast.Fields.Quantum.morse_shift"
+   ]
+  },
+  {
+   "spec": "landau-zener-transition-probability",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Quantum.landau_zener_weak"
+   ]
+  },
+  {
+   "spec": "bose-einstein-condensate-fraction",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Quantum.bec_fraction_eq",
+    "Stoodfast.Fields.Quantum.bec_fraction_cold",
+    "Stoodfast.Fields.Quantum.zeta32_pos"
+   ]
+  },
+  {
+   "spec": "breit-rabi-hyperfine-zeeman",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Quantum.breit_rabi_weak",
+    "Stoodfast.Fields.Quantum.breit_rabi_strong",
+    "Stoodfast.Fields.Quantum.sqrt_quad_sub"
+   ]
+  },
+  {
+   "spec": "hohmann-transfer-delta-v",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Astrophysics.hohmann_delta_v",
+    "Stoodfast.Fields.Astrophysics.hohmann_apsis_speeds",
+    "Stoodfast.Fields.Astrophysics.circular_speed",
+    "Stoodfast.Fields.Astrophysics.hohmann_far"
+   ]
+  },
+  {
+   "spec": "binary-mass-function-companion",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Astrophysics.mass_function_circular",
+    "Stoodfast.Fields.Astrophysics.massfn_existsUnique",
+    "Stoodfast.Fields.Astrophysics.massfn_strictMonoOn",
+    "Stoodfast.Fields.Astrophysics.massfn_heavy",
+    "Stoodfast.Fields.Astrophysics.massfn_light"
+   ]
+  },
+  {
+   "spec": "lagrange-l1-distance",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Astrophysics.l1_balance_iff_quintic",
+    "Stoodfast.Fields.Astrophysics.l1_existsUnique",
+    "Stoodfast.Fields.Astrophysics.l1_hill_limit"
+   ]
+  },
+  {
+   "spec": "lane-emden-polytrope",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Astrophysics.laneEmden1_solves",
+    "Stoodfast.Fields.Astrophysics.theta1_centre",
+    "Stoodfast.Fields.Astrophysics.laneEmden1_mass_deriv",
+    "Stoodfast.Fields.Astrophysics.laneEmden_spec_eq",
+    "Stoodfast.Fields.Astrophysics.laneEmden_centre",
+    "Stoodfast.Fields.Astrophysics.laneEmden_surface"
+   ]
+  },
+  {
+   "spec": "saha-ionization-fraction",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Astrophysics.saha_unique",
+    "Stoodfast.Fields.Astrophysics.saha_weak",
+    "Stoodfast.Fields.Astrophysics.saha_full"
+   ]
+  },
+  {
+   "spec": "bonnor-ebert-critical-mass",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Astrophysics.bonnorEbert_soundspeed"
+   ]
+  },
+  {
+   "spec": "flat-lcdm-age-of-universe",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Astrophysics.lcdm_age_hasDerivAt",
+    "Stoodfast.Fields.Astrophysics.lcdm_age_zero",
+    "Stoodfast.Fields.Astrophysics.lcdm_age_unique",
+    "Stoodfast.Fields.Astrophysics.lcdm_age_spec",
+    "Stoodfast.Fields.Astrophysics.lcdm_high_z",
+    "Stoodfast.Fields.Astrophysics.lcdm_eds"
    ]
   },
   {
@@ -243,6 +505,24 @@
     "Stoodfast.Physics.Thermo.sackurTetrode_boltzmann_form",
     "Stoodfast.Physics.Thermo.dim_sackur_tetrode"
    ]
+  },
+  {
+   "spec": "coaxial-disk-view-factor",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Physics.Thermo.viewFactor_far",
+    "Stoodfast.Physics.Thermo.viewFactor_small_emitter",
+    "Stoodfast.Physics.Thermo.viewFactor_close",
+    "Stoodfast.Physics.Thermo.viewFactor_eq"
+   ]
+  },
+  {
+   "spec": "fin-efficiency-convective-tip",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Physics.Thermo.finEfficiency_short",
+    "Stoodfast.Physics.Thermo.finEfficiency_long"
+   ]
   }
  ],
  "specs": [
@@ -269,6 +549,103 @@
    "spec_source": "ledger"
   },
   {
+   "spec": "bet-adsorption-isotherm",
+   "field": "chemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/BET.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.BET.spec_bet_derived",
+      "Stoodfast.Chemistry.BET.bet_layers",
+      "Stoodfast.Chemistry.BET.spec_bet_henry",
+      "Stoodfast.Chemistry.BET.spec_bet_strong_binding"
+     ],
+     "kind": "derived",
+     "proved": "From the BET layer balances (theta_1 = c x theta_0, theta_{i+1} = x theta_i for i >= 1, sum theta_i = 1) the amount n_m sum i theta_i equals the spec's isotherm, by summing the geometric series sum x^i and sum i x^i. Limits: n/(n_m c P/P0) -> 1 as P -> 0+ (Henry); n -> n_m/(1 - P/P0) as c -> infinity.",
+     "assumed": "BET's layer balances (identical sites, no lateral interactions, liquid-like upper layers, infinitely many layers); 0 <= P < P0.",
+     "not_proved": "The layer balances from statistical mechanics; the finite-layer BET.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "dilute-strong-acid-ph",
+   "field": "chemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/AcidBase.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.AcidBase.spec_strong_acid_ph",
+      "Stoodfast.Chemistry.AcidBase.strongAcid_unique",
+      "Stoodfast.Chemistry.AcidBase.strongAcid_solves",
+      "Stoodfast.Chemistry.AcidBase.spec_strong_acid_concentrated",
+      "Stoodfast.Chemistry.AcidBase.spec_strong_acid_neutral"
+     ],
+     "kind": "derived",
+     "proved": "Charge balance [H+] = c + [OH-] and water autoionisation [H+][OH-] = Kw have exactly one positive solution, [H+] = (c + sqrt(c^2 + 4Kw))/2, so pH = -log10[H+] is the spec's expression. Limits: pH -> -log10 c as Kw -> 0+ (c > 0); pH -> -log10(Kw)/2 as c -> 0+.",
+     "assumed": "Complete dissociation; activities equal to concentrations relative to c0 = 1 mol/L.",
+     "not_proved": "Activity corrections at higher ionic strength.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "ostwald-dilution-degree-of-dissociation",
+   "field": "chemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/AcidBase.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.AcidBase.spec_ostwald_unique",
+      "Stoodfast.Chemistry.AcidBase.ostwald_root",
+      "Stoodfast.Chemistry.AcidBase.ostwald_from_detailed_balance",
+      "Stoodfast.Chemistry.AcidBase.spec_ostwald_complete_dissociation",
+      "Stoodfast.Chemistry.AcidBase.spec_ostwald_weak_limit"
+     ],
+     "kind": "derived",
+     "proved": "K = c alpha^2/(1 - alpha) is derived from detailed balance of the forward and reverse elementary steps (mass action, K = k_f/k_r); the spec's alpha is proved to be its unique root in (0,1). Limits: alpha -> 1 as c -> 0+, alpha/sqrt(K/c) -> 1 as c -> infinity.",
+     "assumed": "Ideal-dilute solution; [H+] = [A-] = c alpha (no water autoionisation); elementary steps.",
+     "not_proved": "Activity corrections; the contribution of water's own H+ at extreme dilution.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "second-order-unequal-concentrations",
+   "field": "chemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/SecondOrderKinetics.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.SecondOrderKinetics.spec_second_order_conversion",
+      "Stoodfast.Chemistry.SecondOrderKinetics.spec_second_order_pseudo_first_order",
+      "Stoodfast.Chemistry.SecondOrderKinetics.spec_second_order_initial_rate",
+      "Stoodfast.Physics.Kinetics.secondOrder_unique",
+      "Stoodfast.Physics.Kinetics.secondOrder_solves",
+      "Stoodfast.Physics.Kinetics.secondOrder_conservation",
+      "Stoodfast.Physics.Kinetics.secondOrder_integrated"
+     ],
+     "kind": "derived",
+     "proved": "The spec's conversion 1 - A(t)/A0 is derived as the unique forward-in-time solution of the mass-action equations dA/dt = dB/dt = -k A B (conservation A0 - A = B0 - B is itself derived from the rate equations; uniqueness by Gronwall). Both limits as genuine Tendsto statements: pseudo-first-order 1 - exp(-k B0 t) as A0 -> 0+, and X/(k B0 t) -> 1 as t -> 0+. The integrated law ln(A0 B/(B0 A)) = (B0 - A0) k t.",
+     "assumed": "One elementary bimolecular step obeying mass action (ideal, dilute, well mixed, isothermal); 0 < A0 < B0, k >= 0.",
+     "not_proved": "The case A0 = B0; that a real reaction is elementary.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
    "spec": "vant-hoff-equilibrium-constant",
    "field": "chemistry",
    "links": [
@@ -284,6 +661,257 @@
      "assumed": "Constant Delta Cp over the temperature range.",
      "not_proved": "Activities and standard-state conventions behind K.",
      "fragment": "core.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "bjerrum-ion-pair-constant",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Bjerrum.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.Bjerrum.bjerrum_threshold",
+      "Stoodfast.Chemistry.Bjerrum.bjerrum_q_eq",
+      "Stoodfast.Chemistry.Bjerrum.hasDerivAt_bjerrum_integral",
+      "Stoodfast.Chemistry.Bjerrum.dim_bjerrum",
+      "Stoodfast.Chemistry.Bjerrum.dim_bjerrum_length"
+     ],
+     "kind": "limits",
+     "proved": "Threshold limit: with L = zz e^2/(4 pi eps0 eps_r k_B T) and q = L/2 (= zz e^2/(8 pi ...), proved), K_A/(4 pi N_A e^2 q^2 (q - a)) -> 1 as a -> q- (fundamental theorem of calculus). Units of N_A L^3 and of the Bjerrum length.",
+     "assumed": "Bjerrum's model (charged spheres in a dielectric continuum, sharp pairing cutoff at q).",
+     "not_proved": "The strong-association limit K_A -> 4 pi N_A a^4 exp(L/a)/L as L/a -> infinity (an infinity/infinity asymptotic; not yet formalised).",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "butler-volmer-overpotential",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/ButlerVolmer.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.ButlerVolmer.spec_bv_unique_root",
+      "Stoodfast.Chemistry.ButlerVolmer.bv_overpotential_eq",
+      "Stoodfast.Chemistry.ButlerVolmer.bv_symmetric_root",
+      "Stoodfast.Chemistry.ButlerVolmer.spec_bv_low_field",
+      "Stoodfast.Chemistry.ButlerVolmer.spec_bv_tafel"
+     ],
+     "kind": "solves-model",
+     "proved": "exp(a_a u) - exp(-a_c u) is a strictly increasing bijection of R, so j/j0 - exp(a_a u) + exp(-a_c u) = 0 has exactly one root and eta = (RT/F) u is the unique overpotential (the spec's root(...) is well defined for any starting guess); for a_a = a_c the root is exactly the spec's guess 2 asinh(j/(2 j0))/(a_a + a_c). Low-field limit eta/(RT j/(F j0 (a_a + a_c))) -> 1 as j -> 0+; Tafel limit eta/((RT/(a_a F)) ln(j/j0)) -> 1 as j -> infinity.",
+     "assumed": "Butler-Volmer kinetics: one-step, no mass-transport limitation, constant transfer coefficients.",
+     "not_proved": "The Butler-Volmer law from transition-state theory.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "solves-model",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "de-levie-porous-electrode-impedance",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/DeLevie.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.DeLevie.spec_de_levie_low_frequency",
+      "Stoodfast.Chemistry.DeLevie.spec_de_levie_high_frequency",
+      "Stoodfast.Chemistry.DeLevie.tendsto_sinh_sub_sin",
+      "Stoodfast.Chemistry.DeLevie.tendsto_cosh_sub_cos"
+     ],
+     "kind": "limits",
+     "proved": "Low frequency: Re Z -> R L/3 as omega -> 0+ (explicit Taylor bounds give (sinh x - sin x)/x^3 -> 1/3 and (cosh x - cos x)/x^2 -> 1). High frequency: Re Z/sqrt(R/(2 omega c)) -> 1 as omega -> infinity.",
+     "assumed": "The spec's expression.",
+     "not_proved": "Its derivation as the real part of the transmission-line impedance sqrt(R/(i omega c)) coth(L sqrt(i omega R c)).",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "debye-huckel-activity-coefficient",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/DebyeHuckel.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.DebyeHuckel.spec_debye_huckel_limiting_law",
+      "Stoodfast.Chemistry.DebyeHuckel.spec_debye_huckel_short_screening",
+      "Stoodfast.Chemistry.DebyeHuckel.kappa_eq_inv_debyeLength",
+      "Stoodfast.Chemistry.DebyeHuckel.dim_debye_huckel_exponent"
+     ],
+     "kind": "limits",
+     "proved": "Dilute limit: ln(gamma)/ln(gamma_limiting) -> 1 as I -> 0+ (the ratio is exactly 1/(1 + kappa a)). Short-screening limit: gamma -> exp(-zz e^2/(8 pi eps0 eps_r k_B T a)) as I -> infinity. kappa = 1/lambda_D links to the Debye-length derivation.",
+     "assumed": "The extended Debye-Hueckel formula itself.",
+     "not_proved": "Its derivation from linearised Poisson-Boltzmann around a central ion plus the charging process; its validity at high ionic strength.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "debye-length-electrolyte",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Electrolyte.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.Electrolyte.spec_debye_bjerrum_form",
+      "Stoodfast.Chemistry.Electrolyte.debye_exp_solves",
+      "Stoodfast.Chemistry.Electrolyte.chargeDensity_hasDerivAt_zero",
+      "Stoodfast.Chemistry.Electrolyte.chargeDensity_zero",
+      "Stoodfast.Chemistry.Electrolyte.dim_debye_length"
+     ],
+     "kind": "solves-model",
+     "proved": "For any finite set of Boltzmann-distributed ions with bulk electroneutrality, rho(0) = 0 and d rho/d psi at 0 = -2 N_A e^2 I/(k_B T) (the linearisation); psi0 exp(-x/lambda_D) then solves the linearised Poisson-Boltzmann equation exactly when lambda_D is the spec's expression. The Bjerrum-length identity lambda_D = 1/sqrt(8 pi l_B N_A I) (both of the spec's stated 'limits' are this identity). Units.",
+     "assumed": "Point ions, mean-field Poisson-Boltzmann electrostatics, uniform dielectric constant.",
+     "not_proved": "Uniqueness of decaying solutions of the linearised equation; validity of mean-field theory.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "solves-model",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "grahame-surface-charge",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Grahame.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.Grahame.spec_grahame_derived",
+      "Stoodfast.Chemistry.Grahame.pb_first_integral",
+      "Stoodfast.Chemistry.Grahame.chargeDensity_zz",
+      "Stoodfast.Chemistry.Grahame.spec_grahame_low_potential",
+      "Stoodfast.Chemistry.Grahame.spec_grahame_high_potential"
+     ],
+     "kind": "derived",
+     "proved": "For any decaying solution of the flat-wall Poisson-Boltzmann equation of a z:z electrolyte (charge density from the Boltzmann distribution), the first integral (eps/2) psi'^2 = 2 c N_A k_B T (cosh(z e psi/(k_B T)) - 1) holds everywhere; with Gauss's law sigma = -eps psi'(0) this gives the spec's Grahame equation. Low-potential and high-potential limits as ratios -> 1.",
+     "assumed": "Mean-field Poisson-Boltzmann, point ions, symmetric electrolyte; the sign condition psi'(0) psi(0) <= 0 (field points away from a like-signed wall).",
+     "not_proved": "That the sign condition follows from decay at infinity; Stern-layer corrections.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "henry-electrophoretic-mobility",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Henry.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.Henry.spec_henry_huckel",
+      "Stoodfast.Chemistry.Henry.expInt_le",
+      "Stoodfast.Chemistry.Henry.expInt_nonneg",
+      "Stoodfast.Chemistry.Henry.dim_henry_mobility"
+     ],
+     "kind": "limits",
+     "proved": "Hueckel limit: the spec's mobility -> 2 eps_r eps0 zeta/(3 eta) as x = kappa a -> 0+ (the exponential integral obeys 0 <= E(x) <= 1/x, so x^4 E(x) -> 0). Units of eps0 zeta/eta.",
+     "assumed": "The spec's closed form of Henry's function (low zeta potential).",
+     "not_proved": "The Smoluchowski limit kappa a -> infinity (needs the third-order asymptotic expansion of E(x)); Henry's derivation.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "levich-rotating-disk-current",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Levich.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.Levich.spec_levich_closed_form",
+      "Stoodfast.Chemistry.Levich.levich_integral",
+      "Stoodfast.Chemistry.Levich.dim_levich"
+     ],
+     "kind": "identity",
+     "proved": "The spec's integral int_0^inf exp(-0.510232618867 (nu/D) t^3/3) dt is evaluated with the Gamma function (b^(-1/3) Gamma(4/3)), and the spec's exact expression is proved equal to the closed form n F c D^(2/3) omega^(1/2) nu^(-1/6)/(Gamma(4/3)(3/0.510232618867)^(1/3)) (the spec's second limit). Units.",
+     "assumed": "The spec's leading-order integral representation; von Karman's coefficient as given.",
+     "not_proved": "The convective-diffusion boundary-layer derivation; Newman's finite-Schmidt correction (an independent fit, not a limit).",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "identity",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "marcus-hush-chidsey-rate",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/MarcusHushChidsey.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.MarcusHushChidsey.spec_mhc_saturation"
+     ],
+     "kind": "limits",
+     "proved": "Large cathodic overpotential: the spec's rate -> A sqrt(4 pi lam/(k_B T)) as eta -> infinity (shift to the Gaussian centre, dominated convergence, Gaussian integral): no inverted region at a metal electrode.",
+     "assumed": "The spec's integral expression.",
+     "not_proved": "The Marcus-Gerischer large-lambda limit with its pi/sin prefactor; the microscopic derivation.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "shoup-szabo-microdisk-current",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/ShoupSzabo.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.ShoupSzabo.spec_shoup_szabo_long_time",
+      "Stoodfast.Chemistry.ShoupSzabo.spec_shoup_szabo_short_time",
+      "Stoodfast.Chemistry.ShoupSzabo.dim_shoup_szabo"
+     ],
+     "kind": "limits",
+     "proved": "Long time: i -> 4 n F D C r exactly (0.7854 + 0.2146 = 1). Short time: i/i_Cottrell -> 2*0.8862/sqrt(pi) = 0.99997..., not exactly 1 (0.8862 rounds sqrt(pi)/2). Units. The formula is an empirical fit (Shoup and Szabo 1982), so only consistency is proved.",
+     "assumed": "The empirical Shoup-Szabo expression.",
+     "not_proved": "Anything about the true mixed-boundary diffusion transient.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "limits",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "stern-geary-corrosion-current",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/ButlerVolmer.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.ButlerVolmer.spec_stern_geary_derived",
+      "Stoodfast.Chemistry.ButlerVolmer.spec_stern_geary_small_signal",
+      "Stoodfast.Chemistry.ButlerVolmer.spec_stern_geary_anodic"
+     ],
+     "kind": "derived",
+     "proved": "With the Wagner-Traud net current i_net = i_corr(10^(dE/b_a) - 10^(-dE/b_c)) and the secant R_p = dE/i_net, i_corr equals the spec's expression. Small-signal limit (ratio to b_a b_c/(ln10 (b_a + b_c) R_p) -> 1 as dE -> 0+) and large anodic step (ratio to dE/(R_p exp(ln10 dE/b_a)) -> 1 as dE -> infinity).",
+     "assumed": "Tafel kinetics of both corrosion branches about the corrosion potential (mixed-potential theory).",
+     "not_proved": "Mass-transport and ohmic effects.",
+     "fragment": "kinetics-electrochem.json",
      "theorems_checked": true
     }
    ],
@@ -408,6 +1036,30 @@
     }
    ],
    "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "deal-grove-oxide-growth",
+   "field": "materials",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/DealGrove.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.DealGrove.spec_deal_grove_unique",
+      "Stoodfast.Chemistry.DealGrove.dealGrove_solves",
+      "Stoodfast.Chemistry.DealGrove.dealGrove_front_pos",
+      "Stoodfast.Chemistry.DealGrove.spec_deal_grove_parabolic",
+      "Stoodfast.Chemistry.DealGrove.spec_deal_grove_linear"
+     ],
+     "kind": "solves-model",
+     "proved": "The spec's thickness is the unique solution for t >= 0 of dx/dt = B/(A + 2x), x(0) = x_i >= 0, with tau = (x_i^2 + A x_i)/B (that A + 2x stays positive is proved, not assumed). Parabolic limit x/sqrt(B(t+tau)) -> 1 as t -> infinity; linear limit x/((B/A)(t+tau)) -> 1 as t -> 0+ with tau = 0.",
+     "assumed": "The Deal-Grove steady-state flux balance with constant A > 0, B > 0.",
+     "not_proved": "The flux balance itself; the thin-oxide anomaly for dry oxides; values of A and B.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "solves-model",
    "spec_source": "ledger"
   },
   {

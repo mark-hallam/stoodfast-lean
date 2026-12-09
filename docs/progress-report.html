@@ -13,17 +13,47 @@ main{max-width:860px;margin:0 auto;padding:40px 16px 64px}h1{font-size:32px;lett
 .pill.warn,.k-limits,.k-units-only{background:var(--warnbg);color:var(--warn)}pre{white-space:pre-wrap;font:13px ui-monospace,Menlo,monospace}
 </style></head><body><main>
 <h1>Stoodfast Lean: progress</h1><p class="sub">Generated 2026-12-10 from the Lean sources and the link index. Local only, not published.</p>
-<div class="card stats"><div class="stat"><b>442</b><span>theorems and lemmas proved</span></div>
-<div class="stat"><b>26</b><span>Stoodfast specs linked</span></div>
-<div class="stat"><b>26/196</b><span>ledger specs linked</span></div>
-<div class="stat"><b>38</b><span>Lean files in the build</span></div></div>
+<div class="card stats"><div class="stat"><b>564</b><span>theorems and lemmas proved</span></div>
+<div class="stat"><b>42</b><span>Stoodfast specs linked</span></div>
+<div class="stat"><b>42/196</b><span>ledger specs linked</span></div>
+<div class="stat"><b>57</b><span>Lean files in the build</span></div></div>
 <div class="card"><p style="margin:0">Every theorem is checked by Lean with no <code>sorry</code> (unfinished proof) and no added axiom. "Derived" means the spec's exact formula follows from definitions in a lower layer. "Solves its model" means the formula is proved to be the (unique) solution of a cited model equation. "Limits proved" means only the spec's stated limits are proved. Nothing here proves that nature obeys a model.</p></div>
-<h2>Theorems by layer</h2><div class="card"><ul><li><strong>Physics</strong>: 198 theorems</li><li><strong>Feasibility</strong>: 96 theorems</li><li><strong>Materials</strong>: 60 theorems</li><li><strong>Transport</strong>: 49 theorems</li><li><strong>Units</strong>: 22 theorems</li><li><strong>Bridge</strong>: 17 theorems</li></ul></div>
+<h2>Theorems by layer</h2><div class="card"><ul><li><strong>Physics</strong>: 225 theorems</li><li><strong>Feasibility</strong>: 96 theorems</li><li><strong>Chemistry</strong>: 95 theorems</li><li><strong>Materials</strong>: 60 theorems</li><li><strong>Transport</strong>: 49 theorems</li><li><strong>Units</strong>: 22 theorems</li><li><strong>Bridge</strong>: 17 theorems</li></ul></div>
 <h2>Specs linked</h2><div class="card"><div class="row"><h3>freely-jointed-chain-extension</h3><span class="pill k-derived">Derived</span>
 <p><strong>Proved:</strong> The spec&#x27;s force (k_B T/b times the inverse Langevin function of u) is the unique positive force giving fractional extension u; the inverse is well defined.</p><p><strong>Assumed:</strong> Freely jointed chain at fixed force; sphere integral reduced to cos(theta) by hand.</p><p><strong>Not proved:</strong> The spec&#x27;s two limits; numerical values.</p>
-<div class="meta">biophysics · Stoodfast/Feasibility/Biology.lean</div></div><div class="row"><h3>vant-hoff-equilibrium-constant</h3><span class="pill k-derived">Derived</span>
+<div class="meta">biophysics · Stoodfast/Feasibility/Biology.lean</div></div><div class="row"><h3>bet-adsorption-isotherm</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> From the BET layer balances (theta_1 = c x theta_0, theta_{i+1} = x theta_i for i &gt;= 1, sum theta_i = 1) the amount n_m sum i theta_i equals the spec&#x27;s isotherm, by summing the geometric series sum x^i and sum i x^i. Limits: n/(n_m c P/P0) -&gt; 1 as P -&gt; 0+ (Henry); n -&gt; n_m/(1 - P/P0) as c -&gt; infinity.</p><p><strong>Assumed:</strong> BET&#x27;s layer balances (identical sites, no lateral interactions, liquid-like upper layers, infinitely many layers); 0 &lt;= P &lt; P0.</p><p><strong>Not proved:</strong> The layer balances from statistical mechanics; the finite-layer BET.</p>
+<div class="meta">chemistry · Stoodfast/Chemistry/BET.lean</div></div><div class="row"><h3>dilute-strong-acid-ph</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> Charge balance [H+] = c + [OH-] and water autoionisation [H+][OH-] = Kw have exactly one positive solution, [H+] = (c + sqrt(c^2 + 4Kw))/2, so pH = -log10[H+] is the spec&#x27;s expression. Limits: pH -&gt; -log10 c as Kw -&gt; 0+ (c &gt; 0); pH -&gt; -log10(Kw)/2 as c -&gt; 0+.</p><p><strong>Assumed:</strong> Complete dissociation; activities equal to concentrations relative to c0 = 1 mol/L.</p><p><strong>Not proved:</strong> Activity corrections at higher ionic strength.</p>
+<div class="meta">chemistry · Stoodfast/Chemistry/AcidBase.lean</div></div><div class="row"><h3>ostwald-dilution-degree-of-dissociation</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> K = c alpha^2/(1 - alpha) is derived from detailed balance of the forward and reverse elementary steps (mass action, K = k_f/k_r); the spec&#x27;s alpha is proved to be its unique root in (0,1). Limits: alpha -&gt; 1 as c -&gt; 0+, alpha/sqrt(K/c) -&gt; 1 as c -&gt; infinity.</p><p><strong>Assumed:</strong> Ideal-dilute solution; [H+] = [A-] = c alpha (no water autoionisation); elementary steps.</p><p><strong>Not proved:</strong> Activity corrections; the contribution of water&#x27;s own H+ at extreme dilution.</p>
+<div class="meta">chemistry · Stoodfast/Chemistry/AcidBase.lean</div></div><div class="row"><h3>second-order-unequal-concentrations</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> The spec&#x27;s conversion 1 - A(t)/A0 is derived as the unique forward-in-time solution of the mass-action equations dA/dt = dB/dt = -k A B (conservation A0 - A = B0 - B is itself derived from the rate equations; uniqueness by Gronwall). Both limits as genuine Tendsto statements: pseudo-first-order 1 - exp(-k B0 t) as A0 -&gt; 0+, and X/(k B0 t) -&gt; 1 as t -&gt; 0+. The integrated law ln(A0 B/(B0 A)) = (B0 - A0) k t.</p><p><strong>Assumed:</strong> One elementary bimolecular step obeying mass action (ideal, dilute, well mixed, isothermal); 0 &lt; A0 &lt; B0, k &gt;= 0.</p><p><strong>Not proved:</strong> The case A0 = B0; that a real reaction is elementary.</p>
+<div class="meta">chemistry · Stoodfast/Chemistry/SecondOrderKinetics.lean</div></div><div class="row"><h3>vant-hoff-equilibrium-constant</h3><span class="pill k-derived">Derived</span>
 <p><strong>Proved:</strong> ln(K2/K1) in the spec&#x27;s closed and integral forms follows from Delta G = -RT ln K, G = H - TS and the heat-capacity relations.</p><p><strong>Assumed:</strong> Constant Delta Cp over the temperature range.</p><p><strong>Not proved:</strong> Activities and standard-state conventions behind K.</p>
-<div class="meta">chemistry · Stoodfast/Feasibility/Chemistry.lean</div></div><div class="row"><h3>annular-poiseuille-flow</h3><span class="pill k-solves-model">Solves its model</span>
+<div class="meta">chemistry · Stoodfast/Feasibility/Chemistry.lean</div></div><div class="row"><h3>bjerrum-ion-pair-constant</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Threshold limit: with L = zz e^2/(4 pi eps0 eps_r k_B T) and q = L/2 (= zz e^2/(8 pi ...), proved), K_A/(4 pi N_A e^2 q^2 (q - a)) -&gt; 1 as a -&gt; q- (fundamental theorem of calculus). Units of N_A L^3 and of the Bjerrum length.</p><p><strong>Assumed:</strong> Bjerrum&#x27;s model (charged spheres in a dielectric continuum, sharp pairing cutoff at q).</p><p><strong>Not proved:</strong> The strong-association limit K_A -&gt; 4 pi N_A a^4 exp(L/a)/L as L/a -&gt; infinity (an infinity/infinity asymptotic; not yet formalised).</p>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/Bjerrum.lean</div></div><div class="row"><h3>butler-volmer-overpotential</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> exp(a_a u) - exp(-a_c u) is a strictly increasing bijection of R, so j/j0 - exp(a_a u) + exp(-a_c u) = 0 has exactly one root and eta = (RT/F) u is the unique overpotential (the spec&#x27;s root(...) is well defined for any starting guess); for a_a = a_c the root is exactly the spec&#x27;s guess 2 asinh(j/(2 j0))/(a_a + a_c). Low-field limit eta/(RT j/(F j0 (a_a + a_c))) -&gt; 1 as j -&gt; 0+; Tafel limit eta/((RT/(a_a F)) ln(j/j0)) -&gt; 1 as j -&gt; infinity.</p><p><strong>Assumed:</strong> Butler-Volmer kinetics: one-step, no mass-transport limitation, constant transfer coefficients.</p><p><strong>Not proved:</strong> The Butler-Volmer law from transition-state theory.</p>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/ButlerVolmer.lean</div></div><div class="row"><h3>de-levie-porous-electrode-impedance</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Low frequency: Re Z -&gt; R L/3 as omega -&gt; 0+ (explicit Taylor bounds give (sinh x - sin x)/x^3 -&gt; 1/3 and (cosh x - cos x)/x^2 -&gt; 1). High frequency: Re Z/sqrt(R/(2 omega c)) -&gt; 1 as omega -&gt; infinity.</p><p><strong>Assumed:</strong> The spec&#x27;s expression.</p><p><strong>Not proved:</strong> Its derivation as the real part of the transmission-line impedance sqrt(R/(i omega c)) coth(L sqrt(i omega R c)).</p>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/DeLevie.lean</div></div><div class="row"><h3>debye-huckel-activity-coefficient</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Dilute limit: ln(gamma)/ln(gamma_limiting) -&gt; 1 as I -&gt; 0+ (the ratio is exactly 1/(1 + kappa a)). Short-screening limit: gamma -&gt; exp(-zz e^2/(8 pi eps0 eps_r k_B T a)) as I -&gt; infinity. kappa = 1/lambda_D links to the Debye-length derivation.</p><p><strong>Assumed:</strong> The extended Debye-Hueckel formula itself.</p><p><strong>Not proved:</strong> Its derivation from linearised Poisson-Boltzmann around a central ion plus the charging process; its validity at high ionic strength.</p>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/DebyeHuckel.lean</div></div><div class="row"><h3>debye-length-electrolyte</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> For any finite set of Boltzmann-distributed ions with bulk electroneutrality, rho(0) = 0 and d rho/d psi at 0 = -2 N_A e^2 I/(k_B T) (the linearisation); psi0 exp(-x/lambda_D) then solves the linearised Poisson-Boltzmann equation exactly when lambda_D is the spec&#x27;s expression. The Bjerrum-length identity lambda_D = 1/sqrt(8 pi l_B N_A I) (both of the spec&#x27;s stated &#x27;limits&#x27; are this identity). Units.</p><p><strong>Assumed:</strong> Point ions, mean-field Poisson-Boltzmann electrostatics, uniform dielectric constant.</p><p><strong>Not proved:</strong> Uniqueness of decaying solutions of the linearised equation; validity of mean-field theory.</p>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/Electrolyte.lean</div></div><div class="row"><h3>grahame-surface-charge</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> For any decaying solution of the flat-wall Poisson-Boltzmann equation of a z:z electrolyte (charge density from the Boltzmann distribution), the first integral (eps/2) psi&#x27;^2 = 2 c N_A k_B T (cosh(z e psi/(k_B T)) - 1) holds everywhere; with Gauss&#x27;s law sigma = -eps psi&#x27;(0) this gives the spec&#x27;s Grahame equation. Low-potential and high-potential limits as ratios -&gt; 1.</p><p><strong>Assumed:</strong> Mean-field Poisson-Boltzmann, point ions, symmetric electrolyte; the sign condition psi&#x27;(0) psi(0) &lt;= 0 (field points away from a like-signed wall).</p><p><strong>Not proved:</strong> That the sign condition follows from decay at infinity; Stern-layer corrections.</p>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/Grahame.lean</div></div><div class="row"><h3>henry-electrophoretic-mobility</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Hueckel limit: the spec&#x27;s mobility -&gt; 2 eps_r eps0 zeta/(3 eta) as x = kappa a -&gt; 0+ (the exponential integral obeys 0 &lt;= E(x) &lt;= 1/x, so x^4 E(x) -&gt; 0). Units of eps0 zeta/eta.</p><p><strong>Assumed:</strong> The spec&#x27;s closed form of Henry&#x27;s function (low zeta potential).</p><p><strong>Not proved:</strong> The Smoluchowski limit kappa a -&gt; infinity (needs the third-order asymptotic expansion of E(x)); Henry&#x27;s derivation.</p>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/Henry.lean</div></div><div class="row"><h3>levich-rotating-disk-current</h3><span class="pill k-identity">Identity</span>
+<p><strong>Proved:</strong> The spec&#x27;s integral int_0^inf exp(-0.510232618867 (nu/D) t^3/3) dt is evaluated with the Gamma function (b^(-1/3) Gamma(4/3)), and the spec&#x27;s exact expression is proved equal to the closed form n F c D^(2/3) omega^(1/2) nu^(-1/6)/(Gamma(4/3)(3/0.510232618867)^(1/3)) (the spec&#x27;s second limit). Units.</p><p><strong>Assumed:</strong> The spec&#x27;s leading-order integral representation; von Karman&#x27;s coefficient as given.</p><p><strong>Not proved:</strong> The convective-diffusion boundary-layer derivation; Newman&#x27;s finite-Schmidt correction (an independent fit, not a limit).</p>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/Levich.lean</div></div><div class="row"><h3>marcus-hush-chidsey-rate</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Large cathodic overpotential: the spec&#x27;s rate -&gt; A sqrt(4 pi lam/(k_B T)) as eta -&gt; infinity (shift to the Gaussian centre, dominated convergence, Gaussian integral): no inverted region at a metal electrode.</p><p><strong>Assumed:</strong> The spec&#x27;s integral expression.</p><p><strong>Not proved:</strong> The Marcus-Gerischer large-lambda limit with its pi/sin prefactor; the microscopic derivation.</p>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/MarcusHushChidsey.lean</div></div><div class="row"><h3>shoup-szabo-microdisk-current</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Long time: i -&gt; 4 n F D C r exactly (0.7854 + 0.2146 = 1). Short time: i/i_Cottrell -&gt; 2*0.8862/sqrt(pi) = 0.99997..., not exactly 1 (0.8862 rounds sqrt(pi)/2). Units. The formula is an empirical fit (Shoup and Szabo 1982), so only consistency is proved.</p><p><strong>Assumed:</strong> The empirical Shoup-Szabo expression.</p><p><strong>Not proved:</strong> Anything about the true mixed-boundary diffusion transient.</p>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/ShoupSzabo.lean</div></div><div class="row"><h3>stern-geary-corrosion-current</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> With the Wagner-Traud net current i_net = i_corr(10^(dE/b_a) - 10^(-dE/b_c)) and the secant R_p = dE/i_net, i_corr equals the spec&#x27;s expression. Small-signal limit (ratio to b_a b_c/(ln10 (b_a + b_c) R_p) -&gt; 1 as dE -&gt; 0+) and large anodic step (ratio to dE/(R_p exp(ln10 dE/b_a)) -&gt; 1 as dE -&gt; infinity).</p><p><strong>Assumed:</strong> Tafel kinetics of both corrosion branches about the corrosion potential (mixed-potential theory).</p><p><strong>Not proved:</strong> Mass-transport and ohmic effects.</p>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/ButlerVolmer.lean</div></div><div class="row"><h3>annular-poiseuille-flow</h3><span class="pill k-solves-model">Solves its model</span>
 <p><strong>Proved:</strong> Every no-slip solution of the axial momentum equation carries the spec&#x27;s flow rate; the narrow-gap limit.</p><p><strong>Assumed:</strong> The reduction of Navier-Stokes to the 1-D axial equation (stated as the definition).</p><p><strong>Not proved:</strong> The reduction from Navier-Stokes.</p>
 <div class="meta">fluids · Stoodfast/Feasibility/Fluids.lean</div></div><div class="row"><h3>barometric-pressure-lapse-rate</h3><span class="pill k-solves-model">Solves its model</span>
 <p><strong>Proved:</strong> The spec&#x27;s formula is the unique solution of hydrostatic balance for an ideal gas with a linear lapse rate; the isothermal limit.</p><p><strong>Assumed:</strong> Hydrostatic balance, ideal gas, constant lapse rate and gravity.</p><p><strong>Not proved:</strong> The small-height limit; table values.</p>
@@ -33,7 +63,9 @@ main{max-width:860px;margin:0 auto;padding:40px 16px 64px}h1{font-size:32px;lett
 <p><strong>Proved:</strong> With Li_s(z) defined as the series sum_(n&gt;=1) z^n/n^s (Mathlib has no polylog), the radial Bose integral (1/(2 pi^2)) integral_0^inf q^2/(exp((D q^2 + Delta)/kT) - 1) dq equals (kT/(4 pi D))^(3/2) Li_(3/2)(exp(-Delta/kT)) (termwise integration with Gaussian moments, justified), so g mu_B times the magnon density is the spec&#x27;s expression. Zero field: equal to g mu_B zeta(3/2) (k_B T/(4 pi D))^(3/2) at B = 0 and the limit as B -&gt; 0+ (zeta is Mathlib&#x27;s riemannZeta). Large gap: ratio to g mu_B (k_B T/(4 pi D))^(3/2) exp(-g mu_B B/(k_B T)) -&gt; 1 as B -&gt; infinity.</p><p><strong>Assumed:</strong> Ideal magnon gas with dispersion D q^2 + g mu_B B for all q, Bose-Einstein occupation, one branch, each magnon lowering the moment by g mu_B; reduction of the 3-D q-integral to the radial form (spherical coordinates, cited).</p><p><strong>Not proved:</strong> Dyson T^(5/2) and higher dispersion terms, magnon interactions, dipolar effects; the spherical-coordinate reduction.</p>
 <div class="meta">materials · Stoodfast/Materials/BlochSpinWave.lean</div></div><div class="row"><h3>brillouin-magnetization</h3><span class="pill k-derived">Derived</span>
 <p><strong>Proved:</strong> For 2J+1 Zeeman levels -g mu_B B m (m = -J..J, 2J = N &gt;= 1) in the canonical ensemble, n &lt;mu&gt; equals the spec&#x27;s expression exactly (B != 0), via Z = sinh((2J+1)y/2)/sinh(y/2). All three spec limits: Curie, M / (n g^2 mu_B^2 J(J+1) B/(3kT)) -&gt; 1 as B -&gt; 0 and as T -&gt; infinity (slope at zero field = J(J+1)/3); saturation, M -&gt; n g mu_B J as B -&gt; infinity and as T -&gt; 0+; spin one-half, M = n g mu_B/2 tanh(g e hbar B/(4 m_e k T)) exactly for every B, and the general expression at J = 1/2 reduces to it.</p><p><strong>Assumed:</strong> Zeeman ladder E_m = -g mu_B B m with mu_B = e hbar/(2 m_e); independent ions, M = n &lt;mu&gt;; canonical ensemble at beta = 1/(kT).</p><p><strong>Not proved:</strong> The angular-momentum quantum mechanics behind the ladder and the Lande factor; exchange interactions.</p>
-<div class="meta">materials · Stoodfast/Physics/StatMech/Paramagnet.lean</div></div><div class="row"><h3>debye-heat-capacity</h3><span class="pill k-derived">Derived</span>
+<div class="meta">materials · Stoodfast/Physics/StatMech/Paramagnet.lean</div></div><div class="row"><h3>deal-grove-oxide-growth</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> The spec&#x27;s thickness is the unique solution for t &gt;= 0 of dx/dt = B/(A + 2x), x(0) = x_i &gt;= 0, with tau = (x_i^2 + A x_i)/B (that A + 2x stays positive is proved, not assumed). Parabolic limit x/sqrt(B(t+tau)) -&gt; 1 as t -&gt; infinity; linear limit x/((B/A)(t+tau)) -&gt; 1 as t -&gt; 0+ with tau = 0.</p><p><strong>Assumed:</strong> The Deal-Grove steady-state flux balance with constant A &gt; 0, B &gt; 0.</p><p><strong>Not proved:</strong> The flux balance itself; the thin-oxide anomaly for dry oxides; values of A and B.</p>
+<div class="meta">materials · Stoodfast/Chemistry/DealGrove.lean</div></div><div class="row"><h3>debye-heat-capacity</h3><span class="pill k-derived">Derived</span>
 <p><strong>Proved:</strong> With U(T) = integral_0^omega_D 9 N_A omega^2/omega_D^3 x (canonical oscillator mean energy) d omega, dU/dT (differentiation under the integral justified by dominated convergence) equals the spec&#x27;s 9R (T/Theta)^3 integral_0^(Theta/T) t^4 e^t/(e^t-1)^2 dt with R = N_A k, Theta = hbar omega_D/k. Both spec limits: C -&gt; 3R as T -&gt; infinity, and C / ((12 pi^4/5) R (T/Theta)^3) -&gt; 1 as T -&gt; 0+, using integral_0^inf t^4 e^t/(e^t-1)^2 dt = 4 pi^4/15 proved by termwise integration of e^t/(e^t-1)^2 = sum n e^(-nt) and Mathlib&#x27;s zeta(4) = pi^4/90.</p><p><strong>Assumed:</strong> Debye density of states 9 N_A omega^2/omega_D^3 on [0, omega_D] (cited model); independent canonical oscillators; C = dU/dT at fixed volume.</p><p><strong>Not proved:</strong> The Debye density of states from a lattice model; that real phonon spectra are Debye-like.</p>
 <div class="meta">materials · Stoodfast/Materials/Debye.lean</div></div><div class="row"><h3>debye-waller-factor</h3><span class="pill k-limits">Limits proved</span>
 <p><strong>Proved:</strong> From the spec&#x27;s exact expression: W(T) / exp(-16 pi^2 s^2 3 hbar^2 T/(m k_B Theta^2)) -&gt; 1 as T -&gt; infinity (a genuine ratio limit; it needs t/(e^t-1) = 1 - t/2 + O(t^2), proved from Real.exp_bound, so the exponents differ by O(1/T)), and W(T) -&gt; exp(-16 pi^2 s^2 3 hbar^2/(4 m k_B Theta)) as T -&gt; 0+.</p><p><strong>Assumed:</strong> The Debye-Waller formula as the spec states it (m, k_B, Theta &gt; 0).</p><p><strong>Not proved:</strong> Its derivation from the Debye density of states and the oscillator mean-square displacement.</p>
@@ -72,27 +104,79 @@ main{max-width:860px;margin:0 auto;padding:40px 16px 64px}h1{font-size:32px;lett
 <div class="meta">transport · Stoodfast/Transport/MassTransfer.lean</div></div><div class="row"><h3>stefan-tube-evaporation</h3><span class="pill k-derived">Derived</span>
 <p><strong>Proved:</strong> Any mole-fraction profile obeying steady diffusion of A through stagnant B with the given end values forces the spec&#x27;s flux; the dilute (Fick) limit as a ratio -&gt; 1.</p><p><strong>Assumed:</strong> Ideal gas c = P/(RT); B stagnant; Fick&#x27;s law with bulk flow N_A = -(cD/(1-y)) dy/dz; steady state (Bird, Stewart &amp; Lightfoot 2002, section 18.2).</p><p><strong>Not proved:</strong> That a real column is isothermal and isobaric.</p>
 <div class="meta">transport · Stoodfast/Transport/MassTransfer.lean</div></div></div>
-<h2>Spec findings</h2><div class="card"><pre>None recorded.</pre></div>
+<h2>Spec findings</h2><div class="card"><pre>
+## Kinetics and electrochemistry (fragment `docs/links/kinetics-electrochem.json`)
+
+* **shoup-szabo-microdisk-current, short-time limit.** The ratio of the Shoup–Szabo current to
+  the Cottrell current tends to `2 · 0.8862/√π = 0.99997…`, not to 1
+  (`Stoodfast.Chemistry.ShoupSzabo.spec_shoup_szabo_short_time`). This agrees with the spec&#x27;s
+  own note (0.8862 rounds √π/2) and is within its tolerance; the stated limit form is exact
+  only to about 3e-5.
+* **debye-length-electrolyte, both &quot;limits&quot;.** Both stated limits are the Bjerrum-length form,
+  which is an exact identity for all inputs (`Stoodfast.Chemistry.Electrolyte.spec_debye_bjerrum_form`),
+  not a limit; the &quot;very dilute&quot; entry tests the same identity at another point.
+* **levich-rotating-disk-current, first &quot;limit&quot;.** Newman&#x27;s finite-Schmidt-number formula is an
+  independent correlation, not a limit of the spec&#x27;s exact expression, so it cannot be proved
+  as one; the second limit (the Gamma-function closed form) is an exact identity
+  (`Stoodfast.Chemistry.Levich.spec_levich_closed_form`).
+* **second-order-unequal-concentrations, pseudo-first-order limit.** Proved as `A0 → 0⁺` with
+  `B0` fixed (`Stoodfast.Chemistry.SecondOrderKinetics.spec_second_order_pseudo_first_order`).
+  Read literally as &quot;B0 → ∞ with A0 fixed&quot; the ratio `(1 − X)/exp(−k B0 t)` tends to
+  `exp(k A0 t)`, not 1 (algebra, not formalised); the limit is about `A0/B0 → 0` at fixed `k B0 t`.
+* **butler-volmer-overpotential.** The spec&#x27;s starting guess `2 asinh(j/(2 j0))/(α_a + α_c)` is
+  the exact root when `α_a = α_c` (`Stoodfast.Chemistry.ButlerVolmer.bv_symmetric_root`), and
+  the root is unique for any `α_a, α_c &gt; 0` (`spec_bv_unique_root`), so the `root(...)` form is
+  well defined.
+</pre></div>
 <h2>Pending (not counted)</h2><div class="card"><p style="margin-top:0">Link entries whose Lean files are not yet merged into the checked build. They are not counted above.</p><pre>adiabatic-flame-temperature
 bcs-critical-field
 bcs-gap
+binary-mass-function-companion
 boiling-point-elevation
+bonnor-ebert-critical-mass
+bose-einstein-condensate-fraction
+breit-rabi-hyperfine-zeeman
+capstan-belt-friction
 clausius-clapeyron-vapour-pressure
+coaxial-disk-view-factor
 diesel-cycle-efficiency
+donnan-membrane-potential
+driven-oscillator-resonance-peak
+duffing-oscillator-frequency
 effectiveness-ntu-counterflow
+euler-elastica-postbuckling
 eyring-transition-state-rate
+falling-body-quadratic-drag
+fin-efficiency-convective-tip
+flat-lcdm-age-of-universe
 flory-huggins-osmotic-pressure
 freezing-point-depression
+gravity-with-altitude
+hohmann-transfer-delta-v
+hydrogen
 kelvin-droplet-vapour-pressure
+kepler
+kepler-equation-orbit-position
 kirchhoff-reaction-enthalpy
+lagrange-l1-distance
+landau-zener-transition-probability
+lane-emden-polytrope
 log-mean-temperature-difference
+morse-oscillator-energy-levels
 nernst-electrode-potential
 osmotic-pressure-exact
 particle-in-box-partition-function
+pendulum-period-large-amplitude
+physical-pendulum-large-amplitude
 radiative-cooling-time
+relativistic-electron-wavelength
+relativistic-rocket-equation
+relativistic-velocity-addition
 reversible-cell-voltage-temperature
 rigid-rotor-partition-function
 sackur-tetrode-entropy
+saha-ionization-fraction
 transference-concentration-cell-emf
+tsiolkovsky-gravity-loss
 vant-hoff-equilibrium-constant</pre></div>
 </main></body></html>

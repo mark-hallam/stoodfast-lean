@@ -297,5 +297,33 @@
   "proved": "The spec's exact expression equals the Boltzmann form R ln(e^(5/2)(k_B T/p)/Lambda^3) with Lambda = h/sqrt(2 pi (M/N_A) k_B T); the logarithm's argument is dimensionless.",
   "assumed": "Positive constants and state variables.",
   "not_proved": "The derivation from the canonical ensemble of a monatomic perfect gas."
+ },
+ {
+  "spec": "coaxial-disk-view-factor",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/HeatTransfer.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.viewFactor_far",
+   "Stoodfast.Physics.Thermo.viewFactor_small_emitter",
+   "Stoodfast.Physics.Thermo.viewFactor_close",
+   "Stoodfast.Physics.Thermo.viewFactor_eq"
+  ],
+  "kind": "limits",
+  "proved": "From the spec's exact expression: far field F/(r2^2/h^2) -> 1 as h -> infinity; small emitter F -> r2^2/(h^2 + r2^2) as r1 -> 0+; close disks with r2 > r1, F -> 1 as h -> 0. Also the rationalised form 2c/(X + sqrt(X^2 - 4c)).",
+  "assumed": "Positive radii and separation.",
+  "not_proved": "The derivation of the view factor from the view-factor integral."
+ },
+ {
+  "spec": "fin-efficiency-convective-tip",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/HeatTransfer.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.finEfficiency_short",
+   "Stoodfast.Physics.Thermo.finEfficiency_long"
+  ],
+  "kind": "limits",
+  "proved": "From the spec's exact expression: very short fin eta -> 1 as L -> 0; very long fin eta/(k t m/(h(2L + t))) -> 1 as L -> infinity.",
+  "assumed": "Positive h, k, t.",
+  "not_proved": "The thin-fin (adiabatic-tip) limit; the derivation from the fin equation."
  }
 ]

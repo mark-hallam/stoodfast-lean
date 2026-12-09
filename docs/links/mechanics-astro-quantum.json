@@ -1,0 +1,387 @@
+[
+ {
+  "spec": "kepler",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Orbits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.kepler_spec",
+   "Stoodfast.Fields.Mechanics.kepler_orbit_exists",
+   "Stoodfast.Fields.Mechanics.kepler_spec_light_body",
+   "Stoodfast.Physics.Mechanics.circular_twoBody_iff_kepler",
+   "Stoodfast.Physics.Mechanics.kepler_third_law_circular"
+  ],
+  "kind": "derived",
+  "proved": "For two bodies under Newtonian gravity moving on circles about their centre of mass (Newton's second law for every coordinate of both bodies), the period 2*pi/|omega| equals 2*pi*sqrt(a^3/(G*(M + m))) with a the separation; conversely such an orbit exists. Light-body limit m -> 0 proved.",
+  "assumed": "Newton's laws and inverse-square gravity between point masses; circular orbits.",
+  "not_proved": "Elliptic orbits (there a is the semi-major axis); that circular orbits are the only ones."
+ },
+ {
+  "spec": "gravity-with-altitude",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Orbits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.gravity_with_altitude_spec",
+   "Stoodfast.Fields.Mechanics.gravity_low_altitude_spec",
+   "Stoodfast.Fields.Mechanics.gravity_far_field_spec",
+   "Stoodfast.Physics.Mechanics.gravity_with_altitude",
+   "Stoodfast.Physics.Mechanics.gravity_low_altitude_deriv"
+  ],
+  "kind": "derived",
+  "proved": "g0*(R_p/(R_p + h))**2 equals Newton's G*M/(R_p + h)^2 with g0 = G*M/R_p^2. Low-altitude limit as (g - g0(1 - 2h/R_p))/h -> 0 (derivative -2 g0/R_p at h = 0); far-field ratio g/(g0 R_p^2/h^2) -> 1.",
+  "assumed": "Inverse-square gravity of a spherically symmetric planet (shell theorem assumed).",
+  "not_proved": "The shell theorem; planetary rotation and oblateness."
+ },
+ {
+  "spec": "kepler-equation-orbit-position",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Orbits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.kepler_eq_existsUnique",
+   "Stoodfast.Fields.Mechanics.keplerAnomaly_spec",
+   "Stoodfast.Fields.Mechanics.keplerAnomaly_circular_limit",
+   "Stoodfast.Fields.Mechanics.keplerAnomaly_small_ecc"
+  ],
+  "kind": "limits",
+  "proved": "For 0 <= ecc < 1, x - ecc*sin(x) - M = 0 has exactly one real root (strict monotonicity + intermediate values), so root(...) is well defined; E -> M as ecc -> 0 (circular orbit) and (E - (M + ecc*sin(M)))/ecc -> 0 (small eccentricity).",
+  "assumed": "Kepler's equation as the definition of the eccentric anomaly.",
+  "not_proved": "The derivation of Kepler's equation from the elliptic orbit."
+ },
+ {
+  "spec": "driven-oscillator-resonance-peak",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Oscillators.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.resonance_peak_spec",
+   "Stoodfast.Fields.Mechanics.resonancePeak_closed",
+   "Stoodfast.Fields.Mechanics.resonancePeak_light_damping",
+   "Stoodfast.Fields.Mechanics.resonancePeak_edge",
+   "Stoodfast.Physics.Mechanics.driven_steady_solves",
+   "Stoodfast.Physics.Mechanics.driven_amplitude_sq",
+   "Stoodfast.Physics.Mechanics.D_normalised",
+   "Stoodfast.Physics.Mechanics.resonance_max"
+  ],
+  "kind": "derived",
+  "proved": "The steady motion A cos + B sin solves m x'' = -k x - c x' + F0 cos(Omega t); its amplitude is F0/sqrt(D) with D = k^2((1-r^2)^2 + (2 zr r)^2); for 0 < zr < 1/sqrt(2) the amplitude ratio is largest at r^2 = 1 - 2 zr^2 and equals the spec's expression there (= 1/(2 zr sqrt(1 - zr^2))). Limits: ratio to 1/(2 zr) -> 1 as zr -> 0; value -> 1 as zr -> 1/sqrt(2).",
+  "assumed": "Linear spring, viscous damping, harmonic drive.",
+  "not_proved": "That the transient decays so every motion approaches the steady state."
+ },
+ {
+  "spec": "pendulum-period-large-amplitude",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Oscillators.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.pendulum_small_amplitude",
+   "Stoodfast.Fields.Mechanics.pendulum_first_correction",
+   "Stoodfast.Physics.Mechanics.ellipticK_tendsto_zero",
+   "Stoodfast.Physics.Mechanics.ellipticK_first_order"
+  ],
+  "kind": "limits",
+  "proved": "Small-amplitude limit: the spec's period 4*sqrt(L/g)*K(sin(theta0/2)^2) tends to 2*pi*sqrt(L/g) as theta0 -> 0 (K(m) bounded between pi/2 + m pi/8 and pi/2 + m pi/8 + m^2 pi/2). Also the first correction (T/T0 - 1)/theta0^2 -> 1/16.",
+  "assumed": "The spec's elliptic-integral period formula.",
+  "not_proved": "The near-inverted logarithmic limit; the derivation of the period integral from energy conservation."
+ },
+ {
+  "spec": "physical-pendulum-large-amplitude",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Oscillators.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.physPendulum_small_amplitude",
+   "Stoodfast.Fields.Mechanics.physPendulum_eq_simple",
+   "Stoodfast.Physics.Mechanics.ellipticK_tendsto_zero"
+  ],
+  "kind": "limits",
+  "proved": "Small-amplitude limit: the spec's period 4*sqrt(I/(m*g*d))*K(sin(theta0/2)^2) tends to 2*pi*sqrt(I/(m*g*d)) as theta0 -> 0 (K(m) bounded between pi/2 + m pi/8 and pi/2 + m pi/8 + m^2 pi/2). The physical pendulum is the simple pendulum of length I/(m d).",
+  "assumed": "The spec's elliptic-integral period formula.",
+  "not_proved": "The near-inverted logarithmic limit; the derivation of the period integral from energy conservation."
+ },
+ {
+  "spec": "duffing-oscillator-frequency",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Oscillators.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.duffing_small_amplitude",
+   "Stoodfast.Physics.Mechanics.ellipticK_first_order"
+  ],
+  "kind": "limits",
+  "proved": "Small-amplitude (Lindstedt-Poincare) limit in the strong form (omega - w0(1 + 3 beta A^2/(8 w0^2)))/A^2 -> 0 as A -> 0, from K(m) = pi/2 (1 + m/4 + o(m)).",
+  "assumed": "The spec's elliptic-integral frequency formula; w0, beta > 0.",
+  "not_proved": "The large-amplitude (pure cubic) limit; the derivation of the frequency formula."
+ },
+ {
+  "spec": "euler-elastica-postbuckling",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Oscillators.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.elastica_euler_load",
+   "Stoodfast.Fields.Mechanics.elastica_koiter"
+  ],
+  "kind": "limits",
+  "proved": "Euler load: 4*B/L^2*K(k^2)^2 -> pi^2*B/L^2 as k -> 0; Koiter branch: (P - P_E(1 + pi^2 delta^2/(8 L^2)))/k^2 -> 0 with delta = k L/K(k^2).",
+  "assumed": "The spec's parametric elastica formulas.",
+  "not_proved": "The derivation of the elastica solution."
+ },
+ {
+  "spec": "tsiolkovsky-gravity-loss",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Rockets.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.tsiolkovsky_gravity_loss",
+   "Stoodfast.Fields.Mechanics.tsiolkovsky_short_burn",
+   "Stoodfast.Fields.Mechanics.tsiolkovsky_small_fraction"
+  ],
+  "kind": "derived",
+  "proved": "If m(t) > 0 and v(t) obey the rocket equation m v' = -v_e m' - g m on [0, t_burn], then v(t_burn) - v(0) = v_e*log(m0/mf) - g_n*t_burn exactly (mean-value argument). Limits: t_burn -> 0, and m0 -> mf with error o((m0 - mf)/mf).",
+  "assumed": "Rocket equation with constant exhaust speed and constant gravity, vertical flight.",
+  "not_proved": "Drag, varying gravity, non-vertical flight."
+ },
+ {
+  "spec": "relativistic-velocity-addition",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Rockets.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.boost_comp",
+   "Stoodfast.Fields.Mechanics.one_sub_velAdd_sq",
+   "Stoodfast.Fields.Mechanics.velAdd_galilean",
+   "Stoodfast.Fields.Mechanics.velAdd_first_order"
+  ],
+  "kind": "derived",
+  "proved": "Composing the Lorentz boosts of speeds v and u (|u|, |v| < c) gives the boost of speed (u + v)/(1 + u*v/c^2) (gamma_u gamma_v (1 + uv/c^2) = gamma_w). Limits: -> u + v as c -> infinity; d/du at u = 0 is 1 - v^2/c^2.",
+  "assumed": "The Lorentz boost (t, x) -> (gamma (t - v x/c^2), gamma (x - v t)).",
+  "not_proved": "The light-signal case |u| = c."
+ },
+ {
+  "spec": "relativistic-rocket-equation",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Rockets.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.photon_rocket",
+   "Stoodfast.Fields.Mechanics.relativistic_rocket_tsiolkovsky",
+   "Stoodfast.Fields.Mechanics.tendsto_mul_tanh_div"
+  ],
+  "kind": "limits",
+  "proved": "Photon rocket (u = c): c*tanh(log R) = c*(R^2 - 1)/(R^2 + 1) exactly; Tsiolkovsky limit c*tanh((u/c) log R) -> u log R as c -> infinity.",
+  "assumed": "The spec formula c*tanh((u/c)*log(R)).",
+  "not_proved": "Its derivation from momentum-energy conservation."
+ },
+ {
+  "spec": "falling-body-quadratic-drag",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Drag.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.falling_solves",
+   "Stoodfast.Fields.Mechanics.falling_unique",
+   "Stoodfast.Fields.Mechanics.falling_early",
+   "Stoodfast.Fields.Mechanics.falling_late",
+   "Stoodfast.Fields.Mechanics.linear_unique"
+  ],
+  "kind": "solves-model",
+  "proved": "x = v_t^2/g*log(cosh(g t/v_t)), v = v_t tanh(g t/v_t) obey Newton's second law with weight minus quadratic drag from rest at the origin, and any solution from rest equals it on [0, T] (Gronwall). Limits: x/(g t^2/2) -> 1 as t -> 0+, x - (v_t t - v_t^2/g log 2) -> 0 as t -> infinity.",
+  "assumed": "Drag m g v^2/v_t^2, constant g.",
+  "not_proved": "That real bodies follow quadratic drag."
+ },
+ {
+  "spec": "capstan-belt-friction",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/Drag.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.capstan",
+   "Stoodfast.Fields.Mechanics.capstan_small",
+   "Stoodfast.Fields.Mechanics.capstan_frictionless"
+  ],
+  "kind": "solves-model",
+  "proved": "If dT/dtheta = mu T on [0, theta] then T(theta)/T(0) = exp(mu*theta) (unique solution, Gronwall). Limits: exp(x) = 1 + x + o(x) and exp(mu theta) -> 1 as mu -> 0.",
+  "assumed": "Euler-Eytelwein element balance at impending slip.",
+  "not_proved": "The element balance itself."
+ },
+ {
+  "spec": "hydrogen",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/Hydrogen.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.hydrogen_bohr",
+   "Stoodfast.Fields.Quantum.hydrogen_infinite_nuclear_mass",
+   "Stoodfast.Physics.Mechanics.circular_twoBody_iff",
+   "Stoodfast.Physics.Mechanics.balances_iff",
+   "Stoodfast.Physics.Mechanics.circular_energy",
+   "Stoodfast.Physics.Mechanics.circular_angular_momentum",
+   "Stoodfast.Physics.Mechanics.bohr_energy",
+   "Stoodfast.Fields.Quantum.dim_hydrogen_level"
+  ],
+  "kind": "derived",
+  "proved": "Electron and nucleus on circles about their centre of mass under the Coulomb force Z e^2/(4 pi eps0 d^2), each obeying Newton's second law, with total angular momentum n h/(2 pi): the energy is -(m*M/(m + M))*Z^2*e^4/(8*eps0^2*h^2*n^2) (reduced mass from the two-body motion). Infinite-nuclear-mass limit M -> infinity proved; units checked.",
+  "assumed": "Bohr model: circular orbits and the quantisation postulate L = n h/(2 pi).",
+  "not_proved": "The Schrodinger-equation derivation of the levels (out of reach here)."
+ },
+ {
+  "spec": "relativistic-electron-wavelength",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/Spectra.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.electron_wavelength",
+   "Stoodfast.Fields.Quantum.electron_lambda_low",
+   "Stoodfast.Fields.Quantum.electron_lambda_high"
+  ],
+  "kind": "derived",
+  "proved": "From lambda = h/p, E^2 = p^2 c^2 + m^2 c^4 and E = m c^2 + e V: lambda = h/sqrt(2 m e V (1 + e V/(2 m c^2))). Limits: ratio to h/sqrt(2 m e V) -> 1 as V -> 0+, ratio to h c/(e V) -> 1 as V -> infinity.",
+  "assumed": "De Broglie relation and special-relativistic energy-momentum relation.",
+  "not_proved": "Nothing beyond these."
+ },
+ {
+  "spec": "morse-oscillator-energy-levels",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/Spectra.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.morse_harmonic",
+   "Stoodfast.Fields.Quantum.morse_shift"
+  ],
+  "kind": "limits",
+  "proved": "Harmonic limit: the levels tend to hbar*omega*(v + 1/2) as D_e -> infinity; the anharmonic shift is exactly -(hbar omega (v + 1/2))^2/(4 D_e).",
+  "assumed": "The spec formula.",
+  "not_proved": "Its derivation from the Morse potential."
+ },
+ {
+  "spec": "landau-zener-transition-probability",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/Spectra.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.landau_zener_weak"
+  ],
+  "kind": "limits",
+  "proved": "(1 - P)/(2 pi a^2/(hbar |alpha|)) -> 1 as a -> 0 (first-order perturbative limit).",
+  "assumed": "The spec formula.",
+  "not_proved": "The exact Landau-Zener solution."
+ },
+ {
+  "spec": "bose-einstein-condensate-fraction",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/Spectra.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.bec_fraction_eq",
+   "Stoodfast.Fields.Quantum.bec_fraction_cold",
+   "Stoodfast.Fields.Quantum.zeta32_pos"
+  ],
+  "kind": "identity",
+  "proved": "With T_c defined by n lambda(T_c)^3 = zeta(3/2), the spec's fraction equals 1 - (T/T_c)^(3/2) exactly; it tends to 1 as T -> 0+ (zeta(3/2) is Mathlib's riemannZeta, shown positive).",
+  "assumed": "The ideal-Bose-gas formula below T_c.",
+  "not_proved": "Its derivation from Bose-Einstein statistics."
+ },
+ {
+  "spec": "breit-rabi-hyperfine-zeeman",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/Spectra.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.breit_rabi_weak",
+   "Stoodfast.Fields.Quantum.breit_rabi_strong",
+   "Stoodfast.Fields.Quantum.sqrt_quad_sub"
+  ],
+  "kind": "limits",
+  "proved": "Weak field: value h nu I/(2I + 1) at B = 0 and derivative m mu_B (g_I + (g_J - g_I)/(2I + 1)), so the spec's weak-field form is the tangent line. Strong field (g_J > g_I): the difference from the hyperfine Paschen-Back form tends to 0 as B -> infinity.",
+  "assumed": "The spec formula (J = 1/2).",
+  "not_proved": "Its derivation from the hyperfine Hamiltonian."
+ },
+ {
+  "spec": "hohmann-transfer-delta-v",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Orbits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.hohmann_delta_v",
+   "Stoodfast.Fields.Astrophysics.hohmann_apsis_speeds",
+   "Stoodfast.Fields.Astrophysics.circular_speed",
+   "Stoodfast.Fields.Astrophysics.hohmann_far"
+  ],
+  "kind": "derived",
+  "proved": "Circular speeds sqrt(GM/r) from the radial balance; transfer-orbit apsis speeds from conservation of angular momentum and energy; their differences sum to the spec's Delta v. Limit r2 -> infinity: (sqrt 2 - 1) sqrt(GM/r1).",
+  "assumed": "Newtonian gravity of a fixed central mass; impulsive burns; the transfer orbit has apsides r1 and r2.",
+  "not_proved": "The near-equal-orbits limit."
+ },
+ {
+  "spec": "binary-mass-function-companion",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Orbits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.mass_function_circular",
+   "Stoodfast.Fields.Astrophysics.massfn_existsUnique",
+   "Stoodfast.Fields.Astrophysics.massfn_strictMonoOn",
+   "Stoodfast.Fields.Astrophysics.massfn_heavy",
+   "Stoodfast.Fields.Astrophysics.massfn_light"
+  ],
+  "kind": "derived",
+  "proved": "For a circular binary obeying Newton's law (TwoBodyLaw), P K1^3/(2 pi G) = (M2 sin i)^3/(M1 + M2)^2; the equation x^3/(c(1+x)^2) = 1 has exactly one positive root, so the spec's root is well defined; heavy-companion limit x - c - 2 -> 0 and light-companion limit x/c^(1/3) -> 1.",
+  "assumed": "Circular orbits, Newtonian gravity.",
+  "not_proved": "Eccentric orbits."
+ },
+ {
+  "spec": "lagrange-l1-distance",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Orbits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.l1_balance_iff_quintic",
+   "Stoodfast.Fields.Astrophysics.l1_existsUnique",
+   "Stoodfast.Fields.Astrophysics.l1_hill_limit"
+  ],
+  "kind": "derived",
+  "proved": "The co-rotating radial balance (two gravitational pulls and the centripetal term with omega^2 = G M (1 + q)/a^3) vanishes iff the spec's quintic does; the balance has exactly one root in (0, 1); Hill limit y/(q/3)^(1/3) -> 1 as q -> 0.",
+  "assumed": "Circular restricted three-body problem: test mass co-rotating on the line of centres.",
+  "not_proved": "Stability of L1."
+ },
+ {
+  "spec": "lane-emden-polytrope",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Stellar.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.laneEmden1_solves",
+   "Stoodfast.Fields.Astrophysics.theta1_centre",
+   "Stoodfast.Fields.Astrophysics.laneEmden1_mass_deriv",
+   "Stoodfast.Fields.Astrophysics.laneEmden_spec_eq",
+   "Stoodfast.Fields.Astrophysics.laneEmden_centre",
+   "Stoodfast.Fields.Astrophysics.laneEmden_surface"
+  ],
+  "kind": "solves-model",
+  "proved": "theta = sin(xi)/xi solves the n = 1 Lane-Emden equation with theta -> 1 at the centre; M(xi) = 4 pi rho_c a^3 (sin xi - xi cos xi) satisfies dM/dxi = 4 pi a^3 xi^2 rho_c theta and M(0) = 0, and is the spec's expression at xi = pi q. Limits: centre ratio -> 1; surface error o((1-q)^2).",
+  "assumed": "Polytrope P = K rho^2 in hydrostatic equilibrium (a^2 = K/(2 pi G)).",
+  "not_proved": "The reduction of hydrostatic equilibrium to the Lane-Emden equation."
+ },
+ {
+  "spec": "saha-ionization-fraction",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Stellar.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.saha_unique",
+   "Stoodfast.Fields.Astrophysics.saha_weak",
+   "Stoodfast.Fields.Astrophysics.saha_full"
+  ],
+  "kind": "solves-model",
+  "proved": "x = 2/(1 + sqrt(1 + 4n/S)) is the unique solution in (0, 1) of Saha's balance x^2 n/(1 - x) = S. Limits: x/sqrt(S/n) -> 1 as n/S -> infinity; (1 - x)/(n/S) -> 1 as n/S -> 0.",
+  "assumed": "The Saha equation as the ionisation-balance model.",
+  "not_proved": "The Saha equation from statistical mechanics."
+ },
+ {
+  "spec": "bonnor-ebert-critical-mass",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Stellar.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.bonnorEbert_soundspeed"
+  ],
+  "kind": "identity",
+  "proved": "The spec's expression equals 1.182 c_s^4/(G^(3/2) sqrt(P0)) with c_s = sqrt(k_B T/(mu m_p)) (the stated molecular-cloud form at mu = 2.33).",
+  "assumed": "The spec formula.",
+  "not_proved": "The constant 1.182 from the isothermal Lane-Emden equation."
+ },
+ {
+  "spec": "flat-lcdm-age-of-universe",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Cosmology.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.lcdm_age_hasDerivAt",
+   "Stoodfast.Fields.Astrophysics.lcdm_age_zero",
+   "Stoodfast.Fields.Astrophysics.lcdm_age_unique",
+   "Stoodfast.Fields.Astrophysics.lcdm_age_spec",
+   "Stoodfast.Fields.Astrophysics.lcdm_high_z",
+   "Stoodfast.Fields.Astrophysics.lcdm_eds"
+  ],
+  "kind": "solves-model",
+  "proved": "t(a) = 2/(3 H0 sqrt(1-Om)) arsinh(sqrt((1-Om)/Om) a^(3/2)) satisfies dt/da = 1/(a H(a)) with H = H0 sqrt(Om a^-3 + 1 - Om) and t -> 0 as a -> 0+, uniquely; at a = 1/(1+z) it is the spec. Limits: high-z ratio -> 1; Om -> 1- gives 2/(3 H0)(1+z)^(-3/2).",
+  "assumed": "Flat Friedmann equation with matter and Lambda (radiation neglected).",
+  "not_proved": "The Friedmann equation from general relativity."
+ }
+]
