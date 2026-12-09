@@ -2,25 +2,185 @@
  "generated": "2026-12-10",
  "theorem_count": 282,
  "lean_files": 25,
- "specs_linked": 33,
- "ledger_specs_linked": 33,
+ "specs_linked": 19,
+ "ledger_specs_linked": 19,
  "ledger_specs_total": 196,
- "problems": [
-  "bcs-gap: theorem(s) not found in the build: ['Stoodfast.Physics.BCS.inv_sub_inv_sqrt', 'Stoodfast.Physics.BCS.gapTerm_eq_sub', 'Stoodfast.Physics.BCS.gap_equation', 'Stoodfast.Physics.BCS.summable_gapTerm', 'Stoodfast.Physics.BCS.gapSum_strictMonoOn', 'Stoodfast.Physics.BCS.gapSum_continuousOn', 'Stoodfast.Physics.BCS.gapSum_tendsto_atTop', 'Stoodfast.Physics.BCS.temperature_strictAntiOn', 'Stoodfast.Physics.BCS.exists_unique_parameter', 'Stoodfast.Physics.BCS.gapSum_div_tendsto', 'Stoodfast.Physics.BCS.tsum_odd_inv_cube', 'Stoodfast.Physics.BCS.zeta3_eq_riemannZeta', 'Stoodfast.Physics.BCS.gap_ginzburgLandau', 'Stoodfast.Physics.BCS.gapSum_asymptotic', 'Stoodfast.Physics.BCS.gap_zeroTemperature', 'Stoodfast.Physics.BCS.dim_gap']",
-  "bcs-critical-field: theorem(s) not found in the build: ['Stoodfast.Physics.BCS.sqrt_sub_eq_div', 'Stoodfast.Physics.BCS.cfTerm_eq_sub', 'Stoodfast.Physics.BCS.summable_cfTerm', 'Stoodfast.Physics.BCS.cfSum_pos', 'Stoodfast.Physics.BCS.criticalField_zero', 'Stoodfast.Physics.BCS.criticalField_pos', 'Stoodfast.Physics.BCS.criticalField_sq', 'Stoodfast.Physics.BCS.criticalField_nearTc', 'Stoodfast.Physics.BCS.cfSum_asymptotic', 'Stoodfast.Physics.BCS.criticalField_zeroTemperature']",
-  "vant-hoff-equilibrium-constant: theorem(s) not found in the build: ['Stoodfast.Chemistry.vantHoffK_of_gibbs', 'Stoodfast.Chemistry.vantHoffK_eq', 'Stoodfast.Chemistry.vantHoffK_unique', 'Stoodfast.Chemistry.vant_hoff', 'Stoodfast.Chemistry.vantHoffK_const_enthalpy', 'Stoodfast.Chemistry.tendsto_vantHoffK_dCp', 'Stoodfast.Physics.Thermo.neg_gibbs_div_RT_hasDerivAt']",
-  "clausius-clapeyron-vapour-pressure: theorem(s) not found in the build: ['Stoodfast.Physics.Thermo.vapourPressure_of_coexistence', 'Stoodfast.Physics.Thermo.clausius_clapeyron', 'Stoodfast.Physics.Thermo.vapourPressureCC_eq', 'Stoodfast.Physics.Thermo.clausius_clapeyron_unique', 'Stoodfast.Physics.Thermo.vapourPressureCC_const_latent', 'Stoodfast.Physics.Thermo.tendsto_vapourPressureCC_dCp', 'Stoodfast.Physics.Thermo.vapourPressureCC_near_ref']",
-  "kirchhoff-reaction-enthalpy: theorem(s) not found in the build: ['Stoodfast.Chemistry.kirchhoffH_eq', 'Stoodfast.Chemistry.kirchhoffH_unique', 'Stoodfast.Chemistry.kirchhoffH_const_cp', 'Stoodfast.Chemistry.kirchhoffH_zero_cp', 'Stoodfast.Physics.Thermo.integral_cpMK', 'Stoodfast.Physics.Thermo.enthalpyMK_unique']",
-  "nernst-electrode-potential: theorem(s) not found in the build: ['Stoodfast.Chemistry.nernst', 'Stoodfast.Chemistry.nernst_standard', 'Stoodfast.Chemistry.nernst_slope_form']",
-  "reversible-cell-voltage-temperature: theorem(s) not found in the build: ['Stoodfast.Chemistry.cellVoltage_of_gibbs', 'Stoodfast.Chemistry.cellVoltage_eq', 'Stoodfast.Chemistry.cellVoltage_hasDerivAt', 'Stoodfast.Chemistry.cellVoltage_no_cp', 'Stoodfast.Chemistry.cellVoltage_near_ref', 'Stoodfast.Physics.Thermo.gibbs_unique']",
-  "eyring-transition-state-rate: theorem(s) not found in the build: ['Stoodfast.Chemistry.eyringRate_eq_tst', 'Stoodfast.Chemistry.eyring_no_barrier', 'Stoodfast.Chemistry.tendsto_eyring_high_T', 'Stoodfast.Chemistry.eyring_activation_energy', 'Stoodfast.Chemistry.log_eyringRate_hasDerivAt']",
-  "freezing-point-depression: theorem(s) not found in the build: ['Stoodfast.Chemistry.freezing_of_equilibrium', 'Stoodfast.Chemistry.freezing_dilute']",
-  "transference-concentration-cell-emf: theorem(s) not found in the build: ['Stoodfast.Chemistry.transferenceEMF_eq', 'Stoodfast.Chemistry.transferenceEMF_hasDerivAt', 'Stoodfast.Chemistry.transferenceEMF_self', 'Stoodfast.Chemistry.transferenceEMF_const', 'Stoodfast.Chemistry.tendsto_transferenceEMF_b']",
-  "adiabatic-flame-temperature: theorem(s) not found in the build: ['Stoodfast.Chemistry.flameRoot_existsUnique', 'Stoodfast.Chemistry.flameResidual_eq', 'Stoodfast.Chemistry.flame_energy_balance', 'Stoodfast.Chemistry.flame_rise', 'Stoodfast.Chemistry.tendsto_flame_b', 'Stoodfast.Chemistry.tendsto_flame_small_q']",
-  "flory-huggins-osmotic-pressure: theorem(s) not found in the build: ['Stoodfast.Chemistry.floryHuggins_of_mixing', 'Stoodfast.Chemistry.floryHuggins_hasDerivAt', 'Stoodfast.Chemistry.floryHuggins_dilute', 'Stoodfast.Chemistry.floryHuggins_virial']",
-  "boiling-point-elevation: theorem(s) not found in the build: ['Stoodfast.Chemistry.boiling_of_equilibrium', 'Stoodfast.Chemistry.boiling_dilute']",
-  "osmotic-pressure-exact: theorem(s) not found in the build: ['Stoodfast.Chemistry.osmotic_of_equilibrium', 'Stoodfast.Chemistry.osmotic_dilute']",
-  "kelvin-droplet-vapour-pressure: theorem(s) not found in the build: ['Stoodfast.Physics.Thermo.kelvin_of_equilibrium', 'Stoodfast.Physics.Thermo.kelvin_flat', 'Stoodfast.Physics.Thermo.kelvin_large_droplet']"
+ "problems": [],
+ "pending_not_counted": [
+  {
+   "spec": "bcs-gap",
+   "fragment": "bcs-condensed.json",
+   "missing": [
+    "Stoodfast.Physics.BCS.inv_sub_inv_sqrt",
+    "Stoodfast.Physics.BCS.gapTerm_eq_sub",
+    "Stoodfast.Physics.BCS.gap_equation",
+    "Stoodfast.Physics.BCS.summable_gapTerm",
+    "Stoodfast.Physics.BCS.gapSum_strictMonoOn",
+    "Stoodfast.Physics.BCS.gapSum_continuousOn",
+    "Stoodfast.Physics.BCS.gapSum_tendsto_atTop",
+    "Stoodfast.Physics.BCS.temperature_strictAntiOn",
+    "Stoodfast.Physics.BCS.exists_unique_parameter",
+    "Stoodfast.Physics.BCS.gapSum_div_tendsto",
+    "Stoodfast.Physics.BCS.tsum_odd_inv_cube",
+    "Stoodfast.Physics.BCS.zeta3_eq_riemannZeta",
+    "Stoodfast.Physics.BCS.gap_ginzburgLandau",
+    "Stoodfast.Physics.BCS.gapSum_asymptotic",
+    "Stoodfast.Physics.BCS.gap_zeroTemperature",
+    "Stoodfast.Physics.BCS.dim_gap"
+   ]
+  },
+  {
+   "spec": "bcs-critical-field",
+   "fragment": "bcs-condensed.json",
+   "missing": [
+    "Stoodfast.Physics.BCS.sqrt_sub_eq_div",
+    "Stoodfast.Physics.BCS.cfTerm_eq_sub",
+    "Stoodfast.Physics.BCS.summable_cfTerm",
+    "Stoodfast.Physics.BCS.cfSum_pos",
+    "Stoodfast.Physics.BCS.criticalField_zero",
+    "Stoodfast.Physics.BCS.criticalField_pos",
+    "Stoodfast.Physics.BCS.criticalField_sq",
+    "Stoodfast.Physics.BCS.criticalField_nearTc",
+    "Stoodfast.Physics.BCS.cfSum_asymptotic",
+    "Stoodfast.Physics.BCS.criticalField_zeroTemperature"
+   ]
+  },
+  {
+   "spec": "vant-hoff-equilibrium-constant",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Chemistry.vantHoffK_of_gibbs",
+    "Stoodfast.Chemistry.vantHoffK_eq",
+    "Stoodfast.Chemistry.vantHoffK_unique",
+    "Stoodfast.Chemistry.vant_hoff",
+    "Stoodfast.Chemistry.vantHoffK_const_enthalpy",
+    "Stoodfast.Chemistry.tendsto_vantHoffK_dCp",
+    "Stoodfast.Physics.Thermo.neg_gibbs_div_RT_hasDerivAt"
+   ]
+  },
+  {
+   "spec": "clausius-clapeyron-vapour-pressure",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Physics.Thermo.vapourPressure_of_coexistence",
+    "Stoodfast.Physics.Thermo.clausius_clapeyron",
+    "Stoodfast.Physics.Thermo.vapourPressureCC_eq",
+    "Stoodfast.Physics.Thermo.clausius_clapeyron_unique",
+    "Stoodfast.Physics.Thermo.vapourPressureCC_const_latent",
+    "Stoodfast.Physics.Thermo.tendsto_vapourPressureCC_dCp",
+    "Stoodfast.Physics.Thermo.vapourPressureCC_near_ref"
+   ]
+  },
+  {
+   "spec": "kirchhoff-reaction-enthalpy",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Chemistry.kirchhoffH_eq",
+    "Stoodfast.Chemistry.kirchhoffH_unique",
+    "Stoodfast.Chemistry.kirchhoffH_const_cp",
+    "Stoodfast.Chemistry.kirchhoffH_zero_cp",
+    "Stoodfast.Physics.Thermo.integral_cpMK",
+    "Stoodfast.Physics.Thermo.enthalpyMK_unique"
+   ]
+  },
+  {
+   "spec": "nernst-electrode-potential",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Chemistry.nernst",
+    "Stoodfast.Chemistry.nernst_standard",
+    "Stoodfast.Chemistry.nernst_slope_form"
+   ]
+  },
+  {
+   "spec": "reversible-cell-voltage-temperature",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Chemistry.cellVoltage_of_gibbs",
+    "Stoodfast.Chemistry.cellVoltage_eq",
+    "Stoodfast.Chemistry.cellVoltage_hasDerivAt",
+    "Stoodfast.Chemistry.cellVoltage_no_cp",
+    "Stoodfast.Chemistry.cellVoltage_near_ref",
+    "Stoodfast.Physics.Thermo.gibbs_unique"
+   ]
+  },
+  {
+   "spec": "eyring-transition-state-rate",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Chemistry.eyringRate_eq_tst",
+    "Stoodfast.Chemistry.eyring_no_barrier",
+    "Stoodfast.Chemistry.tendsto_eyring_high_T",
+    "Stoodfast.Chemistry.eyring_activation_energy",
+    "Stoodfast.Chemistry.log_eyringRate_hasDerivAt"
+   ]
+  },
+  {
+   "spec": "freezing-point-depression",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Chemistry.freezing_of_equilibrium",
+    "Stoodfast.Chemistry.freezing_dilute"
+   ]
+  },
+  {
+   "spec": "transference-concentration-cell-emf",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Chemistry.transferenceEMF_eq",
+    "Stoodfast.Chemistry.transferenceEMF_hasDerivAt",
+    "Stoodfast.Chemistry.transferenceEMF_self",
+    "Stoodfast.Chemistry.transferenceEMF_const",
+    "Stoodfast.Chemistry.tendsto_transferenceEMF_b"
+   ]
+  },
+  {
+   "spec": "adiabatic-flame-temperature",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Chemistry.flameRoot_existsUnique",
+    "Stoodfast.Chemistry.flameResidual_eq",
+    "Stoodfast.Chemistry.flame_energy_balance",
+    "Stoodfast.Chemistry.flame_rise",
+    "Stoodfast.Chemistry.tendsto_flame_b",
+    "Stoodfast.Chemistry.tendsto_flame_small_q"
+   ]
+  },
+  {
+   "spec": "flory-huggins-osmotic-pressure",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Chemistry.floryHuggins_of_mixing",
+    "Stoodfast.Chemistry.floryHuggins_hasDerivAt",
+    "Stoodfast.Chemistry.floryHuggins_dilute",
+    "Stoodfast.Chemistry.floryHuggins_virial"
+   ]
+  },
+  {
+   "spec": "boiling-point-elevation",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Chemistry.boiling_of_equilibrium",
+    "Stoodfast.Chemistry.boiling_dilute"
+   ]
+  },
+  {
+   "spec": "osmotic-pressure-exact",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Chemistry.osmotic_of_equilibrium",
+    "Stoodfast.Chemistry.osmotic_dilute"
+   ]
+  },
+  {
+   "spec": "kelvin-droplet-vapour-pressure",
+   "fragment": "thermo-chem.json",
+   "missing": [
+    "Stoodfast.Physics.Thermo.kelvin_of_equilibrium",
+    "Stoodfast.Physics.Thermo.kelvin_flat",
+    "Stoodfast.Physics.Thermo.kelvin_large_droplet"
+   ]
+  }
  ],
  "specs": [
   {
@@ -46,124 +206,6 @@
    "spec_source": "ledger"
   },
   {
-   "spec": "adiabatic-flame-temperature",
-   "field": "chemistry",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Chemistry/FlameTemperature.lean",
-     "theorems": [
-      "Stoodfast.Chemistry.flameRoot_existsUnique",
-      "Stoodfast.Chemistry.flameResidual_eq",
-      "Stoodfast.Chemistry.flame_energy_balance",
-      "Stoodfast.Chemistry.flame_rise",
-      "Stoodfast.Chemistry.tendsto_flame_b",
-      "Stoodfast.Chemistry.tendsto_flame_small_q"
-     ],
-     "kind": "solves-model",
-     "proved": "The spec's residual has exactly one positive root for a > 0, b >= 0, T0 > 0, q > 0 (it lies in [1, 1 + q/(a T0)]); T0 times it satisfies the energy balance integral_{T0}^{T_ad}(a + bT)dT = q. Limits: T_ad -> T0 + q/a as b -> 0+, and (T_ad - T0)/(q/(a + b T0)) -> 1 as q -> 0+.",
-     "assumed": "Adiabatic complete combustion; products' cp = a + bT.",
-     "not_proved": "Dissociation and heat losses.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "solves-model",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "eyring-transition-state-rate",
-   "field": "chemistry",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Chemistry/TransitionState.lean",
-     "theorems": [
-      "Stoodfast.Chemistry.eyringRate_eq_tst",
-      "Stoodfast.Chemistry.eyring_no_barrier",
-      "Stoodfast.Chemistry.tendsto_eyring_high_T",
-      "Stoodfast.Chemistry.eyring_activation_energy",
-      "Stoodfast.Chemistry.log_eyringRate_hasDerivAt"
-     ],
-     "kind": "limits",
-     "proved": "The spec's expression equals (k_B T/h) K-double-dagger with K from the chemistry-layer equilibrium constant; no-barrier limit k_B T/h exactly; high-temperature limit k/((k_B T/h) exp(dS/R)) -> 1 as T -> infinity; Arrhenius activation energy Ea = dH + RT.",
-     "assumed": "Transition-state theory with unit transmission coefficient; temperature-independent activation enthalpy and entropy.",
-     "not_proved": "Transition-state theory itself.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "limits",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "flory-huggins-osmotic-pressure",
-   "field": "chemistry",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Chemistry/Colligative.lean",
-     "theorems": [
-      "Stoodfast.Chemistry.floryHuggins_of_mixing",
-      "Stoodfast.Chemistry.floryHuggins_hasDerivAt",
-      "Stoodfast.Chemistry.floryHuggins_dilute",
-      "Stoodfast.Chemistry.floryHuggins_virial"
-     ],
-     "kind": "derived",
-     "proved": "The spec's expression is -(1/V1) dDelta G_mix/dn1 for the Flory-Huggins free energy of mixing RT[n1 ln phi1 + n2 ln phi2 + chi n1 phi2]. Dilute limit Pi/(RT phi/(N V1)) -> 1 as phi -> 0; difference from the third-order virial form is o(phi^3).",
-     "assumed": "Flory-Huggins lattice free energy; osmotic equilibrium V1 Pi = -Delta mu1.",
-     "not_proved": "Validity of the lattice model for real polymer solutions.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "derived",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "freezing-point-depression",
-   "field": "chemistry",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Chemistry/Colligative.lean",
-     "theorems": [
-      "Stoodfast.Chemistry.freezing_of_equilibrium",
-      "Stoodfast.Chemistry.freezing_dilute"
-     ],
-     "kind": "derived",
-     "proved": "T = 1/(1/T_m - R ln x/dH) follows from mu_solid = mu*_liq + RT ln x with Delta_fus G = dH - T dS vanishing at T_m. Dilute limit: (T_m - T)/(R T_m^2 (1-x)/dH) -> 1 as x -> 1.",
-     "assumed": "Ideal solution; pure solid solvent; constant enthalpy and entropy of fusion.",
-     "not_proved": "Non-ideal solutions; solid solutions.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "derived",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "kirchhoff-reaction-enthalpy",
-   "field": "chemistry",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Chemistry/Equilibrium.lean",
-     "theorems": [
-      "Stoodfast.Chemistry.kirchhoffH_eq",
-      "Stoodfast.Chemistry.kirchhoffH_unique",
-      "Stoodfast.Chemistry.kirchhoffH_const_cp",
-      "Stoodfast.Chemistry.kirchhoffH_zero_cp",
-      "Stoodfast.Physics.Thermo.integral_cpMK",
-      "Stoodfast.Physics.Thermo.enthalpyMK_unique"
-     ],
-     "kind": "derived",
-     "proved": "The spec's integral is evaluated to the Maier-Kelley closed form, and any reaction enthalpy with dH/dT = da + db T + dc/T^2 and H(T0) = dH0 equals it (uniqueness). Both stated limits (constant and zero heat-capacity change) proved exactly.",
-     "assumed": "Maier-Kelley heat-capacity form; no phase change between T0 and T.",
-     "not_proved": "That real reactions follow the Maier-Kelley fit.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "derived",
-   "spec_source": "ledger"
-  },
-  {
    "spec": "vant-hoff-equilibrium-constant",
    "field": "chemistry",
    "links": [
@@ -180,98 +222,9 @@
      "not_proved": "Activities and standard-state conventions behind K.",
      "fragment": "core.json",
      "theorems_checked": true
-    },
-    {
-     "lean_file": "Stoodfast/Chemistry/Equilibrium.lean",
-     "theorems": [
-      "Stoodfast.Chemistry.vantHoffK_of_gibbs",
-      "Stoodfast.Chemistry.vantHoffK_eq",
-      "Stoodfast.Chemistry.vantHoffK_unique",
-      "Stoodfast.Chemistry.vant_hoff",
-      "Stoodfast.Chemistry.vantHoffK_const_enthalpy",
-      "Stoodfast.Chemistry.tendsto_vantHoffK_dCp",
-      "Stoodfast.Physics.Thermo.neg_gibbs_div_RT_hasDerivAt"
-     ],
-     "kind": "derived",
-     "proved": "The spec's exact expression K1*exp(integral) follows from K = exp(-Delta G/(RT)), G = H - TS and the heat-capacity relations with constant dCp; the integral is evaluated; it is the unique solution of the van 't Hoff equation d ln K/dT = Delta H/(RT^2), which is proved in general from the physics-layer Gibbs-Helmholtz relation. Limit dCp -> 0 proved exactly and as a Tendsto.",
-     "assumed": "Constant Delta Cp over the temperature range; Delta G = -RT ln K as the definition of K.",
-     "not_proved": "Activity and standard-state conventions behind K.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
     }
    ],
    "best_kind": "derived",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "nernst-electrode-potential",
-   "field": "electrochemistry",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Chemistry/Electrochemistry.lean",
-     "theorems": [
-      "Stoodfast.Chemistry.nernst",
-      "Stoodfast.Chemistry.nernst_standard",
-      "Stoodfast.Chemistry.nernst_slope_form"
-     ],
-     "kind": "derived",
-     "proved": "E = E_standard - RT/(nF) ln Q follows from Delta_r G = Delta_r G0 + RT ln Q, Delta_r G = -nFE and Delta_r G0 = -nFE0 (Atkins 11th ed. 6A, 6C). Standard-state limit Q = 1 and the slope form proved as identities.",
-     "assumed": "The three thermodynamic relations; reversible cell.",
-     "not_proved": "Activity models for Q.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "derived",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "reversible-cell-voltage-temperature",
-   "field": "electrochemistry",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Chemistry/Electrochemistry.lean",
-     "theorems": [
-      "Stoodfast.Chemistry.cellVoltage_of_gibbs",
-      "Stoodfast.Chemistry.cellVoltage_eq",
-      "Stoodfast.Chemistry.cellVoltage_hasDerivAt",
-      "Stoodfast.Chemistry.cellVoltage_no_cp",
-      "Stoodfast.Chemistry.cellVoltage_near_ref",
-      "Stoodfast.Physics.Thermo.gibbs_unique"
-     ],
-     "kind": "derived",
-     "proved": "Both integrals evaluated; the spec's expression equals -Delta G(T)/(nF) for any Delta H, Delta S obeying the heat-capacity relations with Maier-Kelley Delta Cp (uniqueness through the physics layer); dE/dT = Delta S(T)/(nF). Limits: no heat-capacity change gives the linear form exactly; E - [E(T0) + dS0 (T-T0)/(nF)] = o(T - T0).",
-     "assumed": "E = -Delta G/(nF); Maier-Kelley Delta Cp; no phase change.",
-     "not_proved": "Real cells' Delta Cp.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "derived",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "transference-concentration-cell-emf",
-   "field": "electrochemistry",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Chemistry/Electrochemistry.lean",
-     "theorems": [
-      "Stoodfast.Chemistry.transferenceEMF_eq",
-      "Stoodfast.Chemistry.transferenceEMF_hasDerivAt",
-      "Stoodfast.Chemistry.transferenceEMF_self",
-      "Stoodfast.Chemistry.transferenceEMF_const",
-      "Stoodfast.Chemistry.tendsto_transferenceEMF_b"
-     ],
-     "kind": "solves-model",
-     "proved": "Integral evaluated: (2RT/F)(t0 ln(a2/a1) + 2b(sqrt a2 - sqrt a1)); as a function of ln a2 it solves dE/d ln a2 = (2RT/F) t_-(a2) with E = 0 at a2 = a1. Limit b = 0 (constant transference number) exactly and as b -> 0.",
-     "assumed": "dE = (2RT/F) t_- d ln a for a 1:1 electrolyte; empirical t_-(a) = t0 + b sqrt(a).",
-     "not_proved": "The transference-number model itself.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "solves-model",
    "spec_source": "ledger"
   },
   {
@@ -383,160 +336,6 @@
     }
    ],
    "best_kind": "limits",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "bcs-critical-field",
-   "field": "superconductivity",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Physics/Superconductivity/BCS.lean",
-     "theorems": [
-      "Stoodfast.Physics.BCS.sqrt_sub_eq_div",
-      "Stoodfast.Physics.BCS.cfTerm_eq_sub",
-      "Stoodfast.Physics.BCS.summable_cfTerm",
-      "Stoodfast.Physics.BCS.cfSum_pos",
-      "Stoodfast.Physics.BCS.criticalField_zero",
-      "Stoodfast.Physics.BCS.criticalField_pos",
-      "Stoodfast.Physics.BCS.criticalField_sq",
-      "Stoodfast.Physics.BCS.criticalField_nearTc",
-      "Stoodfast.Physics.BCS.cfSum_asymptotic",
-      "Stoodfast.Physics.BCS.criticalField_zeroTemperature"
-     ],
-     "kind": "limits",
-     "proved": "The spec's summand equals (sqrt(m^2+y) - m)^2/sqrt(m^2+y) and the target squares to 4 e^(2 gamma) t^2 sum[...] (the notes' form); the series converges and is positive for y > 0, H_c = 0 at T = T_c; both stated limits hold as ratios tending to 1: H_c / (H_c0 e^gamma sqrt(8/(7 zeta(3))) (1 - T/T_c)) -> 1 as y -> 0+, and H_c / H_c0 -> 1 as y -> oo (via |Q(s^2) - s^2/4| <= s), which confirms the normalisation 2 e^gamma.",
-     "assumed": "The condensation-energy series for (H_c/H_c0)^2 and the gap equation are cited definitions (Bardeen, Cooper and Schrieffer, Phys. Rev. 108, 1175 (1957); Tinkham 2nd ed., section 3.6, to check).",
-     "not_proved": "The condensation-energy series is not derived from the BCS free energy; the numerical slope 1.74; the H versus B (mu0) convention of the absolute field (only the ratio to H_c0 is used).",
-     "fragment": "bcs-condensed.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "limits",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "bcs-gap",
-   "field": "superconductivity",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Physics/Superconductivity/BCS.lean",
-     "theorems": [
-      "Stoodfast.Physics.BCS.inv_sub_inv_sqrt",
-      "Stoodfast.Physics.BCS.gapTerm_eq_sub",
-      "Stoodfast.Physics.BCS.gap_equation",
-      "Stoodfast.Physics.BCS.summable_gapTerm",
-      "Stoodfast.Physics.BCS.gapSum_strictMonoOn",
-      "Stoodfast.Physics.BCS.gapSum_continuousOn",
-      "Stoodfast.Physics.BCS.gapSum_tendsto_atTop",
-      "Stoodfast.Physics.BCS.temperature_strictAntiOn",
-      "Stoodfast.Physics.BCS.exists_unique_parameter",
-      "Stoodfast.Physics.BCS.gapSum_div_tendsto",
-      "Stoodfast.Physics.BCS.tsum_odd_inv_cube",
-      "Stoodfast.Physics.BCS.zeta3_eq_riemannZeta",
-      "Stoodfast.Physics.BCS.gap_ginzburgLandau",
-      "Stoodfast.Physics.BCS.gapSum_asymptotic",
-      "Stoodfast.Physics.BCS.gap_zeroTemperature",
-      "Stoodfast.Physics.BCS.dim_gap"
-     ],
-     "kind": "limits",
-     "proved": "The spec's summand equals 1/m - 1/sqrt(m^2+y) (m = 2k+1), so its parametric form is exactly the Matsubara gap equation ln(T_c/T) = 2 sum[...] solved for T; the series converges, S(0) = 0, S is continuous, strictly increasing and unbounded, so for every T in (0, T_c] there is exactly one y >= 0 (Delta(T) well defined); S(y)/y -> (7/16) zeta(3) and both stated limits hold as ratios tending to 1: Delta / (pi k_B T_c sqrt(8(1 - T/T_c)/(7 zeta(3)))) -> 1 as y -> 0+, and Delta / (pi e^(-gamma) k_B T_c) -> 1 as y -> oo (via the bound |S(s^2) - gamma/2 - (ln s)/2| <= 1/s); Delta = pi k_B T sqrt(y) is an energy.",
-     "assumed": "The weak-coupling BCS gap equation in Matsubara form is the cited definition (Bardeen, Cooper and Schrieffer, Phys. Rev. 108, 1175 (1957); Tinkham, Introduction to Superconductivity, 2nd ed., section 3.6, to check); zeta(3) is Mathlib's riemannZeta 3.",
-     "not_proved": "The gap equation itself is not derived from the BCS pairing Hamiltonian (no mean-field theory, no Debye cutoff, no elimination of the coupling); monotonicity of Delta in T; the numerical value 1.764.",
-     "fragment": "bcs-condensed.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "limits",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "boiling-point-elevation",
-   "field": "thermodynamics",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Chemistry/Colligative.lean",
-     "theorems": [
-      "Stoodfast.Chemistry.boiling_of_equilibrium",
-      "Stoodfast.Chemistry.boiling_dilute"
-     ],
-     "kind": "derived",
-     "proved": "1/(1/T + R ln x/Hvap) follows from mu_vap = mu*_liq + RT ln x with Delta_vap G = Hvap - T dS vanishing at the pure boiling point. Dilute limit: (T_b - T)/(-R T^2 ln x/Hvap) -> 1 as x -> 1.",
-     "assumed": "Ideal solution; involatile solute; constant enthalpy of vaporisation.",
-     "not_proved": "Non-ideal solutions.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "derived",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "clausius-clapeyron-vapour-pressure",
-   "field": "thermodynamics",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Physics/Thermodynamics/PhaseEquilibrium.lean",
-     "theorems": [
-      "Stoodfast.Physics.Thermo.vapourPressure_of_coexistence",
-      "Stoodfast.Physics.Thermo.clausius_clapeyron",
-      "Stoodfast.Physics.Thermo.vapourPressureCC_eq",
-      "Stoodfast.Physics.Thermo.clausius_clapeyron_unique",
-      "Stoodfast.Physics.Thermo.vapourPressureCC_const_latent",
-      "Stoodfast.Physics.Thermo.tendsto_vapourPressureCC_dCp",
-      "Stoodfast.Physics.Thermo.vapourPressureCC_near_ref"
-     ],
-     "kind": "derived",
-     "proved": "From equal chemical potentials mu_liq(T) = mu_vap(T) + RT ln(p/p0) and the Gibbs-Helmholtz relation: d ln p/dT = L(T)/(RT^2); with L = L0 + dCp(T - T0) the coexistence pressure is the spec's exact expression, the integral is evaluated, and the solution is unique. Limits: dCp -> 0 (exact and as a limit) and p - p0(1 + L0(T-T0)/(R T0^2)) = o(T - T0).",
-     "assumed": "Perfect-gas vapour; liquid chemical potential independent of pressure (negligible liquid volume); linear L(T).",
-     "not_proved": "Non-ideal vapour; finite liquid molar volume.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "derived",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "kelvin-droplet-vapour-pressure",
-   "field": "thermodynamics",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Physics/Thermodynamics/PhaseEquilibrium.lean",
-     "theorems": [
-      "Stoodfast.Physics.Thermo.kelvin_of_equilibrium",
-      "Stoodfast.Physics.Thermo.kelvin_flat",
-      "Stoodfast.Physics.Thermo.kelvin_large_droplet"
-     ],
-     "kind": "derived",
-     "proved": "p = p0 exp(2 gam Vm/(r R T)) follows from RT ln(p/p0) = Vm (2 gam/r); flat-surface limit p -> p0 and large-droplet linearisation (p - p0)/(p0 2 gam Vm/(rRT)) -> 1 as r -> infinity.",
-     "assumed": "Perfect-gas vapour; incompressible liquid; Laplace excess pressure 2 gam/r.",
-     "not_proved": "Curvature dependence of the surface tension (Tolman correction).",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "derived",
-   "spec_source": "ledger"
-  },
-  {
-   "spec": "osmotic-pressure-exact",
-   "field": "thermodynamics",
-   "links": [
-    {
-     "lean_file": "Stoodfast/Chemistry/Colligative.lean",
-     "theorems": [
-      "Stoodfast.Chemistry.osmotic_of_equilibrium",
-      "Stoodfast.Chemistry.osmotic_dilute"
-     ],
-     "kind": "derived",
-     "proved": "Pi = -(RT/Vm) ln aw follows from the osmotic equilibrium RT ln aw + Vm Pi = 0; Pi/(RT(1-aw)/Vm) -> 1 as aw -> 1.",
-     "assumed": "Incompressible solvent (constant partial molar volume).",
-     "not_proved": "Compressibility corrections.",
-     "fragment": "thermo-chem.json",
-     "theorems_checked": false
-    }
-   ],
-   "best_kind": "derived",
    "spec_source": "ledger"
   },
   {
