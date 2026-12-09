@@ -13,19 +13,21 @@ main{max-width:860px;margin:0 auto;padding:40px 16px 64px}h1{font-size:32px;lett
 .pill.warn,.k-limits,.k-units-only{background:var(--warnbg);color:var(--warn)}pre{white-space:pre-wrap;font:13px ui-monospace,Menlo,monospace}
 </style></head><body><main>
 <h1>Stoodfast Lean: progress</h1><p class="sub">Generated 2026-12-10 from the Lean sources and the link index. Local only, not published.</p>
-<div class="card stats"><div class="stat"><b>934</b><span>theorems and lemmas proved</span></div>
-<div class="stat"><b>86</b><span>Stoodfast specs linked</span></div>
-<div class="stat"><b>86/196</b><span>ledger specs linked</span></div>
-<div class="stat"><b>90</b><span>Lean files in the build</span></div></div>
+<div class="card stats"><div class="stat"><b>1060</b><span>theorems and lemmas proved</span></div>
+<div class="stat"><b>87</b><span>Stoodfast specs linked</span></div>
+<div class="stat"><b>87/196</b><span>ledger specs linked</span></div>
+<div class="stat"><b>101</b><span>Lean files in the build</span></div></div>
 <div class="card"><p style="margin:0">Every theorem is checked by Lean with no <code>sorry</code> (unfinished proof) and no added axiom. "Derived" means the spec's exact formula follows from definitions in a lower layer. "Solves its model" means the formula is proved to be the (unique) solution of a cited model equation. "Limits proved" means only the spec's stated limits are proved. Nothing here proves that nature obeys a model.</p></div>
-<h2>Theorems by layer</h2><div class="card"><ul><li><strong>Physics</strong>: 415 theorems</li><li><strong>Chemistry</strong>: 158 theorems</li><li><strong>Materials</strong>: 112 theorems</li><li><strong>Feasibility</strong>: 96 theorems</li><li><strong>Fields</strong>: 65 theorems</li><li><strong>Transport</strong>: 49 theorems</li><li><strong>Units</strong>: 22 theorems</li><li><strong>Bridge</strong>: 17 theorems</li></ul></div>
+<h2>Theorems by layer</h2><div class="card"><ul><li><strong>Physics</strong>: 433 theorems</li><li><strong>Chemistry</strong>: 158 theorems</li><li><strong>Materials</strong>: 112 theorems</li><li><strong>Feasibility</strong>: 96 theorems</li><li><strong>Fields</strong>: 65 theorems</li><li><strong>Biochemistry</strong>: 58 theorems</li><li><strong>Medicine</strong>: 50 theorems</li><li><strong>Transport</strong>: 49 theorems</li><li><strong>Units</strong>: 22 theorems</li><li><strong>Bridge</strong>: 17 theorems</li></ul></div>
 <h2>Specs linked</h2><div class="card"><div class="row"><h3>freely-jointed-chain-extension</h3><span class="pill k-derived">Derived</span>
 <p><strong>Proved:</strong> The spec&#x27;s force (k_B T/b times the inverse Langevin function of u) is the unique positive force giving fractional extension u; the inverse is well defined.</p><p><strong>Assumed:</strong> Freely jointed chain at fixed force; sphere integral reduced to cos(theta) by hand.</p><p><strong>Not proved:</strong> The spec&#x27;s two limits; numerical values.</p>
 <div class="meta">biophysics · Stoodfast/Feasibility/Biology.lean</div></div><div class="row"><h3>adiabatic-flame-temperature</h3><span class="pill k-solves-model">Solves its model</span>
 <p><strong>Proved:</strong> The spec&#x27;s residual has exactly one positive root for a &gt; 0, b &gt;= 0, T0 &gt; 0, q &gt; 0 (it lies in [1, 1 + q/(a T0)]); T0 times it satisfies the energy balance integral_{T0}^{T_ad}(a + bT)dT = q. Limits: T_ad -&gt; T0 + q/a as b -&gt; 0+, and (T_ad - T0)/(q/(a + b T0)) -&gt; 1 as q -&gt; 0+.</p><p><strong>Assumed:</strong> Adiabatic complete combustion; products&#x27; cp = a + bT.</p><p><strong>Not proved:</strong> Dissociation and heat losses.</p>
 <div class="meta">chemistry · Stoodfast/Chemistry/FlameTemperature.lean</div></div><div class="row"><h3>bet-adsorption-isotherm</h3><span class="pill k-derived">Derived</span>
 <p><strong>Proved:</strong> From the BET layer balances (theta_1 = c x theta_0, theta_{i+1} = x theta_i for i &gt;= 1, sum theta_i = 1) the amount n_m sum i theta_i equals the spec&#x27;s isotherm, by summing the geometric series sum x^i and sum i x^i. Limits: n/(n_m c P/P0) -&gt; 1 as P -&gt; 0+ (Henry); n -&gt; n_m/(1 - P/P0) as c -&gt; infinity.</p><p><strong>Assumed:</strong> BET&#x27;s layer balances (identical sites, no lateral interactions, liquid-like upper layers, infinitely many layers); 0 &lt;= P &lt; P0.</p><p><strong>Not proved:</strong> The layer balances from statistical mechanics; the finite-layer BET.</p>
-<div class="meta">chemistry · Stoodfast/Chemistry/BET.lean</div></div><div class="row"><h3>dilute-strong-acid-ph</h3><span class="pill k-derived">Derived</span>
+<div class="meta">chemistry · Stoodfast/Chemistry/BET.lean</div></div><div class="row"><h3>consecutive-reactions-intermediate-maximum</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> The spec&#x27;s exact expression A0*k1/(k2-k1)*(exp(-k1*t)-exp(-k2*t)) is the intermediate of the unique solution of the mass-action equations dA/dt = -k1 A, dB/dt = k1 A - k2 B, dC/dt = k2 B from pure A (uniqueness reuses firstOrder_unique; A + B + C = A0 is derived). Both stated limits as genuine Tendsto statements: B/(A0 k1/k2 exp(-k1 t)) -&gt; 1 as k2 -&gt; infinity (t &gt; 0 fixed), and B/(A0 k1 t) -&gt; 1 as t -&gt; 0+. The in-use forms: B is stationary exactly at t_max = ln(k2/k1)/(k2-k1), that is the global maximum, with B_max = A0 (k1/k2)^(k2/(k2-k1)); B -&gt; A0 k1 t exp(-k1 t) as k2 -&gt; k1; integral of B over [0, infinity) is A0/k2.</p><p><strong>Assumed:</strong> Two elementary first-order steps obeying mass action (ideal, dilute, well mixed, isothermal); k1 != k2 for the explicit formula; k1, k2 &gt; 0 for the peak and the integral.</p><p><strong>Not proved:</strong> That a real reaction sequence is elementary; the case k1 = k2 is reached only as a limit of the formula, not solved separately.</p>
+<div class="meta">chemistry · Stoodfast/Physics/Kinetics/Consecutive.lean</div></div><div class="row"><h3>dilute-strong-acid-ph</h3><span class="pill k-derived">Derived</span>
 <p><strong>Proved:</strong> Charge balance [H+] = c + [OH-] and water autoionisation [H+][OH-] = Kw have exactly one positive solution, [H+] = (c + sqrt(c^2 + 4Kw))/2, so pH = -log10[H+] is the spec&#x27;s expression. Limits: pH -&gt; -log10 c as Kw -&gt; 0+ (c &gt; 0); pH -&gt; -log10(Kw)/2 as c -&gt; 0+.</p><p><strong>Assumed:</strong> Complete dissociation; activities equal to concentrations relative to c0 = 1 mol/L.</p><p><strong>Not proved:</strong> Activity corrections at higher ionic strength.</p>
 <div class="meta">chemistry · Stoodfast/Chemistry/AcidBase.lean</div></div><div class="row"><h3>eyring-transition-state-rate</h3><span class="pill k-limits">Limits proved</span>
 <p><strong>Proved:</strong> The spec&#x27;s expression equals (k_B T/h) K-double-dagger with K from the chemistry-layer equilibrium constant; no-barrier limit k_B T/h exactly; high-temperature limit k/((k_B T/h) exp(dS/R)) -&gt; 1 as T -&gt; infinity; Arrhenius activation energy Ea = dH + RT.</p><p><strong>Assumed:</strong> Transition-state theory with unit transmission coefficient; temperature-independent activation enthalpy and entropy.</p><p><strong>Not proved:</strong> Transition-state theory itself.</p>
@@ -306,10 +308,14 @@ belleville-spring-load
 binary-mass-function-companion
 bonnor-ebert-critical-mass
 bose-einstein-condensate-fraction
+brachistochrone-descent-time
 breit-rabi-hyperfine-zeeman
 capstan-belt-friction
+catenary-cable-sag
 child-langmuir-initial-velocity
+circular-pipe-normal-depth-manning
 colebrook-friction-factor
+cylindrical-cavity-tm010-frequency
 diode-series-resistance-current
 donnan-membrane-potential
 driven-oscillator-resonance-peak
@@ -319,15 +325,20 @@ euler-elastica-postbuckling
 falling-body-quadratic-drag
 fanno-flow-choking-length
 finite-solenoid-axial-field
+finite-square-well-bound-states
 flat-lcdm-age-of-universe
 gravity-with-altitude
 heavy-top-steady-precession
+hertz-elliptical-contact
 hohmann-transfer-delta-v
 hydrogen
 isentropic-stagnation-pressure
+joukowski-airfoil-lift
 kepler
 kepler-equation-orbit-position
+klein-nishina-cross-section
 lagrange-l1-distance
+lambert-time-of-flight
 lame-thick-walled-cylinder
 landau-zener-transition-probability
 lane-emden-polytrope
@@ -337,10 +348,12 @@ onsager-dielectric-constant
 oseen-sphere-drag
 paschen-breakdown-voltage
 pendulum-period-large-amplitude
+peters-eccentric-inspiral-time
 physical-pendulum-large-amplitude
 prandtl-meyer-expansion-angle
 quantum-johnson-noise
 rayleigh-flow-choking-temperature
+rayleigh-pitot-supersonic
 rectangular-duct-poiseuille-flow
 relativistic-electron-wavelength
 relativistic-rocket-equation
@@ -349,7 +362,11 @@ rotating-disk-stress
 saha-ionization-fraction
 saint-venant-rectangular-torsion
 schottky-thermionic-emission
+schwarzschild-perihelion-precession
 secant-formula-eccentric-column
+solenoid-inductance-nagaoka
+sphere-plane-capacitance
+spherical-earth-ballistic-range
 spring-effective-mass
 taylor-couette-torque
 theis-well-drawdown
@@ -357,5 +374,6 @@ toroid-circular-section-inductance
 tsiolkovsky-gravity-loss
 two-wire-line-capacitance
 washburn-capillary-rise-gravity
-water-wave-dispersion</pre></div>
+water-wave-dispersion
+winkler-curved-beam-stress</pre></div>
 </main></body></html>

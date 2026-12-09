@@ -1,9 +1,9 @@
 {
  "generated": "2026-12-10",
- "theorem_count": 934,
- "lean_files": 90,
- "specs_linked": 86,
- "ledger_specs_linked": 86,
+ "theorem_count": 1060,
+ "lean_files": 101,
+ "specs_linked": 87,
+ "ledger_specs_linked": 87,
  "ledger_specs_total": 196,
  "problems": [],
  "pending_not_counted": [
@@ -48,6 +48,7 @@
     "Stoodfast.Fields.Fluids.Compressible.fannoLength_one",
     "Stoodfast.Fields.Fluids.Compressible.fannoLength_unique",
     "Stoodfast.Fields.Fluids.Compressible.fannoLength_lowMach",
+    "Stoodfast.Fields.Fluids.Compressible.fannoLength_nearSonic",
     "Stoodfast.Fields.Fluids.Compressible.fannoLength_hypersonic"
    ]
   },
@@ -150,7 +151,8 @@
    "missing": [
     "Stoodfast.Fields.EM.Lines.solenoid_derived",
     "Stoodfast.Fields.EM.Lines.solenoid_centre",
-    "Stoodfast.Fields.EM.Lines.solenoid_end"
+    "Stoodfast.Fields.EM.Lines.solenoid_end",
+    "Stoodfast.Fields.EM.Lines.solenoid_far"
    ]
   },
   {
@@ -217,7 +219,64 @@
    "spec": "ellipsoid-demagnetizing-factor",
    "fragment": "fluids-em-geo.json",
    "missing": [
-    "Stoodfast.Fields.EM.Dielectrics.demag_sphere"
+    "Stoodfast.Fields.EM.Dielectrics.demag_sphere",
+    "Stoodfast.Fields.EM.Dielectrics.demag_oblate",
+    "Stoodfast.Fields.EM.Dielectrics.demag_prolate",
+    "Stoodfast.Fields.EM.Dielectrics.demag_disc",
+    "Stoodfast.Fields.EM.Dielectrics.demag_needle"
+   ]
+  },
+  {
+   "spec": "sphere-plane-capacitance",
+   "fragment": "fluids-em-geo.json",
+   "missing": [
+    "Stoodfast.Fields.EM.SpherePlane.capacitance_split",
+    "Stoodfast.Fields.EM.SpherePlane.summable_series",
+    "Stoodfast.Fields.EM.SpherePlane.spherePlane_far",
+    "Stoodfast.Fields.EM.SpherePlane.spherePlane_far_ratio"
+   ]
+  },
+  {
+   "spec": "cylindrical-cavity-tm010-frequency",
+   "fragment": "fluids-em-geo.json",
+   "missing": [
+    "Stoodfast.Fields.EM.Cavity.dim_cavityFrequency",
+    "Stoodfast.Fields.EM.Cavity.cavityFrequency_length_free"
+   ]
+  },
+  {
+   "spec": "solenoid-inductance-nagaoka",
+   "fragment": "fluids-em-geo.json",
+   "missing": [
+    "Stoodfast.Fields.EM.Nagaoka.nagaoka_long",
+    "Stoodfast.Fields.EM.Nagaoka.G_tendsto"
+   ]
+  },
+  {
+   "spec": "rayleigh-pitot-supersonic",
+   "fragment": "fluids-em-geo.json",
+   "missing": [
+    "Stoodfast.Fields.Fluids.Pitot.pitot_derived",
+    "Stoodfast.Fields.Fluids.Pitot.pitot_existsUnique",
+    "Stoodfast.Physics.Continuum.normalShock_pressureRatio",
+    "Stoodfast.Physics.Continuum.stagnationPressure_eq"
+   ]
+  },
+  {
+   "spec": "circular-pipe-normal-depth-manning",
+   "fragment": "fluids-em-geo.json",
+   "missing": [
+    "Stoodfast.Fields.Fluids.OpenChannel.manning_shallow",
+    "Stoodfast.Fields.Fluids.OpenChannel.depth_halfFull",
+    "Stoodfast.Fields.Fluids.OpenChannel.depth_nearlyFull"
+   ]
+  },
+  {
+   "spec": "joukowski-airfoil-lift",
+   "fragment": "fluids-em-geo.json",
+   "missing": [
+    "Stoodfast.Fields.Fluids.Airfoil.joukowski_symmetric",
+    "Stoodfast.Fields.Fluids.Airfoil.joukowski_cambered"
    ]
   },
   {
@@ -553,6 +612,104 @@
     "Stoodfast.Fields.Mechanics.spring_light",
     "Stoodfast.Fields.Mechanics.spring_massless_end"
    ]
+  },
+  {
+   "spec": "schwarzschild-perihelion-precession",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Astrophysics.precession_circular",
+    "Stoodfast.Fields.Astrophysics.precession_weak_field",
+    "Stoodfast.Fields.Astrophysics.precession_weak_field_M",
+    "Stoodfast.Fields.Astrophysics.integral_three_sub_cos"
+   ]
+  },
+  {
+   "spec": "klein-nishina-cross-section",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Quantum.kn_thomson",
+    "Stoodfast.Fields.Quantum.kn_high_energy",
+    "Stoodfast.Fields.Quantum.knF_eq",
+    "Stoodfast.Fields.Quantum.knR_bound"
+   ]
+  },
+  {
+   "spec": "winkler-curved-beam-stress",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.winkler_straight",
+    "Stoodfast.Fields.Mechanics.logR3_bound",
+    "Stoodfast.Fields.Mechanics.log_one_add_div"
+   ]
+  },
+  {
+   "spec": "spherical-earth-ballistic-range",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.ballistic_flat_earth",
+    "Stoodfast.Fields.Mechanics.one_sub_ballX_sq",
+    "Stoodfast.Fields.Mechanics.ballistic_D_eq"
+   ]
+  },
+  {
+   "spec": "hertz-elliptical-contact",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.hertz_circular",
+    "Stoodfast.Fields.Mechanics.hertzJ_bounds",
+    "Stoodfast.Fields.Mechanics.hertzJ_tendsto"
+   ]
+  },
+  {
+   "spec": "lambert-time-of-flight",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Astrophysics.lambert_parabolic",
+    "Stoodfast.Fields.Astrophysics.lagrange_term_limit",
+    "Stoodfast.Fields.Astrophysics.sub_sin_div_cube",
+    "Stoodfast.Fields.Astrophysics.arcsin_div_self"
+   ]
+  },
+  {
+   "spec": "peters-eccentric-inspiral-time",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Astrophysics.peters_circular",
+    "Stoodfast.Fields.Astrophysics.peters_integral_bounds",
+    "Stoodfast.Fields.Astrophysics.petersG_bounds",
+    "Stoodfast.Fields.Astrophysics.integral_t_pow"
+   ]
+  },
+  {
+   "spec": "brachistochrone-descent-time",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.brach_root_existsUnique",
+    "Stoodfast.Fields.Mechanics.cycloidRatio_strictMonoOn",
+    "Stoodfast.Fields.Mechanics.brachRoot_tendsto",
+    "Stoodfast.Fields.Mechanics.brach_free_fall"
+   ]
+  },
+  {
+   "spec": "catenary-cable-sag",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Mechanics.sinhc_root_existsUnique",
+    "Stoodfast.Fields.Mechanics.sinhc_strictMonoOn",
+    "Stoodfast.Fields.Mechanics.catenary_taut",
+    "Stoodfast.Fields.Mechanics.catenary_slack",
+    "Stoodfast.Fields.Mechanics.catRoot_small",
+    "Stoodfast.Fields.Mechanics.catRoot_large"
+   ]
+  },
+  {
+   "spec": "finite-square-well-bound-states",
+   "fragment": "mechanics-astro-quantum.json",
+   "missing": [
+    "Stoodfast.Fields.Quantum.well_root_existsUnique",
+    "Stoodfast.Fields.Quantum.wellRoot_tendsto",
+    "Stoodfast.Fields.Quantum.well_deep"
+   ]
   }
  ],
  "specs": [
@@ -620,6 +777,35 @@
      "assumed": "BET's layer balances (identical sites, no lateral interactions, liquid-like upper layers, infinitely many layers); 0 <= P < P0.",
      "not_proved": "The layer balances from statistical mechanics; the finite-layer BET.",
      "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "consecutive-reactions-intermediate-maximum",
+   "field": "chemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Physics/Kinetics/Consecutive.lean",
+     "theorems": [
+      "Stoodfast.Physics.Kinetics.consecutive_unique",
+      "Stoodfast.Physics.Kinetics.consecutive_solves",
+      "Stoodfast.Physics.Kinetics.consecutive_total",
+      "Stoodfast.Physics.Kinetics.consB_tendsto_steady_state",
+      "Stoodfast.Physics.Kinetics.consB_tendsto_short_time",
+      "Stoodfast.Physics.Kinetics.consB_tendsto_equal_rates",
+      "Stoodfast.Physics.Kinetics.consB_deriv_eq_zero_iff",
+      "Stoodfast.Physics.Kinetics.consB_le_peak",
+      "Stoodfast.Physics.Kinetics.consB_peak_value",
+      "Stoodfast.Physics.Kinetics.consB_integral"
+     ],
+     "kind": "derived",
+     "proved": "The spec's exact expression A0*k1/(k2-k1)*(exp(-k1*t)-exp(-k2*t)) is the intermediate of the unique solution of the mass-action equations dA/dt = -k1 A, dB/dt = k1 A - k2 B, dC/dt = k2 B from pure A (uniqueness reuses firstOrder_unique; A + B + C = A0 is derived). Both stated limits as genuine Tendsto statements: B/(A0 k1/k2 exp(-k1 t)) -> 1 as k2 -> infinity (t > 0 fixed), and B/(A0 k1 t) -> 1 as t -> 0+. The in-use forms: B is stationary exactly at t_max = ln(k2/k1)/(k2-k1), that is the global maximum, with B_max = A0 (k1/k2)^(k2/(k2-k1)); B -> A0 k1 t exp(-k1 t) as k2 -> k1; integral of B over [0, infinity) is A0/k2.",
+     "assumed": "Two elementary first-order steps obeying mass action (ideal, dilute, well mixed, isothermal); k1 != k2 for the explicit formula; k1, k2 > 0 for the peak and the integral.",
+     "not_proved": "That a real reaction sequence is elementary; the case k1 = k2 is reached only as a limit of the formula, not solved separately.",
+     "fragment": "bio-med.json",
      "theorems_checked": true
     }
    ],

@@ -88,3 +88,14 @@ import Stoodfast.Materials.Magnetism
 import Stoodfast.Materials.Phonons
 import Stoodfast.Materials.ThinFilm
 import Stoodfast.Physics.Superconductivity.BCS
+import Stoodfast.Physics.Kinetics.Consecutive
+import Stoodfast.Biochemistry.Binding
+import Stoodfast.Biochemistry.Buffers
+import Stoodfast.Biochemistry.EnzymeKinetics
+import Stoodfast.Biochemistry.HardyWeinberg
+import Stoodfast.Biochemistry.Membrane
+import Stoodfast.Medicine.Logistic
+import Stoodfast.Medicine.OralAbsorption
+import Stoodfast.Medicine.RepeatedDosing
+import Stoodfast.Medicine.SIR
+import Stoodfast.Medicine.TwoCompartment
