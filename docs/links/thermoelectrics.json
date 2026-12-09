@@ -12,7 +12,7 @@
   "kind": "derived",
   "proved": "Both sides of the spec's parametric definition (S and L as functions of eta, s = 1) are derived from the Boltzmann kinetic integrals, which are reduced to Fermi-Dirac integrals; the non-degenerate limit L -> 2 (k_B/e)^2. Non-degenerate limit in physical units, L -> 2 (k_B/e)^2.",
   "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
-  "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); the degenerate (metal) limit pi^2/3 (needs the Sommerfeld pi^2/6 term, not yet proved)."
+  "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); that real materials obey the model. (Metal limit: see sommerfeld.json.)"
  },
  {
   "spec": "lorenz-polar",
@@ -27,7 +27,7 @@
   "kind": "derived",
   "proved": "Both sides of the parametric definition derived for s = 2 (polar-optical scattering, r = 1/2); non-degenerate limit L -> 3 (k_B/e)^2. Non-degenerate limit in physical units, L -> 3 (k_B/e)^2.",
   "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
-  "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); the degenerate (metal) limit pi^2/3 (needs the Sommerfeld pi^2/6 term, not yet proved)."
+  "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); that real materials obey the model. (Metal limit: see sommerfeld.json.)"
  },
  {
   "spec": "lorenz-impurity",
@@ -42,7 +42,7 @@
   "kind": "derived",
   "proved": "Both sides of the parametric definition derived for s = 3 (ionised-impurity scattering, r = 3/2); non-degenerate limit L -> 4 (k_B/e)^2. Non-degenerate limit in physical units, L -> 4 (k_B/e)^2.",
   "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
-  "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); the degenerate (metal) limit pi^2/3 (needs the Sommerfeld pi^2/6 term, not yet proved)."
+  "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); that real materials obey the model. (Metal limit: see sommerfeld.json.)"
  },
  {
   "spec": "pisarenko",
@@ -58,7 +58,7 @@
   "kind": "derived",
   "proved": "S(eta) derived for acoustic scattering; the density n(eta) is strictly increasing so eta is determined by n; 2F_1/F_0 -> 2 in the non-degenerate limit. Non-degenerate Pisarenko limit S - (k_B/e)(2 - ln(n/N_c)) -> 0 proved as a single limit.",
   "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
-  "not_proved": "That real materials obey the model."
+  "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); that real materials obey the model. (Metal limit: see sommerfeld.json.)"
  },
  {
   "spec": "hall-factor",

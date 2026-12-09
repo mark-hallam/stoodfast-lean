@@ -1,0 +1,203 @@
+[
+ {
+  "spec": "vant-hoff-equilibrium-constant",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Chemistry/Equilibrium.lean",
+  "theorems": [
+   "Stoodfast.Chemistry.vantHoffK_of_gibbs",
+   "Stoodfast.Chemistry.vantHoffK_eq",
+   "Stoodfast.Chemistry.vantHoffK_unique",
+   "Stoodfast.Chemistry.vant_hoff",
+   "Stoodfast.Chemistry.vantHoffK_const_enthalpy",
+   "Stoodfast.Chemistry.tendsto_vantHoffK_dCp",
+   "Stoodfast.Physics.Thermo.neg_gibbs_div_RT_hasDerivAt"
+  ],
+  "kind": "derived",
+  "proved": "The spec's exact expression K1*exp(integral) follows from K = exp(-Delta G/(RT)), G = H - TS and the heat-capacity relations with constant dCp; the integral is evaluated; it is the unique solution of the van 't Hoff equation d ln K/dT = Delta H/(RT^2), which is proved in general from the physics-layer Gibbs-Helmholtz relation. Limit dCp -> 0 proved exactly and as a Tendsto.",
+  "assumed": "Constant Delta Cp over the temperature range; Delta G = -RT ln K as the definition of K.",
+  "not_proved": "Activity and standard-state conventions behind K."
+ },
+ {
+  "spec": "clausius-clapeyron-vapour-pressure",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/PhaseEquilibrium.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.vapourPressure_of_coexistence",
+   "Stoodfast.Physics.Thermo.clausius_clapeyron",
+   "Stoodfast.Physics.Thermo.vapourPressureCC_eq",
+   "Stoodfast.Physics.Thermo.clausius_clapeyron_unique",
+   "Stoodfast.Physics.Thermo.vapourPressureCC_const_latent",
+   "Stoodfast.Physics.Thermo.tendsto_vapourPressureCC_dCp",
+   "Stoodfast.Physics.Thermo.vapourPressureCC_near_ref"
+  ],
+  "kind": "derived",
+  "proved": "From equal chemical potentials mu_liq(T) = mu_vap(T) + RT ln(p/p0) and the Gibbs-Helmholtz relation: d ln p/dT = L(T)/(RT^2); with L = L0 + dCp(T - T0) the coexistence pressure is the spec's exact expression, the integral is evaluated, and the solution is unique. Limits: dCp -> 0 (exact and as a limit) and p - p0(1 + L0(T-T0)/(R T0^2)) = o(T - T0).",
+  "assumed": "Perfect-gas vapour; liquid chemical potential independent of pressure (negligible liquid volume); linear L(T).",
+  "not_proved": "Non-ideal vapour; finite liquid molar volume."
+ },
+ {
+  "spec": "kirchhoff-reaction-enthalpy",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Chemistry/Equilibrium.lean",
+  "theorems": [
+   "Stoodfast.Chemistry.kirchhoffH_eq",
+   "Stoodfast.Chemistry.kirchhoffH_unique",
+   "Stoodfast.Chemistry.kirchhoffH_const_cp",
+   "Stoodfast.Chemistry.kirchhoffH_zero_cp",
+   "Stoodfast.Physics.Thermo.integral_cpMK",
+   "Stoodfast.Physics.Thermo.enthalpyMK_unique"
+  ],
+  "kind": "derived",
+  "proved": "The spec's integral is evaluated to the Maier-Kelley closed form, and any reaction enthalpy with dH/dT = da + db T + dc/T^2 and H(T0) = dH0 equals it (uniqueness). Both stated limits (constant and zero heat-capacity change) proved exactly.",
+  "assumed": "Maier-Kelley heat-capacity form; no phase change between T0 and T.",
+  "not_proved": "That real reactions follow the Maier-Kelley fit."
+ },
+ {
+  "spec": "nernst-electrode-potential",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Chemistry/Electrochemistry.lean",
+  "theorems": [
+   "Stoodfast.Chemistry.nernst",
+   "Stoodfast.Chemistry.nernst_standard",
+   "Stoodfast.Chemistry.nernst_slope_form"
+  ],
+  "kind": "derived",
+  "proved": "E = E_standard - RT/(nF) ln Q follows from Delta_r G = Delta_r G0 + RT ln Q, Delta_r G = -nFE and Delta_r G0 = -nFE0 (Atkins 11th ed. 6A, 6C). Standard-state limit Q = 1 and the slope form proved as identities.",
+  "assumed": "The three thermodynamic relations; reversible cell.",
+  "not_proved": "Activity models for Q."
+ },
+ {
+  "spec": "reversible-cell-voltage-temperature",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Chemistry/Electrochemistry.lean",
+  "theorems": [
+   "Stoodfast.Chemistry.cellVoltage_of_gibbs",
+   "Stoodfast.Chemistry.cellVoltage_eq",
+   "Stoodfast.Chemistry.cellVoltage_hasDerivAt",
+   "Stoodfast.Chemistry.cellVoltage_no_cp",
+   "Stoodfast.Chemistry.cellVoltage_near_ref",
+   "Stoodfast.Physics.Thermo.gibbs_unique"
+  ],
+  "kind": "derived",
+  "proved": "Both integrals evaluated; the spec's expression equals -Delta G(T)/(nF) for any Delta H, Delta S obeying the heat-capacity relations with Maier-Kelley Delta Cp (uniqueness through the physics layer); dE/dT = Delta S(T)/(nF). Limits: no heat-capacity change gives the linear form exactly; E - [E(T0) + dS0 (T-T0)/(nF)] = o(T - T0).",
+  "assumed": "E = -Delta G/(nF); Maier-Kelley Delta Cp; no phase change.",
+  "not_proved": "Real cells' Delta Cp."
+ },
+ {
+  "spec": "eyring-transition-state-rate",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Chemistry/TransitionState.lean",
+  "theorems": [
+   "Stoodfast.Chemistry.eyringRate_eq_tst",
+   "Stoodfast.Chemistry.eyring_no_barrier",
+   "Stoodfast.Chemistry.tendsto_eyring_high_T",
+   "Stoodfast.Chemistry.eyring_activation_energy",
+   "Stoodfast.Chemistry.log_eyringRate_hasDerivAt"
+  ],
+  "kind": "limits",
+  "proved": "The spec's expression equals (k_B T/h) K-double-dagger with K from the chemistry-layer equilibrium constant; no-barrier limit k_B T/h exactly; high-temperature limit k/((k_B T/h) exp(dS/R)) -> 1 as T -> infinity; Arrhenius activation energy Ea = dH + RT.",
+  "assumed": "Transition-state theory with unit transmission coefficient; temperature-independent activation enthalpy and entropy.",
+  "not_proved": "Transition-state theory itself."
+ },
+ {
+  "spec": "freezing-point-depression",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Chemistry/Colligative.lean",
+  "theorems": [
+   "Stoodfast.Chemistry.freezing_of_equilibrium",
+   "Stoodfast.Chemistry.freezing_dilute"
+  ],
+  "kind": "derived",
+  "proved": "T = 1/(1/T_m - R ln x/dH) follows from mu_solid = mu*_liq + RT ln x with Delta_fus G = dH - T dS vanishing at T_m. Dilute limit: (T_m - T)/(R T_m^2 (1-x)/dH) -> 1 as x -> 1.",
+  "assumed": "Ideal solution; pure solid solvent; constant enthalpy and entropy of fusion.",
+  "not_proved": "Non-ideal solutions; solid solutions."
+ },
+ {
+  "spec": "transference-concentration-cell-emf",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Chemistry/Electrochemistry.lean",
+  "theorems": [
+   "Stoodfast.Chemistry.transferenceEMF_eq",
+   "Stoodfast.Chemistry.transferenceEMF_hasDerivAt",
+   "Stoodfast.Chemistry.transferenceEMF_self",
+   "Stoodfast.Chemistry.transferenceEMF_const",
+   "Stoodfast.Chemistry.tendsto_transferenceEMF_b"
+  ],
+  "kind": "solves-model",
+  "proved": "Integral evaluated: (2RT/F)(t0 ln(a2/a1) + 2b(sqrt a2 - sqrt a1)); as a function of ln a2 it solves dE/d ln a2 = (2RT/F) t_-(a2) with E = 0 at a2 = a1. Limit b = 0 (constant transference number) exactly and as b -> 0.",
+  "assumed": "dE = (2RT/F) t_- d ln a for a 1:1 electrolyte; empirical t_-(a) = t0 + b sqrt(a).",
+  "not_proved": "The transference-number model itself."
+ },
+ {
+  "spec": "adiabatic-flame-temperature",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Chemistry/FlameTemperature.lean",
+  "theorems": [
+   "Stoodfast.Chemistry.flameRoot_existsUnique",
+   "Stoodfast.Chemistry.flameResidual_eq",
+   "Stoodfast.Chemistry.flame_energy_balance",
+   "Stoodfast.Chemistry.flame_rise",
+   "Stoodfast.Chemistry.tendsto_flame_b",
+   "Stoodfast.Chemistry.tendsto_flame_small_q"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's residual has exactly one positive root for a > 0, b >= 0, T0 > 0, q > 0 (it lies in [1, 1 + q/(a T0)]); T0 times it satisfies the energy balance integral_{T0}^{T_ad}(a + bT)dT = q. Limits: T_ad -> T0 + q/a as b -> 0+, and (T_ad - T0)/(q/(a + b T0)) -> 1 as q -> 0+.",
+  "assumed": "Adiabatic complete combustion; products' cp = a + bT.",
+  "not_proved": "Dissociation and heat losses."
+ },
+ {
+  "spec": "flory-huggins-osmotic-pressure",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Chemistry/Colligative.lean",
+  "theorems": [
+   "Stoodfast.Chemistry.floryHuggins_of_mixing",
+   "Stoodfast.Chemistry.floryHuggins_hasDerivAt",
+   "Stoodfast.Chemistry.floryHuggins_dilute",
+   "Stoodfast.Chemistry.floryHuggins_virial"
+  ],
+  "kind": "derived",
+  "proved": "The spec's expression is -(1/V1) dDelta G_mix/dn1 for the Flory-Huggins free energy of mixing RT[n1 ln phi1 + n2 ln phi2 + chi n1 phi2]. Dilute limit Pi/(RT phi/(N V1)) -> 1 as phi -> 0; difference from the third-order virial form is o(phi^3).",
+  "assumed": "Flory-Huggins lattice free energy; osmotic equilibrium V1 Pi = -Delta mu1.",
+  "not_proved": "Validity of the lattice model for real polymer solutions."
+ },
+ {
+  "spec": "boiling-point-elevation",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Chemistry/Colligative.lean",
+  "theorems": [
+   "Stoodfast.Chemistry.boiling_of_equilibrium",
+   "Stoodfast.Chemistry.boiling_dilute"
+  ],
+  "kind": "derived",
+  "proved": "1/(1/T + R ln x/Hvap) follows from mu_vap = mu*_liq + RT ln x with Delta_vap G = Hvap - T dS vanishing at the pure boiling point. Dilute limit: (T_b - T)/(-R T^2 ln x/Hvap) -> 1 as x -> 1.",
+  "assumed": "Ideal solution; involatile solute; constant enthalpy of vaporisation.",
+  "not_proved": "Non-ideal solutions."
+ },
+ {
+  "spec": "osmotic-pressure-exact",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Chemistry/Colligative.lean",
+  "theorems": [
+   "Stoodfast.Chemistry.osmotic_of_equilibrium",
+   "Stoodfast.Chemistry.osmotic_dilute"
+  ],
+  "kind": "derived",
+  "proved": "Pi = -(RT/Vm) ln aw follows from the osmotic equilibrium RT ln aw + Vm Pi = 0; Pi/(RT(1-aw)/Vm) -> 1 as aw -> 1.",
+  "assumed": "Incompressible solvent (constant partial molar volume).",
+  "not_proved": "Compressibility corrections."
+ },
+ {
+  "spec": "kelvin-droplet-vapour-pressure",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/PhaseEquilibrium.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.kelvin_of_equilibrium",
+   "Stoodfast.Physics.Thermo.kelvin_flat",
+   "Stoodfast.Physics.Thermo.kelvin_large_droplet"
+  ],
+  "kind": "derived",
+  "proved": "p = p0 exp(2 gam Vm/(r R T)) follows from RT ln(p/p0) = Vm (2 gam/r); flat-surface limit p -> p0 and large-droplet linearisation (p - p0)/(p0 2 gam Vm/(rRT)) -> 1 as r -> infinity.",
+  "assumed": "Perfect-gas vapour; incompressible liquid; Laplace excess pressure 2 gam/r.",
+  "not_proved": "Curvature dependence of the surface tension (Tolman correction)."
+ }
+]

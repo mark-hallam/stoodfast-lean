@@ -3,11 +3,15 @@ import Stoodfast.Units.Quantity
 import Stoodfast.Units.Constants
 import Stoodfast.Physics.StatMech.FermiDirac
 import Stoodfast.Physics.StatMech.FermiDiracLimits
+import Stoodfast.Physics.StatMech.Sommerfeld
+import Stoodfast.Physics.StatMech.SommerfeldExpansion
 import Stoodfast.Physics.Thermodynamics.LinearODE
 import Stoodfast.Transport.Boltzmann
 import Stoodfast.Transport.Thermoelectrics
 import Stoodfast.Transport.ThermoelectricLimits
 import Stoodfast.Transport.MassTransfer
+import Stoodfast.Transport.MetalLimits
+import Stoodfast.Materials.FreeElectronHeatCapacity
 import Stoodfast.Physics.Kinetics.MassAction
 import Stoodfast.Feasibility.Thermo
 import Stoodfast.Feasibility.Fluids
