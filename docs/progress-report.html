@@ -13,12 +13,12 @@ main{max-width:860px;margin:0 auto;padding:40px 16px 64px}h1{font-size:32px;lett
 .pill.warn,.k-limits,.k-units-only{background:var(--warnbg);color:var(--warn)}pre{white-space:pre-wrap;font:13px ui-monospace,Menlo,monospace}
 </style></head><body><main>
 <h1>Stoodfast Lean: progress</h1><p class="sub">Generated 2026-12-10 from the Lean sources and the link index. Local only, not published.</p>
-<div class="card stats"><div class="stat"><b>1060</b><span>theorems and lemmas proved</span></div>
-<div class="stat"><b>87</b><span>Stoodfast specs linked</span></div>
-<div class="stat"><b>87/196</b><span>ledger specs linked</span></div>
-<div class="stat"><b>101</b><span>Lean files in the build</span></div></div>
+<div class="card stats"><div class="stat"><b>1247</b><span>theorems and lemmas proved</span></div>
+<div class="stat"><b>116</b><span>Stoodfast specs linked</span></div>
+<div class="stat"><b>116/196</b><span>ledger specs linked</span></div>
+<div class="stat"><b>127</b><span>Lean files in the build</span></div></div>
 <div class="card"><p style="margin:0">Every theorem is checked by Lean with no <code>sorry</code> (unfinished proof) and no added axiom. "Derived" means the spec's exact formula follows from definitions in a lower layer. "Solves its model" means the formula is proved to be the (unique) solution of a cited model equation. "Limits proved" means only the spec's stated limits are proved. Nothing here proves that nature obeys a model.</p></div>
-<h2>Theorems by layer</h2><div class="card"><ul><li><strong>Physics</strong>: 433 theorems</li><li><strong>Chemistry</strong>: 158 theorems</li><li><strong>Materials</strong>: 112 theorems</li><li><strong>Feasibility</strong>: 96 theorems</li><li><strong>Fields</strong>: 65 theorems</li><li><strong>Biochemistry</strong>: 58 theorems</li><li><strong>Medicine</strong>: 50 theorems</li><li><strong>Transport</strong>: 49 theorems</li><li><strong>Units</strong>: 22 theorems</li><li><strong>Bridge</strong>: 17 theorems</li></ul></div>
+<h2>Theorems by layer</h2><div class="card"><ul><li><strong>Physics</strong>: 481 theorems</li><li><strong>Fields</strong>: 204 theorems</li><li><strong>Chemistry</strong>: 158 theorems</li><li><strong>Materials</strong>: 112 theorems</li><li><strong>Feasibility</strong>: 96 theorems</li><li><strong>Biochemistry</strong>: 58 theorems</li><li><strong>Medicine</strong>: 50 theorems</li><li><strong>Transport</strong>: 49 theorems</li><li><strong>Units</strong>: 22 theorems</li><li><strong>Bridge</strong>: 17 theorems</li></ul></div>
 <h2>Specs linked</h2><div class="card"><div class="row"><h3>freely-jointed-chain-extension</h3><span class="pill k-derived">Derived</span>
 <p><strong>Proved:</strong> The spec&#x27;s force (k_B T/b times the inverse Langevin function of u) is the unique positive force giving fractional extension u; the inverse is well defined.</p><p><strong>Assumed:</strong> Freely jointed chain at fixed force; sphere integral reduced to cos(theta) by hand.</p><p><strong>Not proved:</strong> The spec&#x27;s two limits; numerical values.</p>
 <div class="meta">biophysics · Stoodfast/Feasibility/Biology.lean</div></div><div class="row"><h3>adiabatic-flame-temperature</h3><span class="pill k-solves-model">Solves its model</span>
@@ -71,11 +71,69 @@ main{max-width:860px;margin:0 auto;padding:40px 16px 64px}h1{font-size:32px;lett
 <p><strong>Proved:</strong> With the Wagner-Traud net current i_net = i_corr(10^(dE/b_a) - 10^(-dE/b_c)) and the secant R_p = dE/i_net, i_corr equals the spec&#x27;s expression. Small-signal limit (ratio to b_a b_c/(ln10 (b_a + b_c) R_p) -&gt; 1 as dE -&gt; 0+) and large anodic step (ratio to dE/(R_p exp(ln10 dE/b_a)) -&gt; 1 as dE -&gt; infinity).</p><p><strong>Assumed:</strong> Tafel kinetics of both corrosion branches about the corrosion potential (mixed-potential theory).</p><p><strong>Not proved:</strong> Mass-transport and ohmic effects.</p>
 <div class="meta">electrochemistry · Stoodfast/Chemistry/ButlerVolmer.lean</div></div><div class="row"><h3>transference-concentration-cell-emf</h3><span class="pill k-solves-model">Solves its model</span>
 <p><strong>Proved:</strong> Integral evaluated: (2RT/F)(t0 ln(a2/a1) + 2b(sqrt a2 - sqrt a1)); as a function of ln a2 it solves dE/d ln a2 = (2RT/F) t_-(a2) with E = 0 at a2 = a1. Limit b = 0 (constant transference number) exactly and as b -&gt; 0.</p><p><strong>Assumed:</strong> dE = (2RT/F) t_- d ln a for a 1:1 electrolyte; empirical t_-(a) = t0 + b sqrt(a).</p><p><strong>Not proved:</strong> The transference-number model itself.</p>
-<div class="meta">electrochemistry · Stoodfast/Chemistry/Electrochemistry.lean</div></div><div class="row"><h3>annular-poiseuille-flow</h3><span class="pill k-solves-model">Solves its model</span>
+<div class="meta">electrochemistry · Stoodfast/Chemistry/Electrochemistry.lean</div></div><div class="row"><h3>child-langmuir-initial-velocity</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> U0 -&gt; 0+ gives the Child-Langmuir law 4 eps0/9 sqrt(2e/m) V^(3/2)/d^2; J/(2 eps0 sqrt(2e/m) V sqrt(U0)/d^2) -&gt; 1 as U0 -&gt; oo.</p><p><strong>Assumed:</strong> The spec formula as given.</p><p><strong>Not proved:</strong> The space-charge-limited Poisson problem that produces the formula.</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Emission.lean</div></div><div class="row"><h3>cylindrical-cavity-tm010-frequency</h3><span class="pill k-units-only">Units only</span>
+<p><strong>Proved:</strong> Only that c/a is a frequency (the spec&#x27;s f = j01 c/(2 pi a) has dimension 1/s) and that the value is independent of the cavity length and wall conductivity.</p><p><strong>Assumed:</strong> The numeric constant 2.404825557695773 as given.</p><p><strong>Not proved:</strong> That the constant is the first zero of J0 (no Bessel functions); the cavity eigenvalue problem.</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Cavity.lean</div></div><div class="row"><h3>diode-series-resistance-current</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> For W the principal Lambert-W value (unique w &gt;= 0 with w e^w = z, proved to exist), the spec current satisfies I = I_s(exp(e(V - I R)/(n k T)) - 1), and that equation has at most one solution.</p><p><strong>Assumed:</strong> Shockley diode law with ideality n in series with an ohmic resistor.</p><p><strong>Not proved:</strong> The three stated limits; the Lambert W function&#x27;s other properties.</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Emission.lean</div></div><div class="row"><h3>ellipsoid-demagnetizing-factor</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> The spec integral is evaluated in closed form (oblate m &lt; 1: arctan form; prolate m &gt; 1: logarithmic form); sphere N_z(1) = 1/3 exactly; thin disc (1 - N_z)/(pi m/2) -&gt; 1 as m -&gt; 0+; long rod N_z/((ln(2m) - 1)/m^2) -&gt; 1 as m -&gt; oo.</p><p><strong>Assumed:</strong> The spec integral as given (the standard spheroid demagnetising integral).</p><p><strong>Not proved:</strong> Derivation of the integral from magnetostatics (uniform magnetisation of an ellipsoid).</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Demag.lean</div></div><div class="row"><h3>finite-solenoid-axial-field</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> The superposition integral of on-axis loop fields mu0 (n I) a^2/(2((z-s)^2+a^2)^(3/2)) over the winding equals the spec expression; limits B(0) -&gt; mu0 n I and B(L/2) -&gt; mu0 n I/2 as L -&gt; oo; far-field dipole limit B/(mu0 n I L a^2/(2 z^3)) -&gt; 1 as z -&gt; oo (mean value theorem).</p><p><strong>Assumed:</strong> On-axis field of a circular loop (Biot-Savart result, cited definition); thin uniform current sheet.</p><p><strong>Not proved:</strong> Biot-Savart itself.</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Lines.lean</div></div><div class="row"><h3>onsager-dielectric-constant</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> The spec value satisfies Onsager&#x27;s equation (eps - n^2)(2 eps + n^2) = eps N mu^2 (n^2+2)^2/(9 eps0 k T) with n^2 the Clausius-Mossotti value, and is its only positive root. Limits: eps -&gt; n^2 as mu -&gt; 0; (eps - 1)/(N(alpha + mu^2/(3kT))/eps0) -&gt; 1 as N -&gt; 0+ (Debye).</p><p><strong>Assumed:</strong> Onsager&#x27;s reaction-field model (Onsager 1936) as the model equation.</p><p><strong>Not proved:</strong> The derivation of Onsager&#x27;s equation; the strongly polar large-eps form.</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Dielectrics.lean</div></div><div class="row"><h3>paschen-breakdown-voltage</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> With alpha = A p exp(-B p/E), E = V/d, a positive V satisfies Townsend&#x27;s criterion gam(exp(alpha d) - 1) = 1 iff V = B p d/ln(A p d/ln(1 + 1/gam)) (for A p d &gt; ln(1 + 1/gam)). Limits at fixed p: near the left asymptote V/(B p d/(A p d/ln(1+1/gam) - 1)) -&gt; 1; V/(B p d/ln(A p d)) -&gt; 1 as d -&gt; oo.</p><p><strong>Assumed:</strong> Townsend ionisation law and breakdown criterion with constant A, B, gam.</p><p><strong>Not proved:</strong> Physical validity of the Townsend model at extreme pd.</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Emission.lean</div></div><div class="row"><h3>quantum-johnson-noise</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> S = 4 R eps(f) with eps the canonical thermal energy of one oscillator mode (statistical-mechanics root) equals 4 R h f/(exp(h f/(k T)) - 1); classical limit S -&gt; 4 k T R as f -&gt; 0+; Wien limit S/(4 R h f exp(-h f/(k T))) -&gt; 1 as f -&gt; oo.</p><p><strong>Assumed:</strong> Nyquist&#x27;s theorem S = 4 R eps(f) (zero-point term excluded) as the model; each line mode a canonical harmonic oscillator.</p><p><strong>Not proved:</strong> Nyquist&#x27;s transmission-line argument itself; zero-point fluctuations.</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Emission.lean</div></div><div class="row"><h3>schottky-thermionic-emission</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> J -&gt; Richardson-Dushman value as E -&gt; 0+, and the first-order lowering (J - J_RD)/(J_RD Delta/(k T)) -&gt; 1 with Delta = sqrt(e^3 E/(4 pi eps0 eps_r)).</p><p><strong>Assumed:</strong> The spec formula as given.</p><p><strong>Not proved:</strong> The image-force barrier and Richardson derivations.</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Emission.lean</div></div><div class="row"><h3>solenoid-inductance-nagaoka</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Ideal long-solenoid limit L/(mu0 N^2 pi a^2/l) -&gt; 1 as l -&gt; oo: the parametric elliptic-type integral is continuous in kappa = 4a^2/(4a^2+l^2) and equals 3 pi/4 at kappa = 0.</p><p><strong>Assumed:</strong> The Lorenz/Nagaoka current-sheet formula as given; a &gt; 0.</p><p><strong>Not proved:</strong> The derivation of the formula; Nagaoka&#x27;s first end correction (next order).</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Nagaoka.lean</div></div><div class="row"><h3>sphere-plane-capacitance</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> The series converges; exactly C/(4 pi eps0 R) = 1 + R/(2(R+d)) + remainder (isolated sphere plus first image term); far-field: (C/(4 pi eps0 R) - 1)/(R/(2(R+d))) -&gt; 1 as d -&gt; oo, hence C/(4 pi eps0 R (1 + R/(2(R+d)))) -&gt; 1.</p><p><strong>Assumed:</strong> The image-series formula as given; R &gt; 0.</p><p><strong>Not proved:</strong> The image-charge derivation of the series; the near-contact logarithmic limit.</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/SpherePlane.lean</div></div><div class="row"><h3>toroid-circular-section-inductance</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Thin-section limit L/(mu N^2 a^2/(2R)) -&gt; 1 as a -&gt; 0+.</p><p><strong>Assumed:</strong> The spec formula as given.</p><p><strong>Not proved:</strong> The flux integral over the circular cross-section that produces the formula.</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Lines.lean</div></div><div class="row"><h3>two-wire-line-capacitance</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> By images: two opposite line charges at x = +-sqrt((D/2)^2 - a^2) make both wire surfaces equipotentials at +-lam/(2 pi eps) arcosh(D/(2a)), so C/l = pi eps0 eps_r/arcosh(D/(2a)); each line potential has gradient equal to the root&#x27;s Gauss-law line field. Limits: ratio to pi eps/ln(D/a) -&gt; 1 as D -&gt; oo; ratio to pi eps/sqrt((D-2a)/a) -&gt; 1 as D -&gt; 2a+.</p><p><strong>Assumed:</strong> Electrostatics of infinite parallel conductors in a uniform linear medium; superposition of line-charge potentials (definition).</p><p><strong>Not proved:</strong> Uniqueness of the exterior potential (that the image solution is the solution); end effects.</p>
+<div class="meta">electromagnetism · Stoodfast/Fields/Electromagnetism/Lines.lean</div></div><div class="row"><h3>annular-poiseuille-flow</h3><span class="pill k-solves-model">Solves its model</span>
 <p><strong>Proved:</strong> Every no-slip solution of the axial momentum equation carries the spec&#x27;s flow rate; the narrow-gap limit.</p><p><strong>Assumed:</strong> The reduction of Navier-Stokes to the 1-D axial equation (stated as the definition).</p><p><strong>Not proved:</strong> The reduction from Navier-Stokes.</p>
-<div class="meta">fluids · Stoodfast/Feasibility/Fluids.lean</div></div><div class="row"><h3>barometric-pressure-lapse-rate</h3><span class="pill k-solves-model">Solves its model</span>
+<div class="meta">fluids · Stoodfast/Feasibility/Fluids.lean</div></div><div class="row"><h3>area-mach-relation</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> A/A* = (1/M)(2/(gam+1)(1 + (gam-1)/2 M^2))^((gam+1)/(2(gam-1))) is derived from mass conservation between a station and the sonic station on one isentrope with equal stagnation temperature; the spec&#x27;s root function satisfies F(ln M) = ln(A/A*(M)) - ln AR, and for AR &gt; 1 it has exactly one root x &gt; 0 (the supersonic Mach number M = e^x is well defined).</p><p><strong>Assumed:</strong> Steady quasi-one-dimensional isentropic flow of a perfect gas, gam &gt; 1.</p><p><strong>Not proved:</strong> The two stated limits (hypersonic exit, near-throat); the subsonic branch.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/AreaMach.lean</div></div><div class="row"><h3>circular-pipe-normal-depth-manning</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Shallow-flow limit: along the spec&#x27;s parametric pair (Q(theta), y(theta)), y / (D/16 (48 * 24^(2/3) Q n/(sqrt(S) D^(8/3)))^(6/13)) -&gt; 1 as theta -&gt; 0+ (the 6/13 power law); half full y = D/2 at theta = pi (exact); y -&gt; D as theta -&gt; 2 pi.</p><p><strong>Assumed:</strong> Manning&#x27;s empirical resistance law and the circular-segment geometry as given; n, D, S &gt; 0.</p><p><strong>Not proved:</strong> Manning&#x27;s law itself; uniqueness of the normal depth on the rising branch.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/OpenChannel.lean</div></div><div class="row"><h3>colebrook-friction-factor</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Empirical correlation, so only well-posedness and a limit: for Re &gt; 0 and 0 &lt; r &lt; 3.7 the Colebrook equation has exactly one positive root x = 1/sqrt(f); fully rough limit f -&gt; 1/(2 ln(3.7/r)/ln 10)^2 as Re -&gt; oo.</p><p><strong>Assumed:</strong> The Colebrook-White correlation as stated (not derived from any model).</p><p><strong>Not proved:</strong> The smooth-wall Lambert-W limit; any physical validity of the correlation.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/Correlations.lean</div></div><div class="row"><h3>fanno-flow-choking-length</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> The spec expression is the unique function on M &gt; 0 with L*(1) = 0 and dL*/dM = -D/(4f) 2(1-M^2)/(gam M^3 (1 + (gam-1)M^2/2)) (the Fanno equation). Low-Mach limit L*/(D/(4 f gam M^2)) -&gt; 1 as M -&gt; 0+; near-sonic limit L*/(D/(4f)(M^2-1)^2/(gam(gam+1))) -&gt; 1 as M -&gt; 1 (L&#x27;Hopital); hypersonic limit L* -&gt; D/(4f)((gam+1)/(2gam) ln((gam+1)/(gam-1)) - 1/gam) as M -&gt; oo.</p><p><strong>Assumed:</strong> The Fanno equation (Anderson, Modern Compressible Flow, sec. 3.9) as the model; constant Fanning friction factor f; gam &gt; 1.</p><p><strong>Not proved:</strong> The derivation of the Fanno equation from conservation laws with wall friction.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/Fanno.lean</div></div><div class="row"><h3>isentropic-stagnation-pressure</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> p0 = p (1 + (gam-1) M^2/2)^(gam/(gam-1)) follows from energy conservation (cp T + u^2/2 = cp T0) and the isentrope dp/dT = gam/(gam-1) p/T (unique solution p ~ T^(gam/(gam-1))). Zero-Mach value p0 = p (exact identity) and the low-Mach increment (p0 - p)/(p gam M^2/2) -&gt; 1 as M -&gt; 0.</p><p><strong>Assumed:</strong> Calorically perfect ideal gas, gam &gt; 1; steady adiabatic flow; reversible (isentropic) deceleration.</p><p><strong>Not proved:</strong> Real-gas effects; flow through shocks.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/Compressible.lean</div></div><div class="row"><h3>joukowski-airfoil-lift</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Thin symmetric aerofoil: C_L(alpha, eps, 0)/(2 pi alpha) -&gt; 1 as (alpha, eps) -&gt; (0, 0+); thin cambered arc: C_L(alpha, 0, dl) = 2 pi (alpha + dl) + o(|alpha| + |dl|) as (alpha, dl) -&gt; (0, 0).</p><p><strong>Assumed:</strong> The spec formula as given (Kutta-Joukowski lift of the mapped circle).</p><p><strong>Not proved:</strong> The conformal-mapping derivation.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/Airfoil.lean</div></div><div class="row"><h3>normal-shock-pressure-ratio</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> p2/p1 = 1 + 2 gam/(gam+1) (M1^2 - 1) follows from the Rankine-Hugoniot mass, momentum and energy conservation laws for any non-trivial jump (v2 != v1). Weak-shock limit (p2/p1 - 1)/(4 gam/(gam+1)(M1 - 1)) -&gt; 1 as M1 -&gt; 1; strong-shock limit (p2/p1)/(2 gam M1^2/(gam+1)) -&gt; 1 as M1 -&gt; oo.</p><p><strong>Assumed:</strong> Steady one-dimensional flow of a calorically perfect gas, h = gam/(gam-1) p v; gam &gt; 1; p1 &gt; 0.</p><p><strong>Not proved:</strong> The entropy condition selecting M1 &gt;= 1; viscous shock structure.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/Compressible.lean</div></div><div class="row"><h3>oseen-sphere-drag</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Stokes limit C_D/(24/Re) -&gt; 1 as Re -&gt; 0+, and C_D = 24/Re + 9/2.</p><p><strong>Assumed:</strong> Oseen&#x27;s result as stated.</p><p><strong>Not proved:</strong> Oseen&#x27;s linearised derivation.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/Correlations.lean</div></div><div class="row"><h3>prandtl-meyer-expansion-angle</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> The spec expression is the unique function continuous on [1, oo) with nu(1) = 0 and dnu/dM = sqrt(M^2-1)/(M(1 + (gam-1)M^2/2)) for M &gt; 1; limit nu -&gt; (pi/2)(sqrt((gam+1)/(gam-1)) - 1) as M -&gt; oo.</p><p><strong>Assumed:</strong> The Prandtl-Meyer differential relation for a simple isentropic expansion (Anderson sec. 4.14) as the model; gam &gt; 1.</p><p><strong>Not proved:</strong> Derivation of the differential relation; the weakly supersonic limit.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/Supersonic.lean</div></div><div class="row"><h3>rayleigh-flow-choking-temperature</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> T0/T0* = 2(gam+1) M^2 (1 + (gam-1)/2 M^2)/(1 + gam M^2)^2 follows from mass and momentum conservation between a station and the sonic station (Rayleigh line) with p v = R T, and the stagnation temperature from energy conservation. Limits: ratio/(2(gam+1) M^2) -&gt; 1 as M -&gt; 0; ratio -&gt; (gam+1)(gam-1)/gam^2 as M -&gt; oo.</p><p><strong>Assumed:</strong> Frictionless constant-area flow of a perfect gas with heat addition; gam &gt; 1.</p><p><strong>Not proved:</strong> Anything about the heat-addition process itself; real-gas effects.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/Compressible.lean</div></div><div class="row"><h3>rayleigh-pitot-supersonic</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> Derived through the roots: Rankine-Hugoniot jump (non-trivial) followed by isentropic stagnation of the post-shock gas gives g(M1) = 0 for the spec&#x27;s root function with P = p02/p1 and M1 = u1/sqrt(gam p1 v1); for gam &gt; 1 and P above the sonic Pitot ratio ((gam+1)/2)^(gam/(gam-1)) the root x &gt; 1 is unique.</p><p><strong>Assumed:</strong> Perfect gas; normal shock in front of the probe; isentropic deceleration behind it; gam &gt; 1.</p><p><strong>Not proved:</strong> The hypersonic and weak-shock limits.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/Pitot.lean</div></div><div class="row"><h3>rectangular-duct-poiseuille-flow</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Wide-duct limit Q/(h^3 w G/(12 mu)) -&gt; 1 as w -&gt; oo (the side-wall series is bounded uniformly); the leading factor is w times the plane-Poiseuille flow rate per unit width, proved from the plane momentum equation.</p><p><strong>Assumed:</strong> The spec&#x27;s series as given; 0 &lt; h.</p><p><strong>Not proved:</strong> The series itself (the 2D Poisson problem in the rectangle is not formalised); the second limit with the zeta(5) side-wall correction.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/ViscousFlows.lean</div></div><div class="row"><h3>taylor-couette-torque</h3><span class="pill k-derived">Derived</span>
+<p><strong>Proved:</strong> For every no-slip solution of the reduced azimuthal equation d/dr((1/r) d/dr(r v)) = 0 between cylinders, the torque -2 pi r^2 L tau at every radius equals 4 pi mu L Omega r1^2 r2^2/(r2^2 - r1^2) (Omega = Omega1 - Omega2); the solution is unique. Thin-gap limit ratio -&gt; 1 as r2 -&gt; r1+; wide-gap limit T -&gt; 4 pi mu L Omega r1^2 as r2 -&gt; oo.</p><p><strong>Assumed:</strong> Steady purely azimuthal flow of an incompressible Newtonian fluid (reduction of Navier-Stokes taken as the model); no slip; infinitely long cylinders.</p><p><strong>Not proved:</strong> The reduction from Navier-Stokes; stability (Taylor vortices).</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/ViscousFlows.lean</div></div><div class="row"><h3>washburn-capillary-rise-gravity</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> With the rise speed taken as the Hagen-Poiseuille mean velocity (root theorem) for the pressure gradient (2 gam cos theta/r - rho g h)/h, every continuous solution h(t) with h(0) = 0 and 0 &lt; h &lt; h_eq satisfies t = 16 mu gam cos theta/(rho^2 g^2 r^3)(-x - ln(1-x)) with x = h/h_eq. Early time: ratio to 8 mu gam cos theta x^2/(rho^2 g^2 r^3) -&gt; 1 as x -&gt; 0+; late time: difference from the logarithmic form -&gt; 0 as x -&gt; 1-.</p><p><strong>Assumed:</strong> Fully developed Poiseuille flow behind the meniscus; no inertia or entrance losses; constant contact angle; gam cos theta &gt; 0.</p><p><strong>Not proved:</strong> That the late-time ratio (not only the difference) tends to 1 is not stated separately; inertial and dynamic-contact-angle effects.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/ViscousFlows.lean</div></div><div class="row"><h3>water-wave-dispersion</h3><span class="pill k-solves-model">Solves its model</span>
+<p><strong>Proved:</strong> The travelling mode phi = cosh(k(z+h)) cos(kx - omega t) satisfies Laplace&#x27;s equation and the bed condition, and satisfies the linear free-surface condition phi_tt + g phi_z = 0 at z = 0 for all x, t iff omega/k = sqrt(g/k tanh(k h)). Shallow limit c -&gt; sqrt(g h) as k -&gt; 0+; deep limit c -&gt; sqrt(g/k) as h -&gt; oo; g = g_n = 9.80665 instance.</p><p><strong>Assumed:</strong> Linear inviscid irrotational wave theory on a flat bed; no surface tension.</p><p><strong>Not proved:</strong> Nonlinear corrections; completeness of the modes.</p>
+<div class="meta">fluids · Stoodfast/Fields/Fluids/WaterWaves.lean</div></div><div class="row"><h3>barometric-pressure-lapse-rate</h3><span class="pill k-solves-model">Solves its model</span>
 <p><strong>Proved:</strong> The spec&#x27;s formula is the unique solution of hydrostatic balance for an ideal gas with a linear lapse rate; the isothermal limit.</p><p><strong>Assumed:</strong> Hydrostatic balance, ideal gas, constant lapse rate and gravity.</p><p><strong>Not proved:</strong> The small-height limit; table values.</p>
-<div class="meta">geophysics · Stoodfast/Feasibility/EarthScience.lean</div></div><div class="row"><h3>bloch-gruneisen</h3><span class="pill k-limits">Limits proved</span>
+<div class="meta">geophysics · Stoodfast/Feasibility/EarthScience.lean</div></div><div class="row"><h3>theis-well-drawdown</h3><span class="pill k-limits">Limits proved</span>
+<p><strong>Proved:</strong> Cooper-Jacob late-time limit: drawdown minus Q/(4 pi T)(-gamma - ln u) -&gt; 0 as t -&gt; oo, via |int_0^1 (1 - e^(-u x))/x dx| &lt;= u.</p><p><strong>Assumed:</strong> The spec formula as given; T, S, r &gt; 0.</p><p><strong>Not proved:</strong> That the formula solves the radial groundwater diffusion equation; equality of the integral form with E1.</p>
+<div class="meta">geophysics · Stoodfast/Fields/Geophysics/Theis.lean</div></div><div class="row"><h3>bloch-gruneisen</h3><span class="pill k-limits">Limits proved</span>
 <p><strong>Proved:</strong> From the spec&#x27;s exact expression: rho / (A T/(4 Theta)) -&gt; 1 as T -&gt; infinity, and rho / (120 zeta(5) A (T/Theta)^5) -&gt; 1 as T -&gt; 0+, with integral_0^inf t^5 e^t/(e^t-1)^2 dt = 5! zeta(5) proved by termwise integration (zeta is Mathlib&#x27;s riemannZeta).</p><p><strong>Assumed:</strong> The Bloch-Gruneisen formula as the spec states it (A != 0, Theta &gt; 0).</p><p><strong>Not proved:</strong> Its derivation from the Boltzmann equation with electron-phonon scattering.</p>
 <div class="meta">materials · Stoodfast/Materials/BlochGruneisen.lean</div></div><div class="row"><h3>bloch-spin-wave-magnetization</h3><span class="pill k-derived">Derived</span>
 <p><strong>Proved:</strong> With Li_s(z) defined as the series sum_(n&gt;=1) z^n/n^s (Mathlib has no polylog), the radial Bose integral (1/(2 pi^2)) integral_0^inf q^2/(exp((D q^2 + Delta)/kT) - 1) dq equals (kT/(4 pi D))^(3/2) Li_(3/2)(exp(-Delta/kT)) (termwise integration with Gaussian moments, justified), so g mu_B times the magnon density is the spec&#x27;s expression. Zero field: equal to g mu_B zeta(3/2) (k_B T/(4 pi D))^(3/2) at B = 0 and the limit as B -&gt; 0+ (zeta is Mathlib&#x27;s riemannZeta). Large gap: ratio to g mu_B (k_B T/(4 pi D))^(3/2) exp(-g mu_B B/(k_B T)) -&gt; 1 as B -&gt; infinity.</p><p><strong>Assumed:</strong> Ideal magnon gas with dispersion D q^2 + g mu_B B for all q, Bose-Einstein occupation, one branch, each magnon lowering the moment by g mu_B; reduction of the 3-D q-integral to the radial form (spherical coordinates, cited).</p><p><strong>Not proved:</strong> Dyson T^(5/2) and higher dispersion terms, magnon interactions, dipolar effects; the spherical-coordinate reduction.</p>
@@ -303,8 +361,7 @@ No spec in this area was found wrong. Notes on how stated limits were formalised
   first-order approximation in `λᵢ/λ` and `λ/λ₃` jointly, not a limit of one variable; only
   the static limit is proved.
 </pre></div>
-<h2>Pending (not counted)</h2><div class="card"><p style="margin-top:0">Link entries whose Lean files are not yet merged into the checked build. They are not counted above.</p><pre>area-mach-relation
-belleville-spring-load
+<h2>Pending (not counted)</h2><div class="card"><p style="margin-top:0">Link entries whose Lean files are not yet merged into the checked build. They are not counted above.</p><pre>belleville-spring-load
 binary-mass-function-companion
 bonnor-ebert-critical-mass
 bose-einstein-condensate-fraction
@@ -312,19 +369,11 @@ brachistochrone-descent-time
 breit-rabi-hyperfine-zeeman
 capstan-belt-friction
 catenary-cable-sag
-child-langmuir-initial-velocity
-circular-pipe-normal-depth-manning
-colebrook-friction-factor
-cylindrical-cavity-tm010-frequency
-diode-series-resistance-current
 donnan-membrane-potential
 driven-oscillator-resonance-peak
 duffing-oscillator-frequency
-ellipsoid-demagnetizing-factor
 euler-elastica-postbuckling
 falling-body-quadratic-drag
-fanno-flow-choking-length
-finite-solenoid-axial-field
 finite-square-well-bound-states
 flat-lcdm-age-of-universe
 gravity-with-altitude
@@ -332,8 +381,6 @@ heavy-top-steady-precession
 hertz-elliptical-contact
 hohmann-transfer-delta-v
 hydrogen
-isentropic-stagnation-pressure
-joukowski-airfoil-lift
 kepler
 kepler-equation-orbit-position
 klein-nishina-cross-section
@@ -343,37 +390,19 @@ lame-thick-walled-cylinder
 landau-zener-transition-probability
 lane-emden-polytrope
 morse-oscillator-energy-levels
-normal-shock-pressure-ratio
-onsager-dielectric-constant
-oseen-sphere-drag
-paschen-breakdown-voltage
 pendulum-period-large-amplitude
 peters-eccentric-inspiral-time
 physical-pendulum-large-amplitude
-prandtl-meyer-expansion-angle
-quantum-johnson-noise
-rayleigh-flow-choking-temperature
-rayleigh-pitot-supersonic
-rectangular-duct-poiseuille-flow
 relativistic-electron-wavelength
 relativistic-rocket-equation
 relativistic-velocity-addition
 rotating-disk-stress
 saha-ionization-fraction
 saint-venant-rectangular-torsion
-schottky-thermionic-emission
 schwarzschild-perihelion-precession
 secant-formula-eccentric-column
-solenoid-inductance-nagaoka
-sphere-plane-capacitance
 spherical-earth-ballistic-range
 spring-effective-mass
-taylor-couette-torque
-theis-well-drawdown
-toroid-circular-section-inductance
 tsiolkovsky-gravity-loss
-two-wire-line-capacitance
-washburn-capillary-rise-gravity
-water-wave-dispersion
 winkler-curved-beam-stress</pre></div>
 </main></body></html>
