@@ -63,7 +63,7 @@
   ],
   "kind": "derived",
   "proved": "E = E_standard - RT/(nF) ln Q follows from Delta_r G = Delta_r G0 + RT ln Q, Delta_r G = -nFE and Delta_r G0 = -nFE0 (Atkins 11th ed. 6A, 6C). Standard-state limit Q = 1 and the slope form proved as identities.",
-  "assumed": "The three thermodynamic relations; reversible cell.",
+  "assumed": "Delta_r G = Delta_r G0 + RT ln Q (reaction quotient of activities), Delta_r G = -nFE and Delta_r G0 = -nFE0 for a reversible cell (Atkins 11th ed., Topics 6A-6C). The derivation from these is a short algebraic step.",
   "not_proved": "Activity models for Q."
  },
  {
