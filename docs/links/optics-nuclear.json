@@ -185,5 +185,47 @@
   "proved": "Cold target: psi(x, xi) -> 1/(1 + x^2) as xi -> oo; hot target: psi/((sqrt(pi) xi/2) exp(-x^2 xi^2/4)) -> 1 as xi -> 0+ (dominated convergence, Gaussian integral, integral of 1/(1+v^2) = pi).",
   "assumed": "The Bethe-Placzek psi function as a definition.",
   "not_proved": "The free-gas derivation; the next-order correction."
+ },
+ {
+  "spec": "n-slit-grating-intensity",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/Grating.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.Grating.envelope_eq_sinc",
+   "Stoodfast.Fields.Optics.Grating.arrayFactor_eq",
+   "Stoodfast.Fields.Optics.Grating.intensity_narrow_slits",
+   "Stoodfast.Fields.Optics.Grating.intensity_zero",
+   "Stoodfast.Fields.Optics.Grating.intensity_straight_through"
+  ],
+  "kind": "limits",
+  "proved": "The envelope integral equals sinc(pi b sin(theta)/lam); the array factor (sum cos)^2 + (sum sin)^2 equals sin^2(N phi/2)/sin^2(phi/2); narrow slits: I -> (sin(N pi d sin theta/lam)/(N sin(pi d sin theta/lam)))^2 as b -> 0; straight through: I = 1 at theta = 0 and I -> 1 as theta -> 0.",
+  "assumed": "The Fraunhofer N-slit intensity as a definition (Hecht; Born and Wolf, section 8.6, to check).",
+  "not_proved": "The Fraunhofer diffraction integral itself."
+ },
+ {
+  "spec": "fresnel-absorbing-reflectance",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/Fresnel.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.Fresnel.reflectance_normal",
+   "Stoodfast.Fields.Optics.Fresnel.rs_mul_rp_factor",
+   "Stoodfast.Fields.Optics.Fresnel.reflectance_dielectric"
+  ],
+  "kind": "identity",
+  "proved": "At theta = 0 (n > 0) R = ((n-1)^2 + k^2)/((n+1)^2 + k^2) exactly; at k = 0 (sin^2 theta < n^2, cos theta > 0) R equals the average of the dielectric Fresnel reflectances exactly.",
+  "assumed": "Fresnel equations for an absorbing medium in the spec's real form (Born and Wolf, section 14.2, to check).",
+  "not_proved": "The grazing-incidence limit R -> 1; total internal reflection; the derivation."
+ },
+ {
+  "spec": "sellmeier-refractive-index",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/Dispersion.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.Dispersion.sellmeier_static"
+  ],
+  "kind": "limits",
+  "proved": "Static limit: n(lam) -> sqrt(1 + B1 + B2 + B3) as lam -> oo.",
+  "assumed": "The empirical Sellmeier formula.",
+  "not_proved": "The Cauchy-form entry (a two-ratio first-order approximation, not a one-variable limit)."
  }
 ]

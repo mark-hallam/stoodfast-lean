@@ -100,5 +100,20 @@
   "proved": "For 0 <= p < 1 the Fuchs-Sondheimer integral converges with 0 <= J(d) <= 1/4 = integral_1^oo (1/t^3 - 1/t^5) dt, J(d) -> 1/4 as d -> oo (dominated convergence), and the thick-film limit holds as (rho - rho0)/(rho0 * 3 lam (1-p)/(8d)) -> 1.",
   "assumed": "The Fuchs-Sondheimer formula as a cited definition (Fuchs 1938; Sondheimer, Adv. Phys. 1, 1 (1952)).",
   "not_proved": "The very-thin-film limit rho0 4 lam/(3 d (ln(lam/d) + 1 - gamma)) (needs the logarithmic asymptotics of J as d -> 0); positivity of the denominator for every d; the Boltzmann derivation."
+ },
+ {
+  "spec": "callaway-lattice-thermal-conductivity",
+  "field": "materials",
+  "lean_file": "Stoodfast/Materials/Phonons.lean",
+  "theorems": [
+   "Stoodfast.Materials.Phonons.bose_series",
+   "Stoodfast.Materials.Phonons.integral_bose",
+   "Stoodfast.Materials.Phonons.integrable_bose",
+   "Stoodfast.Materials.Phonons.kappa_low_temperature"
+  ],
+  "kind": "limits",
+  "proved": "The Debye-Bose integral integral_0^oo x^4 e^x/(e^x - 1)^2 dx = 4 pi^4/15 (series e^x/(e^x-1)^2 = sum n e^(-n x), Gamma integral, zeta(4) = pi^4/90); the low-temperature boundary-scattering limit kappa / ((2 pi^2/15) k_B^4 T^3 L/(hbar^3 v^2)) -> 1 as T -> 0+ for any A, B >= 0 (dominated convergence).",
+  "assumed": "The Callaway relaxation-time conductivity with tau^-1 = v/L + A omega^4 + B omega^2 T exp(-Theta/(3T)) (Callaway, Phys. Rev. 113, 1046 (1959)) as a definition.",
+  "not_proved": "The high-temperature Umklapp-dominated limit; the Boltzmann derivation."
  }
 ]

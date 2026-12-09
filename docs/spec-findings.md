@@ -78,3 +78,31 @@
 * **kronig-penney-band-edges, "strong barriers".** The stated value `3π²ħ²/(2 m_e a²)` is the
   limit as `x → 2π⁻`, equivalently `P → ∞` (`bandGap_strong`, `barrierStrength_tendsto`); the
   `at` point `x = 6.27` is a numerical stand-in.
+
+## Fluids, electromagnetism, geophysics (continuum and electromagnetism roots)
+
+No spec in this area was found wrong. Notes on how stated limits were formalised:
+
+* **isentropic-stagnation-pressure.** "Zero Mach" is an exact identity at `M = 0`
+  (`Stoodfast.Fields.Fluids.Compressible.stagnationPressure_zero`), not a limit. For "low Mach
+  pressure increment" the plain ratio `p₀ / (p (1 + γM²/2)) → 1` is trivially true; the
+  substantive statement proved is the increment, `(p₀ − p)/(p γ M²/2) → 1`
+  (`stagnationPressure_lowMach`).
+* **schottky-thermionic-emission, "weak barrier lowering".** Likewise proved as the first-order
+  increment `(J − J_RD)/(J_RD Δ/(kT)) → 1` (`Stoodfast.Fields.EM.Emission.schottky_firstOrder`).
+* **washburn-capillary-rise-gravity, "late time".** Proved as: the difference between the exact
+  time and the logarithmic form tends to 0 as `x → 1⁻` (`Stoodfast.Fields.Fluids.Viscous.washburn_late`);
+  the difference is exactly `16 μ γ cos θ/(ρ² g² r³) (1 − x)`.
+* **colebrook-friction-factor, area-mach-relation.** The specs use `root(..., guess)`; Lean shows
+  the root is unique on the relevant range (`Correlations.colebrook_existsUnique` for
+  `0 < r < 3.7`, `AreaMach.areaMach_existsUnique` for `AR > 1`, `x > 0`), so the initial guess
+  does not affect the value there.
+* **paschen-breakdown-voltage.** The spec's expression depends on `p` and `d` only through
+  `p d`; the limits were proved in `d` at fixed `p` (`paschen_left`, `paschen_large`).
+* **fresnel-absorbing-reflectance, degenerate point.** At `n = k = 0`, `θ = 0` the spec's
+  expression evaluates to `1/2` (a `0/0` factor in the `R_p/R_s` ratio), not the normal-incidence
+  value `1`; the normal-incidence identity is proved for `n > 0`
+  (`Stoodfast.Fields.Optics.Fresnel.reflectance_normal`), which covers the spec's range.
+* **sellmeier-refractive-index, second entry.** The "transparency window" Cauchy form is a
+  first-order approximation in `λᵢ/λ` and `λ/λ₃` jointly, not a limit of one variable; only
+  the static limit is proved.
