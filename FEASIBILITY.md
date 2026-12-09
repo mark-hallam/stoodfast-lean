@@ -23,6 +23,20 @@ logical axioms (`propext`, `Classical.choice`, `Quot.sound`). `lake build` is cl
 
 The time box was two hours per field; none needed more than about 35 minutes.
 
+## Layer test: do upper fields really reuse a shared chemistry layer?
+
+The libraries are designed as layers (see `ROADMAP.md`): chemistry is written once and
+biology, medicine and materials build on it. Two proofs test that this works in practice.
+
+| Test | What was proved | Result | Effort |
+|---|---|---|---|
+| Biochemistry on chemistry | The Michaelis–Menten enzyme rate law, derived from the chemistry layer's law of mass action for `E + S ⇌ ES → E + P`. Enzyme and matter conservation are proved from the equations, not assumed (`Feasibility/Biochemistry.lean`) | **Worked** | ~10 min, 1 compile round |
+| Medicine on chemistry | The drug-concentration curve, obtained from the layer's first-order decay theorem with no new calculus (`conc_via_chemistry` in `Feasibility/Medicine.lean`) | **Worked** | ~5 min, 2 rounds |
+
+Limit: the Michaelis–Menten law rests on the steady-state approximation. Lean proves the law
+holds exactly at instants when the enzyme complex is steady; it does not prove how close the
+true rate stays in between (that needs singular-perturbation analysis, not done).
+
 ## What "worked" means, honestly
 
 * **Derivable laws** (Einstein relation, annular flow, Einstein solid, van 't Hoff, freely
@@ -61,7 +75,7 @@ This shows the value of the library: a proof settles a disagreement between two 
 
 ## Where the evidence is
 
-* Lean files: `Stoodfast/Feasibility/*.lean`, built by `lake build`.
+* Lean files: `Stoodfast/Feasibility/*.lean` and the chemistry layer `Stoodfast/Chemistry/`, built by `lake build`.
 * Per-field notes: `docs/feasibility/*.md` (theorems, effort, limits, sources).
 * Plain-English report: `docs/feasibility-report.html`.
 

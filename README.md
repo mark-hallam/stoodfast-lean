@@ -18,10 +18,11 @@ definitions, with its units checked, and nothing is assumed without being stated
 | `Stoodfast/Units/Dimension.lean` | Physical dimensions as exponent lists over the seven SI base quantities (metre, kilogram, second, ampere, kelvin, mole, candela), with rational exponents. Proved to be a commutative group. The `dim_eq` tactic checks any dimension identity. |
 | `Stoodfast/Units/Quantity.lean` | Quantities that carry their dimension in their type, so Lean refuses to add a length to a time. |
 | `Stoodfast/Units/Constants.lean` | The seven exact SI defining constants (since 2019) as exact fractions, with the gas constant R and Faraday constant F proved equal to their exact values. |
+| `Stoodfast/Chemistry/` | The shared chemistry layer, written once and reused by biology, medicine and materials. So far: the law of mass action and first-order kinetics. |
 | `Stoodfast/Bridge/` | A verbatim copy of the Nullius kernel and a proof that it gives the same verdicts as this units library (`homogeneous_iff`), so Nullius can switch over. |
-| `Stoodfast/Feasibility/` | One formula proved end to end in each of seven fields (see `FEASIBILITY.md`). |
+| `Stoodfast/Feasibility/` | One formula proved end to end in each of seven fields, plus Michaelis–Menten derived through the chemistry layer (see `FEASIBILITY.md`). |
 | `FEASIBILITY.md`, `docs/feasibility-report.html` | Can these libraries be built? The evidence, field by field. |
-| `ROADMAP.md` | What to build next, ranked by how many Stoodfast formulas depend on it, and what belongs upstream in Mathlib or Physlib. |
+| `ROADMAP.md` | The layered design (units, maths, physics, chemistry, then materials, biology, medicine, earth science), the build order, and what belongs upstream in Mathlib or Physlib. |
 | `docs/survey-sources.md` | A sourced survey of existing Lean science libraries. |
 
 ## Rules this library keeps

@@ -40,7 +40,7 @@ internally consistent and that the textbook formulas follow exactly from its def
 Modelling assumptions appear as definitions and hypotheses (`0 < V`, `0 < CL`), never as
 axioms.
 -/
-import Stoodfast.Units.Constants
+import Stoodfast.Chemistry.Kinetics
 
 noncomputable section
 
@@ -123,6 +123,33 @@ theorem mass_balance (D V CL : ℝ) (hV : 0 < V) (hCL : 0 < CL) :
   rw [integral_const_mul, auc_eq D V CL hV hCL]
   field_simp
 
+/-! ## The same result through the chemistry layer
+
+Elimination at a rate proportional to the amount present is a first-order step in the sense
+of chemical kinetics. So the drug amount `V · C` is an instance of the chemistry layer's
+`FirstOrderDecay`, and the concentration curve follows from the layer's uniqueness theorem
+with no new calculus. This tests the layered design: medicine reuses chemistry. -/
+
+/-- The drug amount in the body, `V · C(t)`, is a first-order decay (chemistry layer) with
+rate constant `k = CL / V` and initial amount `D`. -/
+theorem amount_firstOrder (D V CL : ℝ) (C : ℝ → ℝ) (hV : V ≠ 0) (hC : SolvesModel D V CL C) :
+    Stoodfast.Chemistry.FirstOrderDecay (k V CL) D (fun t => V * C t) := by
+  obtain ⟨hd, h0⟩ := hC
+  refine ⟨fun t => ?_, by simp only [h0]; field_simp⟩
+  have h := (hd t).const_mul V
+  convert h using 1
+  simp only [Stoodfast.Chemistry.massActionRate_one, k]
+  field_simp
+
+/-- The concentration curve, obtained from the chemistry layer's first-order theorem. -/
+theorem conc_via_chemistry (D V CL : ℝ) (C : ℝ → ℝ) (hV : V ≠ 0)
+    (hC : SolvesModel D V CL C) (t : ℝ) : C t = conc D V CL t := by
+  have h := Stoodfast.Chemistry.firstOrder_unique (k V CL) D _
+    (amount_firstOrder D V CL C hV hC) t
+  have h' : C t = D * exp (-k V CL * t) / V := by
+    rw [← h]; field_simp
+  rw [h']; simp only [conc]; ring
+
 /-! ## Units -/
 
 open Dim
@@ -151,3 +178,4 @@ end
 #print axioms Stoodfast.Feasibility.Medicine.auc_eq
 #print axioms Stoodfast.Feasibility.Medicine.mass_balance
 #print axioms Stoodfast.Feasibility.Medicine.dim_auc
+#print axioms Stoodfast.Feasibility.Medicine.conc_via_chemistry

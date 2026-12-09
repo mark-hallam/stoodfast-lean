@@ -1,63 +1,111 @@
 # Stoodfast Lean libraries: roadmap
 
-Date: 9 December 2026. Evidence: the feasibility proofs in `FEASIBILITY.md`, the library survey
-in `docs/survey-sources.md` (every claim there has a source link), and a count of the 165
-Stoodfast formula specs (Nullius ledger library plus the library-build queue). A spec counts
-for every field it is tagged with, so the totals add up to more than 165.
+Date: 9 December 2026 (restructured into layers the same day, at the operator's direction).
+Evidence: the feasibility proofs in `FEASIBILITY.md`, the library survey in
+`docs/survey-sources.md` (every claim there has a source link), and a count of the 165
+Stoodfast formula specs. A spec counts for every field it is tagged with, so the totals add
+up to more than 165.
+
+## The design: layers built bottom-up, not field silos
+
+Chemistry, biology, medicine and materials science all rest on the same facts about atoms,
+molecules and reactions. So those facts are written **once**, in a shared chemistry layer, and
+the layers above reuse them. Each field still works at the right level for its formulas: not
+everything is derived from atoms. A population-genetics law comes from probability, and a
+fitted drug model comes from statistics.
+
+```mermaid
+graph BT
+  U["1 · Units and constants<br/>(Stoodfast/Units, converging with Physlib)"]
+  M["2 · Mathematics<br/>(Mathlib: calculus, integrals, probability)"]
+  P["3 · Physics<br/>quantum · statistical mechanics · continuum mechanics · electromagnetism<br/>(Physlib)"]
+  C["4 · Chemistry<br/>bonding · thermodynamics · equilibrium · kinetics<br/>(Stoodfast/Chemistry)"]
+  MAT["5a · Materials"]
+  BIO["5b · Biochemistry and biology"]
+  MED["5c · Medicine"]
+  ES["5d · Earth science"]
+  M --> P
+  U --> P
+  P --> C
+  U --> C
+  C --> MAT
+  P -->|continuum mechanics| MAT
+  C --> BIO
+  M -->|population maths, probability| BIO
+  BIO --> MED
+  C -->|first-order kinetics| MED
+  M -->|statistics, fitted models| MED
+  P -->|fluids, thermodynamics| ES
+  C --> ES
+```
+
+The same diagram in words (each line reads "builds on"):
+
+| Layer | Builds on | Examples of what follows from what |
+|---|---|---|
+| 1. Units and constants | nothing | SI dimensions, exact constants |
+| 2. Mathematics (Mathlib) | nothing | calculus, integrals, probability |
+| 3. Physics | 1, 2 | Einstein relation from drift–diffusion and Fermi–Dirac statistics; annular flow from the momentum equation |
+| 4. Chemistry | 1, 2, 3 | van 't Hoff from Gibbs energy (thermodynamics); rate laws from mass action |
+| 5a. Materials | 4 + continuum mechanics (3) | Einstein-solid heat capacity from statistical mechanics; oxide growth from kinetics and diffusion |
+| 5b. Biochemistry and biology | 4 + population maths (2) | Michaelis–Menten from mass-action kinetics; Hardy–Weinberg from probability; polymer stretching from statistical mechanics |
+| 5c. Medicine | 5b, 4 + statistics (2) | Pharmacokinetics as first-order kinetics; SIR epidemics as mass-action-style population models; fitted dose–response |
+| 5d. Earth science | 3, 4 | Barometric formula from hydrostatics and the ideal gas law |
+
+### The reuse has been tested, not just drawn
+
+* `Stoodfast/Chemistry/Kinetics.lean` is the first file of the chemistry layer: the law of
+  mass action and the first-order decay theorem.
+* **Biochemistry reuses it:** `Stoodfast/Feasibility/Biochemistry.lean` derives the
+  Michaelis–Menten rate law from mass action applied to `E + S ⇌ ES → E + P`. Enzyme
+  conservation is proved from the equations, not assumed.
+* **Medicine reuses it:** `Stoodfast/Feasibility/Medicine.lean` (`conc_via_chemistry`) obtains
+  the drug-concentration curve from the layer's first-order theorem with no new calculus.
 
 ## First principles
 
-1. **Write each fact once, in the place the community will keep it.** A second copy of
-   something Mathlib or Physlib already has would drift and split reviewers. Pure maths goes to
-   Mathlib, physics to Physlib; Stoodfast keeps only what has no community home.
-2. **Units first, because every formula needs them.** The foundation (`Stoodfast/Units`) is
-   built now, but it must converge with Physlib's units module rather than compete with it
-   (see "Units" below).
-3. **Missing special functions block whole families of formulas**, so they come before the
-   fields that need them.
-4. **Be honest about what a proof shows.** Derivable laws get "follows from the definitions";
+1. **Write each fact once, in the lowest layer it belongs to.** A formula in an upper layer
+   must import the layer below, never restate it.
+2. **Write it in the place the community will keep it.** Pure maths goes to Mathlib, physics to
+   Physlib; Stoodfast keeps the layers with no community home (chemistry and everything above).
+3. **Each field uses the right level.** Derive from the layer below when the formula really
+   follows from it; otherwise state the model honestly at its own level.
+4. **Be honest about what a proof shows.** Derivable laws get "follows from the layer below";
    empirical laws get units, consistency, limits and well-posedness only.
 
-## Ranked by how many Stoodfast formulas depend on each field
+## Build order (bottom-up), with the number of Stoodfast specs each layer carries
 
-| Rank | Field | Specs tagged | What exists (source in survey) | What to build | Where it should live |
+| Order | Layer and module | Specs tagged | What exists (source in survey) | What to build | Where it lives |
 |---|---|---|---|---|---|
-| 1 | Thermodynamics and statistical mechanics | 51 | Physlib `Thermodynamics/` is a self-described placeholder; `StatisticalMechanics/` has canonical and microcanonical ensembles, with no Fermi–Dirac or Bose–Einstein statistics | Gibbs relations, Maxwell relations, heat capacities, ideal and real gas laws, Fermi–Dirac and Bose–Einstein integrals (as done in `Feasibility/Thermo.lean`), partition functions | **Physlib** (via PhyslibAlpha) |
-| 2 | Chemistry and electrochemistry | 39 | No community home. ATLAS has about 100 chemistry files (licence notice needs legal review). crnt-lean has reaction networks (MIT) | Equilibrium (van 't Hoff, as done here), kinetics (rate laws and their solutions), Nernst and Butler–Volmer, Debye–Hückel, colligative properties | **Stoodfast** (no upstream), reusing Physlib units |
-| 3 | Materials and condensed matter | 36 | Physlib has crystals and some condensed-matter physics | Einstein and Debye solids, free-electron models, magnetism (Brillouin, Langevin), thin-film transport | **Physlib** for the physics; Stoodfast for engineering fits |
-| 4 | Mechanics | 35 | Physlib classical mechanics; Mathlib ODE theory | Beams, springs, contact, oscillators | **Physlib** |
-| 5 | Electromagnetism | 32 | Physlib electromagnetism | Inductance, cavities, emission laws | **Physlib** |
-| 6 | Electron and heat transport, thermoelectrics, superconductivity | 28 | Little found | Drift–diffusion, Einstein relation (done), Wiedemann–Franz, BCS gap | **Physlib** |
-| 6 | Fluids and acoustics | 28 | Physlib `FluidDynamics/` has Navier–Stokes only as a definition; Mathlib has little PDE theory | Exact laminar solutions (as done here), compressible-flow relations, boundary-layer results stated from their ODEs | **Physlib** for physics; PDE analysis to **Mathlib** |
-| 8 | Quantum and nuclear | 23 | Physlib quantum mechanics | Hydrogen, hyperfine, decay laws | **Physlib** |
-| 9 | Optics | 17 | Little found | Fresnel, Fabry–Pérot, waveguides | **Physlib** |
-| 10 | Astrophysics | 14 | Physlib cosmology | Orbits, ionisation, stellar structure | **Physlib** |
-| 11 | Earth and atmospheric science | 8 | ATLAS has about 186 earth-science files (licence review needed); no community home | Standard atmosphere (done here), groundwater (needs the exponential integral) | **Stoodfast** |
-| 11 | Biology and biophysics | 8 | ATLAS has many biology files; crnt-lean for reaction networks | Polymer physics (done here), enzyme kinetics, population models | **Stoodfast** (polymer physics could go to Physlib) |
-| 13 | Medicine (pharmacokinetics, physiology) | 0 so far | Not found in Mathlib or Physlib | One-compartment model (done here), multi-compartment models, dose–response | **Stoodfast**; add specs first |
+| 1 | **Units and constants** | all 165 | Physlib `Units/` (experimental; no mole or candela in its default basis). Stoodfast `Units/` built and proved | Converge the two (see below) | Stoodfast now, **Physlib** long-term |
+| 2 | **Maths gaps** | about 10 blocked | Mathlib lacks polylogarithm, erf, exponential integral, Lambert W, modified Bessel; little PDE theory | Those special functions; a shared "exactly one root" lemma for the 22 root-defined specs | **Mathlib** |
+| 3a | **Physics: thermodynamics and statistical mechanics** | 51 | Physlib `Thermodynamics/` is a self-described placeholder; no Fermi–Dirac or Bose–Einstein statistics | Gibbs and Maxwell relations, partition functions, quantum statistics | **Physlib** (via PhyslibAlpha) |
+| 3b | Physics: mechanics | 35 | Physlib classical mechanics | Beams, contact, oscillators | **Physlib** |
+| 3c | Physics: electromagnetism and optics | 32 + 17 | Physlib electromagnetism | Inductance, cavities, Fresnel, waveguides | **Physlib** |
+| 3d | Physics: transport, fluids, quantum, nuclear, astrophysics | 28 + 28 + 23 + 14 | Navier–Stokes only as a definition in Physlib | Drift–diffusion, exact laminar flows, compressible flow | **Physlib**; PDE analysis to **Mathlib** |
+| 4 | **Chemistry**: thermodynamics, equilibrium, kinetics, electrochemistry, bonding | 39 | No community home. ATLAS has about 100 files (licence needs legal review); crnt-lean has reaction networks (MIT) | Kinetics (started), equilibrium (van 't Hoff proved), Nernst, Butler–Volmer, Debye–Hückel, colligative properties | **Stoodfast** |
+| 5a | **Materials** | 36 | Physlib crystals | Einstein and Debye solids, magnetism, thin films, oxidation kinetics | Physics parts to **Physlib**, the rest **Stoodfast** |
+| 5b | **Biochemistry and biology** | 8 | ATLAS has many biology files | Enzyme kinetics (Michaelis–Menten proved), binding, polymer physics, population genetics | **Stoodfast** |
+| 5c | **Medicine** | 0 so far | Not found in Mathlib or Physlib | Compartment models (one-compartment proved), SIR, dose–response; add specs first | **Stoodfast** |
+| 5d | **Earth science** | 8 | ATLAS has about 186 files | Standard atmosphere (proved), groundwater (needs the exponential integral) | **Stoodfast** |
 
-## Cross-cutting work, in order
+Layers 1 and 2 unblock everything, so they come first. Within layer 3, thermodynamics and
+statistical mechanics come first because chemistry (layer 4) stands on them and they carry the
+most specs. Layer 5 fields can then be built in parallel, since they share layer 4.
 
-1. **Units: converge with Physlib.** Physlib already has `Units/` (dimensions as a commutative
-   group with rational exponents, dimension-carrying quantities) and asks contributors to use it.
-   Its default basis lacks amount of substance (mol) and luminous intensity (cd), which
-   chemistry and photometry need. Plan: keep `Stoodfast/Units` (seven SI bases, exact SI
-   constants, the bridge to the Nullius kernel) as the working layer now; propose the mole and
-   candela bases and the SI exact-constant proofs to Physlib; then prove an equivalence between
-   the two `Dim` types and turn Stoodfast's into a thin alias. Short-term cost: one extra bridge
-   file. Long-term gain: one units system for the whole community.
-2. **Special functions into Mathlib** (they block about 10 specs, and every Fermi–Dirac
-   formula benefits): polylogarithm, error function, exponential integral, Lambert W, modified
-   Bessel functions. Each is a self-contained Mathlib contribution.
-3. **Root-defined formulas.** 22 specs define their answer as the root of an equation. A shared
-   lemma pattern ("strictly monotone and continuous, so exactly one root", as in
-   `Feasibility/Biology.lean`) should be written once.
-4. **PDE reductions.** Until Mathlib has the PDE theory, state each reduction (for example
-   Navier–Stokes to the annulus equation) as a cited definition, and list them so they can be
-   upgraded to proofs later.
-5. **ATLAS licence check.** ATLAS overlaps chemistry, biology and earth science heavily. Its
-   Apache-2.0 licence carries an added "not for ML training or evaluation" notice; get legal
-   advice before reading it for reuse, and never copy from it until then.
+## Cross-cutting work
+
+1. **Units: converge with Physlib.** Physlib already has a units module and asks contributors
+   to use it, but its default basis lacks amount of substance (mol) and luminous intensity
+   (cd), which chemistry needs. Plan: keep `Stoodfast/Units` as the working layer now; propose
+   the mole and candela bases and the exact-constant proofs to Physlib; then prove the two
+   `Dim` types equivalent and make Stoodfast's a thin alias. Short-term cost: one extra bridge
+   file. Long-term gain: one units system for everyone.
+2. **PDE reductions.** Until Mathlib has the theory, state each reduction (for example
+   Navier–Stokes to the annulus equation) as a cited definition, and list them for later proof.
+3. **ATLAS licence check.** ATLAS overlaps layers 4 and 5 heavily. Its Apache-2.0 licence
+   carries an added "not for ML training or evaluation" notice; get legal advice before reuse,
+   and copy nothing from it until then.
 
 ## Contribution rules we will follow
 
