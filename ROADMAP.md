@@ -62,6 +62,23 @@ The same diagram in words (each line reads "builds on"):
 * **Medicine reuses it:** `Stoodfast/Feasibility/Medicine.lean` (`conc_via_chemistry`) obtains
   the drug-concentration curve from the layer's first-order theorem with no new calculus.
 
+## Status (10 December 2026, after the first overnight build)
+
+1,485 theorems in 157 Lean files; 167 of the 196 ledger specs linked (`docs/links.json`):
+55 derived from a lower layer, 26 proved to solve their model, 9 identities, 68 with only
+their stated limits proved, 8 with units only. Clean build, no `sorry`, standard axioms only.
+
+| Layer | State |
+|---|---|
+| 1. Units | Done: dimensions group, quantities, exact SI constants, Nullius kernel bridge. |
+| 3. Physics | Statistical mechanics (canonical ensemble, oscillator, Planck, paramagnet, Fermi–Dirac integrals with limits and the Sommerfeld expansion, phonon integrals), thermodynamics, kinetics, continuum mechanics, electromagnetism (modest), classical mechanics, BCS gap equation. |
+| 4. Chemistry | Equilibrium, van 't Hoff, Kirchhoff, Nernst, Eyring, colligative properties, acid–base, electrolytes, Butler–Volmer and more, all on the physics layer. |
+| 5. Upper | Transport and thermoelectrics (every thermoelectric spec derived, with both limits), materials, biochemistry, medicine, and field files for fluids, electromagnetism, optics, nuclear, mechanics, astrophysics, quantum, geophysics. |
+
+**Main blockers now** (each one a Mathlib contribution): the error function (3 specs),
+Bessel and Kelvin functions beyond `J` (about 6), Lambert W (about 4), elliptic-integral
+asymptotics (about 3). Spec findings are in `docs/spec-findings.md`.
+
 ## First principles
 
 1. **Write each fact once, in the lowest layer it belongs to.** A formula in an upper layer

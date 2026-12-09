@@ -7,6 +7,13 @@
  "ledger_specs_total": 196,
  "problems": [],
  "pending_not_counted": [],
+ "by_kind": {
+  "derived": 56,
+  "solves-model": 26,
+  "identity": 9,
+  "limits": 68,
+  "units-only": 8
+ },
  "specs": [
   {
    "spec": "binary-mass-function-companion",

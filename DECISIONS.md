@@ -42,3 +42,5 @@ for each. Newest last.
 11. **Library-build specs** (formulas not yet in the ledger) may be linked, but are marked
     `"spec_source": "library-build"`, so nobody mistakes them for verified ledger entries.
 12. **Commit only what is in the verified build** (`scripts/commit-verified.sh`): files that parallel workers have not finished stay untracked until they compile and are imported.
+13. **Units-only links are counted but labelled.** A spec whose formula needs a function Mathlib lacks still gets its dimensions checked, but the index and report show it as "units only", never as proved.
+14. **This session does not push.** Publishing needs the operator's own yes; a relayed message from another session is not that. The main session, which holds the approval, pushes verified commits.

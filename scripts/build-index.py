@@ -72,6 +72,7 @@ index = {
     "ledger_specs_total": len(ledger_ids) or None,
     "problems": problems,
     "pending_not_counted": pending,
+    "by_kind": {k: sum(1 for m in merged.values() if m["best_kind"] == k) for k in ("derived", "solves-model", "identity", "limits", "units-only")},
     "specs": sorted(merged.values(), key=lambda m: (m["field"] or "", m["spec"])),
 }
 json.dump(index, open("docs/links.json", "w"), indent=1, ensure_ascii=False)
@@ -119,6 +120,7 @@ main{{max-width:860px;margin:0 auto;padding:40px 16px 64px}}h1{{font-size:32px;l
 <div class="stat"><b>{index["specs_linked"]}</b><span>Stoodfast specs linked</span></div>
 <div class="stat"><b>{index["ledger_specs_linked"]}/{total_ledger}</b><span>ledger specs linked</span></div>
 <div class="stat"><b>{index["lean_files"]}</b><span>Lean files in the build</span></div></div>
+<div class="card stats">{"".join(f'<div class="stat"><b>{v}</b><span>{esc(kinds_label[k])}</span></div>' for k, v in index["by_kind"].items())}</div>
 <div class="card"><p style="margin:0">Every theorem is checked by Lean with no <code>sorry</code> (unfinished proof) and no added axiom. "Derived" means the spec's exact formula follows from definitions in a lower layer. "Solves its model" means the formula is proved to be the (unique) solution of a cited model equation. "Limits proved" means only the spec's stated limits are proved. Nothing here proves that nature obeys a model.</p></div>
 <h2>Theorems by layer</h2><div class="card"><ul>{layer_rows}</ul></div>
 <h2>Specs linked</h2><div class="card">{"".join(rows)}</div>
