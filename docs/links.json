@@ -2,19 +2,11 @@
  "generated": "2026-12-10",
  "theorem_count": 1485,
  "lean_files": 157,
- "specs_linked": 166,
- "ledger_specs_linked": 166,
+ "specs_linked": 167,
+ "ledger_specs_linked": 167,
  "ledger_specs_total": 196,
  "problems": [],
- "pending_not_counted": [
-  {
-   "spec": "donnan-membrane-potential",
-   "fragment": "kinetics-electrochem.json",
-   "missing": [
-    "Stoodfast.Chemistry.Electrolyte.ionConc"
-   ]
-  }
- ],
+ "pending_not_counted": [],
  "specs": [
   {
    "spec": "binary-mass-function-companion",
@@ -708,6 +700,28 @@
     }
    ],
    "best_kind": "solves-model",
+   "spec_source": "ledger"
+  },
+  {
+   "spec": "donnan-membrane-potential",
+   "field": "electrochemistry",
+   "links": [
+    {
+     "lean_file": "Stoodfast/Chemistry/Donnan.lean",
+     "theorems": [
+      "Stoodfast.Chemistry.Donnan.spec_donnan_iff",
+      "Stoodfast.Chemistry.Donnan.spec_donnan_dilute",
+      "Stoodfast.Chemistry.Donnan.spec_donnan_concentrated"
+     ],
+     "kind": "derived",
+     "proved": "Membrane electroneutrality c+ = c- + X with Boltzmann-distributed monovalent ions (c = c_s exp(-zF psi/(RT))) holds if and only if psi equals the spec's -(RT/F) asinh(X/(2 c_s)). Limits as ratios -> 1: -(RT/F) ln(X/c_s) as c_s -> 0+, and -(RT/F) X/(2 c_s) as c_s -> infinity.",
+     "assumed": "Ideal mobile ions; uniform membrane potential; fully dissociated fixed charge.",
+     "not_proved": "Activity and osmotic corrections.",
+     "fragment": "kinetics-electrochem.json",
+     "theorems_checked": true
+    }
+   ],
+   "best_kind": "derived",
    "spec_source": "ledger"
   },
   {

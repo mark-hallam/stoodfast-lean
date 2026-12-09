@@ -87,8 +87,7 @@
   "theorems": [
    "Stoodfast.Chemistry.Donnan.spec_donnan_iff",
    "Stoodfast.Chemistry.Donnan.spec_donnan_dilute",
-   "Stoodfast.Chemistry.Donnan.spec_donnan_concentrated",
-   "Stoodfast.Chemistry.Electrolyte.ionConc"
+   "Stoodfast.Chemistry.Donnan.spec_donnan_concentrated"
   ],
   "kind": "derived",
   "proved": "Membrane electroneutrality c+ = c- + X with Boltzmann-distributed monovalent ions (c = c_s exp(-zF psi/(RT))) holds if and only if psi equals the spec's -(RT/F) asinh(X/(2 c_s)). Limits as ratios -> 1: -(RT/F) ln(X/c_s) as c_s -> 0+, and -(RT/F) X/(2 c_s) as c_s -> infinity.",
