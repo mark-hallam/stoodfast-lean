@@ -1,9 +1,9 @@
 /-
 Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
 
-# Chemistry layer: mass-action kinetics
+# Physics layer · kinetics · the law of mass action
 
-This file belongs to the shared **chemistry layer**. It is written once and reused by the
+This file belongs to the **physics layer** (kinetics). It is written once and reused by the
 layers above it (biochemistry, medicine, materials).
 
 **The law of mass action.** The rate of an *elementary* reaction step is a rate constant
@@ -31,7 +31,7 @@ import Stoodfast.Units.Constants
 
 noncomputable section
 
-namespace Stoodfast.Chemistry
+namespace Stoodfast.Physics.Kinetics
 
 open Real
 
@@ -97,8 +97,8 @@ theorem dim_firstOrder_k : dimRate / concentration = T⁻¹ := by dim_eq
 theorem dim_secondOrder_k :
     dimRate / (concentration * concentration) = concentration⁻¹ * T⁻¹ := by dim_eq
 
-end Stoodfast.Chemistry
+end Stoodfast.Physics.Kinetics
 
 end
 
-#print axioms Stoodfast.Chemistry.firstOrder_unique
+#print axioms Stoodfast.Physics.Kinetics.firstOrder_unique

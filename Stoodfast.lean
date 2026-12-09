@@ -1,7 +1,8 @@
 import Stoodfast.Units.Dimension
 import Stoodfast.Units.Quantity
 import Stoodfast.Units.Constants
-import Stoodfast.Chemistry.Kinetics
+import Stoodfast.Physics.StatMech.FermiDirac
+import Stoodfast.Physics.Kinetics.MassAction
 import Stoodfast.Feasibility.Thermo
 import Stoodfast.Feasibility.Fluids
 import Stoodfast.Feasibility.Materials

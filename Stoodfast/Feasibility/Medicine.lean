@@ -40,7 +40,7 @@ internally consistent and that the textbook formulas follow exactly from its def
 Modelling assumptions appear as definitions and hypotheses (`0 < V`, `0 < CL`), never as
 axioms.
 -/
-import Stoodfast.Chemistry.Kinetics
+import Stoodfast.Physics.Kinetics.MassAction
 
 noncomputable section
 
@@ -133,18 +133,18 @@ with no new calculus. This tests the layered design: medicine reuses chemistry. 
 /-- The drug amount in the body, `V · C(t)`, is a first-order decay (chemistry layer) with
 rate constant `k = CL / V` and initial amount `D`. -/
 theorem amount_firstOrder (D V CL : ℝ) (C : ℝ → ℝ) (hV : V ≠ 0) (hC : SolvesModel D V CL C) :
-    Stoodfast.Chemistry.FirstOrderDecay (k V CL) D (fun t => V * C t) := by
+    Stoodfast.Physics.Kinetics.FirstOrderDecay (k V CL) D (fun t => V * C t) := by
   obtain ⟨hd, h0⟩ := hC
   refine ⟨fun t => ?_, by simp only [h0]; field_simp⟩
   have h := (hd t).const_mul V
   convert h using 1
-  simp only [Stoodfast.Chemistry.massActionRate_one, k]
+  simp only [Stoodfast.Physics.Kinetics.massActionRate_one, k]
   field_simp
 
 /-- The concentration curve, obtained from the chemistry layer's first-order theorem. -/
 theorem conc_via_chemistry (D V CL : ℝ) (C : ℝ → ℝ) (hV : V ≠ 0)
     (hC : SolvesModel D V CL C) (t : ℝ) : C t = conc D V CL t := by
-  have h := Stoodfast.Chemistry.firstOrder_unique (k V CL) D _
+  have h := Stoodfast.Physics.Kinetics.firstOrder_unique (k V CL) D _
     (amount_firstOrder D V CL C hV hC) t
   have h' : C t = D * exp (-k V CL * t) / V := by
     rw [← h]; field_simp

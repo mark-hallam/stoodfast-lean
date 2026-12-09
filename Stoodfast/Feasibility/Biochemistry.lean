@@ -9,7 +9,7 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
 
 **Why this file exists.** It tests the layered design: the formula is *not* stated on its
 own. It is derived from the chemistry layer's law of mass action
-(`Stoodfast.Chemistry.massActionRate`) applied to the mechanism
+(`Stoodfast.Physics.Kinetics.massActionRate`) applied to the mechanism
 
   `E + S ⇌ ES → E + P`   (rate constants `k₁` forward, `k₋₁` back, `k₂` catalytic).
 
@@ -37,13 +37,13 @@ with substrate). Lean proves the rate law holds *exactly at instants where `d[ES
 It does not prove how close the true rate stays to the law in between; that needs
 singular-perturbation analysis, which is not done here.
 -/
-import Stoodfast.Chemistry.Kinetics
+import Stoodfast.Physics.Kinetics.MassAction
 
 noncomputable section
 
 namespace Stoodfast.Feasibility.Biochemistry
 
-open Stoodfast.Chemistry
+open Stoodfast.Physics.Kinetics
 
 /-- The enzyme mechanism `E + S ⇌ ES → E + P` under the law of mass action
 (Briggs & Haldane 1925; Berg et al., *Biochemistry*, §8.4). `E S C P` are the
