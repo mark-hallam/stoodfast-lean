@@ -199,5 +199,103 @@
   "proved": "p = p0 exp(2 gam Vm/(r R T)) follows from RT ln(p/p0) = Vm (2 gam/r); flat-surface limit p -> p0 and large-droplet linearisation (p - p0)/(p0 2 gam Vm/(rRT)) -> 1 as r -> infinity.",
   "assumed": "Perfect-gas vapour; incompressible liquid; Laplace excess pressure 2 gam/r.",
   "not_proved": "Curvature dependence of the surface tension (Tolman correction)."
+ },
+ {
+  "spec": "diesel-cycle-efficiency",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/HeatEngines.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.diesel_efficiency",
+   "Stoodfast.Physics.Thermo.tendsto_diesel_otto",
+   "Stoodfast.Physics.Thermo.tendsto_diesel_large_r",
+   "Stoodfast.Physics.Thermo.adiabat_TV_const"
+  ],
+  "kind": "derived",
+  "proved": "For the air-standard Diesel cycle of an ideal gas, with both adiabats any solutions of dT/dV = -(gam-1)T/V (unique, T V^(gam-1) constant) and the isobar from pV = nRT, 1 - Q_out/Q_in equals the spec's exact expression. Limits: rc -> 1 gives the Otto value 1 - r^(1-gam); r -> infinity gives 1 (gam > 1).",
+  "assumed": "Ideal gas with constant heat capacities; reversible adiabats; air-standard idealisation.",
+  "not_proved": "Real engines."
+ },
+ {
+  "spec": "log-mean-temperature-difference",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/HeatExchanger.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.mean_exp_eq_lmtd",
+   "Stoodfast.Physics.Thermo.exp_profile_unique",
+   "Stoodfast.Physics.Thermo.tendsto_lmtd_balanced",
+   "Stoodfast.Physics.Thermo.tendsto_lmtd_pinched"
+  ],
+  "kind": "derived",
+  "proved": "The area-mean of the stream temperature difference, whose profile is the unique solution of dDeltaT/dA = -k DeltaT, equals (dT1 - dT2)/ln(dT1/dT2). Limits: LMTD/((dT1+dT2)/2) -> 1 as dT1 -> dT2, and LMTD/(dT1/ln(dT1/dT2)) -> 1 as dT2 -> 0+.",
+  "assumed": "Constant overall coefficient and heat-capacity rates (exponential profile).",
+  "not_proved": "Variable U or heat-capacity rates."
+ },
+ {
+  "spec": "effectiveness-ntu-counterflow",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/HeatExchanger.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.tendsto_effectiveness_small",
+   "Stoodfast.Physics.Thermo.tendsto_effectiveness_large"
+  ],
+  "kind": "limits",
+  "proved": "From the spec's exact expression: eps/NTU -> 1 as NTU -> 0 (Cr != 1) and eps -> 1 as NTU -> infinity (Cr < 1).",
+  "assumed": "None beyond the formula.",
+  "not_proved": "The derivation of the effectiveness formula from the counter-flow equations; the balanced case Cr = 1."
+ },
+ {
+  "spec": "radiative-cooling-time",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/RadiativeCooling.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.coolingTime_hasDerivAt",
+   "Stoodfast.Physics.Thermo.coolingTime_initial",
+   "Stoodfast.Physics.Thermo.coolingTime_of_curve"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's t(T) satisfies dt/dT = -C/(eps sigma A (T^4 - T_inf^4)) and t(Ti) = 0; for any cooling curve C T' = -eps sigma A (T^4 - T_inf^4) staying above T_inf, the elapsed time equals t(T(t)).",
+  "assumed": "Lumped grey-body model with constant C, eps, A, T_inf.",
+  "not_proved": "The two stated limits (cold surroundings; small temperature differences)."
+ },
+ {
+  "spec": "rigid-rotor-partition-function",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/PartitionFunctions.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.rotorPartition_summable",
+   "Stoodfast.Physics.Thermo.tendsto_rotor_high_T",
+   "Stoodfast.Physics.Thermo.tendsto_rotor_low_T",
+   "Stoodfast.Physics.Thermo.rotor_bounds"
+  ],
+  "kind": "limits",
+  "proved": "The series converges for Theta_r/T > 0; high-temperature (classical rotor) limit q/(T/Theta_r) -> 1 as T -> infinity, via the telescoping bound a(q - S) <= 1 <= a(q + S) with a S -> 0; low-temperature limit (q - 1)/(3 exp(-2 Theta_r/T)) -> 1 as T -> 0+ (dominated convergence).",
+  "assumed": "Rigid-rotor level scheme J(J+1) k_B Theta_r with degeneracy 2J+1.",
+  "not_proved": "The Mulholland expansion beyond leading order."
+ },
+ {
+  "spec": "particle-in-box-partition-function",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/PartitionFunctions.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.boxPartition_summable",
+   "Stoodfast.Physics.Thermo.tendsto_box_low_T"
+  ],
+  "kind": "limits",
+  "proved": "The series converges for Theta/T > 0; low-temperature limit q/exp(-Theta/T) -> 1 as T -> 0+.",
+  "assumed": "Level scheme n^2 k_B Theta, n >= 1.",
+  "not_proved": "The high-temperature Poisson-summation form."
+ },
+ {
+  "spec": "sackur-tetrode-entropy",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/Thermodynamics/PartitionFunctions.lean",
+  "theorems": [
+   "Stoodfast.Physics.Thermo.sackurTetrode_boltzmann_form",
+   "Stoodfast.Physics.Thermo.dim_sackur_tetrode"
+  ],
+  "kind": "identity",
+  "proved": "The spec's exact expression equals the Boltzmann form R ln(e^(5/2)(k_B T/p)/Lambda^3) with Lambda = h/sqrt(2 pi (M/N_A) k_B T); the logarithm's argument is dimensionless.",
+  "assumed": "Positive constants and state variables.",
+  "not_proved": "The derivation from the canonical ensemble of a monatomic perfect gas."
  }
 ]

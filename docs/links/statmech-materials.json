@@ -1,0 +1,158 @@
+[
+ {
+  "spec": "einstein-solid-heat-capacity",
+  "field": "materials",
+  "lean_file": "Stoodfast/Materials/EinsteinSolid.lean",
+  "theorems": [
+   "Stoodfast.Materials.EinsteinSolid.heatCapacity_eq",
+   "Stoodfast.Materials.EinsteinSolid.dulong_petit",
+   "Stoodfast.Materials.EinsteinSolid.low_temperature",
+   "Stoodfast.Physics.StatMech.Oscillator.meanEnergy_eq",
+   "Stoodfast.Physics.StatMech.Oscillator.hasDerivAt_meanEnergy_T",
+   "Stoodfast.Physics.StatMech.meanEnergy_eq_neg_deriv_log"
+  ],
+  "kind": "derived",
+  "proved": "C_V = d/dT [3 N_A U_osc] equals the spec's 3R (Theta_E/T)^2 exp(Theta_E/T)/(exp(Theta_E/T)-1)^2 with R = N_A k, Theta_E = hbar omega/k, where U_osc is the Boltzmann-weighted mean energy of the canonical ensemble (U = -d ln Z/d beta is a theorem of the physics layer). Both spec limits: C_V -> 3R as T -> infinity, and C_V / (3R (Theta_E/T)^2 exp(-Theta_E/T)) -> 1 as T -> 0+.",
+  "assumed": "Einstein model: 3 N_A independent harmonic oscillators of one frequency per mole; canonical ensemble at beta = 1/(kT); C_V = dU/dT at fixed omega.",
+  "not_proved": "That real crystals follow the model (they do not at low temperature)."
+ },
+ {
+  "spec": "blackbody",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Physics/StatMech/Planck.lean",
+  "theorems": [
+   "Stoodfast.Physics.StatMech.Planck.radiance_eq",
+   "Stoodfast.Physics.StatMech.Planck.energyDensity_eq",
+   "Stoodfast.Physics.StatMech.Planck.rayleigh_jeans",
+   "Stoodfast.Physics.StatMech.Planck.wien",
+   "Stoodfast.Physics.StatMech.Oscillator.meanEnergy_eq",
+   "Stoodfast.Physics.StatMech.Planck.dim_radiance"
+  ],
+  "kind": "derived",
+  "proved": "Spectral radiance B_nu = (c/4pi) x (8 pi nu^2/c^3) x (canonical oscillator energy above zero point) equals the spec's 2 h nu^3/c^2/(exp(h nu/(k_B T)) - 1). Rayleigh-Jeans: B_nu / (2 nu^2 k_B T/c^2) -> 1 as nu -> 0+. Wien: B_nu / (2 h nu^3/c^2 exp(-h nu/(k_B T))) -> 1 as nu -> infinity. 2h nu^3/c^2 has the dimension of spectral radiance.",
+  "assumed": "Mode density 8 pi nu^2/c^3 per volume per frequency (two polarisations), as a cited definition; each mode a canonical harmonic oscillator; zero-point energy not radiated; isotropic radiation B = c u/(4 pi).",
+  "not_proved": "The mode counting of the wave equation in a cavity; that real bodies are black."
+ },
+ {
+  "spec": "brillouin-magnetization",
+  "field": "materials",
+  "lean_file": "Stoodfast/Physics/StatMech/Paramagnet.lean",
+  "theorems": [
+   "Stoodfast.Physics.StatMech.Paramagnet.magnetization_eq",
+   "Stoodfast.Physics.StatMech.Paramagnet.meanM_eq_brillouin",
+   "Stoodfast.Physics.StatMech.Paramagnet.partitionSum_eq",
+   "Stoodfast.Physics.StatMech.Paramagnet.curie_B",
+   "Stoodfast.Physics.StatMech.Paramagnet.curie_T",
+   "Stoodfast.Physics.StatMech.Paramagnet.saturation_B",
+   "Stoodfast.Physics.StatMech.Paramagnet.saturation_T",
+   "Stoodfast.Physics.StatMech.Paramagnet.magnetization_half",
+   "Stoodfast.Physics.StatMech.Paramagnet.spec_half_eq_tanh"
+  ],
+  "kind": "derived",
+  "proved": "For 2J+1 Zeeman levels -g mu_B B m (m = -J..J, 2J = N >= 1) in the canonical ensemble, n <mu> equals the spec's expression exactly (B != 0), via Z = sinh((2J+1)y/2)/sinh(y/2). All three spec limits: Curie, M / (n g^2 mu_B^2 J(J+1) B/(3kT)) -> 1 as B -> 0 and as T -> infinity (slope at zero field = J(J+1)/3); saturation, M -> n g mu_B J as B -> infinity and as T -> 0+; spin one-half, M = n g mu_B/2 tanh(g e hbar B/(4 m_e k T)) exactly for every B, and the general expression at J = 1/2 reduces to it.",
+  "assumed": "Zeeman ladder E_m = -g mu_B B m with mu_B = e hbar/(2 m_e); independent ions, M = n <mu>; canonical ensemble at beta = 1/(kT).",
+  "not_proved": "The angular-momentum quantum mechanics behind the ladder and the Lande factor; exchange interactions."
+ },
+ {
+  "spec": "debye-heat-capacity",
+  "field": "materials",
+  "lean_file": "Stoodfast/Materials/Debye.lean",
+  "theorems": [
+   "Stoodfast.Materials.Debye.heatCapacity_eq",
+   "Stoodfast.Materials.Debye.hasDerivAt_molarEnergy",
+   "Stoodfast.Materials.Debye.integral_dos",
+   "Stoodfast.Materials.Debye.dulong_petit",
+   "Stoodfast.Materials.Debye.debye_T3",
+   "Stoodfast.Physics.StatMech.PhononIntegrals.integral_kernel_four",
+   "Stoodfast.Physics.StatMech.PhononIntegrals.integral_kernel_Ioi"
+  ],
+  "kind": "derived",
+  "proved": "With U(T) = integral_0^omega_D 9 N_A omega^2/omega_D^3 x (canonical oscillator mean energy) d omega, dU/dT (differentiation under the integral justified by dominated convergence) equals the spec's 9R (T/Theta)^3 integral_0^(Theta/T) t^4 e^t/(e^t-1)^2 dt with R = N_A k, Theta = hbar omega_D/k. Both spec limits: C -> 3R as T -> infinity, and C / ((12 pi^4/5) R (T/Theta)^3) -> 1 as T -> 0+, using integral_0^inf t^4 e^t/(e^t-1)^2 dt = 4 pi^4/15 proved by termwise integration of e^t/(e^t-1)^2 = sum n e^(-nt) and Mathlib's zeta(4) = pi^4/90.",
+  "assumed": "Debye density of states 9 N_A omega^2/omega_D^3 on [0, omega_D] (cited model); independent canonical oscillators; C = dU/dT at fixed volume.",
+  "not_proved": "The Debye density of states from a lattice model; that real phonon spectra are Debye-like."
+ },
+ {
+  "spec": "bloch-gruneisen",
+  "field": "materials",
+  "lean_file": "Stoodfast/Materials/BlochGruneisen.lean",
+  "theorems": [
+   "Stoodfast.Materials.BlochGruneisen.high_temperature",
+   "Stoodfast.Materials.BlochGruneisen.low_temperature",
+   "Stoodfast.Physics.StatMech.PhononIntegrals.integral_kernel_five",
+   "Stoodfast.Physics.StatMech.PhononIntegrals.tendsto_integral_kernel_zero"
+  ],
+  "kind": "limits",
+  "proved": "From the spec's exact expression: rho / (A T/(4 Theta)) -> 1 as T -> infinity, and rho / (120 zeta(5) A (T/Theta)^5) -> 1 as T -> 0+, with integral_0^inf t^5 e^t/(e^t-1)^2 dt = 5! zeta(5) proved by termwise integration (zeta is Mathlib's riemannZeta).",
+  "assumed": "The Bloch-Gruneisen formula as the spec states it (A != 0, Theta > 0).",
+  "not_proved": "Its derivation from the Boltzmann equation with electron-phonon scattering."
+ },
+ {
+  "spec": "debye-waller-factor",
+  "field": "materials",
+  "lean_file": "Stoodfast/Materials/DebyeWaller.lean",
+  "theorems": [
+   "Stoodfast.Materials.DebyeWaller.high_temperature",
+   "Stoodfast.Materials.DebyeWaller.low_temperature",
+   "Stoodfast.Materials.DebyeWaller.abs_bose_sub_le",
+   "Stoodfast.Materials.DebyeWaller.abs_integral_bose_sub_le"
+  ],
+  "kind": "limits",
+  "proved": "From the spec's exact expression: W(T) / exp(-16 pi^2 s^2 3 hbar^2 T/(m k_B Theta^2)) -> 1 as T -> infinity (a genuine ratio limit; it needs t/(e^t-1) = 1 - t/2 + O(t^2), proved from Real.exp_bound, so the exponents differ by O(1/T)), and W(T) -> exp(-16 pi^2 s^2 3 hbar^2/(4 m k_B Theta)) as T -> 0+.",
+  "assumed": "The Debye-Waller formula as the spec states it (m, k_B, Theta > 0).",
+  "not_proved": "Its derivation from the Debye density of states and the oscillator mean-square displacement."
+ },
+ {
+  "spec": "free-electron-heat-capacity",
+  "field": "materials",
+  "lean_file": "Stoodfast/Materials/FreeElectronGas.lean",
+  "theorems": [
+   "Stoodfast.Materials.FreeElectronGas.heatCapacity_eq",
+   "Stoodfast.Materials.FreeElectronGas.temperature_eq",
+   "Stoodfast.Materials.FreeElectronGas.density_paramT",
+   "Stoodfast.Materials.FreeElectronGas.energyPerElectron_eq",
+   "Stoodfast.Materials.FreeElectronGas.nondegenerate_limit",
+   "Stoodfast.Physics.StatMech.FermiGas.density_eq",
+   "Stoodfast.Physics.StatMech.FermiGas.energyDensity_eq",
+   "Stoodfast.Physics.FermiDirac.fermi_hasDerivAt"
+  ],
+  "kind": "derived",
+  "proved": "For a parabolic-band Fermi gas (n = C (kT)^(3/2) F_(1/2), u = C (kT)^(5/2) F_(3/2), both proved from the density-of-states integrals), the fixed-density condition n = (2/3) C (k T_F)^(3/2) is equivalent to the spec's input map T = T_F (2/(3 F_(1/2)(eta)))^(2/3), and d(u/n)/dT at fixed density equals the spec's target k_B (5/2 F_(3/2)/F_(1/2) - 9/2 F_(1/2)/F_(-1/2)) (inverse-function and chain rules with F_j' = j F_(j-1)). Non-degenerate limit: target -> 3/2 k_B as eta -> -infinity.",
+  "assumed": "Parabolic band g(E) = C sqrt(E); Fermi-Dirac occupation; T_F defined by n = (2/3) C (k T_F)^(3/2); existence and continuity at T0 of the fixed-density chemical potential eta(T) (a hypothesis).",
+  "not_proved": "The degenerate (Sommerfeld) limit in this file; it is proved for the same expression in Stoodfast/Materials/FreeElectronHeatCapacity.lean (another file). Existence of eta(T)."
+ },
+ {
+  "spec": "thomas-fermi-screening-length",
+  "field": "materials",
+  "lean_file": "Stoodfast/Materials/ThomasFermi.lean",
+  "theorems": [
+   "Stoodfast.Materials.ThomasFermi.screeningLength_eq",
+   "Stoodfast.Materials.ThomasFermi.hasDerivAt_carrierDensity",
+   "Stoodfast.Materials.ThomasFermi.nondegenerate_limit",
+   "Stoodfast.Materials.ThomasFermi.degenerate_limit",
+   "Stoodfast.Physics.StatMech.FermiGas.dosPrefactor_mul",
+   "Stoodfast.Physics.FermiDirac.fermi_div_exp_tendsto_atBot",
+   "Stoodfast.Physics.FermiDirac.fermi_div_rpow_tendsto_atTop"
+  ],
+  "kind": "derived",
+  "proved": "lambda = sqrt(eps_r eps0/(e^2 dn/dmu)), with n(mu) the free-electron parabolic-band density integral, equals the spec's sqrt(eps_r eps0 k_B T/(e^2 (2 (m* k_B T/(2 pi hbar^2))^(3/2)/sqrt(pi)) F_(-1/2)(eta))). Both spec limits as ratios -> 1: Debye-Hueckel as eta -> -infinity (F_(-1/2)/e^eta -> Gamma(1/2) = sqrt(pi)) and Thomas-Fermi sqrt(eps_r eps0 pi^2 hbar^3/(e^2 m* sqrt(2 m* k_B T eta))) as eta -> +infinity (F_(-1/2)/eta^(1/2) -> 2).",
+  "assumed": "Linear screening lambda^-2 = (e^2/(eps_r eps0)) dn/dmu; parabolic band, spin degeneracy 2, one valley.",
+  "not_proved": "The linearised Poisson equation itself; that real materials follow the model."
+ },
+ {
+  "spec": "bloch-spin-wave-magnetization",
+  "field": "materials",
+  "lean_file": "Stoodfast/Materials/BlochSpinWave.lean",
+  "theorems": [
+   "Stoodfast.Materials.BlochSpinWave.magnonDensity_eq",
+   "Stoodfast.Materials.BlochSpinWave.deficit_eq",
+   "Stoodfast.Materials.BlochSpinWave.deficit_zero_field",
+   "Stoodfast.Materials.BlochSpinWave.zero_field_limit",
+   "Stoodfast.Materials.BlochSpinWave.large_gap_limit",
+   "Stoodfast.Materials.BlochSpinWave.tsum_eq_zeta_three_halves"
+  ],
+  "kind": "derived",
+  "proved": "With Li_s(z) defined as the series sum_(n>=1) z^n/n^s (Mathlib has no polylog), the radial Bose integral (1/(2 pi^2)) integral_0^inf q^2/(exp((D q^2 + Delta)/kT) - 1) dq equals (kT/(4 pi D))^(3/2) Li_(3/2)(exp(-Delta/kT)) (termwise integration with Gaussian moments, justified), so g mu_B times the magnon density is the spec's expression. Zero field: equal to g mu_B zeta(3/2) (k_B T/(4 pi D))^(3/2) at B = 0 and the limit as B -> 0+ (zeta is Mathlib's riemannZeta). Large gap: ratio to g mu_B (k_B T/(4 pi D))^(3/2) exp(-g mu_B B/(k_B T)) -> 1 as B -> infinity.",
+  "assumed": "Ideal magnon gas with dispersion D q^2 + g mu_B B for all q, Bose-Einstein occupation, one branch, each magnon lowering the moment by g mu_B; reduction of the 3-D q-integral to the radial form (spherical coordinates, cited).",
+  "not_proved": "Dyson T^(5/2) and higher dispersion terms, magnon interactions, dipolar effects; the spherical-coordinate reduction."
+ }
+]

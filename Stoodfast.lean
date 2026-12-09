@@ -23,3 +23,16 @@ import Stoodfast.Feasibility.Medicine
 import Stoodfast.Feasibility.EarthScience
 import Stoodfast.Bridge.NulliusKernel
 import Stoodfast.Bridge.Kernel
+import Stoodfast.Physics.StatMech.Canonical
+import Stoodfast.Physics.StatMech.Oscillator
+import Stoodfast.Physics.StatMech.Planck
+import Stoodfast.Physics.StatMech.Paramagnet
+import Stoodfast.Physics.StatMech.PhononIntegrals
+import Stoodfast.Physics.StatMech.FermiGas
+import Stoodfast.Materials.EinsteinSolid
+import Stoodfast.Materials.Debye
+import Stoodfast.Materials.BlochGruneisen
+import Stoodfast.Materials.DebyeWaller
+import Stoodfast.Materials.FreeElectronGas
+import Stoodfast.Materials.ThomasFermi
+import Stoodfast.Materials.BlochSpinWave
