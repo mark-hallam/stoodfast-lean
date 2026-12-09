@@ -1,0 +1,52 @@
+[
+ {
+  "spec": "stefan-tube-evaporation",
+  "field": "transport",
+  "lean_file": "Stoodfast/Transport/MassTransfer.lean",
+  "theorems": [
+   "Stoodfast.Transport.MassTransfer.stefan_flux",
+   "Stoodfast.Transport.MassTransfer.stefan_dilute_limit"
+  ],
+  "kind": "derived",
+  "proved": "Any mole-fraction profile obeying steady diffusion of A through stagnant B with the given end values forces the spec's flux; the dilute (Fick) limit as a ratio -> 1.",
+  "assumed": "Ideal gas c = P/(RT); B stagnant; Fick's law with bulk flow N_A = -(cD/(1-y)) dy/dz; steady state (Bird, Stewart & Lightfoot 2002, section 18.2).",
+  "not_proved": "That a real column is isothermal and isobaric."
+ },
+ {
+  "spec": "chapman-enskog-gas-viscosity",
+  "field": "transport",
+  "lean_file": "Stoodfast/Transport/MassTransfer.lean",
+  "theorems": [
+   "Stoodfast.Transport.MassTransfer.viscosity_hard_sphere"
+  ],
+  "kind": "limits",
+  "proved": "The hard-sphere form is the general expression at Omega22* = 1 (a substitution).",
+  "assumed": "None beyond the spec's expression.",
+  "not_proved": "The Chapman-Enskog solution of the Boltzmann equation itself (needs the linearised collision operator)."
+ },
+ {
+  "spec": "chapman-enskog-gas-diffusivity",
+  "field": "transport",
+  "lean_file": "Stoodfast/Transport/MassTransfer.lean",
+  "theorems": [
+   "Stoodfast.Transport.MassTransfer.diffusivity_hard_sphere"
+  ],
+  "kind": "limits",
+  "proved": "At Omega_D = 1 the spec's expression equals the hard-sphere form 3/(8 n sigma^2) sqrt(k_B T/(2 pi mu)) with n = p/(k_B T).",
+  "assumed": "Ideal-gas number density n = p/(k_B T).",
+  "not_proved": "The Chapman-Enskog derivation."
+ },
+ {
+  "spec": "renkin-hindered-pore-diffusion",
+  "field": "transport",
+  "lean_file": "Stoodfast/Transport/MassTransfer.lean",
+  "theorems": [
+   "Stoodfast.Transport.MassTransfer.partition_integral",
+   "Stoodfast.Transport.MassTransfer.hindrance_small_solute"
+  ],
+  "kind": "identity",
+  "proved": "The spec's integral equals the steric partition coefficient (1-lambda)^2; the hindrance factor agrees with the small-solute form 1 - 4.10444 lambda to first order at lambda = 0.",
+  "assumed": "The polynomial wall-drag factor as given (an empirical fit).",
+  "not_proved": "The wall-drag polynomial (empirical, not derivable here)."
+ }
+]

@@ -106,26 +106,39 @@ theorem shoOmega_mul_period {m k : ℝ} (hm : 0 < m) (hk : 0 < k) :
   calc √(k / m) * (2 * π * √(m / k)) = 2 * π * (√(k / m) * √(m / k)) := by ring
     _ = 2 * π := by rw [h, mul_one]
 
+/-- Derivative of `A cos(ω t) + B sin(ω t)`. -/
+theorem hasDerivAt_cos_sin (ω A B t : ℝ) :
+    HasDerivAt (fun s => A * cos (ω * s) + B * sin (ω * s))
+      (-(A * ω) * sin (ω * t) + B * ω * cos (ω * t)) t := by
+  have hlin : HasDerivAt (fun s => ω * s) ω t := by
+    simpa using (hasDerivAt_id' t).const_mul ω
+  have h1 := ((hasDerivAt_cos (ω * t)).comp t hlin).const_mul A
+  have h2 := ((hasDerivAt_sin (ω * t)).comp t hlin).const_mul B
+  have h := (h1.add h2).congr_deriv (show A * (-sin (ω * t) * ω) + B * (cos (ω * t) * ω) =
+    -(A * ω) * sin (ω * t) + B * ω * cos (ω * t) by ring)
+  exact h
+
 theorem shoPosition_hasDerivAt (m k x0 v0 t : ℝ) (hω : shoOmega m k ≠ 0) :
     HasDerivAt (shoPosition m k x0 v0) (shoVelocity m k x0 v0 t) t := by
-  have hlin : HasDerivAt (fun s => shoOmega m k * s) (shoOmega m k) t := by
-    simpa using (hasDerivAt_id' t).const_mul (shoOmega m k)
-  have := ((hasDerivAt_cos _).comp t hlin).const_mul x0 |>.add
-    (((hasDerivAt_sin _).comp t hlin).const_mul (v0 / shoOmega m k))
-  convert this using 1
-  unfold shoVelocity
-  field_simp
+  have h := hasDerivAt_cos_sin (shoOmega m k) x0 (v0 / shoOmega m k) t
+  have e : shoVelocity m k x0 v0 t = -(x0 * shoOmega m k) * sin (shoOmega m k * t) +
+      v0 / shoOmega m k * shoOmega m k * cos (shoOmega m k * t) := by
+    unfold shoVelocity; field_simp
+  rw [e]; exact h
 
-theorem shoVelocity_hasDerivAt (m k x0 v0 t : ℝ) (hω : shoOmega m k ≠ 0) :
+theorem shoVelocity_hasDerivAt (m k x0 v0 t : ℝ) :
     HasDerivAt (shoVelocity m k x0 v0) (shoAcceleration m k x0 v0 t) t := by
-  have hlin : HasDerivAt (fun s => shoOmega m k * s) (shoOmega m k) t := by
-    simpa using (hasDerivAt_id' t).const_mul (shoOmega m k)
-  have := ((hasDerivAt_sin _).comp t hlin).const_mul (-(x0 * shoOmega m k)) |>.add
-    (((hasDerivAt_cos _).comp t hlin).const_mul v0)
-  convert this using 1
-  unfold shoAcceleration shoPosition
-  field_simp
-  ring
+  have h := hasDerivAt_cos_sin (shoOmega m k) v0 (-(x0 * shoOmega m k)) t
+  have e : shoAcceleration m k x0 v0 t = -(v0 * shoOmega m k) * sin (shoOmega m k * t) +
+      -(x0 * shoOmega m k) * shoOmega m k * cos (shoOmega m k * t) := by
+    unfold shoAcceleration shoPosition
+    by_cases hω : shoOmega m k = 0
+    · simp [hω]
+    · field_simp; ring
+  have hf : shoVelocity m k x0 v0 = fun s => v0 * cos (shoOmega m k * s) +
+      -(x0 * shoOmega m k) * sin (shoOmega m k * s) := by
+    funext s; unfold shoVelocity; ring
+  rw [e, hf]; exact h
 
 /-! ## Existence -/
 
@@ -138,7 +151,7 @@ theorem sho_solves {m k : ℝ} (hm : 0 < m) (hk : 0 < k) (x0 v0 : ℝ) :
       shoPosition m k x0 v0 0 = x0 ∧ shoVelocity m k x0 v0 0 = v0 := by
   have hω := (shoOmega_pos hm hk).ne'
   refine ⟨fun t _ => ⟨shoPosition_hasDerivAt m k x0 v0 t hω,
-    shoVelocity_hasDerivAt m k x0 v0 t hω, ?_⟩, by simp [shoPosition], by simp [shoVelocity]⟩
+    shoVelocity_hasDerivAt m k x0 v0 t, ?_⟩, by simp [shoPosition], by simp [shoVelocity]⟩
   unfold shoAcceleration hookeForce
   rw [shoOmega_sq hm hk]
   field_simp
@@ -153,12 +166,11 @@ theorem sho_energy_conserved {m k : ℝ} {x v a : ℝ → ℝ}
   have hd : ∀ u, HasDerivAt (fun u => shoEnergy m k (x u) (v u)) 0 u := by
     intro u
     obtain ⟨hx, hv, hF⟩ := h u (mem_univ u)
-    have := (((hv.pow 2).const_mul m).div_const 2).add (((hx.pow 2).const_mul k).div_const 2)
-    convert this using 1
     simp only [hookeForce] at hF
-    have : m * a u = -(k * x u) := hF
-    simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
-    linear_combination (-(v u)) * this
+    have hd := (((hv.pow 2).const_mul m).div_const 2).add (((hx.pow 2).const_mul k).div_const 2)
+    refine hd.congr_deriv ?_
+    norm_num
+    linear_combination v u * hF
   exact is_const_of_deriv_eq_zero (fun u => (hd u).differentiableAt) (fun u => (hd u).deriv) s t
 
 /-! ## Uniqueness -/
@@ -229,9 +241,8 @@ theorem sho_period_minimal {m k : ℝ} (hm : 0 < m) (hk : 0 < k) {x0 v0 T : ℝ}
     · have : 0 < v0 ^ 2 := by positivity
       nlinarith [mul_nonneg (sq_nonneg x0) (sq_nonneg ω)]
   have hx' : x0 * ω * cos (ω * T) + v0 * sin (ω * T) = x0 * ω := by
-    have := congrArg (· * ω) hx
-    simp only at this
-    rw [← this]; field_simp
+    have e : v0 / ω * ω = v0 := div_mul_cancel₀ v0 hω.ne'
+    linear_combination ω * hx - sin (ω * T) * e
   have hc : (x0 ^ 2 * ω ^ 2 + v0 ^ 2) * (cos (ω * T) - 1) = 0 := by
     linear_combination (x0 * ω) * hx' + v0 * hv
   have hcos : cos (ω * T) = 1 := by
