@@ -7,7 +7,8 @@
    "Stoodfast.Feasibility.Thermo.einstein_fermi_dirac",
    "Stoodfast.Feasibility.Thermo.einstein_boltzmann",
    "Stoodfast.Physics.FermiDirac.fermi_hasDerivAt",
-   "Stoodfast.Physics.FermiDirac.einstein_ratio_tendsto_atBot"
+   "Stoodfast.Physics.FermiDirac.einstein_ratio_tendsto_atBot",
+   "Stoodfast.Transport.ThermoelectricLimits.einstein_nondegenerate"
   ],
   "kind": "derived",
   "proved": "The spec's exact formula (factor 2 included) follows from zero drift-diffusion current and Fermi-Dirac statistics; the Boltzmann case gives k_B T/e. Non-degenerate limit 2F_{1/2}/F_{-1/2} -> 1 (so D/mu -> k_B T/e) proved.",

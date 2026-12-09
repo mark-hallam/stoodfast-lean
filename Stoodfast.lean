@@ -6,6 +6,7 @@ import Stoodfast.Physics.StatMech.FermiDiracLimits
 import Stoodfast.Physics.Thermodynamics.LinearODE
 import Stoodfast.Transport.Boltzmann
 import Stoodfast.Transport.Thermoelectrics
+import Stoodfast.Transport.ThermoelectricLimits
 import Stoodfast.Physics.Kinetics.MassAction
 import Stoodfast.Feasibility.Thermo
 import Stoodfast.Feasibility.Fluids

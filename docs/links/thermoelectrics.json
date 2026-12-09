@@ -6,10 +6,11 @@
   "theorems": [
    "Stoodfast.Transport.Thermoelectrics.spec_lorenz_seebeck_input",
    "Stoodfast.Transport.Thermoelectrics.spec_lorenz_seebeck_target",
-   "Stoodfast.Physics.FermiDirac.lorenz_acoustic_tendsto_atBot"
+   "Stoodfast.Physics.FermiDirac.lorenz_acoustic_tendsto_atBot",
+   "Stoodfast.Transport.ThermoelectricLimits.lorenz_acoustic_nondegenerate"
   ],
   "kind": "derived",
-  "proved": "Both sides of the spec's parametric definition (S and L as functions of eta, s = 1) are derived from the Boltzmann kinetic integrals, which are reduced to Fermi-Dirac integrals; the non-degenerate limit L -> 2 (k_B/e)^2.",
+  "proved": "Both sides of the spec's parametric definition (S and L as functions of eta, s = 1) are derived from the Boltzmann kinetic integrals, which are reduced to Fermi-Dirac integrals; the non-degenerate limit L -> 2 (k_B/e)^2. Non-degenerate limit in physical units, L -> 2 (k_B/e)^2.",
   "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
   "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); the degenerate (metal) limit pi^2/3 (needs the Sommerfeld pi^2/6 term, not yet proved)."
  },
@@ -20,10 +21,11 @@
   "theorems": [
    "Stoodfast.Transport.Thermoelectrics.spec_lorenz_polar_input",
    "Stoodfast.Transport.Thermoelectrics.spec_lorenz_polar_target",
-   "Stoodfast.Physics.FermiDirac.lorenz_r1_tendsto_atBot"
+   "Stoodfast.Physics.FermiDirac.lorenz_r1_tendsto_atBot",
+   "Stoodfast.Transport.ThermoelectricLimits.lorenz_polar_nondegenerate"
   ],
   "kind": "derived",
-  "proved": "Both sides of the parametric definition derived for s = 2 (polar-optical scattering, r = 1/2); non-degenerate limit L -> 3 (k_B/e)^2.",
+  "proved": "Both sides of the parametric definition derived for s = 2 (polar-optical scattering, r = 1/2); non-degenerate limit L -> 3 (k_B/e)^2. Non-degenerate limit in physical units, L -> 3 (k_B/e)^2.",
   "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
   "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); the degenerate (metal) limit pi^2/3 (needs the Sommerfeld pi^2/6 term, not yet proved)."
  },
@@ -34,10 +36,11 @@
   "theorems": [
    "Stoodfast.Transport.Thermoelectrics.spec_lorenz_impurity_input",
    "Stoodfast.Transport.Thermoelectrics.spec_lorenz_impurity_target",
-   "Stoodfast.Physics.FermiDirac.lorenz_r2_tendsto_atBot"
+   "Stoodfast.Physics.FermiDirac.lorenz_r2_tendsto_atBot",
+   "Stoodfast.Transport.ThermoelectricLimits.lorenz_impurity_nondegenerate"
   ],
   "kind": "derived",
-  "proved": "Both sides of the parametric definition derived for s = 3 (ionised-impurity scattering, r = 3/2); non-degenerate limit L -> 4 (k_B/e)^2.",
+  "proved": "Both sides of the parametric definition derived for s = 3 (ionised-impurity scattering, r = 3/2); non-degenerate limit L -> 4 (k_B/e)^2. Non-degenerate limit in physical units, L -> 4 (k_B/e)^2.",
   "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
   "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); the degenerate (metal) limit pi^2/3 (needs the Sommerfeld pi^2/6 term, not yet proved)."
  },
@@ -49,12 +52,13 @@
    "Stoodfast.Transport.Thermoelectrics.spec_pisarenko_input",
    "Stoodfast.Transport.Thermoelectrics.spec_pisarenko_target",
    "Stoodfast.Transport.Thermoelectrics.carrierDensity_strictMono",
-   "Stoodfast.Physics.FermiDirac.seebeck_ratio_tendsto_atBot"
+   "Stoodfast.Physics.FermiDirac.seebeck_ratio_tendsto_atBot",
+   "Stoodfast.Transport.ThermoelectricLimits.pisarenko_nondegenerate"
   ],
   "kind": "derived",
-  "proved": "S(eta) derived for acoustic scattering; the density n(eta) is strictly increasing so eta is determined by n; 2F_1/F_0 -> 2 in the non-degenerate limit.",
+  "proved": "S(eta) derived for acoustic scattering; the density n(eta) is strictly increasing so eta is determined by n; 2F_1/F_0 -> 2 in the non-degenerate limit. Non-degenerate Pisarenko limit S - (k_B/e)(2 - ln(n/N_c)) -> 0 proved as a single limit.",
   "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
-  "not_proved": "The spec's full non-degenerate form k_B/e (2 - ln(n/N_c)) as a single limit statement (pieces proved, not yet assembled)."
+  "not_proved": "That real materials obey the model."
  },
  {
   "spec": "hall-factor",
@@ -64,10 +68,11 @@
    "Stoodfast.Transport.Thermoelectrics.spec_hall_factor_target",
    "Stoodfast.Transport.hallFactor_eq",
    "Stoodfast.Physics.FermiDirac.hall_factor_tendsto_atBot",
-   "Stoodfast.Physics.FermiDirac.hall_factor_tendsto_atTop"
+   "Stoodfast.Physics.FermiDirac.hall_factor_tendsto_atTop",
+   "Stoodfast.Transport.ThermoelectricLimits.hall_factor_limits"
   ],
   "kind": "derived",
-  "proved": "r_H = <tau^2><1>/<tau>^2 for acoustic scattering equals 3F_{1/2}F_{-1/2}/(4F_0^2); limits 3pi/8 (non-degenerate) and 1 (metal) both proved.",
+  "proved": "r_H = <tau^2><1>/<tau>^2 for acoustic scattering equals 3F_{1/2}F_{-1/2}/(4F_0^2); limits 3pi/8 (non-degenerate) and 1 (metal) both proved. Both limits stated on the derived Hall factor itself.",
   "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
   "not_proved": "That S is strictly monotone in eta (S is the spec's input)."
  },

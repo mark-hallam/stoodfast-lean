@@ -139,7 +139,7 @@ theorem entropyMK_hasDerivAt (S₀ a b c T₀ T : ℝ) (hT₀ : 0 < T₀) (hT : 
   have hd : HasDerivAt (fun x => x / T₀) (1 / T₀) T := (hasDerivAt_id' T).div_const T₀
   have hl := ((hd.log (by positivity)).const_mul a).const_add S₀
   have hp : HasDerivAt (fun x : ℝ => (x ^ 2)⁻¹) (-(2 * T ^ 1 * 1) / (T ^ 2) ^ 2) T := by
-    simpa using ((hasDerivAt_id' T).pow 2).inv (pow_pos hT 2).ne'
+    convert (hasDerivAt_pow 2 T).inv (pow_pos hT 2).ne' using 1; simp
   have h := (hl.add (((hasDerivAt_id' T).sub_const T₀).const_mul b)).sub
     ((hp.sub_const (1 / T₀ ^ 2)).const_mul (c / 2))
   have hev : entropyMK S₀ a b c T₀ = fun T => S₀ + a * log (T / T₀) + b * (T - T₀)
@@ -203,7 +203,7 @@ theorem integral_cpMK_div (a b c T₀ T : ℝ) (hT₀ : 0 < T₀) (hT : 0 < T) :
       (a / u + b * T₀ + c / (T₀ ^ 2 * u ^ 3)) u := by
     intro u hu
     have hp : HasDerivAt (fun x : ℝ => (x ^ 2)⁻¹) (-(2 * u ^ 1 * 1) / (u ^ 2) ^ 2) u := by
-      simpa using ((hasDerivAt_id' u).pow 2).inv (pow_pos hu 2).ne'
+      convert (hasDerivAt_pow 2 u).inv (pow_pos hu 2).ne' using 1; simp
     have h := (((hasDerivAt_log hu.ne').const_mul a).add
       ((hasDerivAt_id' u).const_mul (b * T₀))).sub (hp.const_mul (c / (2 * T₀ ^ 2)))
     convert h using 1
