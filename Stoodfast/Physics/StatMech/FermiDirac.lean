@@ -214,6 +214,24 @@ theorem fermi_hasDerivAt (j η₀ : ℝ) (hj : 0 < j) :
       j * fermi (j - 1) η₀ from moment_occ_deriv j η₀ hj] at h2
   exact h2
 
+/-- For `a > −1`, `x^a · (−∂f/∂x)` is integrable on `(0, ∞)` (recall `−∂f/∂x = f(1 − f)`). -/
+theorem moment_integrableOn (a η : ℝ) (ha : -1 < a) :
+    IntegrableOn (fun x : ℝ => x ^ a * (occ η x * (1 - occ η x))) (Ioi 0) := by
+  have hcontpow : ContinuousOn (fun x : ℝ => x ^ a) (Ioi 0) :=
+    fun x hx => (continuousAt_rpow_const x a (Or.inl (ne_of_gt hx))).continuousWithinAt
+  refine integrableOn_of_le_gamma (a := a) (C := exp η) ha ?_ ?_
+  · exact hcontpow.mul ((occ_continuous η).continuousOn.mul
+      (continuousOn_const.sub (occ_continuous η).continuousOn))
+  · intro x hx
+    have hx0 : (0:ℝ) < x := hx
+    have h1 := occ_le_exp η x
+    have h2 := occ_le_one η x
+    have h3 := occ_pos η x
+    have hp : 0 < x ^ a := rpow_pos_of_pos hx0 a
+    rw [abs_of_nonneg (mul_nonneg hp.le (mul_nonneg h3.le (by linarith)))]
+    have : occ η x * (1 - occ η x) ≤ exp η * exp (-x) := by nlinarith
+    nlinarith [mul_le_mul_of_nonneg_left this hp.le]
+
 /-- The integrand of `F_j` is continuous on `(0, ∞)`. -/
 lemma integrand_continuousOn (j η : ℝ) :
     ContinuousOn (fun x : ℝ => x ^ j * occ η x) (Ioi 0) := by
