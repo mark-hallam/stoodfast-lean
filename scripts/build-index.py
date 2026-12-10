@@ -101,6 +101,7 @@ if os.path.exists("docs/spec-findings.md"):
     findings = esc(open("docs/spec-findings.md").read())
 layer_rows = "".join(f"<li><strong>{esc(k)}</strong>: {v} theorems</li>" for k, v in sorted(by_layer.items(), key=lambda kv: -kv[1]))
 total_ledger = index["ledger_specs_total"] or "?"
+audited = len({t for m in index["specs"] for l in m["links"] for t in l["theorems"]})
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stoodfast Lean Progress</title><style>
 :root{{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#0071e3;--ok:#1a7f37;--okbg:#e8f5ec;--warn:#9a6700;--warnbg:#fff4d6}}
@@ -121,7 +122,7 @@ main{{max-width:860px;margin:0 auto;padding:40px 16px 64px}}h1{{font-size:32px;l
 <div class="stat"><b>{index["ledger_specs_linked"]}/{total_ledger}</b><span>ledger specs linked</span></div>
 <div class="stat"><b>{index["lean_files"]}</b><span>Lean files in the build</span></div></div>
 <div class="card stats">{"".join(f'<div class="stat"><b>{v}</b><span>{esc(kinds_label[k])}</span></div>' for k, v in index["by_kind"].items())}</div>
-<div class="card"><p style="margin:0">Every theorem is checked by Lean with no <code>sorry</code> (unfinished proof) and no added axiom. "Derived" means the spec's exact formula follows from definitions in a lower layer. "Solves its model" means the formula is proved to be the (unique) solution of a cited model equation. "Limits proved" means only the spec's stated limits are proved. Nothing here proves that nature obeys a model.</p></div>
+<div class="card"><p style="margin:0">Every theorem is checked by Lean, and the build has no <code>sorry</code> (unfinished proof), checked by <code>scripts/check-sorry.sh</code>. Each of the {audited} theorems named in the link index is checked by the axiom audit (<code>scripts/axiom-audit.py</code>, run in CI): it depends only on Lean's standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. "Derived" means the spec's exact formula follows from definitions in a lower layer. "Solves its model" means the formula is proved to be the (unique) solution of a cited model equation. "Limits proved" means only the spec's stated limits are proved. Nothing here proves that nature obeys a model.</p></div>
 <h2>Theorems by layer</h2><div class="card"><ul>{layer_rows}</ul></div>
 <h2>Specs linked</h2><div class="card">{"".join(rows)}</div>
 <h2>Spec findings</h2><div class="card"><pre>{findings or "None recorded."}</pre></div>

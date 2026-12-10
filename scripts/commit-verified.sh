@@ -5,13 +5,14 @@
 set -e
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"
-lake build 2>&1 | grep -E "^error|sorryAx" && { echo "build not clean: nothing committed"; exit 1; }
+scripts/check-sorry.sh || { echo "build not clean: nothing committed"; exit 1; }
+python3 scripts/axiom-audit.py || { echo "axiom audit failed: nothing committed"; exit 1; }
 # untrack Lean files that are not imported
 for f in $(git ls-files 'Stoodfast/*.lean'); do
   mod=$(echo "$f" | sed 's/\.lean$//; s#/#.#g')
   grep -q "^import $mod\$" Stoodfast.lean || grep -rqs "^import $mod\$" $(sed -n 's/^import \(Stoodfast\..*\)/\1/p' Stoodfast.lean | sed 's#\.#/#g; s#$#.lean#') || git rm -q --cached "$f"
 done
-git add Stoodfast.lean *.md LICENSE lakefile.toml lake-manifest.json lean-toolchain .gitignore docs scripts
+git add Stoodfast.lean *.md LICENSE lakefile.toml lake-manifest.json lean-toolchain .gitignore docs scripts .github
 for m in $(sed -n 's/^import \(Stoodfast\..*\)/\1/p' Stoodfast.lean); do git add "$(echo $m | sed 's#\.#/#g').lean"; done
 git commit -q -m "$1
 

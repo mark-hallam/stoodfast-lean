@@ -61,6 +61,22 @@ lake build
 The first command downloads Mathlib's prebuilt files, so you do not compile Mathlib yourself.
 The second checks every proof and prints the axioms of each main theorem.
 
+To check that nothing is unfinished and nothing rests on an extra axiom (CI runs both on every
+push and pull request):
+
+```bash
+scripts/check-sorry.sh
+```
+
+```bash
+python3 scripts/axiom-audit.py
+```
+
+The first builds the library and fails on any build error, any "declaration uses `sorry`"
+warning (an unfinished proof) or any `sorryAx`. The second runs `#print axioms` for every
+theorem named in `docs/links.json` and fails if any depends on anything other than `propext`,
+`Classical.choice` and `Quot.sound`. Add `--batch-size N` to check N theorems per Lean run.
+
 To confirm the bridge's kernel copy still matches Nullius:
 
 ```bash
