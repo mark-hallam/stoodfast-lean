@@ -70,7 +70,7 @@ docstring on every public declaration, and general foundations that repeated fac
 follow from: first-order linear equations and conservation laws (`Physics/ODE/`),
 mass-action reaction networks (`Physics/Kinetics/Network.lean`) and dimensional
 homogeneity with the Buckingham π theorem (`Units/Homogeneity.lean`). Next steps: outside
-review (`docs/zulip-draft.md`), offering general lemmas upstream
+review, offering general lemmas upstream
 (`docs/upstream-candidates.md`), turning more `units-only` and `limits` links into
 `derived` ones, and adopting Lean's module system.
 

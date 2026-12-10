@@ -122,7 +122,7 @@ scripts/check-kernel-copy.sh path/to/nullius/nullius/NulliusKernel.lean
   `Stoodfast.Units.Homogeneity` (pure-number arguments, Buckingham π). Fourteen earlier
   theorems and nine units checks are now corollaries of them.
 * **Outside review**: `docs/upstream-candidates.md` lists lemmas that could go to Mathlib or
-  Physlib; `docs/zulip-draft.md` is a draft request for review, for the owner to decide on.
+  Physlib.
 
 ## Licence
 
