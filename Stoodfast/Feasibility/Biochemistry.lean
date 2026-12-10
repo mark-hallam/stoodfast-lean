@@ -80,22 +80,12 @@ variable {k₁ km₁ k₂ : ℝ} {E S C P : ℝ → ℝ}
 /-- **Enzyme is conserved**: `[E] + [ES]` is constant in time. -/
 theorem enzyme_conserved (h : Mechanism k₁ km₁ k₂ E S C P) (t : ℝ) :
     E t + C t = E 0 + C 0 := by
-  have hd : ∀ s, HasDerivAt (fun s => E s + C s) 0 s := by
-    intro s
-    have := (h.dE s).add (h.dC s)
-    convert this using 1
-    ring
-  exact is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt) (fun s => (hd s).deriv) t 0
+  exact Physics.ODE.add_const_of_hasDerivAt h.dE h.dC (fun s => by ring) 0 t
 
 /-- **Matter is conserved**: `[S] + [ES] + [P]` is constant in time. -/
 theorem substrate_conserved (h : Mechanism k₁ km₁ k₂ E S C P) (t : ℝ) :
     S t + C t + P t = S 0 + C 0 + P 0 := by
-  have hd : ∀ s, HasDerivAt (fun s => S s + C s + P s) 0 s := by
-    intro s
-    have := ((h.dS s).add (h.dC s)).add (h.dP s)
-    convert this using 1
-    ring
-  exact is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt) (fun s => (hd s).deriv) t 0
+  exact Physics.ODE.add_add_const_of_hasDerivAt h.dS h.dC h.dP (fun s => by ring) 0 t
 
 /-- **Steady-state complex concentration.** If `d[ES]/dt = 0` at time `t`, then
 `[ES] = E₀ [S] / (K_M + [S])`, where `E₀` is the total enzyme. -/

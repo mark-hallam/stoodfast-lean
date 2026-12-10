@@ -3,7 +3,7 @@ Copyright (c) 2026 Stoodfast contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stoodfast contributors
 -/
-import Stoodfast.Physics.Kinetics.MassAction
+import Stoodfast.Physics.Kinetics.Network
 import Stoodfast.Physics.Kinetics.ForwardUniqueness
 
 /-!
@@ -76,12 +76,7 @@ theorem eqA_add_eqB (kf kr A₀ B₀ : ℝ) (hk : kf + kr ≠ 0) :
 theorem reversible_total {kf kr A₀ B₀ : ℝ} {A B : ℝ → ℝ}
     (h : ReversibleFirstOrder kf kr A₀ B₀ A B) (t : ℝ) : A t + B t = A₀ + B₀ := by
   obtain ⟨hA, hB, hA0, hB0⟩ := h
-  have hd : ∀ s, HasDerivAt (fun s => A s + B s) 0 s := by
-    intro s
-    convert (hA s).add (hB s) using 1
-    simp only [massActionRate_one]; ring
-  have := is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt) (fun s => (hd s).deriv) t 0
-  simpa [hA0, hB0] using this
+  simpa [hA0, hB0] using reversible_conserved hA hB 0 t
 
 /-- **Existence.** The explicit pair solves the reversible system. -/
 theorem reversible_solves (kf kr A₀ B₀ : ℝ) (hk : kf + kr ≠ 0) :

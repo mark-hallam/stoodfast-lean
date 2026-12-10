@@ -137,7 +137,8 @@ theorem dim_radiance :
 
 open Dim in
 /-- `hν/(k_BT)` is dimensionless. -/
-theorem dim_x : SI.dim_h * frequency / (SI.dim_k * Θ) = (1 : Dim) := by dim_eq
+theorem dim_x : SI.dim_h * frequency / (SI.dim_k * Θ) = (1 : Dim) :=
+  div_kT_eq_one_iff.2 (by dim_eq)
 
 end Stoodfast.Physics.StatMech.Planck
 

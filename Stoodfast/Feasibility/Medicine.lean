@@ -89,28 +89,10 @@ theorem conc_solves (D V CL : ℝ) : SolvesModel D V CL (conc D V CL) := by
 theorem conc_unique (D V CL : ℝ) (C : ℝ → ℝ) (hC : SolvesModel D V CL C) :
     C = conc D V CL := by
   obtain ⟨hd, h0⟩ := hC
-  -- `g t = C t · exp(k t)` has zero derivative, hence is constant.
-  set a := CL / V
-  have hg : ∀ t, HasDerivAt (fun s => C s * exp (a * s)) 0 t := by
-    intro t
-    have h2 : HasDerivAt (fun s => exp (a * s)) (exp (a * t) * (a * 1)) t :=
-      ((hasDerivAt_id' t).const_mul a).exp
-    have h1 : HasDerivAt (fun s => C s * exp (a * s))
-        (-a * C t * exp (a * t) + C t * (exp (a * t) * (a * 1))) t := (hd t).mul h2
-    convert h1 using 1
-    ring
-  have hconst : ∀ t, C t * exp (a * t) = C 0 * exp (a * 0) := by
-    intro t
-    exact is_const_of_deriv_eq_zero (fun s => (hg s).differentiableAt)
-      (fun s => (hg s).deriv) t 0
   funext t
-  have h3 := hconst t
-  simp only [mul_zero, exp_zero, mul_one, h0] at h3
-  have h4 : C t = D / V * exp (-(a * t)) := by
-    rw [← h3, mul_assoc, ← exp_add]; simp
-  rw [h4]
-  simp only [conc, k, a]
-  ring_nf
+  have h := Physics.ODE.const_coeff_unique hd 0 t
+  rw [h0, sub_zero] at h
+  rw [h, conc, k]
 
 /-- **Half-life.** Every `ln 2 / k`, the concentration halves (for `k ≠ 0`). -/
 theorem conc_half_life (D V CL t : ℝ) (hk : k V CL ≠ 0) :

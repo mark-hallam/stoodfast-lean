@@ -3,7 +3,9 @@ Copyright (c) 2026 Stoodfast contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stoodfast contributors
 -/
-import Stoodfast.Units.Constants
+import Stoodfast.Units.Homogeneity
+import Stoodfast.Physics.ODE.FirstOrderLinear
+import Stoodfast.Physics.ODE.Conservation
 
 /-!
 # Physics layer · kinetics · the law of mass action
@@ -29,7 +31,8 @@ reaction is elementary.
 ## Main results
 
 * `firstOrder_solves`, `firstOrder_unique`: a species consumed by one first-order step
-  decays as `A(t) = A₀ · exp(−k t)`, and that is the only solution.
+  decays as `A(t) = A₀ · exp(−k t)`, and that is the only solution. Both are the case
+  `a = −k` of the general equation `y' = a y` (`Stoodfast.Physics.ODE.const_coeff_unique`).
 * `firstOrder_halfLife`: it halves every `ln 2 / k`.
 * `dim_firstOrder_k`, `dim_secondOrder_k`: units of first- and second-order rate constants.
 -/
@@ -61,27 +64,15 @@ def FirstOrderDecay (k A₀ : ℝ) (A : ℝ → ℝ) : Prop :=
 /-- The exponential solves first-order decay. -/
 theorem firstOrder_solves (k A₀ : ℝ) : FirstOrderDecay k A₀ (fun t => A₀ * exp (-k * t)) := by
   refine ⟨fun t => ?_, by simp⟩
-  have h : HasDerivAt (fun t => A₀ * exp (-k * t)) (A₀ * (exp (-k * t) * (-k * 1))) t :=
-    ((hasDerivAt_id' t).const_mul (-k)).exp.const_mul A₀
-  convert h using 1
-  simp only [massActionRate_one]; ring
+  convert Physics.ODE.const_coeff_solves (-k) A₀ 0 t using 1 <;> simp [massActionRate_one]
 
 /-- **First-order decay has exactly one solution**, `A(t) = A₀ · exp(−k t)`. -/
 theorem firstOrder_unique (k A₀ : ℝ) (A : ℝ → ℝ) (hA : FirstOrderDecay k A₀ A) (t : ℝ) :
     A t = A₀ * exp (-k * t) := by
   obtain ⟨hd, h0⟩ := hA
-  have hg : ∀ s, HasDerivAt (fun s => A s * exp (k * s)) 0 s := by
-    intro s
-    have h2 : HasDerivAt (fun s => exp (k * s)) (exp (k * s) * (k * 1)) s :=
-      ((hasDerivAt_id' s).const_mul k).exp
-    have h1 := (hd s).mul h2
-    convert h1 using 1
-    simp only [massActionRate_one]; ring
-  have hc : A t * exp (k * t) = A 0 * exp (k * 0) :=
-    is_const_of_deriv_eq_zero (fun s => (hg s).differentiableAt) (fun s => (hg s).deriv) t 0
-  simp only [mul_zero, exp_zero, mul_one, h0] at hc
-  rw [← hc, mul_assoc, ← exp_add]
-  simp
+  have h := Physics.ODE.const_coeff_unique (a := -k)
+    (fun s => (hd s).congr_deriv (by simp only [massActionRate_one]; ring)) 0 t
+  rwa [h0, sub_zero] at h
 
 /-- The amount halves every `ln 2 / k`. -/
 theorem firstOrder_halfLife (k A₀ t : ℝ) (hk : k ≠ 0) :

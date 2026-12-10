@@ -76,25 +76,14 @@ variable {β γ : ℝ} {S I R : ℝ → ℝ}
 
 /-- **Total population is conserved**: `S + I + R` is constant. -/
 theorem sir_total (h : SIRModel β γ S I R) (t : ℝ) : S t + I t + R t = S 0 + I 0 + R 0 := by
-  have hd : ∀ s, HasDerivAt (fun s => S s + I s + R s) 0 s := fun s => by
-    convert ((h.dS s).add (h.dI s)).add (h.dR s) using 1; ring
-  exact is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt) (fun s => (hd s).deriv) t 0
+  exact Physics.ODE.add_add_const_of_hasDerivAt h.dS h.dI h.dR (fun s => by ring) 0 t
 
 /-- A function with `f' = g f` (with `g` continuous) is its initial value times
 `exp(∫₀ᵗ g)`: so it never changes sign. -/
 theorem eq_mul_exp_integral {f g : ℝ → ℝ} (hg : Continuous g)
     (hf : ∀ t, HasDerivAt f (g t * f t) t) (t : ℝ) :
     f t = f 0 * exp (∫ s in (0:ℝ)..t, g s) := by
-  have hG : ∀ t, HasDerivAt (fun t => ∫ s in (0:ℝ)..t, g s) (g t) t := fun t =>
-    (hg.integral_hasStrictDerivAt 0 t).hasDerivAt
-  have hd : ∀ s, HasDerivAt (fun s => f s * exp (-∫ x in (0:ℝ)..s, g x)) 0 s := by
-    intro s
-    refine ((hf s).mul (hG s).neg.exp).congr_deriv ?_
-    ring
-  have hc := is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt)
-    (fun s => (hd s).deriv) t 0
-  simp only [intervalIntegral.integral_same, neg_zero, exp_zero, mul_one] at hc
-  rw [← hc, mul_assoc, ← exp_add, neg_add_cancel, exp_zero, mul_one]
+  exact Physics.ODE.eq_mul_exp_integral hg hf 0 t
 
 /-- **Susceptibles stay positive.** -/
 theorem sir_S_pos (h : SIRModel β γ S I R) (hS0 : 0 < S 0) (t : ℝ) : 0 < S t := by

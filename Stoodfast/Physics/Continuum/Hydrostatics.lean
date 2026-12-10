@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stoodfast contributors
 -/
 import Stoodfast.Units.Dimension
+import Stoodfast.Physics.ODE.FirstOrderLinear
 
 /-!
 # Physics layer · continuum mechanics · hydrostatic balance
@@ -85,21 +86,9 @@ ideal-gas density on all heights equals `p(z₀) exp(−M g (z − z₀)/(R T))`
 theorem isothermal_unique {p : ℝ → ℝ} {M R T g : ℝ}
     (hp : Hydrostatic p (isothermalDensity p M R T) g univ) (z₀ z : ℝ) :
     p z = p z₀ * exp (-(M * g / (R * T)) * (z - z₀)) := by
-  set k := M * g / (R * T)
-  have hd : ∀ s, HasDerivAt (fun s => p s * exp (k * (s - z₀))) 0 s := by
-    intro s
-    have h1 := hp s (mem_univ s)
-    have h2 := (((hasDerivAt_id' s).sub_const z₀).const_mul k).exp
-    have := h1.mul h2
-    convert this using 1
-    simp only [isothermalDensity, k]
-    ring
-  have hc := is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt)
-    (fun s => (hd s).deriv) z z₀
-  simp only [sub_self, mul_zero, exp_zero, mul_one] at hc
-  rw [← hc, mul_assoc, ← exp_add]
-  have : k * (z - z₀) + -k * (z - z₀) = 0 := by ring
-  rw [this, exp_zero, mul_one]
+  refine Physics.ODE.const_coeff_unique (fun s => (hp s (mem_univ s)).congr_deriv ?_) z₀ z
+  simp only [isothermalDensity]
+  ring
 
 open Stoodfast.Dim in
 /-- `ρ g z` is a pressure. -/

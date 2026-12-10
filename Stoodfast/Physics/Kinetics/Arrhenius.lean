@@ -105,7 +105,8 @@ theorem arrhenius_activation_energy_from_two {A Ea R T₁ T₂ : ℝ} (hA : 0 < 
 open Dim
 
 /-- The Arrhenius exponent `E_a/(R T)` is dimensionless (J mol⁻¹ over J K⁻¹ mol⁻¹ · K). -/
-theorem dim_arrhenius_exponent : molarEnergy / (molarEntropy * Θ) = 1 := by dim_eq
+theorem dim_arrhenius_exponent : molarEnergy / (molarEntropy * Θ) = 1 :=
+  div_RT_eq_one_iff.2 rfl
 
 end Stoodfast.Physics.Kinetics
 

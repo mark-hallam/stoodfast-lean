@@ -6,6 +6,10 @@ Authors: Stoodfast contributors
 import Stoodfast.Units.Dimension
 import Stoodfast.Units.Quantity
 import Stoodfast.Units.Constants
+import Stoodfast.Units.Homogeneity
+import Stoodfast.Physics.ODE.FirstOrderLinear
+import Stoodfast.Physics.ODE.Conservation
+import Stoodfast.Physics.Kinetics.Network
 import Stoodfast.Physics.StatMech.FermiDirac
 import Stoodfast.Physics.StatMech.FermiDiracLimits
 import Stoodfast.Physics.StatMech.Sommerfeld
@@ -173,10 +177,13 @@ Stoodfast formula to the theorems behind it. A guide is in `docs/index.md`.
 Each fact is proved once, in the lowest layer it belongs to, and the layers above import it.
 
 1. **Units** (`Stoodfast.Units`): dimensions over the seven SI base quantities, quantities
-   that carry their dimension, the exact SI constants.
+   that carry their dimension, the exact SI constants, and dimensional homogeneity
+   (pure-number arguments, monomials, the Buckingham π theorem).
 2. **Mathematics**: Mathlib.
-3. **Physics** (`Stoodfast.Physics`, the root): statistical mechanics, thermodynamics,
-   kinetics, continuum mechanics, electromagnetism, classical mechanics, superconductivity.
+3. **Physics** (`Stoodfast.Physics`, the root): first-order linear differential equations
+   and conservation laws (`Stoodfast.Physics.ODE`), statistical mechanics, thermodynamics,
+   kinetics (mass action and reaction networks), continuum mechanics, electromagnetism,
+   classical mechanics, superconductivity.
 4. **Chemistry, transport and materials** (`Stoodfast.Chemistry`, `Stoodfast.Transport`,
    `Stoodfast.Materials`), built on physics.
 5. **Biochemistry and medicine** (`Stoodfast.Biochemistry`, `Stoodfast.Medicine`), built on

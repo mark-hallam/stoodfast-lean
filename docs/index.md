@@ -15,9 +15,9 @@ never restate it.
 
 | Layer | Folder | What it holds |
 |---|---|---|
-| 1. Units | `Stoodfast/Units/` | Dimensions over the seven SI base quantities (a commutative group with rational exponents), quantities that carry their dimension, the exact SI constants. |
+| 1. Units | `Stoodfast/Units/` | Dimensions over the seven SI base quantities (a commutative group with rational exponents), quantities that carry their dimension, the exact SI constants, and the general facts of dimensional homogeneity (Boltzmann-factor arguments, monomials, the Buckingham π theorem). |
 | 2. Mathematics | Mathlib | Calculus, integration, special functions, linear algebra. |
-| 3. Physics (the root) | `Stoodfast/Physics/` | Statistical mechanics, thermodynamics, kinetics (the law of mass action), continuum mechanics, electromagnetism, classical mechanics, superconductivity. |
+| 3. Physics (the root) | `Stoodfast/Physics/` | First-order linear differential equations and conservation laws (`ODE/`), statistical mechanics, thermodynamics, kinetics (mass action and reaction networks), continuum mechanics, electromagnetism, classical mechanics, superconductivity. |
 | 4. Chemistry, transport, materials | `Stoodfast/Chemistry/`, `Stoodfast/Transport/`, `Stoodfast/Materials/` | Equilibrium, electrochemistry, colligative properties; electron transport and thermoelectrics from Fermi–Dirac integrals; solids, magnetism, thin films. |
 | 5. Biochemistry and medicine | `Stoodfast/Biochemistry/`, `Stoodfast/Medicine/` | Enzyme kinetics and binding from mass action; compartment models, epidemics, dose–response. |
 | Fields | `Stoodfast/Fields/` | Per-field formula files (fluids, optics, mechanics, astrophysics, quantum, nuclear, geophysics, electromagnetism) built on the layers above. |
@@ -52,6 +52,7 @@ A proof is only as good as its statement, so every file says in plain words what
 lake exe cache get && lake build
 scripts/check-sorry.sh
 python3 scripts/axiom-audit.py
+python3 scripts/check-docs.py
 ```
 
 To build the API documentation locally (the first run documents all of Mathlib and takes

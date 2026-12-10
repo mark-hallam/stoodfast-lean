@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stoodfast contributors
 -/
 import Stoodfast.Units.Dimension
+import Stoodfast.Physics.ODE.FirstOrderLinear
 
 /-!
 # Physics layer · electromagnetism · RC and RL transients (lumped circuits)
@@ -56,31 +57,13 @@ def Relaxes (τ yinf : ℝ) (y : ℝ → ℝ) : Prop := ∀ t, HasDerivAt y ((yi
 /-- **Uniqueness of the relaxation solution.** -/
 theorem relaxation_unique {τ yinf : ℝ} (hτ : τ ≠ 0) {y : ℝ → ℝ} (hy : Relaxes τ yinf y) (t : ℝ) :
     y t = yinf + (y 0 - yinf) * exp (-t / τ) := by
-  have hd : ∀ s, HasDerivAt (fun s => (y s - yinf) * exp (s / τ)) 0 s := by
-    intro s
-    have h1 := (hy s).sub_const yinf
-    have h2 := ((hasDerivAt_id' s).div_const τ).exp
-    have := h1.mul h2
-    convert this using 1
-    field_simp
-    ring
-  have hc := is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt) (fun s => (hd s).deriv)
-    t 0
-  simp only [zero_div, exp_zero, mul_one] at hc
-  have : y t - yinf = (y 0 - yinf) * exp (-t / τ) := by
-    rw [← hc, mul_assoc, ← exp_add]
-    have : t / τ + -t / τ = 0 := by ring
-    rw [this, exp_zero, mul_one]
-  linarith
+  simpa using Physics.ODE.relaxation_unique hτ hy 0 t
 
 /-- **Existence.** `y∞ + (y₀ − y∞) e^{−t/τ}` solves the relaxation equation. -/
 theorem relaxation_solves {τ : ℝ} (hτ : τ ≠ 0) (yinf y0 : ℝ) :
     Relaxes τ yinf (fun t => yinf + (y0 - yinf) * exp (-t / τ)) := by
   intro t
-  have := ((((hasDerivAt_neg t)).div_const τ).exp.const_mul (y0 - yinf)).const_add yinf
-  convert this using 1
-  field_simp
-  ring
+  simpa using Physics.ODE.relaxation_solves hτ yinf (y0 - yinf) 0 t
 
 /-- **RC charging.** If `R dq/dt + q/C = V` for all `t` and `q(0) = 0`, then
 `q(t) = C V (1 − e^{−t/(R C)})`. -/

@@ -112,11 +112,7 @@ theorem consB_hasDerivAt' {k₁ k₂ : ℝ} (A₀ t : ℝ) (hk : k₁ ≠ k₂) 
 theorem consecutive_total {k₁ k₂ A₀ : ℝ} {A B C : ℝ → ℝ} (h : Consecutive k₁ k₂ A₀ A B C)
     (t : ℝ) : A t + B t + C t = A₀ := by
   obtain ⟨hA, hB, hC, hA0, hB0, hC0⟩ := h
-  have hd : ∀ s, HasDerivAt (fun s => A s + B s + C s) 0 s := by
-    intro s
-    convert ((hA s).add (hB s)).add (hC s) using 1
-    simp only [massActionRate_one]; ring
-  have := is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt) (fun s => (hd s).deriv) t 0
+  have := Physics.ODE.add_add_const_of_hasDerivAt hA hB hC (fun s => by ring) 0 t
   simpa [hA0, hB0, hC0] using this
 
 /-- **Existence.** The explicit triple solves the consecutive system (for `k₁ ≠ k₂`). -/

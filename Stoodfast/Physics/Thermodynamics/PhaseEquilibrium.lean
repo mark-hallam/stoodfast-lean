@@ -5,6 +5,7 @@ Authors: Stoodfast contributors
 -/
 import Stoodfast.Physics.Thermodynamics.GibbsHelmholtz
 import Stoodfast.Physics.Thermodynamics.SlopeLimits
+import Stoodfast.Units.Homogeneity
 
 /-!
 # Physics layer · thermodynamics · liquid–vapour equilibrium
@@ -255,7 +256,8 @@ theorem kelvin_large_droplet (p₀ γ Vm R T : ℝ) (hp₀ : p₀ ≠ 0) (hγ : 
 open Dim
 
 /-- `L/(R T)` is dimensionless. -/
-theorem dim_latent_over_RT : molarEnergy / (molarEntropy * Θ) = 1 := by dim_eq
+theorem dim_latent_over_RT : molarEnergy / (molarEntropy * Θ) = 1 :=
+  div_RT_eq_one_iff.2 rfl
 /-- The Kelvin exponent `2 γ V_m/(r R T)` is dimensionless (`γ` in N m⁻¹). -/
 theorem dim_kelvin_exponent :
     force / L * (volume / N) / (L * molarEntropy * Θ) = 1 := by dim_eq

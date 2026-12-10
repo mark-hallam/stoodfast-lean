@@ -3,7 +3,7 @@ Copyright (c) 2026 Stoodfast contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stoodfast contributors
 -/
-import Stoodfast.Units.Constants
+import Stoodfast.Units.Homogeneity
 
 /-!
 # The canonical ensemble
@@ -428,7 +428,7 @@ theorem hasDerivAt_helmholtz_fintype [Fintype ι] [Nonempty ι] (E : ι → ℝ)
 
 open Dim in
 /-- `β E = E/(kT)` is dimensionless: J / ((J K⁻¹) K). -/
-theorem dim_betaE : energy / (SI.dim_k * Θ) = (1 : Dim) := by dim_eq
+theorem dim_betaE : energy / (SI.dim_k * Θ) = (1 : Dim) := div_kT_eq_one_iff.2 rfl
 
 open Dim in
 /-- `F = −kT ln Z` is an energy: (J K⁻¹) K. -/

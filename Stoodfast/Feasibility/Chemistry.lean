@@ -3,7 +3,7 @@ Copyright (c) 2026 Stoodfast contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stoodfast contributors
 -/
-import Stoodfast.Units.Constants
+import Stoodfast.Units.Homogeneity
 
 /-!
 # Chemistry: how an equilibrium constant changes with temperature (van 't Hoff)
@@ -158,11 +158,11 @@ theorem vant_hoff_differential_constant_Cp (R H₁ S₁ Cp T₁ T : ℝ) (hR : R
 open Dim
 
 /-- `ΔH / (R T)` is dimensionless (molar energy over molar gas constant times temperature). -/
-theorem dim_H_over_RT : molarEnergy / (molarEntropy * Θ) = 1 := by dim_eq
+theorem dim_H_over_RT : molarEnergy / (molarEntropy * Θ) = 1 := div_RT_eq_one_iff.2 rfl
 /-- `ΔCp / R` is dimensionless. -/
-theorem dim_Cp_over_R : molarEntropy / molarEntropy = 1 := by dim_eq
+theorem dim_Cp_over_R : molarEntropy / molarEntropy = 1 := div_self_eq_one _
 /-- `ΔS / R` is dimensionless, so `ln K = −ΔH/(RT) + ΔS/R` is a pure number. -/
-theorem dim_S_over_R : molarEntropy / molarEntropy = 1 := by dim_eq
+theorem dim_S_over_R : molarEntropy / molarEntropy = 1 := div_self_eq_one _
 
 end Stoodfast.Feasibility.Chemistry
 

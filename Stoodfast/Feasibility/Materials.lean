@@ -3,7 +3,7 @@ Copyright (c) 2026 Stoodfast contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Stoodfast contributors
 -/
-import Stoodfast.Units.Constants
+import Stoodfast.Units.Homogeneity
 
 /-!
 # Heat capacity of an Einstein solid (feasibility formalisation)
@@ -240,11 +240,12 @@ theorem heatCapacity_tendsto {NA k hbar ω : ℝ} (hk : 0 < k) (hε : 0 < hbar *
 
 open Dim in
 /-- `Θ_E / T` is dimensionless (temperature over temperature). -/
-theorem dim_x : Θ / Θ = (1 : Dim) := by dim_eq
+theorem dim_x : Θ / Θ = (1 : Dim) := div_self_eq_one Θ
 
 open Dim in
 /-- `ħω/(kT)` is dimensionless: (J s)(s⁻¹) / ((J K⁻¹) K). (`ħ` has the dimension of `h`.) -/
-theorem dim_hbarω_over_kT : (SI.dim_h * frequency) / (SI.dim_k * Θ) = (1 : Dim) := by dim_eq
+theorem dim_hbarω_over_kT : (SI.dim_h * frequency) / (SI.dim_k * Θ) = (1 : Dim) :=
+  div_kT_eq_one_iff.2 (by dim_eq)
 
 open Dim in
 /-- `R x² eˣ/(eˣ − 1)²` with `x` dimensionless has the dimension of `R`:
