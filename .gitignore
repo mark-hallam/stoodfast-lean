@@ -1,3 +1,5 @@
 /.lake
 /.lake-setup.log
 /wip
+/docbuild/.lake
+/site

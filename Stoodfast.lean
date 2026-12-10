@@ -155,3 +155,36 @@ import Stoodfast.Physics.Mechanics.EllipticK
 import Stoodfast.Physics.Mechanics.Gravity
 import Stoodfast.Physics.Mechanics.Newton
 import Stoodfast.Physics.Mechanics.TwoBody
+
+/-!
+# Stoodfast Lean
+
+Machine-checked foundations for the formulas of science, built on Mathlib. Each formula is
+proved from cited textbook definitions, with its units checked; `docs/links.json` maps each
+Stoodfast formula to the theorems behind it. A guide is in `docs/index.md`.
+
+## The layers
+
+Each fact is proved once, in the lowest layer it belongs to, and the layers above import it.
+
+1. **Units** (`Stoodfast.Units`): dimensions over the seven SI base quantities, quantities
+   that carry their dimension, the exact SI constants.
+2. **Mathematics**: Mathlib.
+3. **Physics** (`Stoodfast.Physics`, the root): statistical mechanics, thermodynamics,
+   kinetics, continuum mechanics, electromagnetism, classical mechanics, superconductivity.
+4. **Chemistry, transport and materials** (`Stoodfast.Chemistry`, `Stoodfast.Transport`,
+   `Stoodfast.Materials`), built on physics.
+5. **Biochemistry and medicine** (`Stoodfast.Biochemistry`, `Stoodfast.Medicine`), built on
+   chemistry and kinetics; per-field formula files live in `Stoodfast.Fields`.
+
+## Assumed models versus derived results
+
+Modelling assumptions (mass-action kinetics, an ideal gas, a free-electron metal, a lumped
+circuit, ...) are Lean definitions with their textbook source, taken as hypotheses by the
+theorems that use them; they are never axioms. Every linked theorem uses only Lean's
+standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Each link is labelled
+`derived` (follows from a lower layer), `solves-model` (the formula solves a stated model),
+`identity`, `limits` (only its limiting cases are proved) or `units-only` (only dimensional
+consistency is checked). Empirical laws cannot be proved true: for those Lean proves units,
+consistency, limits and that the stated solution solves the stated model, and says so.
+-/

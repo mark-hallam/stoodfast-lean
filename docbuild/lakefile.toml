@@ -1,0 +1,19 @@
+# Nested Lake package that builds the API documentation of Stoodfast with doc-gen4
+# (Lean's documentation generator). It shares the parent's package folder, so Mathlib's
+# prebuilt files are reused. Usage, from this folder:
+#   lake build Stoodfast:docs
+# The site is written to docbuild/.lake/build/doc (serve it over HTTP to browse it).
+name = "docbuild"
+reservoir = false
+version = "0.1.0"
+packagesDir = "../.lake/packages"
+
+[[require]]
+scope = "leanprover"
+name = "doc-gen4"
+# Keep in step with ../lean-toolchain.
+rev = "v4.36.0"
+
+[[require]]
+name = "stoodfast"
+path = "../"
