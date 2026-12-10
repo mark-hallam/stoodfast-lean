@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · optics · multiple-beam interference (Fabry–Pérot etalon, single thin film)
 
 **Formulas (cited definitions, not derived here).**
@@ -13,19 +18,23 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
   `R = (r₁² + r₂² + 2 r₁ r₂ cos(4π n₁ d/λ))/(1 + r₁² r₂² + 2 r₁ r₂ cos(4π n₁ d/λ))`
   (Born and Wolf, §1.6.4, to check).
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
 * `airy_resonance`: `T = 1` at every resonance `δ = 2π m`.
 * `airy_antiresonance`: `T = (1 − R)²/(1 + R)²` at `δ = π` (exactly, for every `R ≠ 1`).
-* `airy_pos`, `airy_le_one`: `0 < T ≤ 1` for `0 ≤ R < 1`.
+* `airy_pos`: `0 < T` for `R ≥ 0`.
+* `airy_le_one`: `T ≤ 1` for `R ≥ 0`.
 * `filmReflectance_zero_thickness`: at `d = 0` the film disappears: `R = ((n₀ − n₂)/(n₀ + n₂))²`.
 * `filmReflectance_quarter_wave`: at `d = λ/(4 n₁)`, `R = ((n₀ n₂ − n₁²)/(n₀ n₂ + n₁²))²`
-  (so a quarter-wave layer with `n₁ = √(n₀ n₂)` is a perfect anti-reflection coating,
-  `filmReflectance_antireflection`).
+* `filmReflectance_antireflection`: so a quarter-wave layer with `n₁ = √(n₀ n₂)` is a perfect
+  anti-reflection coating.
 
-**What is NOT proved.** The multiple-beam summations that produce these formulas; absorbing
+## Not proved
+
+The multiple-beam summations that produce these formulas; absorbing
 mirrors or films; oblique incidence.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -52,9 +61,11 @@ theorem airy_antiresonance {R : ℝ} (hR : R ≠ 1) (hR' : R ≠ -1) :
   have e : 1 + 4 * R / (1 - R) ^ 2 * 1 ^ 2 = (1 + R) ^ 2 / (1 - R) ^ 2 := by field_simp; ring
   rw [e, one_div_div]
 
+/-- The Airy transmission is positive for `R ≥ 0`. -/
 theorem airy_pos {R : ℝ} (hR0 : 0 ≤ R) (δ : ℝ) : 0 < airy R δ := by
   unfold airy; positivity
 
+/-- The Airy transmission is at most `1` for `R ≥ 0`. -/
 theorem airy_le_one {R : ℝ} (hR0 : 0 ≤ R) (δ : ℝ) : airy R δ ≤ 1 := by
   unfold airy
   rw [div_le_one (by positivity)]
@@ -87,7 +98,8 @@ theorem filmReflectance_zero_thickness {n0 n1 n2 : ℝ} (h0 : 0 < n0) (h1 : 0 < 
 `R = ((n₀ n₂ − n₁²)/(n₀ n₂ + n₁²))²`. -/
 theorem filmReflectance_quarter_wave {n0 n1 n2 lam : ℝ} (h0 : 0 < n0) (h1 : 0 < n1)
     (h2 : 0 < n2) (hl : lam ≠ 0) :
-    filmReflectance n0 n1 n2 (lam / (4 * n1)) lam = ((n0 * n2 - n1 ^ 2) / (n0 * n2 + n1 ^ 2)) ^ 2 := by
+    filmReflectance n0 n1 n2 (lam / (4 * n1)) lam =
+      ((n0 * n2 - n1 ^ 2) / (n0 * n2 + n1 ^ 2)) ^ 2 := by
   unfold filmReflectance
   rw [show 4 * π * n1 * (lam / (4 * n1)) / lam = π by field_simp, cos_pi, mul_neg_one]
   have e1 : ((n0 - n1) / (n0 + n1)) ^ 2 + ((n1 - n2) / (n1 + n2)) ^ 2 +

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Chemistry layer · Shoup–Szabo chronoamperometric current at a microdisk (an empirical fit)
 
   `i(t) = 4 n F D C r · (0.7854 + 0.8862 τ^{−1/2} + 0.2146 exp(−0.7823 τ^{−1/2}))`,
@@ -12,16 +17,19 @@ it to accurate numerical solutions of the mixed-boundary diffusion problem (whic
 closed-form solution in time); it agrees with them to about 0.6 %. Lean therefore proves only
 consistency: its limits and its units.
 
-What is proved:
-* `spec_shoup_szabo_long_time` — `i(t) → 4 n F D C r` (Saito's steady-state current) as
+## Main results
+
+* `spec_shoup_szabo_long_time`: `i(t) → 4 n F D C r` (Saito's steady-state current) as
   `t → ∞`. This is exact because `0.7854 + 0.2146 = 1`.
-* `spec_shoup_szabo_short_time` — `i(t) / i_Cottrell(t) → 2 · 0.8862/√π` as `t → 0⁺`, where
+* `spec_shoup_szabo_short_time`: `i(t) / i_Cottrell(t) → 2 · 0.8862/√π` as `t → 0⁺`, where
   `i_Cottrell = n F π r² C √(D/(π t))`. The limit is **not exactly 1**: `0.8862` rounds
   `√π/2 = 0.886227…`, so the ratio tends to `0.99997…` (as the spec's own note says).
-* `dim_shoup_szabo` — `n F D C r` is a current.
-Not proved: anything about the true diffusion transient.
+* `dim_shoup_szabo`: `n F D C r` is a current.
+
+## Not proved
+
+Anything about the true diffusion transient.
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 

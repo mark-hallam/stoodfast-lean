@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.MassAction
 
+/-!
 # Chemistry layer · acid–base equilibria: Ostwald dilution law and the pH of a dilute strong acid
 
 ## Ostwald dilution law (weak acid `HA ⇌ H⁺ + A⁻`)
@@ -21,16 +26,28 @@ charge balance `[H⁺] = c + [OH⁻]` and water autoionisation `[H⁺][OH⁻] = 
 Source: D. C. Harris, *Quantitative Chemical Analysis*, 9th ed. (Freeman, 2016), ch. 8
 ("systematic treatment of equilibrium"; the strong-acid example) (section to check).
 
-What is proved: `ostwald_from_detailed_balance`, `ostwald_root`, `ostwald_unique`,
-`spec_ostwald_complete_dissociation` (α → 1 as c → 0⁺), `spec_ostwald_weak_limit`
-(α/√(K_a/c) → 1 as c → ∞), `strongAcid_unique`, `spec_strong_acid_ph`,
-`spec_strong_acid_concentrated` (pH → −log₁₀ c as K_w → 0⁺), `spec_strong_acid_neutral`
-(pH → −log₁₀ K_w / 2 as c → 0⁺).
-What is assumed: ideal-dilute solutions (activities equal to concentrations relative to
-`c°`), the stated mass and charge balances, complete dissociation of the strong acid.
-Not proved: activity corrections (Debye–Hückel), polyprotic acids.
+## Main results
+
+* `ostwald_from_detailed_balance`: detailed balance gives `K_a = c α² / (1 − α)`.
+* `ostwald_root`: the spec's `α` lies in `(0, 1)` and solves the Ostwald law.
+* `ostwald_unique`: it is the only root in `(0, 1)` (`spec_ostwald_unique`: the same, spelled
+  out with the spec's expression).
+* `spec_ostwald_complete_dissociation`: `α → 1` as `c → 0⁺`.
+* `spec_ostwald_weak_limit`: `α / √(K_a/c) → 1` as `c → ∞`.
+* `strongAcid_unique`: `[H⁺] = (c + √(c² + 4K_w))/2` is the unique positive solution.
+* `spec_strong_acid_ph`: the spec's pH formula.
+* `spec_strong_acid_concentrated`: `pH → −log₁₀ c` as `K_w → 0⁺`.
+* `spec_strong_acid_neutral`: `pH → −log₁₀ K_w / 2` as `c → 0⁺`.
+
+## Assumptions
+
+Ideal-dilute solutions (activities equal to concentrations relative to `c°`), the stated mass
+and charge balances, complete dissociation of the strong acid.
+
+## Not proved
+
+Activity corrections (Debye–Hückel), polyprotic acids.
 -/
-import Stoodfast.Physics.Kinetics.MassAction
 
 noncomputable section
 
@@ -55,7 +72,9 @@ theorem ostwald_from_detailed_balance {kf kr c α : ℝ} (hr : kr ≠ 0) (hc : c
 /-- The spec's degree of dissociation `α = 2K/(K + √(K² + 4Kc))`. -/
 def ostwaldAlpha (Ka c : ℝ) : ℝ := 2 * Ka / (Ka + sqrt (Ka ^ 2 + 4 * Ka * c))
 
-theorem ostwald_sqrt_gt {Ka c : ℝ} (hK : 0 < Ka) (hc : 0 < c) : Ka < sqrt (Ka ^ 2 + 4 * Ka * c) := by
+/-- For `K_a, c > 0`, `K_a < √(K_a² + 4 K_a c)`. -/
+theorem ostwald_sqrt_gt {Ka c : ℝ} (hK : 0 < Ka) (hc : 0 < c) :
+    Ka < sqrt (Ka ^ 2 + 4 * Ka * c) := by
   rw [lt_sqrt hK.le]; nlinarith
 
 /-- **The spec's α is a root in `(0, 1)`** of `K_a = c α²/(1 − α)`. -/
@@ -110,7 +129,8 @@ theorem spec_ostwald_complete_dissociation {Ka : ℝ} (hK : 0 < Ka) :
 
 /-- **Weak-electrolyte limit**: `α / √(K_a/c) → 1` as `c → ∞`. -/
 theorem spec_ostwald_weak_limit {Ka : ℝ} (hK : 0 < Ka) :
-    Tendsto (fun c => 2 * Ka / (Ka + sqrt (Ka ^ 2 + 4 * Ka * c)) / sqrt (Ka / c)) atTop (𝓝 1) := by
+    Tendsto (fun c => 2 * Ka / (Ka + sqrt (Ka ^ 2 + 4 * Ka * c)) / sqrt (Ka / c)) atTop
+      (𝓝 1) := by
   have hg : Tendsto (fun c : ℝ => 2 * sqrt Ka / (Ka * (sqrt c)⁻¹ + sqrt (Ka ^ 2 * c⁻¹ + 4 * Ka)))
       atTop (𝓝 (2 * sqrt Ka / (Ka * 0 + sqrt (Ka ^ 2 * 0 + 4 * Ka)))) := by
     apply tendsto_const_nhds.div
@@ -140,6 +160,7 @@ theorem spec_ostwald_weak_limit {Ka : ℝ} (hK : 0 < Ka) :
 /-- The hydrogen-ion concentration `(c + √(c² + 4K_w))/2`. -/
 def hStrong (c Kw : ℝ) : ℝ := (c + sqrt (c ^ 2 + 4 * Kw)) / 2
 
+/-- The hydrogen-ion concentration `(c + √(c² + 4K_w))/2` is positive when `K_w > 0`. -/
 theorem hStrong_pos {c Kw : ℝ} (hKw : 0 < Kw) : 0 < hStrong c Kw := by
   unfold hStrong
   have : |c| < sqrt (c ^ 2 + 4 * Kw) := by

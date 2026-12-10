@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Physics layer · kinetics · the law of mass action
 
 This file belongs to the **physics layer** (kinetics). It is written once and reused by the
@@ -21,13 +26,13 @@ Sources:
 systems; it is a model otherwise. Lean proves what follows from it, not that a given real
 reaction is elementary.
 
-What is proved here:
-* `firstOrder_solves`, `firstOrder_unique` — a species consumed by one first-order step
+## Main results
+
+* `firstOrder_solves`, `firstOrder_unique`: a species consumed by one first-order step
   decays as `A(t) = A₀ · exp(−k t)`, and that is the only solution.
-* `firstOrder_halfLife` — it halves every `ln 2 / k`.
-* `dim_firstOrder_k`, `dim_secondOrder_k` — units of first- and second-order rate constants.
+* `firstOrder_halfLife`: it halves every `ln 2 / k`.
+* `dim_firstOrder_k`, `dim_secondOrder_k`: units of first- and second-order rate constants.
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -40,9 +45,11 @@ reactant concentrations (Atkins 11th ed., Topic 17E). `[a]` is a unimolecular st
 `[a, b]` a bimolecular one. -/
 def massActionRate (k : ℝ) (concs : List ℝ) : ℝ := k * concs.prod
 
+/-- Mass-action rate of a unimolecular step: `k · a`. -/
 @[simp] theorem massActionRate_one (k a : ℝ) : massActionRate k [a] = k * a := by
   simp [massActionRate]
 
+/-- Mass-action rate of a bimolecular step: `k · (a · b)`. -/
 @[simp] theorem massActionRate_two (k a b : ℝ) : massActionRate k [a, b] = k * (a * b) := by
   simp [massActionRate]
 

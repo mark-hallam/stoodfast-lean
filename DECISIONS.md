@@ -44,3 +44,22 @@ for each. Newest last.
 12. **Commit only what is in the verified build** (`scripts/commit-verified.sh`): files that parallel workers have not finished stay untracked until they compile and are imported.
 13. **Units-only links are counted but labelled.** A spec whose formula needs a function Mathlib lacks still gets its dimensions checked, but the index and report show it as "units only", never as proved.
 14. **This session does not push.** Publishing needs the operator's own yes; a relayed message from another session is not that. The main session, which holds the approval, pushes verified commits.
+
+## 2026-12-11 (maturing the library)
+
+15. **API documentation from doc-gen4, publishing only Stoodfast's own pages.** doc-gen4
+    documents every imported module, which here is all of Mathlib: several gigabytes, more
+    than GitHub Pages serves, and already published by the Mathlib community. So the docs
+    workflow keeps Stoodfast's pages and points Mathlib links at the official Mathlib
+    documentation (`scripts/prune-docs.py`).
+16. **Mathlib's style linters and Lean's missing-docstring linter are on for the whole
+    library**, and any warning fails `scripts/check-sorry.sh`. Theorem docstrings, which
+    Lean's linter does not check, are checked by `scripts/check-docs.py`. Where a linter could
+    only be satisfied by changing a theorem's statement (an unused hypothesis, an unused
+    `Fintype` instance), the statement is kept and the linter is switched off for that one
+    declaration with a comment: statements are what `docs/links.json` and readers rely on.
+17. **`#print axioms` stays at the end of files.** The axiom audit now covers every linked
+    theorem, but the in-file lines keep the check visible to a reader of each file.
+18. **Lean's module system is not adopted yet.** Lake suggests `module` headers because
+    Mathlib uses them; adopting them changes what each file exports and is a separate,
+    library-wide change, left for later.

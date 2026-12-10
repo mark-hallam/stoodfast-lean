@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Mechanics.Newton
 
+/-!
 # Two bodies under an inverse-square attraction: circular orbits, Kepler's third law
 
 **What this file says.** Two point masses `m₁`, `m₂` attract each other with a force of
@@ -11,30 +16,47 @@ in a plane with the same angular speed `ω`, on opposite sides of the origin:
 
   body 1: `(r₁ cos ωt, r₁ sin ωt)`,  body 2: `(−r₂ cos ωt, −r₂ sin ωt)`.
 
-**The model (definitions, not axioms).** `TwoBodyLaw`: each of the four coordinates obeys
+## Main definitions
+
+The model (definitions, not axioms):
+* `TwoBodyLaw`: each of the four coordinates obeys
 Newton's second law (`NewtonSecondLaw`, from `Newton.lean`) with the inverse-square force
 `∓ K (x₁ − x₂)/d³`, `∓ K (y₁ − y₂)/d³` (Newton, *Principia*, Book I, Prop. 57–60 for two
 bodies; Landau & Lifshitz, *Mechanics*, 3rd ed., §13 (reduced mass) and §15 (Kepler
 problem); Goldstein, Poole & Safko, *Classical Mechanics*, 3rd ed., §3.1 and §3.7, to check).
+* `reducedMass`: `μ = m₁ m₂/(m₁ + m₂)`.
+* `keplerPeriod`: `T = 2π √(a³/(G (M + m)))`.
 
-**What is proved.**
-* `circular_twoBody_solves`: with `a = r₁ + r₂`, `m₁ r₁ = m₂ r₂` and
-  `ω² = K (m₁ + m₂)/(m₁ m₂ a³)` the circular motion obeys Newton's law for both bodies.
-* `circular_twoBody_forces`: conversely, if a circular motion of this form with `r₁, r₂ > 0`
-  obeys Newton's law, then the centre of mass is at rest at the origin (`m₁ r₁ = m₂ r₂`) and
-  `ω² = K (m₁ + m₂)/(m₁ m₂ a³) = K/(μ a³)` with the reduced mass `μ = m₁ m₂/(m₁ + m₂)`.
+## Main results
+
+* `circular_twoBody_iff`: the circular motion obeys the two-body law iff the two radial
+  balances `m₁ r₁ ω² = K/a²`, `m₂ r₂ ω² = K/a²` hold (`a = r₁ + r₂`).
+* `balances_iff`: the radial balances hold iff the centre of mass is at rest at the origin
+  (`m₁ r₁ = m₂ r₂`) and `ω² = K/(μ a³)` with the reduced mass `μ = m₁ m₂/(m₁ + m₂)`.
+* `circular_twoBody_iff_kepler`: both directions together: for positive masses, `K > 0` and
+  `r₁, r₂ > 0`, the circular motion obeys Newton's law iff `m₁ r₁ = m₂ r₂` and
+  `ω² = K/(μ a³)`.
 * `kepler_third_law_circular`: for gravity, the period `2π/|ω|` equals
-  `2π √(a³/(G (M + m)))`; `kepler_light_body_limit`: it tends to `2π √(a³/(G M))` as `m → 0`.
-* `circular_energy`, `circular_angular_momentum`: the energy is `−K/(2a)` and the angular
-  momentum `μ a² ω` (centre-of-mass frame).
+  `2π √(a³/(G (M + m)))`.
+* `kepler_light_body_limit`: that period tends to `2π √(a³/(G M))` as `m → 0⁺`.
+* `circular_energy`: with the radial balances the energy is `−K/(2a)`.
+* `circular_angular_momentum`: with the centre of mass at the origin the angular momentum is
+  `μ a² ω`.
+* `bohr_energy`: with Bohr's quantisation `μ a² ω = n h/(2π)`, the energy `−K/(2a)` equals
+  `−2π² μ K²/(n² h²)`.
+* `dim_kepler_period`: `√(a³/(G M))` is a time.
+* `dim_newton_gravity`: `G m₁ m₂ / d²` is a force.
 
-**Assumptions.** Point masses; the force law is the inverse-square law; positive masses,
-`K > 0`, `r₁, r₂ > 0`.
+## Assumptions
 
-**Not proved.** Elliptic orbits (for them the spec's `a` is the semi-major axis; here only
+Point masses; the force law is the inverse-square law; positive masses, `K > 0`,
+`r₁, r₂ > 0`.
+
+## Not proved
+
+Elliptic orbits (for them the spec's `a` is the semi-major axis; here only
 circles, where `a` is the separation); that these are the only orbits; stability.
 -/
-import Stoodfast.Physics.Mechanics.Newton
 
 noncomputable section
 
@@ -74,6 +96,7 @@ theorem hasDerivAt_rsin (r ω t : ℝ) :
   simp only [zero_mul, zero_add, neg_zero] at h
   exact h
 
+/-- On the circular motion, the two bodies are always the distance `r₁ + r₂` apart. -/
 theorem sep_circular (r1 r2 ω t : ℝ) (h1 : 0 ≤ r1) (h2 : 0 ≤ r2) :
     sep (r1 * cos (ω * t)) (r1 * sin (ω * t)) (-r2 * cos (ω * t)) (-r2 * sin (ω * t)) =
       r1 + r2 := by
@@ -115,30 +138,35 @@ theorem circular_twoBody_iff {m1 m2 K r1 r2 ω : ℝ} (h1 : 0 ≤ r1) (h2 : 0 �
       rw [b1]; field_simp
     have hK2 : K = m2 * r2 * ω ^ 2 * (r1 + r2) ^ 2 := by
       rw [b2]; field_simp
-    refine ⟨fun t _ => ⟨hasDerivAt_rcos r1 ω t, ?_, ?_⟩, fun t _ => ⟨hasDerivAt_rsin r1 ω t, ?_, ?_⟩,
+    refine ⟨fun t _ => ⟨hasDerivAt_rcos r1 ω t, ?_, ?_⟩,
+      fun t _ => ⟨hasDerivAt_rsin r1 ω t, ?_, ?_⟩,
       fun t _ => ⟨hasDerivAt_rcos (-r2) ω t, ?_, ?_⟩,
       fun t _ => ⟨hasDerivAt_rsin (-r2) ω t, ?_, ?_⟩⟩
     · have h := hasDerivAt_cos_sin ω 0 (-(r1 * ω)) t
       simp only [zero_mul, zero_add, neg_zero] at h
-      convert h using 1 <;> first | (funext s; ring) | ring
+      convert h using 1
+      ring
     · show _ = _
       simp only [sep_circular r1 r2 ω t h1 h2]
       rw [hK1]; field_simp; ring
     · have h := hasDerivAt_cos_sin ω (r1 * ω) 0 t
       simp only [zero_mul, add_zero] at h
-      convert h using 1 <;> first | (funext s; ring) | ring
+      convert h using 1
+      ring
     · show _ = _
       simp only [sep_circular r1 r2 ω t h1 h2]
       rw [hK1]; field_simp; ring
     · have h := hasDerivAt_cos_sin ω 0 (-(-r2 * ω)) t
       simp only [zero_mul, zero_add, neg_zero] at h
-      convert h using 1 <;> first | (funext s; ring) | ring
+      convert h using 1
+      ring
     · show _ = _
       simp only [sep_circular r1 r2 ω t h1 h2]
       rw [hK2]; field_simp; ring
     · have h := hasDerivAt_cos_sin ω (-r2 * ω) 0 t
       simp only [zero_mul, add_zero] at h
-      convert h using 1 <;> first | (funext s; ring) | ring
+      convert h using 1
+      ring
     · show _ = _
       simp only [sep_circular r1 r2 ω t h1 h2]
       rw [hK2]; field_simp; ring
@@ -228,7 +256,7 @@ theorem kepler_light_body_limit {G M a : ℝ} (hG : 0 < G) (hM : 0 < M) :
     apply ContinuousAt.sqrt
     apply ContinuousAt.div continuousAt_const
       (continuousAt_const.mul (continuousAt_const.add continuousAt_id))
-    show G * (M + 0) ≠ 0; rw [add_zero]; positivity
+    change G * (M + 0) ≠ 0; rw [add_zero]; positivity
   simpa [keplerPeriod] using hc.tendsto
 
 /-- **Energy of a circular two-body orbit.** With the radial balances, the kinetic energy

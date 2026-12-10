@@ -1,9 +1,16 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Materials · phonons · the Callaway lattice thermal conductivity
 
-**Formula (cited definition).** In the Callaway (Debye, relaxation-time) model with boundary,
+## Formula (cited definition)
+
+In the Callaway (Debye, relaxation-time) model with boundary,
 point-defect and Umklapp scattering, `τ⁻¹ = v/L + A ω⁴ + B ω² T e^{−Θ/(3T)}`, the lattice
 thermal conductivity is
 
@@ -12,18 +19,22 @@ thermal conductivity is
 (J. Callaway, *Phys. Rev.* 113, 1046 (1959); the Umklapp form follows G. A. Slack, to check).
 It is taken as a definition (the Boltzmann-equation derivation is NOT reproduced).
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `integral_bose`: `∫₀^∞ x⁴ eˣ/(eˣ − 1)² dx = 4π⁴/15`, by expanding
-  `eˣ/(eˣ − 1)² = Σ n e^{−nx}`, the Gamma integral `∫ x⁴ e^{−nx} = 24/n⁵`, and `ζ(4) = π⁴/90`
-  (`integrable_bose` follows).
+  `eˣ/(eˣ − 1)² = Σ n e^{−nx}`, the Gamma integral `∫ x⁴ e^{−nx} = 24/n⁵`, and `ζ(4) = π⁴/90`.
+* `integrable_bose`: the weight is integrable on `(0, ∞)` (follows from `integral_bose`).
 * `kappa_low_temperature`: the spec's low-temperature (boundary-scattering) limit
   `κ / ((2π²/15) k_B⁴ T³ L/(ħ³ v²)) → 1` as `T → 0⁺`, for any `A, B ≥ 0` (dominated
   convergence: the other scattering rates and the cut-off `Θ/T` drop out).
 
-**What is NOT proved.** The high-temperature (Umklapp-dominated) limit; the Boltzmann
+## Not proved
+
+The high-temperature (Umklapp-dominated) limit; the Boltzmann
 derivation; real crystals.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -34,6 +45,7 @@ open Real Filter Topology Set MeasureTheory
 /-- The Debye weight `x⁴ eˣ/(eˣ − 1)²`. -/
 def bose (x : ℝ) : ℝ := x ^ 4 * exp x / (exp x - 1) ^ 2
 
+/-- The Debye weight is nonnegative. -/
 lemma bose_nonneg {x : ℝ} (_hx : 0 ≤ x) : 0 ≤ bose x := by unfold bose; positivity
 
 /-- `eˣ/(eˣ − 1)² = Σ n e^{−nx}` for `x > 0`. -/
@@ -74,6 +86,7 @@ lemma integral_term (n : ℕ) :
       Real.rpow_natCast]
     field_simp
 
+/-- Each series term `n x⁴ e^{−nx}` is integrable on `(0, ∞)`. -/
 lemma integrable_term (n : ℕ) :
     Integrable (fun x => (n : ℝ) * x ^ 4 * exp (-(n * x))) (volume.restrict (Ioi 0)) := by
   rcases Nat.eq_zero_or_pos n with h | h
@@ -102,6 +115,7 @@ theorem integral_bose : ∫ x in Ioi (0 : ℝ), bose x = 4 * π ^ 4 / 15 := by
     funext n; ring, tsum_mul_left, hasSum_zeta_four.tsum_eq]
   ring
 
+/-- The Debye weight `x⁴ eˣ/(eˣ − 1)²` is integrable on `(0, ∞)`. -/
 lemma integrable_bose : IntegrableOn bose (Ioi 0) := by
   apply Integrable.of_integral_ne_zero
   rw [integral_bose]; positivity
@@ -116,6 +130,7 @@ def kappa (kB hbar v L A B Θ T : ℝ) : ℝ :=
     ∫ x in (0 : ℝ)..Θ / T, x ^ 4 * exp x / (exp x - 1) ^ 2 /
       (A * (x * kB * T / hbar) ^ 4 + B * (x * kB * T / hbar) ^ 2 * T * exp (-Θ / (3 * T)) + v / L)
 
+/-- The scattering rate is at least the boundary term `v/L` (for `A, B, T ≥ 0`). -/
 lemma rate_ge {kB hbar v L A B Θ T x : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hT : 0 ≤ T) :
     v / L ≤ rate kB hbar v L A B Θ T x := by
   unfold rate
@@ -123,6 +138,9 @@ lemma rate_ge {kB hbar v L A B Θ T x : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hT :
   have h2 : 0 ≤ B * (x * kB * T / hbar) ^ 2 * T * exp (-Θ / (3 * T)) := by positivity
   linarith
 
+-- `hB` is unused in the proof; the statement is kept stable.
+set_option linter.unusedVariables false in
+/-- At fixed `x` the scattering rate tends to the boundary term `v/L` as `T → 0⁺`. -/
 lemma rate_tendsto {kB hbar v L A B Θ : ℝ} (_hA : 0 ≤ A) (hB : 0 ≤ B) (hΘ : 0 ≤ Θ) (x : ℝ) :
     Tendsto (fun T => rate kB hbar v L A B Θ T x) (𝓝[>] 0) (𝓝 (v / L)) := by
   have h1 : Tendsto (fun T : ℝ => A * (x * kB * T / hbar) ^ 4) (𝓝[>] 0) (𝓝 0) := by
@@ -153,7 +171,8 @@ lemma rate_tendsto {kB hbar v L A B Θ : ℝ} (_hA : 0 ≤ A) (hB : 0 ≤ B) (h�
 lemma interval_eq_indicator {kB hbar v L A B Θ T : ℝ} (hv : 0 < v) (hL : 0 < L) (hΘ : 0 ≤ Θ)
     (hT : 0 < T) :
     (∫ x in (0 : ℝ)..Θ / T, x ^ 4 * exp x / (exp x - 1) ^ 2 /
-      (A * (x * kB * T / hbar) ^ 4 + B * (x * kB * T / hbar) ^ 2 * T * exp (-Θ / (3 * T)) + v / L)) =
+      (A * (x * kB * T / hbar) ^ 4 + B * (x * kB * T / hbar) ^ 2 * T * exp (-Θ / (3 * T)) +
+        v / L)) =
     L / v * ∫ x in Ioi (0 : ℝ), (Iic (Θ / T)).indicator
       (fun x => bose x * (v / L) / rate kB hbar v L A B Θ T x) x := by
   rw [intervalIntegral.integral_of_le (by positivity), setIntegral_indicator measurableSet_Iic,

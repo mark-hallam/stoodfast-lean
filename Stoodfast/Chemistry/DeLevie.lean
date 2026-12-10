@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Chemistry layer · de Levie porous-electrode (transmission-line) impedance: limits
 
 For a cylindrical pore of depth `L` with electrolyte resistance `R` and double-layer
@@ -11,15 +16,24 @@ capacitance `c` per unit length, the real part of the transmission-line impedanc
 Source: R. de Levie, *Electrochim. Acta* 8 (1963) 751–780; *Adv. Electrochem. Electrochem.
 Eng.* 6 (1967) 329 (to check).
 
-What is proved (limits of the spec's exact expression):
-* `spec_de_levie_low_frequency` — `Re Z → R L/3` as `ω → 0⁺` (whole pore charged uniformly:
+## Main results
+
+Limits of the spec's exact expression:
+
+* `spec_de_levie_low_frequency`: `Re Z → R L/3` as `ω → 0⁺` (whole pore charged uniformly:
   one third of the pore's electrolyte resistance). The proof uses explicit Taylor bounds:
   `(sinh x − sin x)/x³ → 1/3` and `(cosh x − cos x)/x² → 1` as `x → 0⁺`.
-* `spec_de_levie_high_frequency` — `Re Z / √(R/(2ωc)) → 1` as `ω → ∞` (semi-infinite pore).
-What is assumed: the spec's expression. Not proved: its derivation from the transmission-line
-equations (the complex impedance `√(R/(iωc)) coth(L√(iωRc))` and its real part).
+* `spec_de_levie_high_frequency`: `Re Z / √(R/(2ωc)) → 1` as `ω → ∞` (semi-infinite pore).
+
+## Assumptions
+
+The spec's expression.
+
+## Not proved
+
+Its derivation from the transmission-line equations (the complex impedance
+`√(R/(iωc)) coth(L√(iωRc))` and its real part).
 -/
-import Mathlib
 
 noncomputable section
 
@@ -37,7 +51,8 @@ theorem sinh_taylor {x : ℝ} (hx : |x| ≤ 1) : |sinh x - (x + x ^ 3 / 6)| ≤ 
     convert h2 using 3; ring
   rw [sinh_eq]
   have e : (exp x - exp (-x)) / 2 - (x + x ^ 3 / 6) =
-      ((exp x - (1 + x + x ^ 2 / 2 + x ^ 3 / 6)) - (exp (-x) - (1 - x + x ^ 2 / 2 - x ^ 3 / 6))) / 2 := by
+      ((exp x - (1 + x + x ^ 2 / 2 + x ^ 3 / 6)) -
+        (exp (-x) - (1 - x + x ^ 2 / 2 - x ^ 3 / 6))) / 2 := by
     ring
   rw [e, abs_div, abs_two]
   have := abs_sub (exp x - (1 + x + x ^ 2 / 2 + x ^ 3 / 6))
@@ -54,7 +69,8 @@ theorem cosh_taylor {x : ℝ} (hx : |x| ≤ 1) : |cosh x - (1 + x ^ 2 / 2)| ≤ 
     convert h2 using 3; ring
   rw [cosh_eq]
   have e : (exp x + exp (-x)) / 2 - (1 + x ^ 2 / 2) =
-      ((exp x - (1 + x + x ^ 2 / 2 + x ^ 3 / 6)) + (exp (-x) - (1 - x + x ^ 2 / 2 - x ^ 3 / 6))) / 2 := by
+      ((exp x - (1 + x + x ^ 2 / 2 + x ^ 3 / 6)) +
+        (exp (-x) - (1 - x + x ^ 2 / 2 - x ^ 3 / 6))) / 2 := by
     ring
   rw [e, abs_div, abs_two]
   have := abs_add_le (exp x - (1 + x + x ^ 2 / 2 + x ^ 3 / 6))
@@ -73,7 +89,8 @@ theorem tendsto_of_abs_sub_le {g : ℝ → ℝ} {ℓ C : ℝ}
   exact h x hx hx1.2.le
 
 /-- `(sinh x − sin x)/x³ → 1/3` as `x → 0⁺`. -/
-theorem tendsto_sinh_sub_sin : Tendsto (fun x => (sinh x - sin x) / x ^ 3) (𝓝[>] 0) (𝓝 (1 / 3)) := by
+theorem tendsto_sinh_sub_sin :
+    Tendsto (fun x => (sinh x - sin x) / x ^ 3) (𝓝[>] 0) (𝓝 (1 / 3)) := by
   apply tendsto_of_abs_sub_le (C := 5 / 96 + 1 / 100)
   intro x hx hx1
   have hax : |x| = x := abs_of_pos hx

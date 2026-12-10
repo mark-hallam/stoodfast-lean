@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.MassAction
+import Stoodfast.Physics.Kinetics.ForwardUniqueness
 
+/-!
 # Physics layer · kinetics · reversible first-order reaction `A ⇌ B`
 
 Two elementary first-order steps, `A → B` with rate constant `k_f` and `B → A` with rate
@@ -14,22 +20,27 @@ Sources:
   equilibrium, and `K = k_f / k_r`) (topic letter to check).
 * K. A. Connors, *Chemical Kinetics* (VCH, 1990), ch. 3 (reversible reactions) (to check).
 
-What is proved here:
-* `reversible_total` — the total `A + B` is conserved (derived from the two rate equations).
-* `reversible_solves`, `reversible_unique` — the explicit solution
+## Main results
+
+* `reversible_total`: the total `A + B` is conserved (derived from the two rate equations).
+* `reversible_solves`, `reversible_unique`: the explicit solution
   `A(t) = A_eq + (A₀ − A_eq) e^{−(k_f + k_r) t}`, `B = A₀ + B₀ − A`, with
   `A_eq = k_r (A₀ + B₀)/(k_f + k_r)`, exists and is the only solution. Uniqueness reuses
-  `firstOrder_unique` for the deviation `A − A_eq`, which decays with rate constant `k_f + k_r`.
-* `reversible_tendsto_A`, `reversible_tendsto_B` — approach to equilibrium as `t → ∞`.
-* `detailed_balance`, `equilibrium_constant` — at equilibrium the forward and reverse rates are
-  equal, `k_f A_eq = k_r B_eq`, so `B_eq / A_eq = k_f / k_r` (the equilibrium constant is the
-  ratio of the rate constants).
+  `firstOrder_unique` for the deviation `A − A_eq`, which decays with rate constant
+  `k_f + k_r`.
+* `reversible_tendsto_A`, `reversible_tendsto_B`: approach to equilibrium as `t → ∞`.
+* `detailed_balance`, `equilibrium_constant`: at equilibrium the forward and reverse rates
+  are equal, `k_f A_eq = k_r B_eq`, so `B_eq / A_eq = k_f / k_r` (the equilibrium constant is
+  the ratio of the rate constants).
 
-What is assumed: both steps are elementary and obey mass action (ideal, dilute, well mixed,
-isothermal). What is NOT proved: that a real reaction is elementary.
+## Assumptions
+
+Both steps are elementary and obey mass action (ideal, dilute, well mixed, isothermal).
+
+## Not proved
+
+That a real reaction is elementary.
 -/
-import Stoodfast.Physics.Kinetics.MassAction
-import Stoodfast.Physics.Kinetics.ForwardUniqueness
 
 noncomputable section
 
@@ -56,6 +67,7 @@ def revA (kf kr A₀ B₀ : ℝ) (t : ℝ) : ℝ :=
 /-- The explicit solution for `B`. -/
 def revB (kf kr A₀ B₀ : ℝ) (t : ℝ) : ℝ := (A₀ + B₀) - revA kf kr A₀ B₀ t
 
+/-- The equilibrium amounts add up to the total: `A_eq + B_eq = A₀ + B₀`. -/
 theorem eqA_add_eqB (kf kr A₀ B₀ : ℝ) (hk : kf + kr ≠ 0) :
     eqA kf kr A₀ B₀ + eqB kf kr A₀ B₀ = A₀ + B₀ := by
   unfold eqA eqB; field_simp; ring

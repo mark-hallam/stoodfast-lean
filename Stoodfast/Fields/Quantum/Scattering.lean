@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Quantum spec: the Klein–Nishina total cross-section — Thomson and high-energy limits
 
 **What this file says.** The spec `klein-nishina-cross-section` is `σ = 2π r_e² f(x)` with
@@ -11,15 +16,20 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
 (O. Klein and Y. Nishina, Z. Phys. 52, 853 (1929); W. Heitler, *The Quantum Theory of
 Radiation*, 3rd ed., §22, to check).
 
-**What is proved.**
+## Main results
+
 * `kn_thomson`: `f(x) → 4/3` as `x → 0⁺`, so `σ → (8π/3) r_e²` (the Thomson cross-section),
-  using `log(1 + 2x) = 2x − 2x² + 8x³/3 + O(x⁴)` (Mathlib's bound on the logarithm series);
+  using `log(1 + 2x) = 2x − 2x² + 8x³/3 + O(x⁴)` (Mathlib's bound on the logarithm series).
 * `kn_high_energy`: `σ / (π r_e²/x (log(2x) + 1/2)) → 1` as `x → ∞`.
 
-**Assumed.** The spec's closed form (from QED).
-**Not proved.** The QED derivation of the Klein–Nishina formula.
+## Assumptions
+
+The spec's closed form (from QED).
+
+## Not proved
+
+The QED derivation of the Klein–Nishina formula.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -34,11 +44,13 @@ def knF (x : ℝ) : ℝ :=
 
 /-- The rational part `g(x)`, continuous at 0 with `g(0) = 4/3`. -/
 def knG (x : ℝ) : ℝ :=
-  4 / 3 * (1 + x) * (1 - 4 * x) / (1 + 2 * x) + (1 - x + 4 * x ^ 2 / 3) - (1 + 3 * x) / (1 + 2 * x) ^ 2
+  4 / 3 * (1 + x) * (1 - 4 * x) / (1 + 2 * x) + (1 - x + 4 * x ^ 2 / 3) -
+    (1 + 3 * x) / (1 + 2 * x) ^ 2
 
 /-- The remainder of the logarithm series, `R(x) = log(1+2x) − (2x − 2x² + 8x³/3)`. -/
 def knR (x : ℝ) : ℝ := log (1 + 2 * x) - (2 * x - 2 * x ^ 2 + 8 * x ^ 3 / 3)
 
+/-- The log-series remainder is quartic: `|R(x)| ≤ 32 x⁴` for `|x| ≤ 1/4`. -/
 theorem knR_bound {x : ℝ} (h : |x| ≤ 1 / 4) : |knR x| ≤ 32 * x ^ 4 := by
   have h2 : |(-2 * x)| < 1 := by rw [abs_mul]; norm_num; linarith
   have hb := abs_log_sub_add_sum_range_le h2 3
@@ -54,6 +66,8 @@ theorem knR_bound {x : ℝ} (h : |x| ≤ 1 / 4) : |knR x| ≤ 32 * x ^ 4 := by
     _ = 32 * x ^ 4 := by
         rw [show (4:ℕ) = 2 * 2 from rfl, pow_mul, sq_abs]; ring
 
+/-- For `x > 0`, `f(x) = g(x) − (1 + x) R(x)/x³ + R(x)/(2x)` (splitting off the log-series
+remainder). -/
 theorem knF_eq {x : ℝ} (hx : 0 < x) :
     knF x = knG x - (1 + x) * knR x / x ^ 3 + knR x / (2 * x) := by
   unfold knF knG knR
@@ -144,7 +158,8 @@ theorem kn_high_energy {re : ℝ} (hre : re ≠ 0) :
         (𝓝 0) (𝓝 (4 * (1 + 0) ^ 2 / (0 + 2) - 2 * (0 + 3) / (0 + 2) ^ 2 - 1 / 2)) := by
       apply ContinuousAt.tendsto
       fun_prop (disch := norm_num)
-    rw [show (4 * (1 + 0) ^ 2 / (0 + 2) - 2 * (0 + 3) / (0 + 2) ^ 2 - 1 / 2 : ℝ) = 0 by norm_num] at hc
+    rw [show (4 * (1 + 0) ^ 2 / (0 + 2) - 2 * (0 + 3) / (0 + 2) ^ 2 - 1 / 2 : ℝ) = 0 by
+      norm_num] at hc
     apply (hc.comp tendsto_inv_atTop_zero).congr'
     filter_upwards [eventually_gt_atTop 0] with x hx
     simp only [Function.comp]

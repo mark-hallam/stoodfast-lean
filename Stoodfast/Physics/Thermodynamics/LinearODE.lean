@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Physics layer · thermodynamics · a uniqueness lemma for first-order linear equations
 
 Many integrated laws of thermodynamics (the adiabat of an ideal gas, the Clausius–Clapeyron
@@ -18,12 +23,20 @@ equations, for example W. E. Boyce and R. C. DiPrima, *Elementary Differential E
 section on first-order linear equations — section number to check). It is kept in the
 physics layer because the files next to it reuse it.
 
-**What is proved.** `eq_mul_exp_of_hasDerivAt_Ioi` (uniqueness and the closed form) and
-`hasDerivAt_mul_exp` (the closed form really is a solution).
-**What is assumed.** Nothing beyond the stated hypotheses.
-**Not proved.** Nothing is claimed about equations on other domains.
+## Main results
+
+* `eq_mul_exp_of_hasDerivAt_Ioi`: uniqueness and the closed form: a solution of
+  `f' = g f` on `x > 0` is `f(x₀) · exp (G x − G x₀)`.
+* `hasDerivAt_mul_exp`: the closed form really is a solution.
+
+## Assumptions
+
+Nothing beyond the stated hypotheses.
+
+## Not proved
+
+Nothing is claimed about equations on other domains.
 -/
-import Mathlib
 
 noncomputable section
 

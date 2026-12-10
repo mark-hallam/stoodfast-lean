@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · fluids · lift coefficient of a Joukowski aerofoil: thin-aerofoil limits
 
 **The spec.** For the Joukowski aerofoil with thickness parameter `ε` and camber parameter `δ`
@@ -15,14 +20,14 @@ L. M. Milne-Thomson, *Theoretical Aerodynamics*, 4th ed., 1958, ch. 7; J. D. And
 *Fundamentals of Aerodynamics*, 5th ed., 2011, §4.7, to check.) The conformal-mapping derivation
 is NOT formalised; only the stated thin-aerofoil limits are proved.
 
-**What is proved.**
+## Main results
+
 * `joukowski_symmetric`: for the symmetric aerofoil (`δ = 0`), `C_L / (2π α) → 1` as
   `(α, ε) → (0, 0⁺)` with `α ≠ 0` (thin symmetric aerofoil at small angle).
 * `joukowski_cambered`: for the circular-arc aerofoil (`ε = 0`),
   `(C_L − 2π(α + δ)) / (|α| + |δ|) → 0` as `(α, δ) → (0, 0)`, i.e.
   `C_L = 2π(α + δ) + o(|α| + |δ|)` (thin cambered arc at small angle).
 -/
-import Mathlib
 
 noncomputable section
 

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · optics · Fraunhofer pattern of N identical slits
 
 **Formula (cited definition).** For `N` slits of width `b` and spacing `d`, at angle `θ` and
@@ -10,17 +15,21 @@ array factor (E. Hecht, *Optics*, multiple-slit section; M. Born and E. Wolf, §
   `I = (∫₀¹ cos(π b sin θ u/λ) du)² · ((Σ_{n<N} cos(nφ))² + (Σ_{n<N} sin(nφ))²)/N²`,
   `φ = 2π d sin θ/λ`.
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
 * `envelope_eq_sinc`: `∫₀¹ cos(a u) du = sinc a` (`= sin a/a`, and `1` at `a = 0`).
 * `arrayFactor_eq`: `(Σ cos nφ)² + (Σ sin nφ)² = sin²(Nφ/2)/sin²(φ/2)` whenever
   `sin(φ/2) ≠ 0` (telescoping product-to-sum identities).
 * `intensity_narrow_slits`: as `b → 0`,
   `I → (sin(N π d sin θ/λ)/(N sin(π d sin θ/λ)))²` (ideal N-slit interference).
-* `intensity_zero`, `intensity_straight_through`: `I = 1` at `θ = 0`, and `I → 1` as `θ → 0`.
+* `intensity_zero`: `I = 1` at `θ = 0`.
+* `intensity_straight_through`: `I → 1` as `θ → 0`.
 
-**What is NOT proved.** The Fraunhofer diffraction integral itself; obliquity factors.
+## Not proved
+
+The Fraunhofer diffraction integral itself; obliquity factors.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -90,6 +99,8 @@ def intensity (N : ℕ) (b d θ lam : ℝ) : ℝ :=
     ((∑ n ∈ range N, cos (2 * π * n * d * sin θ / lam)) ^ 2 +
       (∑ n ∈ range N, sin (2 * π * n * d * sin θ / lam)) ^ 2) / (N : ℝ) ^ 2
 
+/-- The intensity rewritten with `sinc` for the envelope and `nφ`, `φ = 2π d sin θ/λ`, in the
+array sums. -/
 lemma intensity_eq (N : ℕ) (b d θ lam : ℝ) :
     intensity N b d θ lam = sinc (π * b * sin θ / lam) ^ 2 *
       ((∑ n ∈ range N, cos (n * (2 * π * d * sin θ / lam))) ^ 2 +

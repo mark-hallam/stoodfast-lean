@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Chemistry.Equilibrium
 
+/-!
 # Chemistry layer · adiabatic flame temperature
 
 **Model.** In an adiabatic, complete combustion at constant pressure, the heat released per
@@ -14,21 +19,31 @@ adiabatic flame temperature — to check; the linear `c_p` is an empirical fit).
 spec `adiabatic-flame-temperature` writes this, with `x = T/T₀`, as the root of
 `(T₀ ∫₁^x (a + b T₀ s) ds − q)/q`.
 
-**What is proved.**
-* `flameResidual_eq` — the residual's integral evaluated.
-* `flameRoot_existsUnique` — for `a > 0`, `b ≥ 0`, `T₀ > 0`, `q > 0` the residual has
+## Main definitions
+
+* `flameResidual`: the spec's residual `(T₀ ∫₁^x (a + b T₀ s) ds − q)/q`.
+* `flameTemperature`: `T₀ ×` the unique positive root of the residual.
+
+## Main results
+
+* `flameResidual_eq`: the residual's integral evaluated.
+* `flameRoot_existsUnique`: for `a > 0`, `b ≥ 0`, `T₀ > 0`, `q > 0` the residual has
   exactly one positive root (and it lies in `[1, 1 + q/(a T₀)]`, the spec's starting guess
   being its upper end).
-* `flameTemperature` (`T₀ ×` that root) satisfies the energy balance
-  `∫_{T₀}^{T_ad} (a + b T) dT = q` (`flame_energy_balance`), and `flame_rise` gives
-  `T_ad − T₀ > 0` with `(T_ad − T₀)(a + b T₀ + b (T_ad − T₀)/2) = q`.
-* Limits: `tendsto_flame_b` (`b → 0⁺`: `T_ad → T₀ + q/a`) and `tendsto_flame_small_q`
-  (`q → 0⁺`: `(T_ad − T₀)/(q/(a + b T₀)) → 1`).
+* `flame_energy_balance`: `flameTemperature` satisfies the energy balance
+  `∫_{T₀}^{T_ad} (a + b T) dT = q`.
+* `flame_rise`: `T_ad − T₀ > 0` with `(T_ad − T₀)(a + b T₀ + b (T_ad − T₀)/2) = q`.
+* `tendsto_flame_b`: `b → 0⁺` gives `T_ad → T₀ + q/a`.
+* `tendsto_flame_small_q`: as `q → 0⁺`, `(T_ad − T₀)/(q/(a + b T₀)) → 1`.
 
-**What is assumed.** The energy balance above; products' `c_p = a + b T` with `a > 0`, `b ≥ 0`.
-**Not proved.** Dissociation, heat loss, incomplete combustion.
+## Assumptions
+
+The energy balance above; products' `c_p = a + b T` with `a > 0`, `b ≥ 0`.
+
+## Not proved
+
+Dissociation, heat loss, incomplete combustion.
 -/
-import Stoodfast.Chemistry.Equilibrium
 
 noncomputable section
 
@@ -42,6 +57,7 @@ def flameResidual (T₀ q a b x : ℝ) : ℝ := (T₀ * (∫ s in (1:ℝ)..x, (a
 /-- The heat absorbed by the products, written in `x = T/T₀`. -/
 def flameHeat (T₀ a b x : ℝ) : ℝ := T₀ * (a * (x - 1) + b * T₀ * (x ^ 2 - 1) / 2)
 
+/-- `∫ₓʸ (a + c s) ds = (a y + c y²/2) − (a x + c x²/2)`. -/
 theorem integral_linear_cp (a c x y : ℝ) :
     ∫ s in x..y, (a + c * s : ℝ) = a * y + c * y ^ 2 / 2 - (a * x + c * x ^ 2 / 2) := by
   refine intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun s => a * s + c * s ^ 2 / 2)
@@ -58,6 +74,7 @@ theorem flameResidual_eq (T₀ q a b x : ℝ) :
   rw [flameResidual, integral_linear_cp a (b * T₀) 1 x, flameHeat]
   ring
 
+/-- Difference of heats: `Q(y) − Q(x) = T₀ (y − x)(a + b T₀ (x + y)/2)`. -/
 theorem flameHeat_sub (T₀ a b x y : ℝ) :
     flameHeat T₀ a b y - flameHeat T₀ a b x = T₀ * (y - x) * (a + b * T₀ * (x + y) / 2) := by
   unfold flameHeat; ring
@@ -113,6 +130,7 @@ def flameRoot (T₀ q a b : ℝ) : ℝ :=
 /-- The adiabatic flame temperature `T₀ · root` (the spec's exact form). -/
 def flameTemperature (T₀ q a b : ℝ) : ℝ := T₀ * flameRoot T₀ q a b
 
+/-- The chosen root is positive and zeroes the residual. -/
 theorem flameRoot_spec {T₀ q a b : ℝ} (hT₀ : 0 < T₀) (hq : 0 < q) (ha : 0 < a) (hb : 0 ≤ b) :
     0 < flameRoot T₀ q a b ∧ flameResidual T₀ q a b (flameRoot T₀ q a b) = 0 := by
   have h := (flameRoot_existsUnique hT₀ hq ha hb).exists
@@ -153,14 +171,17 @@ theorem flame_rise {T₀ q a b : ℝ} (hT₀ : 0 < T₀) (hq : 0 < q) (ha : 0 < 
     mul_nonpos_of_nonpos_of_nonneg hle h1
   linarith
 
+/-- The temperature rise is at most `q/a` (the constant-heat-capacity rise). -/
 theorem flame_rise_le {T₀ q a b : ℝ} (hT₀ : 0 < T₀) (hq : 0 < q) (ha : 0 < a) (hb : 0 ≤ b) :
     flameTemperature T₀ q a b - T₀ ≤ q / a := by
   obtain ⟨hd, hbal⟩ := flame_rise hT₀ hq ha hb
   rw [le_div_iff₀ ha]
-  have : 0 ≤ (flameTemperature T₀ q a b - T₀) * (b * T₀ + b * (flameTemperature T₀ q a b - T₀) / 2) := by
+  have : 0 ≤ (flameTemperature T₀ q a b - T₀) *
+      (b * T₀ + b * (flameTemperature T₀ q a b - T₀) / 2) := by
     positivity
   nlinarith
 
+/-- The temperature rise in fixed-point form: `d = q/(a + b T₀ + b d/2)`. -/
 theorem flame_rise_eq {T₀ q a b : ℝ} (hT₀ : 0 < T₀) (hq : 0 < q) (ha : 0 < a) (hb : 0 ≤ b) :
     flameTemperature T₀ q a b - T₀ =
       q / (a + b * T₀ + b * (flameTemperature T₀ q a b - T₀) / 2) := by

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · geophysics · Theis well drawdown: the Cooper–Jacob late-time limit
 
 **The formula.** For a well pumping at a constant rate `Q` from a confined aquifer of
@@ -13,17 +18,20 @@ with the well function written in the spec as
 `W(u) = −γ − ln u + ∫₀¹ (1 − e^{−u x})/x dx` (`γ` the Euler–Mascheroni constant; this is the
 standard series/integral form of the exponential integral `E₁(u)`).
 
-**What is proved.**
-* `wellCorrection_abs_le`: the integral term satisfies `|∫₀¹ (1 − e^{−u x})/x dx| ≤ u` for `u ≥ 0`.
+## Main results
+
+* `wellCorrection_abs_le`: the integral term satisfies `|∫₀¹ (1 − e^{−u x})/x dx| ≤ u` for
+  `u ≥ 0`.
 * `theis_cooperJacob` (limit): as `t → ∞` (so `u → 0⁺`) the drawdown minus the Cooper–Jacob
   logarithm `Q/(4πT)(−γ − ln u)` tends to `0`
   (H. H. Cooper and C. E. Jacob, *Trans. AGU* 27 (1946) 526).
 
-**Not proved.** That the Theis expression solves the radial groundwater-flow equation
+## Not proved
+
+That the Theis expression solves the radial groundwater-flow equation
 `S ∂s/∂t = T (1/r) ∂/∂r (r ∂s/∂r)` with the well boundary condition (the diffusion PDE is not
 formalised); that the integral form equals `E₁`.
 -/
-import Mathlib
 
 noncomputable section
 

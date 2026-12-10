@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Chemistry.Equilibrium
 
+/-!
 # Chemistry layer · colligative properties: freezing point, boiling point, osmotic pressure,
 # Flory–Huggins osmotic pressure
 
@@ -20,24 +25,30 @@ Flory–Huggins free energy of mixing
 (P. J. Flory, *Principles of Polymer Chemistry*, Cornell University Press 1953, ch. XII —
 equation numbers to check).
 
-**What is proved.**
-* `freezing_of_equilibrium` — the spec `freezing-point-depression` exact formula
-  `T = 1/(1/T_m − R ln x/ΔH)` follows from equal chemical potentials; `freezing_dilute` —
-  the depression over `R T_m² (1 − x)/ΔH` tends to 1 as `x → 1` (Blagden's law).
-* `boiling_of_equilibrium`, `boiling_dilute` — the same for boiling-point elevation
-  (`T_b = 1/(1/T + R ln x/H_vap)`, ratio to `−R T² ln x/H_vap` → 1).
-* `osmotic_of_equilibrium`, `osmotic_dilute` — `Π = −(R T/V_m) ln a_w` and its
-  `a_w → 1` limit `R T (1 − a_w)/V_m` (ratio → 1).
-* `floryHuggins_hasDerivAt`, `floryHuggins_of_mixing` — the spec
-  `flory-huggins-osmotic-pressure` exact formula as `Π = −(∂ΔG_mix/∂n₁)/V₁`;
-  `floryHuggins_dilute` (ratio to `R T φ/(N V₁)` → 1 as `φ → 0`) and
-  `floryHuggins_virial` (difference from the third-order virial form is `o(φ³)`).
+## Main results
 
-**What is assumed.** Ideal (or Flory–Huggins) solution; constant transition enthalpy; pure
-solid phase; incompressible solvent.
-**Not proved.** Non-ideal activity, solid solutions, temperature-dependent `ΔH`.
+* `freezing_of_equilibrium`: the spec `freezing-point-depression` exact formula
+  `T = 1/(1/T_m − R ln x/ΔH)` follows from equal chemical potentials.
+* `freezing_dilute`: the depression over `R T_m² (1 − x)/ΔH` tends to 1 as `x → 1`
+  (Blagden's law).
+* `boiling_of_equilibrium`, `boiling_dilute`: the same for boiling-point elevation
+  (`T_b = 1/(1/T + R ln x/H_vap)`, ratio to `−R T² ln x/H_vap` → 1).
+* `osmotic_of_equilibrium`, `osmotic_dilute`: `Π = −(R T/V_m) ln a_w` and its
+  `a_w → 1` limit `R T (1 − a_w)/V_m` (ratio → 1).
+* `floryHuggins_hasDerivAt`, `floryHuggins_of_mixing`: the spec
+  `flory-huggins-osmotic-pressure` exact formula as `Π = −(∂ΔG_mix/∂n₁)/V₁`.
+* `floryHuggins_dilute`: ratio to `R T φ/(N V₁)` → 1 as `φ → 0`.
+* `floryHuggins_virial`: the difference from the third-order virial form is `o(φ³)`.
+
+## Assumptions
+
+Ideal (or Flory–Huggins) solution; constant transition enthalpy; pure solid phase;
+incompressible solvent.
+
+## Not proved
+
+Non-ideal activity, solid solutions, temperature-dependent `ΔH`.
 -/
-import Stoodfast.Chemistry.Equilibrium
 
 noncomputable section
 
@@ -95,7 +106,8 @@ theorem freezing_dilute (R dH Tm : ℝ) (hR : R ≠ 0) (hdH : dH ≠ 0) (hTm : T
   have e2 : freezingPoint R dH Tm x = Tm * dH / (dH - Tm * R * log x) := by
     rw [freezingPoint, show 1 / Tm - R * log x / dH = (dH - Tm * R * log x) / (Tm * dH) by
       field_simp, one_div_div]
-  have e3 : Tm - Tm * dH / (dH - Tm * R * log x) = -(Tm ^ 2 * R * log x) / (dH - Tm * R * log x) := by
+  have e3 : Tm - Tm * dH / (dH - Tm * R * log x) =
+      -(Tm ^ 2 * R * log x) / (dH - Tm * R * log x) := by
     rw [eq_div_iff hD', sub_mul, div_mul_cancel₀ _ hD']; ring
   simp only [Pi.div_apply]
   rw [e1, e2, e3, div_div_div_eq, div_div_div_eq,
@@ -157,7 +169,8 @@ theorem boiling_dilute (R Hvap T : ℝ) (hR : R ≠ 0) (hH : Hvap ≠ 0) (hT : T
   have e2 : boilingPoint R Hvap T x = T * Hvap / (Hvap + T * R * log x) := by
     rw [boilingPoint, show 1 / T + R * log x / Hvap = (Hvap + T * R * log x) / (T * Hvap) by
       field_simp, one_div_div]
-  have e3 : T * Hvap / (Hvap + T * R * log x) - T = -(T ^ 2 * R * log x) / (Hvap + T * R * log x) := by
+  have e3 : T * Hvap / (Hvap + T * R * log x) - T =
+      -(T ^ 2 * R * log x) / (Hvap + T * R * log x) := by
     rw [eq_div_iff hD', sub_mul, div_mul_cancel₀ _ hD']; ring
   simp only [Pi.div_apply]
   have hm : -R * T ^ 2 * log x ≠ 0 := by
@@ -238,6 +251,7 @@ theorem floryHuggins_of_mixing (R T V₁ N χ n₂ n₁ : ℝ) (hN : 0 < N) (hn�
   rw [(floryHuggins_hasDerivAt R T N χ n₂ n₁ hN hn₂ hn₁).deriv, floryHugginsPi]
   ring
 
+/-- `(ln(1 − φ) + φ)/φ → 0` as `φ → 0` (`φ ≠ 0`). -/
 theorem tendsto_log_one_sub_add_div :
     Tendsto (fun φ : ℝ => (log (1 - φ) + φ) / φ) (𝓝[≠] 0) (𝓝 0) := by
   have hd : HasDerivAt (fun φ : ℝ => log (1 - φ) + φ) 0 0 := by

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Electromagnetism.Electrostatics
 
+/-!
 # Fields · electromagnetism · two-wire line, finite solenoid, toroid
 
 Three static-field specs, as far as symmetric electrostatics/magnetostatics carries them.
@@ -26,10 +31,23 @@ Three static-field specs, as far as symmetric electrostatics/magnetostatics carr
 
 The far-field (dipole) limit of the solenoid is proved in `SolenoidFar.lean`.
 
-**Not proved.** Biot–Savart itself; fringing and
-proximity effects beyond the ideal geometries.
+## Main results
+
+* `linePotential_hasDerivAt`: the one-line potential `−λ/(2π ε) ln r` has the root's line field
+  as `−dφ/dr`.
+* `linePair_onWires`: the two wire surfaces are equipotentials at `±λ/(2π ε) arcosh(D/(2a))`.
+* `twoWire_derived`: `λ/(φ₊ − φ₋) = π ε₀ ε_r / arcosh(D/(2a))`.
+* `twoWire_wide`: `C / (π ε/ln(D/a)) → 1` as `D → ∞`.
+* `twoWire_touching`: `C / (π ε/√((D − 2a)/a)) → 1` as `D → 2a⁺`.
+* `solenoid_derived`: the superposition of loop fields equals the spec on-axis field.
+* `solenoid_centre`: `B(0) → μ₀ n I` as `L → ∞`.
+* `solenoid_end`: `B(L/2) → μ₀ n I/2` as `L → ∞`.
+* `toroid_thin`: `L / (μ N² a²/(2R)) → 1` as `a → 0⁺`.
+
+## Not proved
+
+Biot–Savart itself; fringing and proximity effects beyond the ideal geometries.
 -/
-import Stoodfast.Physics.Electromagnetism.Electrostatics
 
 noncomputable section
 
@@ -58,6 +76,7 @@ def linePairPotential (lam ε b x y : ℝ) : ℝ :=
 /-- Spec `two-wire-line-capacitance`: `π ε₀ ε_r / arcosh(D/(2a))`. -/
 def twoWireCapacitance (ε₀ εr D a : ℝ) : ℝ := π * ε₀ * εr / arcosh (D / (2 * a))
 
+/-- For `a > 0`, `arcosh(D/(2a)) = ln((D/2 + √((D/2)² − a²))/a)`. -/
 lemma arcosh_eq_log_half {D a : ℝ} (ha : 0 < a) :
     arcosh (D / (2 * a)) = log ((D / 2 + sqrt ((D / 2) ^ 2 - a ^ 2)) / a) := by
   unfold arcosh
@@ -191,7 +210,8 @@ theorem twoWire_touching {ε₀ εr a : ℝ} (hε₀ : 0 < ε₀) (hεr : 0 < ε
       exact (one_le_div (by positivity : (0:ℝ) < 2 * a)).2 (le_of_lt (show 2 * a < D from hD))
   have ht : Tendsto (fun D : ℝ => arcosh (D / (2 * a))) (𝓝[>] (2 * a)) (𝓝[≠] 0) := by
     apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
-    · have := (continuousOn_arcosh.continuousWithinAt (x := 1) (Set.mem_Ici.2 le_rfl)).tendsto.comp hX
+    · have := (continuousOn_arcosh.continuousWithinAt (x := 1)
+        (Set.mem_Ici.2 le_rfl)).tendsto.comp hX
       rw [arcosh_zero] at this
       exact this
     · filter_upwards [self_mem_nhdsWithin] with D hD
@@ -229,11 +249,13 @@ theorem twoWire_touching {ε₀ εr a : ℝ} (hε₀ : 0 < ε₀) (hεr : 0 < ε
 /-- On-axis field of a circular loop of radius `a` carrying current `I`, at axial distance `z`:
 `μ₀ I a² / (2 (a² + z²)^{3/2})`, written with `(a² + z²) √(a² + z²)` for `(a² + z²)^{3/2}`
 (Griffiths, *Introduction to Electrodynamics*, 4th ed., Example 5.6). -/
-def loopAxialField (μ₀ I a z : ℝ) : ℝ := μ₀ * I * a ^ 2 / (2 * ((z ^ 2 + a ^ 2) * sqrt (z ^ 2 + a ^ 2)))
+def loopAxialField (μ₀ I a z : ℝ) : ℝ :=
+  μ₀ * I * a ^ 2 / (2 * ((z ^ 2 + a ^ 2) * sqrt (z ^ 2 + a ^ 2)))
 
 /-- The field on the axis of a solenoid of length `L`, radius `a`, `n` turns per length:
 superposition of loops with current `n I ds` at positions `s ∈ [−L/2, L/2]`. -/
-def solenoidField (μ₀ n I L a z : ℝ) : ℝ := ∫ s in (-(L / 2))..(L / 2), loopAxialField μ₀ (n * I) a (z - s)
+def solenoidField (μ₀ n I L a z : ℝ) : ℝ :=
+  ∫ s in (-(L / 2))..(L / 2), loopAxialField μ₀ (n * I) a (z - s)
 
 /-- Spec `finite-solenoid-axial-field`. -/
 def solenoidAxial (μ₀ n I L a z : ℝ) : ℝ :=
@@ -246,7 +268,8 @@ theorem solenoid_derived (μ₀ n I L : ℝ) {a : ℝ} (ha : 0 < a) (z : ℝ) :
   set k := μ₀ * (n * I) / 2
   set G : ℝ → ℝ := fun s => -(k * ((z - s) / sqrt ((z - s) ^ 2 + a ^ 2)))
   have hpos : ∀ s : ℝ, 0 < (z - s) ^ 2 + a ^ 2 := fun s => by positivity
-  have hG : ∀ s ∈ uIcc (-(L / 2)) (L / 2), HasDerivAt G (loopAxialField μ₀ (n * I) a (z - s)) s := by
+  have hG : ∀ s ∈ uIcc (-(L / 2)) (L / 2),
+      HasDerivAt G (loopAxialField μ₀ (n * I) a (z - s)) s := by
     intro s _
     have hw : HasDerivAt (fun s : ℝ => z - s) (-1) s := by
       simpa using (hasDerivAt_id' s).const_sub z

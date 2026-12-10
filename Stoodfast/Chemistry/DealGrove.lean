@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.ForwardUniqueness
 
+/-!
 # Chemistry layer · Deal–Grove thermal oxidation of silicon
 
 **Model.** Oxidant diffuses through the oxide (flux `D_eff (C* − C_i)/x`) and reacts at the
@@ -19,20 +24,26 @@ Source: B. E. Deal and A. S. Grove, "General relationship for the thermal oxidat
 silicon", *J. Appl. Phys.* 36 (1965) 3770–3778, eqs. (8)–(12) (equation numbers to check);
 S. M. Sze and M.-K. Lee, *Semiconductor Devices*, 3rd ed. (Wiley, 2012), ch. 12 (to check).
 
-What is proved:
-* `dealGrove_front_pos` — along any solution starting from `x_i ≥ 0`, `A + 2x(t) > 0` for all
+## Main results
+
+* `dealGrove_front_pos`: along any solution starting from `x_i ≥ 0`, `A + 2x(t) > 0` for all
   `t ≥ 0` (the growth rate never degenerates). Proved, not assumed: at the first time it could
   fail, the mean value theorem would force `A + 2x` to have *grown*.
-* `dealGrove_solves`, `spec_deal_grove_unique` — the spec's formula solves the model and is its
+* `dealGrove_solves`, `spec_deal_grove_unique`: the spec's formula solves the model and is its
   only solution (via the conserved quantity `x² + A x − B t`).
-* `spec_deal_grove_parabolic` — `x(t)/√(B (t + τ)) → 1` as `t → ∞` (diffusion-limited law).
-* `spec_deal_grove_linear` — with `τ = 0`, `x(t)/((B/A)(t + τ)) → 1` as `t → 0⁺`
+* `spec_deal_grove_parabolic`: `x(t)/√(B (t + τ)) → 1` as `t → ∞` (diffusion-limited law).
+* `spec_deal_grove_linear`: with `τ = 0`, `x(t)/((B/A)(t + τ)) → 1` as `t → 0⁺`
   (reaction-limited law).
-What is assumed: the steady-state flux balance above, with constant `A > 0`, `B > 0`.
-Not proved: the flux balance itself, the thin-oxide anomaly (the model is known to fail for
-dry oxides thinner than about 25 nm), and the values of `A`, `B`.
+
+## Assumptions
+
+The steady-state flux balance above, with constant `A > 0`, `B > 0`.
+
+## Not proved
+
+The flux balance itself, the thin-oxide anomaly (the model is known to fail for dry oxides
+thinner than about 25 nm), and the values of `A`, `B`.
 -/
-import Stoodfast.Physics.Kinetics.ForwardUniqueness
 
 noncomputable section
 
@@ -50,6 +61,7 @@ def tau (A B xi : ℝ) : ℝ := (xi ^ 2 + A * xi) / B
 /-- The spec's thickness `A/2 (√(1 + 4B(t + τ)/A²) − 1)`. -/
 def thickness (A B τ t : ℝ) : ℝ := A / 2 * (sqrt (1 + 4 * B * (t + τ) / A ^ 2) - 1)
 
+/-- The time shift `τ` is nonnegative for `A, B > 0` and `x_i ≥ 0`. -/
 theorem tau_nonneg {A B xi : ℝ} (hA : 0 < A) (hB : 0 < B) (hxi : 0 ≤ xi) : 0 ≤ tau A B xi := by
   unfold tau; positivity
 
@@ -113,8 +125,8 @@ theorem dealGrove_solves {A B xi : ℝ} (hA : 0 < A) (hB : 0 < B) (hxi : 0 ≤ x
       convert this.const_add 1 using 1; ring
     have hs := (hlin.sqrt hy.ne').sub_const 1 |>.const_mul (A / 2)
     convert hs using 1
-    have hsq := sqrt_pos.mpr hy
     · rfl
+    have hsq := sqrt_pos.mpr hy
     rw [show A + 2 * thickness A B (tau A B xi) t = A * sqrt (1 + 4 * B * (t + tau A B xi) / A ^ 2)
       by unfold thickness; ring]
     field_simp

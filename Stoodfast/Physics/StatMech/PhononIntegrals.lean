@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.Oscillator
 
+/-!
 # Physics layer · statistical mechanics · the phonon (Debye-type) integrals
 
 Sums over a continuum of harmonic modes (Debye heat capacity, Bloch–Grüneisen resistivity)
@@ -11,7 +16,10 @@ produce integrals of the derivative of the Planck occupation,
 whose integrand is `t^(p−2)` times the one-mode heat-capacity kernel `x² eˣ/(eˣ − 1)²` of
 `Oscillator.lean`. This file proves the facts about them that the materials formulas use.
 
-**What is proved here (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `kernel_eq`, `kernel_le`, `kernel_nonneg`, `intervalIntegrable_kernel`: the integrand
   `t^(q+2) eᵗ/(eᵗ−1)² = t^q · x²eˣ/(eˣ−1)²|_{x=t}` lies between `0` and `t^q` for `t ≥ 0`.
 * `tendsto_integral_kernel_zero`: `∫₀^σ t^(q+2) eᵗ/(eᵗ−1)² dt ÷ (σ^(q+1)/(q+1)) → 1` as
@@ -24,14 +32,17 @@ whose integrand is `t^(p−2)` times the one-mode heat-capacity kernel `x² eˣ/
 * `integrableOn_kernel`, `tendsto_integral_kernel_atTop`: the integral converges, and
   `∫₀^σ → ∫₀^∞` as `σ → ∞` (the low-temperature end).
 
-**Assumed.** Nothing beyond the definitions (pure analysis).
+## Assumptions
 
-Sources: the integrals appear in P. Debye, *Ann. Phys.* 39, 789 (1912) and E. Grüneisen,
+Nothing beyond the definitions (pure analysis).
+
+## References
+
+The integrals appear in P. Debye, *Ann. Phys.* 39, 789 (1912) and E. Grüneisen,
 *Ann. Phys.* 16, 530 (1933); the evaluation `∫₀^∞ t^p eᵗ/(eᵗ−1)² dt = p! ζ(p)` is standard
 (e.g. Kittel, *Introduction to Solid State Physics*, 8th ed. (2005), ch. 5, for `p = 4`;
 equation number to check).
 -/
-import Stoodfast.Physics.StatMech.Oscillator
 
 noncomputable section
 
@@ -43,35 +54,42 @@ open scoped Nat
 /-- The Debye-type integrand `t^p eᵗ/(eᵗ − 1)²`. -/
 def kernel (p : ℕ) (t : ℝ) : ℝ := t ^ p * exp t / (exp t - 1) ^ 2
 
+/-- `t^(q+2) eᵗ/(eᵗ − 1)² = t^q · einsteinFn t`. -/
 lemma kernel_eq (q : ℕ) (t : ℝ) : kernel (q + 2) t = t ^ q * einsteinFn t := by
   unfold kernel einsteinFn; ring
 
+/-- The Einstein kernel `x² eˣ/(eˣ − 1)²` is non-negative. -/
 lemma einsteinFn_nonneg (t : ℝ) : 0 ≤ einsteinFn t := by
   unfold einsteinFn; positivity
 
+/-- The integrand `t^p eᵗ/(eᵗ − 1)²` is non-negative for `t ≥ 0`. -/
 lemma kernel_nonneg (p : ℕ) {t : ℝ} (ht : 0 ≤ t) : 0 ≤ kernel p t := by
   unfold kernel; positivity
 
+/-- `t^(q+2) eᵗ/(eᵗ − 1)² ≤ t^q` for `t ≥ 0`. -/
 lemma kernel_le (q : ℕ) {t : ℝ} (ht : 0 ≤ t) : kernel (q + 2) t ≤ t ^ q := by
   rw [kernel_eq]
   have := einsteinFn_le_one t
   have h0 : 0 ≤ t ^ q := pow_nonneg ht q
   nlinarith [einsteinFn_nonneg t]
 
+/-- The integrand `t^p eᵗ/(eᵗ − 1)²` is measurable. -/
 lemma measurable_kernel (p : ℕ) : Measurable (kernel p) := by
   unfold kernel; fun_prop
 
+/-- `|t^(q+2) eᵗ/(eᵗ − 1)²| ≤ |t|^q` for every real `t`. -/
 lemma abs_kernel_le (q : ℕ) (t : ℝ) : |kernel (q + 2) t| ≤ |t| ^ q := by
   rw [kernel_eq, abs_mul, abs_pow, abs_of_nonneg (einsteinFn_nonneg t)]
   exact mul_le_of_le_one_right (pow_nonneg (abs_nonneg t) q) (einsteinFn_le_one t)
 
+/-- `t^(q+2) eᵗ/(eᵗ − 1)²` is integrable on every bounded interval. -/
 lemma intervalIntegrable_kernel (q : ℕ) (a b : ℝ) :
     IntervalIntegrable (kernel (q + 2)) volume a b := by
   have hg : IntervalIntegrable (fun t : ℝ => |t| ^ q) volume a b :=
     (continuous_abs.pow q).intervalIntegrable a b
   refine hg.mono_fun' (measurable_kernel _).aestronglyMeasurable ?_
   exact Eventually.of_forall fun t => by
-    show ‖kernel (q + 2) t‖ ≤ |t| ^ q
+    change ‖kernel (q + 2) t‖ ≤ |t| ^ q
     rw [Real.norm_eq_abs]; exact abs_kernel_le q t
 
 /-! ## The classical end: `σ → 0⁺` -/
@@ -100,8 +118,8 @@ theorem tendsto_integral_kernel_zero (q : ℕ) :
         ((continuous_const.mul (continuous_pow q)).intervalIntegrable _ _)
         (intervalIntegrable_kernel q 0 σ) fun t ht => ?_
       rw [kernel_eq]
-      have h1 := hδt (y := t) (by rw [Real.dist_eq, sub_zero, abs_of_pos ht.1]; linarith [ht.2, hσ.2])
-        ht.1.ne'
+      have h1 := hδt (y := t)
+        (by rw [Real.dist_eq, sub_zero, abs_of_pos ht.1]; linarith [ht.2, hσ.2]) ht.1.ne'
       have h2 : 0 ≤ t ^ q := pow_nonneg ht.1.le q
       nlinarith
     rw [intervalIntegral.integral_const_mul, hpow] at hmono
@@ -163,6 +181,7 @@ lemma integral_term (p : ℕ) (hp : 1 ≤ p) (n : ℕ) :
   rw [one_div_pow, pow_succ]
   field_simp
 
+/-- Each term `t^p · n e^{−nt}` is integrable on `(0, ∞)`. -/
 lemma integrable_term (p : ℕ) (n : ℕ) :
     IntegrableOn (fun t : ℝ => t ^ p * ((n : ℝ) * exp (-(n * t)))) (Ioi 0) := by
   rcases Nat.eq_zero_or_pos n with h | h
@@ -214,6 +233,7 @@ theorem integral_kernel_five : ∫ t in Ioi (0 : ℝ), kernel 5 t = 120 * (riema
 
 /-! ## Convergence and the low-temperature end -/
 
+/-- Exponential tail bound: `einsteinFn t ≤ (3 + 4t²) e^{−t}` for `t > 0`. -/
 lemma einsteinFn_le_exp {t : ℝ} (ht : 0 < t) : einsteinFn t ≤ (3 + 4 * t ^ 2) * exp (-t) := by
   rcases le_or_gt t 1 with h1 | h1
   · have he : exp 1 < 3 := lt_trans exp_one_lt_d9 (by norm_num)

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · electromagnetism · Onsager dielectric constant; demagnetising factor of a sphere
 
 1. **Onsager's dielectric constant of a polar liquid** (L. Onsager, *J. Am. Chem. Soc.* 58
@@ -8,17 +13,22 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
    ch. 6, to check). With `y = N α/(3 ε₀)`, the Clausius–Mossotti value `n² = (1 + 2y)/(1 − y)`
    and `b = N μ²/(ε₀ k T (1 − y)²)`, the spec is
    `ε = (n² + b + √((n² + b)² + 8 n⁴))/4`.
-   *Solves the model*: `onsager_solves` — `ε` satisfies Onsager's equation
-   `(ε − n²)(2ε + n²)/ε = N μ² (n² + 2)²/(9 ε₀ k T)` (with `(n² + 2)/3 = 1/(1 − y)`), and
-   `onsager_unique` — it is the only positive solution.
-   Limits: `onsager_nonpolar` — `ε → n²` (Clausius–Mossotti) as `μ → 0`;
-   `onsager_debye` — `(ε − 1)/(N (α + μ²/(3kT))/ε₀) → 1` as `N → 0⁺` (Debye, linear order).
-   NOT proved: the strongly polar large-`ε` form.
 2. **Demagnetising factor of a spheroid along its axis** `N_z = ∫₀¹ t²/(m² + (1 − m²) t²) dt`.
-   Proved: `demag_sphere` — `N_z = 1/3` for the sphere `m = 1` (exact). The closed forms and the
-   needle and thin-disc limits are proved in `Demag.lean`.
+   The closed forms and the needle and thin-disc limits are proved in `Demag.lean`.
+
+## Main results
+
+* `onsager_solves`: `ε` satisfies Onsager's equation
+  `(ε − n²)(2ε + n²)/ε = N μ² (n² + 2)²/(9 ε₀ k T)` (with `(n² + 2)/3 = 1/(1 − y)`).
+* `onsager_unique`: it is the only positive solution.
+* `onsager_nonpolar`: `ε → n²` (Clausius–Mossotti) as `μ → 0`.
+* `onsager_debye`: `(ε − 1)/(N (α + μ²/(3kT))/ε₀) → 1` as `N → 0⁺` (Debye, linear order).
+* `demag_sphere`: `N_z = 1/3` for the sphere `m = 1` (exact).
+
+## Not proved
+
+The strongly polar large-`ε` form of Onsager's constant.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -42,6 +52,8 @@ def onsagerEps (N α μ ε₀ k T : ℝ) : ℝ :=
         N * μ ^ 2 / (ε₀ * k * T * (1 - N * α / (3 * ε₀)) ^ 2)) ^ 2 +
       8 * ((1 + 2 * N * α / (3 * ε₀)) / (1 - N * α / (3 * ε₀))) ^ 2)) / 4
 
+/-- The spec value rewritten as `ε = (n² + b + √((n² + b)² + 8 n⁴))/4` with `n² = cmValue` and
+`b = orientTerm` (true by definition). -/
 lemma onsagerEps_eq (N α μ ε₀ k T : ℝ) :
     onsagerEps N α μ ε₀ k T = (cmValue N α ε₀ + orientTerm N α μ ε₀ k T +
       sqrt ((cmValue N α ε₀ + orientTerm N α μ ε₀ k T) ^ 2 + 8 * cmValue N α ε₀ ^ 2)) / 4 := rfl
@@ -52,6 +64,8 @@ def OnsagerEq (N α μ ε₀ k T ε : ℝ) : Prop :=
   (ε - cmValue N α ε₀) * (2 * ε + cmValue N α ε₀) =
     ε * (N * μ ^ 2 * (cmValue N α ε₀ + 2) ^ 2 / (9 * ε₀ * k * T))
 
+/-- For `ε₀ ≠ 0` and `y ≠ 1`, `(n² + 2)²/9 = 1/(1 − y)²`, i.e. `(n² + 2)/3 = 1/(1 − y)` up to
+squaring. -/
 lemma cm_add_two {N α ε₀ : ℝ} (hε : ε₀ ≠ 0) (hy : N * α / (3 * ε₀) ≠ 1) :
     (cmValue N α ε₀ + 2) ^ 2 / 9 = 1 / (1 - N * α / (3 * ε₀)) ^ 2 := by
   have h1 : 1 - N * α / (3 * ε₀) ≠ 0 := sub_ne_zero.2 (Ne.symm hy)
@@ -110,6 +124,7 @@ theorem onsager_unique {N α μ ε₀ k T ε₁ ε₂ : ℝ} (ha : cmValue N α 
   have : 0 < a ^ 2 := by positivity
   nlinarith [mul_pos h₁ h₂]
 
+/-- The spec value is positive when `n² > 0` and the orientation term `b ≥ 0`. -/
 lemma onsager_pos {N α μ ε₀ k T : ℝ} (ha : 0 < cmValue N α ε₀)
     (hb : 0 ≤ orientTerm N α μ ε₀ k T) : 0 < onsagerEps N α μ ε₀ k T := by
   rw [onsagerEps_eq]; positivity
@@ -201,7 +216,7 @@ theorem onsager_debye {α μ ε₀ k T : ℝ} (hε : 0 < ε₀) (hk : 0 < k) (hT
     sq_sqrt (by positivity)
   have hSpos : 0 ≤ S N := sqrt_nonneg _
   have hS3 : S N + 3 ≠ 0 := by linarith
-  show G N / D = ((1 + N * P N + N * Q N + S N) / 4 - 1) / (N * (α + μ ^ 2 / (3 * k * T)) / ε₀)
+  change G N / D =((1 + N * P N + N * Q N + S N) / 4 - 1) / (N * (α + μ ^ 2 / (3 * k * T)) / ε₀)
   rw [hDdef]
   simp only [G]
   field_simp

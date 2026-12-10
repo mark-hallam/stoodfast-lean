@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Mechanics.TwoBody
 
+/-!
 # Gravitational acceleration above a spherical planet
 
 **What this file says.** Outside a spherically symmetric planet of mass `M` the
@@ -14,15 +19,22 @@ surface (`r = R`) it is `g₀ = G M / R²`, so at height `h`
 (1687), Book III, Prop. 7–8; the shell theorem, Book I, Prop. 71, makes a spherical body act
 as a point mass at its centre — assumed here, not proved).
 
-**What is proved.**
+## Main definitions
+
+* `gravAccel`: `g = G M / r²`.
+
+## Main results
+
+* `gravAccel_eq_force_div_mass`: `gravAccel` is the force `G M m/r²` divided by `m`.
 * `gravity_with_altitude`: `G M/(R + h)² = g₀ (R/(R + h))²` with `g₀ = G M/R²`.
-* `gravity_low_altitude_deriv` and `gravity_low_altitude`: `g` has derivative `−2 g₀/R` at
-  `h = 0`, so `(g(h) − g₀ (1 − 2h/R))/h → 0` as `h → 0`.
+* `gravity_low_altitude_deriv`: `h ↦ g₀ (R/(R + h))²` has derivative `−2 g₀/R` at `h = 0`.
+* `gravity_low_altitude`: `(g(h) − g₀ (1 − 2h/R))/h → 0` as `h → 0`.
 * `gravity_far_field`: `g(h) / (g₀ R²/h²) → 1` as `h → ∞`.
 
-**Not proved.** The shell theorem; rotation of the planet; non-spherical planets.
+## Not proved
+
+The shell theorem; rotation of the planet; non-spherical planets.
 -/
-import Stoodfast.Physics.Mechanics.TwoBody
 
 noncomputable section
 
@@ -53,7 +65,7 @@ theorem gravity_low_altitude_deriv {g0 R : ℝ} (hR : 0 < R) :
     HasDerivAt (fun h => g0 * (R / (R + h)) ^ 2) (-2 * g0 / R) 0 := by
   have h1 : HasDerivAt (fun h => R + h) 1 0 := by simpa using (hasDerivAt_id (0:ℝ)).const_add R
   have h2 : HasDerivAt (fun h => R / (R + h)) (-(R * 1) / (R + 0) ^ 2) 0 := by
-    have := (hasDerivAt_const (0:ℝ) R).div h1 (by simp; exact hR.ne')
+    have := (hasDerivAt_const (0:ℝ) R).div h1 (by simpa using hR.ne')
     convert this using 1; ring
   have h3 := (h2.pow 2).const_mul g0
   have hR' := hR.ne'

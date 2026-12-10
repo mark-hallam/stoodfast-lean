@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Thermodynamics.HeatCapacity
 
+/-!
 # Physics layer · thermodynamics · radiative cooling of a lumped body
 
 A body of heat capacity `C` and grey emissivity `ε`, area `A`, at uniform temperature `T`,
@@ -14,17 +19,26 @@ time to cool from `T_i` to `T` is the spec `radiative-cooling-time`'s expression
 `t(T) = C/(4εσA T_∞³) [ln((T_∞+T)/(T−T_∞)) − ln((T_∞+T_i)/(T_i−T_∞))
   + 2 (arctan(T/T_∞) − arctan(T_i/T_∞))]`.
 
-**What is proved.**
-* `coolingTime_hasDerivAt` — `dt/dT = −C/(ε σ A (T⁴ − T_∞⁴))` for `T > T_∞ > 0`: the
+## Main definitions
+
+* `coolingTime`: the spec's cooling time `t(T)` above.
+
+## Main results
+
+* `coolingTime_hasDerivAt`: `dt/dT = −C/(ε σ A (T⁴ − T_∞⁴))` for `T > T_∞ > 0`: the
   separated cooling equation.
-* `coolingTime_initial` — `t(T_i) = 0`.
-* `coolingTime_of_curve` — for any cooling curve `T(t)` obeying the model on `t > 0`, staying
+* `coolingTime_initial`: `t(T_i) = 0`.
+* `coolingTime_of_curve`: for any cooling curve `T(t)` obeying the model on `t > 0`, staying
   above `T_∞` and continuous at `t = 0` with `T(0) = T_i`, the elapsed time is `t(T(t))`.
 
-**What is assumed.** The lumped, grey-body model with constant `C`, `ε`, `A`, `T_∞`.
-**Not proved.** The spec's two limits (cold surroundings, small temperature differences).
+## Assumptions
+
+The lumped, grey-body model with constant `C`, `ε`, `A`, `T_∞`.
+
+## Not proved
+
+The spec's two limits (cold surroundings, small temperature differences).
 -/
-import Stoodfast.Physics.Thermodynamics.HeatCapacity
 
 noncomputable section
 
@@ -38,6 +52,7 @@ def coolingTime (C A eps sig Tinf T Ti : ℝ) : ℝ :=
     (log ((Tinf + T) / (T - Tinf)) - log ((Tinf + Ti) / (Ti - Tinf))
       + 2 * (arctan (T / Tinf) - arctan (Ti / Tinf)))
 
+/-- No time has elapsed at the initial temperature: `t(T_i) = 0`. -/
 theorem coolingTime_initial (C A eps sig Tinf Ti : ℝ) : coolingTime C A eps sig Tinf Ti Ti = 0 := by
   simp [coolingTime]
 

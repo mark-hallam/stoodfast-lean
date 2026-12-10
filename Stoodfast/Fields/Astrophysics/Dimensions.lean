@@ -1,20 +1,28 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Mechanics.TwoBody
 
+/-!
 # Dimensional consistency of astrophysics specs not otherwise linked
 
 Only the units are checked here (kind `units-only`): the modified Bessel functions `I`, `K`
 and the Lambert `W` function these specs use are not available in this library, so neither
 the formulas nor their limits are proved.
 
-**What is proved.**
-* `exponential-disk-rotation-curve`: `√(G Σ₀ R_d)` is a speed (the Bessel bracket and
-  `R/(2R_d)` are dimensionless);
-* `parker-solar-wind`: `√(k_B T/m_p)` is a speed (`W` of a dimensionless argument).
+## Main results
 
-**Not proved.** The formulas themselves or any of their limits.
+* `dim_exponential_disk` (spec `exponential-disk-rotation-curve`): `√(G Σ₀ R_d)` is a speed
+  (the Bessel bracket and `R/(2R_d)` are dimensionless).
+* `dim_parker` (spec `parker-solar-wind`): `√(k_B T/m_p)` is a speed (`W` of a dimensionless
+  argument).
+
+## Not proved
+
+The formulas themselves or any of their limits.
 -/
-import Stoodfast.Physics.Mechanics.TwoBody
 
 namespace Stoodfast.Fields.Astrophysics
 

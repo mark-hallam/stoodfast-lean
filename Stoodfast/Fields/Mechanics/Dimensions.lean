@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Dimensional consistency of mechanics specs not otherwise linked
 
 For these specs only the units are checked here (kind `units-only`): their defining roots
@@ -8,15 +13,21 @@ For these specs only the units are checked here (kind `units-only`): their defin
 or special functions (Lambert `W`) are not available in this library, so neither the formula
 nor its limits are proved.
 
-**What is proved.** Each spec's prefactor has the dimension of its result:
-* `cantilever-beam-natural-frequency`: `(1/L²) √(E I/m_l)` is a frequency;
-* `hanging-chain-normal-modes`: `√(g/L)` is a frequency;
-* `kapitza-pendulum-stability`: `g/(L ω²)` is dimensionless, so `L/2 · root(…)` is a length;
-* `linear-drag-projectile-range`: `v₀ cos θ/k` is a length and `k v₀/g` is dimensionless.
+## Main results
 
-**Not proved.** The formulas themselves or any of their limits.
+Each spec's prefactor has the dimension of its result:
+* `dim_cantilever_frequency` (spec `cantilever-beam-natural-frequency`): `(1/L²) √(E I/m_l)`
+  is a frequency.
+* `dim_hanging_chain` (spec `hanging-chain-normal-modes`): `√(g/L)` is a frequency.
+* `dim_kapitza_parameter` (spec `kapitza-pendulum-stability`): `g/(L ω²)` is dimensionless,
+  so `L/2 · root(…)` is a length.
+* `dim_linear_drag` (spec `linear-drag-projectile-range`): `v₀ cos θ/k` is a length and
+  `k v₀/g` is dimensionless.
+
+## Not proved
+
+The formulas themselves or any of their limits.
 -/
-import Stoodfast.Units.Constants
 
 namespace Stoodfast.Fields.Mechanics
 

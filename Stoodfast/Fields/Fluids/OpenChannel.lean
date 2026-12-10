@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · fluids · normal depth in a part-full circular pipe (Manning's equation)
 
 **The spec (parametric).** For a circular pipe of diameter `D` running part full, with the water
@@ -13,16 +18,19 @@ at the normal depth `y = D/2 (1 − cos(θ/2))`. Manning's formula is an empiric
 (R. Manning, 1891; V. T. Chow, *Open-Channel Hydraulics*, McGraw-Hill, 1959, §5-6, to check); it is
 not derived here.
 
-**What is proved.**
-* `depth_halfFull`: at `θ = π` the surface passes through the centre, `y = D/2` (exact).
-* `depth_full`: at `θ = 2π`, `y = D` (exact), and `depth_nearlyFull`: `y → D` as `θ → 2π`.
-* `manning_shallow` (the substantive limit): as `θ → 0⁺`, the depth divided by the power law
-  `D/16 · (48 · 24^{2/3} Q n /(√S D^{8/3}))^{6/13}` tends to `1` (so `y ∝ Q^{6/13}` for shallow
-  flow). The proof uses `(θ − sin θ)/(θ³/6) → 1` and `(1 − cos t)/(t²/2) → 1`.
+## Main results
 
-**Not proved.** Manning's law itself; uniqueness of the normal depth on the rising branch.
+* `depth_halfFull`: at `θ = π` the surface passes through the centre, `y = D/2` (exact).
+* `depth_full`: at `θ = 2π`, `y = D` (exact).
+* `depth_nearlyFull`: `y → D` as `θ → 2π`.
+* `manning_shallow` (the substantive limit): as `θ → 0⁺`, the depth divided by the power law
+  `D/16 · (48 · 24^{2/3} Q n /(√S D^{8/3}))^{6/13}` tends to `1` (so `y ∝ Q^{6/13}` for
+  shallow flow). The proof uses `(θ − sin θ)/(θ³/6) → 1` and `(1 − cos t)/(t²/2) → 1`.
+
+## Not proved
+
+Manning's law itself; uniqueness of the normal depth on the rising branch.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -41,11 +49,14 @@ def depth (D θ : ℝ) : ℝ := D / 2 * (1 - cos (θ / 2))
 def shallowForm (n D S Q : ℝ) : ℝ :=
   D / 16 * (48 * 24 ^ (2 / 3 : ℝ) * Q * n / (sqrt S * D ^ (8 / 3 : ℝ))) ^ (6 / 13 : ℝ)
 
+/-- At `θ = π` (half full) the normal depth is `D/2`. -/
 theorem depth_halfFull (D : ℝ) : depth D π = D / 2 := by simp [depth]
 
+/-- At `θ = 2π` (full) the normal depth is `D`. -/
 theorem depth_full (D : ℝ) : depth D (2 * π) = D := by
   simp [depth]; ring
 
+/-- The normal depth tends to `D` as `θ → 2π`. -/
 theorem depth_nearlyFull (D : ℝ) : Tendsto (fun θ => depth D θ) (𝓝 (2 * π)) (𝓝 D) := by
   have : Continuous fun θ => depth D θ := by unfold depth; fun_prop
   simpa [depth_full] using this.tendsto (2 * π)
@@ -86,15 +97,17 @@ lemma cosRatio_tendsto : Tendsto (fun θ : ℝ => (1 - cos (θ / 2)) / (θ ^ 2 /
   have hcb := cos_bound habs
   rw [abs_of_pos (by positivity : (0:ℝ) < θ / 2)] at hcb
   rw [norm_norm, Real.norm_eq_abs]
-  have : (1 - cos (θ / 2)) / (θ ^ 2 / 8) - 1 = -(cos (θ / 2) - (1 - (θ / 2) ^ 2 / 2)) * 8 / θ ^ 2 := by
+  have : (1 - cos (θ / 2)) / (θ ^ 2 / 8) - 1 =
+      -(cos (θ / 2) - (1 - (θ / 2) ^ 2 / 2)) * 8 / θ ^ 2 := by
     field_simp; ring
   rw [this, abs_div, abs_mul, abs_neg, abs_of_pos (by positivity : (0:ℝ) < θ ^ 2),
     abs_of_pos (by norm_num : (0:ℝ) < 8), div_le_iff₀ (by positivity)]
   calc |cos (θ / 2) - (1 - (θ / 2) ^ 2 / 2)| * 8 ≤ (θ / 2) ^ 4 * (5 / 96) * 8 := by gcongr
     _ = 5 * θ ^ 2 / 192 * θ ^ 2 := by ring
 
-/-- **Shallow-flow limit.** For `n, D, S > 0`, `y / (D/16 (48 · 24^{2/3} Q n/(√S D^{8/3}))^{6/13}) → 1`
-as `θ → 0⁺`, where `Q` and `y` are the spec's parametric pair. -/
+/-- **Shallow-flow limit.** For `n, D, S > 0`,
+`y / (D/16 (48 · 24^{2/3} Q n/(√S D^{8/3}))^{6/13}) → 1` as `θ → 0⁺`, where `Q` and `y`
+are the spec's parametric pair. -/
 theorem manning_shallow {n D S : ℝ} (hn : 0 < n) (hD : 0 < D) (hS : 0 < S) :
     Tendsto (fun θ => depth D θ / shallowForm n D S (manningQ n D S θ)) (𝓝[>] 0) (𝓝 1) := by
   set a : ℝ → ℝ := fun θ => (θ - sin θ) / (θ ^ 3 / 6)

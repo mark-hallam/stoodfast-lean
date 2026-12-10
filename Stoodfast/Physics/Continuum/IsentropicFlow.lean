@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Thermodynamics.LinearODE
+import Stoodfast.Units.Dimension
 
+/-!
 # Physics layer · continuum mechanics · steady adiabatic and isentropic flow of a perfect gas
 
 **The model.** A calorically perfect ideal gas (gas constant per unit mass `R > 0`, ratio of
@@ -23,21 +29,25 @@ Sources: J. D. Anderson, *Modern Compressible Flow*, 3rd ed. (McGraw-Hill, 2003)
 §1.4 (isentropic relations); H. W. Liepmann and A. Roshko, *Elements of Gasdynamics* (Wiley,
 1957), ch. 2; L. D. Landau and E. M. Lifshitz, *Fluid Mechanics*, 2nd ed. (1987), §80.
 
-**What is proved.**
+## Main results
+
 * `stagnationTemperature_ratio`: `T₀ / T = 1 + (γ − 1)/2 · M²`.
-* `isentrope_eq` (uniqueness): every positive solution of `dp/dT = (γ/(γ − 1)) p/T` on `T > 0`
-  satisfies `p(T) = p(T₁) (T/T₁)^(γ/(γ − 1))`; `isentrope_solves` (existence).
+* `isentrope_eq` (uniqueness): every positive solution of `dp/dT = (γ/(γ − 1)) p/T` on
+  `T > 0` satisfies `p(T) = p(T₁) (T/T₁)^(γ/(γ − 1))`.
+* `isentrope_solves` (existence): `p(T) = c T^(γ/(γ − 1))` is a solution.
 * `stagnationPressure_eq` (main theorem): along an isentrope, the stagnation pressure is
   `p₀ = p · (1 + (γ − 1) M²/2)^(γ/(γ − 1))`.
 * `stagnationDensity_eq`: `ρ₀ = ρ · (1 + (γ − 1) M²/2)^(1/(γ − 1))`.
 
-**What is assumed.** Perfect gas, steady adiabatic flow, reversibility (for the isentrope);
-`γ > 1`, `R > 0`, `T > 0`.
+## Assumptions
 
-**Not proved.** Anything across shocks (entropy rises there); real-gas effects.
+Perfect gas, steady adiabatic flow, reversibility (for the isentrope); `γ > 1`, `R > 0`,
+`T > 0`.
+
+## Not proved
+
+Anything across shocks (entropy rises there); real-gas effects.
 -/
-import Stoodfast.Physics.Thermodynamics.LinearODE
-import Stoodfast.Units.Dimension
 
 noncomputable section
 

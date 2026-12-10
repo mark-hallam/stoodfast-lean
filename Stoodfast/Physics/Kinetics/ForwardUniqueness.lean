@@ -1,27 +1,38 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Physics layer · kinetics · forward-in-time uniqueness lemmas
 
 Rate equations are posed for `t ≥ 0` (from the moment of mixing onwards). Many of them, for
 example the second-order law `dA/dt = −k A B`, blow up backwards in time, so a solution on all
 of `ℝ` need not exist, and uniqueness must be proved on `[0, ∞)` only. This file proves the two
-lemmas the kinetics files use for that:
-
-* `eq_zero_of_hasDerivAt_mul_Ici` — if `u' = g u` for `t ≥ 0`, with `g` continuous on
-  `[0, ∞)` and `u 0 = 0`, then `u = 0` on `[0, ∞)` (Grönwall's inequality; Mathlib's
-  `eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right`).
-* `eq_of_hasDerivAt_zero_Ici` — a function with zero derivative at every `t ≥ 0` is constant on
-  `[0, ∞)` (the mean value theorem).
+lemmas the kinetics files use for that.
 
 Source: T. H. Grönwall, *Ann. of Math.* 20 (1919) 292–296 (the inequality); any text on
 ordinary differential equations, for example P. Hartman, *Ordinary Differential Equations*,
 ch. III (to check).
 
-**What is proved.** The two lemmas above. **What is assumed.** Only their hypotheses.
-**Not proved.** Nothing about backward-in-time behaviour.
+## Main results
+
+* `eq_zero_of_hasDerivAt_mul_Ici`: if `u' = g u` for `t ≥ 0`, with `g` continuous on
+  `[0, ∞)` and `u 0 = 0`, then `u = 0` on `[0, ∞)` (Grönwall's inequality; Mathlib's
+  `eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right`).
+* `eq_of_hasDerivAt_zero_Ici`: a function with zero derivative at every `t ≥ 0` is constant
+  on `[0, ∞)` (the mean value theorem).
+
+## Assumptions
+
+Only the lemmas' hypotheses.
+
+## Not proved
+
+Nothing about backward-in-time behaviour.
 -/
-import Mathlib
 
 noncomputable section
 

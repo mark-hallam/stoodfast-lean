@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.SecondOrder
 
+/-!
 # Chemistry layer · second-order kinetics with unequal starting concentrations
 
 The fraction of the limiting reactant `A` converted by time `t` in the elementary step
@@ -15,16 +20,23 @@ where conservation `A0 − A = B0 − B` is itself derived from the rate equatio
 Sources: Atkins' *Physical Chemistry*, 11th ed., Topic 17B (integrated second-order law for
 `A + B → P`) (to check); A. V. Harcourt and W. Esson, *Phil. Trans. R. Soc.* 156 (1866) 193.
 
-What is proved:
-* `spec_second_order_conversion` — every solution of the mass-action model has conversion equal
-  to the spec's exact expression (existence: `secondOrder_solves`).
-* `spec_second_order_pseudo_first_order` — as `A0 → 0⁺` (B in large excess) the conversion tends
-  to `1 − exp(−k B0 t)`, the pseudo-first-order law.
-* `spec_second_order_initial_rate` — as `t → 0⁺`, `X(t) / (k B0 t) → 1` (initial-rate law).
-What is assumed: one elementary bimolecular step obeying mass action; `0 < A0 < B0`, `k > 0`.
-Not proved: anything about non-elementary mechanisms.
+## Main results
+
+* `spec_second_order_conversion`: every solution of the mass-action model has conversion equal
+  to the spec's exact expression (existence: `secondOrder_solves`, in
+  `Physics/Kinetics/SecondOrder.lean`).
+* `spec_second_order_pseudo_first_order`: as `A0 → 0⁺` (B in large excess) the conversion
+  tends to `1 − exp(−k B0 t)`, the pseudo-first-order law.
+* `spec_second_order_initial_rate`: as `t → 0⁺`, `X(t) / (k B0 t) → 1` (initial-rate law).
+
+## Assumptions
+
+One elementary bimolecular step obeying mass action; `0 < A0 < B0`, `k > 0`.
+
+## Not proved
+
+Anything about non-elementary mechanisms.
 -/
-import Stoodfast.Physics.Kinetics.SecondOrder
 
 noncomputable section
 
@@ -36,6 +48,7 @@ open Real Filter Topology Stoodfast.Physics.Kinetics
 def conversion (k A0 B0 t : ℝ) : ℝ :=
   1 - (B0 - A0) * exp (-(B0 - A0) * k * t) / (B0 - A0 * exp (-(B0 - A0) * k * t))
 
+/-- The spec's conversion is `1 − A(t)/A0` for the closed-form solution `soA`. -/
 theorem conversion_eq_soA {k A0 B0 : ℝ} (hA : A0 ≠ 0) (t : ℝ) :
     conversion k A0 B0 t = 1 - soA k A0 B0 t / A0 := by
   have key : ∀ x y : ℝ, A0 * x / y / A0 = x / y := fun x y => by

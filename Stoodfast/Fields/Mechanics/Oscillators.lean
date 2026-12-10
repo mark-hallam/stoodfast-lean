@@ -1,31 +1,48 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
-
-# Mechanics specs about oscillators: resonance peak, large-amplitude pendulums, Duffing
-# frequency, Euler column post-buckling
-
-**What is proved (spec by spec).**
-* `driven-oscillator-resonance-peak` (derived): from the steady state of
-  `m ẍ = −k x − c ẋ + F₀ cos Ωt` (`DrivenOscillator.lean`), the largest amplitude ratio is
-  the spec's `1/sqrt((1 - (1 - 2*zr^2))^2 + (2*zr)^2*(1 - 2*zr^2))`, reached at
-  `r² = 1 − 2 zr²` (`resonance_peak_spec`); limits `1/(2 zr)` as `zr → 0` (ratio → 1) and
-  `1` as `zr → 1/√2`.
-* `pendulum-period-large-amplitude`, `physical-pendulum-large-amplitude` (limits): the spec's
-  period `4*sqrt(L/g)*K(sin(theta0/2)^2)` tends to `2*pi*sqrt(L/g)` as `theta0 → 0`, and
-  more precisely `(T/T₀ − 1)/theta0² → 1/16` (the classical first correction).
-* `duffing-oscillator-frequency` (limits): `(ω − w0 (1 + 3βA²/(8 w0²)))/A² → 0` as `A → 0`,
-  the Lindstedt–Poincaré first-order limit.
-* `euler-elastica-postbuckling` (limits): `4*B/L^2*K(k^2)^2 → pi^2*B/L^2` as `k → 0`
-  (Euler load), and the Koiter branch: `(P − P_E (1 + π²δ²/(8L²)))/k² → 0`.
-
-**Assumed.** The spec formulas themselves for the pendulums, Duffing and elastica (their
-derivations from energy conservation by elliptic substitution are not formalised here).
-
-**Not proved.** The near-inverted (logarithmic) limits of the pendulum periods; the
-large-amplitude Duffing limit; the derivation of the elliptic-integral formulas.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
 -/
 import Stoodfast.Physics.Mechanics.DrivenOscillator
 import Stoodfast.Physics.Mechanics.EllipticK
+
+/-!
+# Mechanics specs about oscillators: resonance peak, large-amplitude pendulums, Duffing
+# frequency, Euler column post-buckling
+
+## Main results
+
+Spec `driven-oscillator-resonance-peak` (derived):
+* `resonance_peak_spec`: from the steady state of `m ẍ = −k x − c ẋ + F₀ cos Ωt`
+  (`DrivenOscillator.lean`), the largest amplitude ratio is the spec's
+  `1/sqrt((1 - (1 - 2*zr^2))^2 + (2*zr)^2*(1 - 2*zr^2))`, reached at `r² = 1 − 2 zr²`.
+* `resonancePeak_light_damping`: the peak over `1/(2 zr)` tends to 1 as `zr → 0`.
+* `resonancePeak_edge`: the peak tends to `1` as `zr → 1/√2`.
+
+Specs `pendulum-period-large-amplitude`, `physical-pendulum-large-amplitude` (limits):
+* `pendulum_small_amplitude`, `physPendulum_small_amplitude`: the spec's period
+  `4*sqrt(L/g)*K(sin(theta0/2)^2)` tends to `2*pi*sqrt(L/g)` as `theta0 → 0`.
+* `pendulum_first_correction`: more precisely `(T/T₀ − 1)/theta0² → 1/16` (the classical
+  first correction).
+
+Spec `duffing-oscillator-frequency` (limits):
+* `duffing_small_amplitude`: `(ω − w0 (1 + 3βA²/(8 w0²)))/A² → 0` as `A → 0`, the
+  Lindstedt–Poincaré first-order limit.
+
+Spec `euler-elastica-postbuckling` (limits):
+* `elastica_euler_load`: `4*B/L^2*K(k^2)^2 → pi^2*B/L^2` as `k → 0` (Euler load).
+* `elastica_koiter`: the Koiter branch, `(P − P_E (1 + π²δ²/(8L²)))/k² → 0`.
+
+## Assumptions
+
+The spec formulas themselves for the pendulums, Duffing and elastica (their
+derivations from energy conservation by elliptic substitution are not formalised here).
+
+## Not proved
+
+The near-inverted (logarithmic) limits of the pendulum periods; the
+large-amplitude Duffing limit; the derivation of the elliptic-integral formulas.
+-/
 
 noncomputable section
 
@@ -51,11 +68,14 @@ theorem resonance_peak_spec {zr : ℝ} (h0 : 0 < zr) (h1 : 2 * zr ^ 2 < 1) :
     rw [mul_pow, hs]
   exact ⟨e, fun r => e ▸ resonance_max h0 h1 r⟩
 
+-- the statement is kept stable; an unused hypothesis stays in the signature
+set_option linter.unusedVariables false in
 /-- The peak equals `1/(2 zr √(1 − zr²))`. -/
 theorem resonancePeak_closed {zr : ℝ} (h0 : 0 < zr) (h1 : zr ^ 2 < 1) :
     resonancePeak zr = 1 / (2 * zr * √(1 - zr ^ 2)) := by
   unfold resonancePeak
-  have : (1 - (1 - 2 * zr ^ 2)) ^ 2 + (2 * zr) ^ 2 * (1 - 2 * zr ^ 2) = (2 * zr) ^ 2 * (1 - zr ^ 2) := by
+  have : (1 - (1 - 2 * zr ^ 2)) ^ 2 + (2 * zr) ^ 2 * (1 - 2 * zr ^ 2) =
+      (2 * zr) ^ 2 * (1 - zr ^ 2) := by
     ring
   rw [this, sqrt_mul (by positivity), sqrt_sq (by positivity)]
 
@@ -69,8 +89,8 @@ theorem resonancePeak_light_damping :
   simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sub_zero, sqrt_one,
     div_one] at hc
   apply (hc.mono_left nhdsWithin_le_nhds).congr'
-  filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (Iio_mem_nhds (show (0:ℝ) < 1 by norm_num))]
-    with zr h0 h1
+  filter_upwards [self_mem_nhdsWithin,
+    nhdsWithin_le_nhds (Iio_mem_nhds (show (0:ℝ) < 1 by norm_num))] with zr h0 h1
   have h0' : (0:ℝ) < zr := h0
   have h1' : zr < 1 := h1
   rw [resonancePeak_closed h0' (by nlinarith)]
@@ -80,7 +100,8 @@ theorem resonancePeak_light_damping :
 /-- **Limit "edge of resonance".** `resonancePeak zr → 1` as `zr → 1/√2`. -/
 theorem resonancePeak_edge : Tendsto resonancePeak (𝓝 (1 / √2)) (𝓝 1) := by
   have h2 : (1 / √2 : ℝ) ^ 2 = 1 / 2 := by rw [div_pow, sq_sqrt (by norm_num)]; norm_num
-  have hv : (1 - (1 - 2 * (1 / √2 : ℝ) ^ 2)) ^ 2 + (2 * (1 / √2)) ^ 2 * (1 - 2 * (1 / √2) ^ 2) = 1 := by
+  have hv :
+      (1 - (1 - 2 * (1 / √2 : ℝ) ^ 2)) ^ 2 + (2 * (1 / √2)) ^ 2 * (1 - 2 * (1 / √2) ^ 2) = 1 := by
     rw [mul_pow, h2]; norm_num
   have hc : ContinuousAt resonancePeak (1 / √2) := by
     unfold resonancePeak
@@ -97,9 +118,12 @@ theorem resonancePeak_edge : Tendsto resonancePeak (𝓝 (1 / √2)) (𝓝 1) :=
 def pendulumPeriod (L g θ0 : ℝ) : ℝ :=
   4 * √(L / g) * ∫ t in (0:ℝ)..(π / 2), 1 / √(1 - sin (θ0 / 2) ^ 2 * sin t ^ 2)
 
+/-- The pendulum period is `4 √(L/g) K(sin²(θ₀/2))`, with `K` the complete elliptic integral
+of the first kind (`ellipticK`). -/
 theorem pendulumPeriod_eq (L g θ0 : ℝ) :
     pendulumPeriod L g θ0 = 4 * √(L / g) * ellipticK (sin (θ0 / 2) ^ 2) := rfl
 
+/-- `sin²(θ/2) → 0` within `[0, ∞)` as `θ → 0`. -/
 theorem sin_half_sq_tendsto : Tendsto (fun θ : ℝ => sin (θ / 2) ^ 2) (𝓝 0) (𝓝[≥] 0) := by
   apply tendsto_nhdsWithin_iff.2 ⟨_, Eventually.of_forall fun θ => Set.mem_Ici.2 (sq_nonneg _)⟩
   have : Tendsto (fun θ : ℝ => sin (θ / 2) ^ 2) (𝓝 0) (𝓝 (sin (0 / 2) ^ 2)) :=
@@ -115,7 +139,8 @@ theorem pendulum_small_amplitude (L g : ℝ) :
   exact this
 
 /-- `sin²(θ/2)/θ² → 1/4` as `θ → 0`. -/
-theorem sin_half_sq_div_sq : Tendsto (fun θ : ℝ => sin (θ / 2) ^ 2 / θ ^ 2) (𝓝[≠] 0) (𝓝 (1 / 4)) := by
+theorem sin_half_sq_div_sq :
+    Tendsto (fun θ : ℝ => sin (θ / 2) ^ 2 / θ ^ 2) (𝓝[≠] 0) (𝓝 (1 / 4)) := by
   have hc : Tendsto (fun θ : ℝ => sinc (θ / 2) ^ 2 / 4) (𝓝 0) (𝓝 (sinc (0 / 2) ^ 2 / 4)) :=
     ((continuous_sinc.comp (continuous_id.div_const 2)).pow 2 |>.div_const 4).tendsto 0
   simp only [zero_div, sinc_zero, one_pow] at hc
@@ -178,6 +203,8 @@ theorem physPendulum_small_amplitude (I m g d : ℝ) :
   rw [show 4 * √(I / (m * g * d)) * (π / 2) = 2 * π * √(I / (m * g * d)) by ring] at this
   exact this
 
+-- the statement is kept stable; an unused hypothesis stays in the signature
+set_option linter.unusedVariables false in
 /-- The physical pendulum is the simple pendulum of length `I/(m d)`. -/
 theorem physPendulum_eq_simple (I m g d θ0 : ℝ) (hd : d ≠ 0) (hm : m ≠ 0) :
     physPendulumPeriod I m g d θ0 = pendulumPeriod (I / (m * d)) g θ0 := by
@@ -188,7 +215,8 @@ theorem physPendulum_eq_simple (I m g d θ0 : ℝ) (hd : d ≠ 0) (hm : m ≠ 0)
 /-! ## `duffing-oscillator-frequency` -/
 
 /-- The spec's frequency
-`pi*sqrt(w0^2 + beta*A^2)/(2*integral(1/sqrt(1 - beta*A^2/(2*(w0^2 + beta*A^2))*sin(t)^2), t, 0, pi/2))`. -/
+`pi*sqrt(w0^2 + beta*A^2)/`
+`(2*integral(1/sqrt(1 - beta*A^2/(2*(w0^2 + beta*A^2))*sin(t)^2), t, 0, pi/2))`. -/
 def duffingFreq (w0 β A : ℝ) : ℝ :=
   π * √(w0 ^ 2 + β * A ^ 2) /
     (2 * ∫ t in (0:ℝ)..(π / 2), 1 / √(1 - β * A ^ 2 / (2 * (w0 ^ 2 + β * A ^ 2)) * sin t ^ 2))
@@ -212,7 +240,7 @@ theorem duffing_small_amplitude {w0 β : ℝ} (hw : 0 < w0) (hβ : 0 < β) :
     apply tendsto_nhdsWithin_iff.2 ⟨hm0.mono_left nhdsWithin_le_nhds, ?_⟩
     filter_upwards [self_mem_nhdsWithin] with A hA
     have : A ≠ 0 := hA
-    show 0 < β * A ^ 2 / (2 * (w0 ^ 2 + β * A ^ 2))
+    change 0 < β * A ^ 2 / (2 * (w0 ^ 2 + β * A ^ 2))
     positivity
   have hmA2 : Tendsto (fun A => mA A / A ^ 2) (𝓝[≠] 0) (𝓝 (c / 2)) := by
     have : Tendsto (fun A : ℝ => β / (2 * (w0 ^ 2 + β * A ^ 2))) (𝓝 0)
@@ -262,7 +290,7 @@ theorem duffing_small_amplitude {w0 β : ℝ} (hw : 0 < w0) (hβ : 0 < β) :
   have hroot : √(w0 ^ 2 + β * A ^ 2) = w0 * √(1 + c * A ^ 2) := by
     rw [← sqrt_sq hw.le, ← sqrt_mul (by positivity), sqrt_sq hw.le, hc]
     congr 1; field_simp
-  show _ = (duffingFreq w0 β A - w0 * (1 + 3 * β * A ^ 2 / (8 * w0 ^ 2))) / A ^ 2
+  change _ = (duffingFreq w0 β A - w0 * (1 + 3 * β * A ^ 2 / (8 * w0 ^ 2))) / A ^ 2
   unfold duffingFreq
   rw [show (∫ t in (0:ℝ)..(π / 2), 1 / √(1 - β * A ^ 2 / (2 * (w0 ^ 2 + β * A ^ 2)) * sin t ^ 2))
     = ellipticK (mA A) from rfl, hroot]
@@ -300,7 +328,7 @@ theorem elastica_koiter {B L : ℝ} (hL : L ≠ 0) :
     · simpa using ((continuous_pow 2).tendsto (0:ℝ)).mono_left nhdsWithin_le_nhds
     · filter_upwards [self_mem_nhdsWithin] with k hk
       have : k ≠ 0 := hk
-      show 0 < k ^ 2; positivity
+      change 0 < k ^ 2; positivity
   have hK0 : Tendsto (fun k => ellipticK (k ^ 2)) (𝓝[≠] 0) (𝓝 (π / 2)) :=
     ellipticK_tendsto_zero.comp (tendsto_nhdsWithin_mono_right Ioi_subset_Ici_self hk)
   have hK1 : Tendsto (fun k => (ellipticK (k ^ 2) - π / 2) / k ^ 2) (𝓝[≠] 0) (𝓝 (π / 8)) :=
@@ -312,8 +340,8 @@ theorem elastica_koiter {B L : ℝ} (hL : L ≠ 0) :
     field_simp; ring
   rw [hval] at hlim
   apply hlim.congr'
-  filter_upwards [self_mem_nhdsWithin, hK0.eventually (lt_mem_nhds (show (0:ℝ) < π / 2 by positivity))]
-    with k hk hK
+  filter_upwards [self_mem_nhdsWithin,
+    hK0.eventually (lt_mem_nhds (show (0:ℝ) < π / 2 by positivity))] with k hk hK
   have hk' : k ≠ 0 := hk
   have hK' : 0 < ellipticK (k ^ 2) := hK
   unfold elasticaLoad

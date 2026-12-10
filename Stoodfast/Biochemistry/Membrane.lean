@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Chemistry.Electrolyte
 
+/-!
 # Biochemistry layer · membrane potentials: Nernst and Goldman–Hodgkin–Katz
 
 **Nernst membrane potential.** An ion of charge number `z` that crosses a membrane freely is,
@@ -24,32 +29,40 @@ state `J` is the same at every `x`. Solving this linear equation forces
 
   `V = (R T/F) ln((P_K [K]ₒ + P_Na [Na]ₒ + P_Cl [Cl]ᵢ)/(P_K [K]ᵢ + P_Na [Na]ᵢ + P_Cl [Cl]ₒ))`.
 
-Sources:
+## Main results
+
+* `membrane_nernst`: the Nernst potential from the Boltzmann distribution (chemistry layer),
+  with `R = N_A k_B`, `F = N_A e` (as in `thermal_voltage_molar`).
+* `nernst_of_electrochemical`: the same law from equal electrochemical potentials.
+* `ghk_flux`: *derived*: any steady constant-field Nernst–Planck profile with the stated
+  boundary values has flux equal to the GHK flux (integrating factor and the mean value
+  theorem).
+* `ghkProfile_solves`: such a profile exists (so the hypothesis is consistent).
+* `ghk_current_eq`: the current form.
+* `ghk_nernst`: a single permeant ion with zero current sits at its Nernst potential.
+* `ghk_voltage`: the three-ion zero-current voltage equation.
+* Units: `dim_RT_over_F`, `dim_u`, `dim_permeability`.
+
+## Assumptions
+
+The Nernst–Planck flux law; a constant field across the membrane; ions
+move independently; fixed partition coefficients at the faces; steady state; `V ≠ 0` (at
+`V = 0` the GHK formulas have a removable singularity not treated here).
+
+## Not proved
+
+That real channels obey independence or the constant field; the
+`V → 0` limit of the current; electrogenic pumps (which the GHK voltage equation ignores).
+
+## References
+
 * B. Hille, *Ion Channels of Excitable Membranes*, 3rd ed. (Sinauer, 2001), ch. 14
   (selective permeability: independence; the GHK current and voltage equations) (chapter and
   equation numbers to check).
 * D. E. Goldman, *J. Gen. Physiol.* 27, 37 (1943); A. L. Hodgkin and B. Katz, *J. Physiol.*
   108, 37 (1949).
 * W. Nernst, *Z. Phys. Chem.* 4, 129 (1889).
-
-**What is proved.**
-* `membrane_nernst` — the Nernst potential from the Boltzmann distribution (chemistry layer),
-  with `R = N_A k_B`, `F = N_A e` (`thermal_voltage_molar`); `nernst_of_electrochemical` —
-  the same law from equal electrochemical potentials.
-* `ghk_flux` — *derived*: any steady constant-field Nernst–Planck profile with the stated
-  boundary values has flux equal to the GHK flux (integrating factor and the mean value
-  theorem); `ghkProfile_solves` — such a profile exists (so the hypothesis is consistent).
-* `ghk_current_eq` — the current form; `ghk_nernst` — a single permeant ion with zero current
-  sits at its Nernst potential; `ghk_voltage` — the three-ion zero-current voltage equation.
-* Units: `dim_RT_over_F`, `dim_u`, `dim_permeability`.
-
-**What is assumed.** The Nernst–Planck flux law; a constant field across the membrane; ions
-move independently; fixed partition coefficients at the faces; steady state; `V ≠ 0` (at
-`V = 0` the GHK formulas have a removable singularity not treated here).
-**What is NOT proved.** That real channels obey independence or the constant field; the
-`V → 0` limit of the current; electrogenic pumps (which the GHK voltage equation ignores).
 -/
-import Stoodfast.Chemistry.Electrolyte
 
 noncomputable section
 
@@ -102,6 +115,7 @@ def ghkCurrent (P z F R T V cin cout : ℝ) : ℝ :=
   P * z ^ 2 * (F ^ 2 * V / (R * T)) * (cin - cout * exp (-ghkU z F R T V)) /
     (1 - exp (-ghkU z F R T V))
 
+/-- For `u ≠ 0`, the GHK denominator `1 − e^{−u}` is nonzero. -/
 theorem one_sub_exp_neg_ne_zero {u : ℝ} (hu : u ≠ 0) : 1 - exp (-u) ≠ 0 := by
   intro h
   have : exp (-u) = 1 := by linarith
@@ -158,6 +172,8 @@ theorem ghk_flux {D z F R T V ℓ J β cin cout : ℝ} {c : ℝ → ℝ} (hD : D
 def ghkProfile (D β ℓ u J cin : ℝ) (x : ℝ) : ℝ :=
   J * ℓ / (D * u) + (β * cin - J * ℓ / (D * u)) * exp (u / ℓ * x)
 
+/-- The explicit profile solves the reduced constant-field equation
+`c' = −J/D + (u/ℓ) c` at every point (for `D, ℓ, u ≠ 0`). -/
 theorem ghkProfile_hasDerivAt {D β ℓ u J cin : ℝ} (hD : D ≠ 0) (hℓ : ℓ ≠ 0) (hu : u ≠ 0)
     (x : ℝ) : HasDerivAt (ghkProfile D β ℓ u J cin)
       (-(J / D) + u / ℓ * ghkProfile D β ℓ u J cin x) x := by
@@ -168,6 +184,8 @@ theorem ghkProfile_hasDerivAt {D β ℓ u J cin : ℝ} (hD : D ≠ 0) (hℓ : �
   field_simp
   ring
 
+/-- With `J` the GHK flux, the explicit profile takes the outside boundary value
+`c(ℓ) = β c_out`. -/
 theorem ghkProfile_end {D β ℓ u cin cout : ℝ} (hD : D ≠ 0) (hℓ : ℓ ≠ 0) (hu : u ≠ 0) :
     ghkProfile D β ℓ u (ghkFlux (D * β / ℓ) u cin cout) cin ℓ = β * cout := by
   have h1 := one_sub_exp_neg_ne_zero hu
@@ -229,7 +247,8 @@ theorem ghk_voltage {PK PNa PCl F R T V Ki Ko Nai Nao Cli Clo : ℝ} (hF : F ≠
     (hden : 0 < PK * Ki + PNa * Nai + PCl * Clo)
     (hI : ghkCurrent PK 1 F R T V Ki Ko + ghkCurrent PNa 1 F R T V Nai Nao +
       ghkCurrent PCl (-1) F R T V Cli Clo = 0) :
-    V = R * T / F * log ((PK * Ko + PNa * Nao + PCl * Cli) / (PK * Ki + PNa * Nai + PCl * Clo)) := by
+    V = R * T / F *
+      log ((PK * Ko + PNa * Nao + PCl * Cli) / (PK * Ki + PNa * Nai + PCl * Clo)) := by
   set u := F * V / (R * T) with hu_def
   have hu : u ≠ 0 := by simp only [hu_def]; positivity
   have hU1 : ghkU 1 F R T V = u := by simp [ghkU, hu_def]

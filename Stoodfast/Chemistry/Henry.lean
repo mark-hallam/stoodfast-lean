@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Chemistry layer · Henry's electrophoretic mobility: the Hückel limit
 
 Henry's function for a sphere of radius `a` at low zeta potential, in Ohshima's closed form,
@@ -11,16 +16,19 @@ Henry's function for a sphere of radius `a` at low zeta potential, in Ohshima's 
 Sources: D. C. Henry, *Proc. R. Soc. Lond. A* 133 (1931) 106–129; H. Ohshima, *J. Colloid
 Interface Sci.* 168 (1994) 269–271 (the closed form) (to check).
 
-What is proved:
-* `expInt_nonneg`, `expInt_le` — `0 ≤ E(x) ≤ 1/x` for `x > 0` (so `E` is finite).
-* `spec_henry_huckel` — **Hückel limit**: `μ → 2 ε_r ε₀ ζ/(3η)` as `x = κa → 0⁺`
+## Main results
+
+* `expInt_nonneg`, `expInt_le`: `0 ≤ E(x) ≤ 1/x` for `x > 0` (so `E` is finite).
+* `spec_henry_huckel`: **Hückel limit**, `μ → 2 ε_r ε₀ ζ/(3η)` as `x = κa → 0⁺`
   (the `E` terms vanish because `x⁴ E(x) ≤ x³`).
-* `dim_henry_mobility` — `ε₀ ζ/η` is an electrophoretic mobility (m² V⁻¹ s⁻¹).
-Not proved: the Smoluchowski limit `μ → ε_r ε₀ ζ/η` as `κa → ∞` (it needs the asymptotic
-expansion of `E(x)` to third order, `E(x) = 1/x − 1/x² + 2/x³ − …`, and a delicate cancellation);
+* `dim_henry_mobility`: `ε₀ ζ/η` is an electrophoretic mobility (m² V⁻¹ s⁻¹).
+
+## Not proved
+
+The Smoluchowski limit `μ → ε_r ε₀ ζ/η` as `κa → ∞` (it needs the asymptotic expansion of
+`E(x)` to third order, `E(x) = 1/x − 1/x² + 2/x³ − …`, and a delicate cancellation);
 Henry's derivation itself (linearised electrokinetics around a sphere).
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -31,6 +39,7 @@ open Real Filter Topology Set MeasureTheory
 /-- The exponential integral appearing in Henry's function, `E(x) = ∫₀^∞ e^{−u}/(x + u) du`. -/
 def expInt (x : ℝ) : ℝ := ∫ u in Ioi (0:ℝ), exp (-u) / (x + u)
 
+/-- For `x > 0`, `u ↦ e^{−u}/(x + u)` is integrable on `(0, ∞)`. -/
 theorem expInt_integrable {x : ℝ} (hx : 0 < x) :
     IntegrableOn (fun u => exp (-u) / (x + u)) (Ioi 0) := by
   have hb : IntegrableOn (fun u => exp (-u) / x) (Ioi 0) :=
@@ -47,12 +56,14 @@ theorem expInt_integrable {x : ℝ} (hx : 0 < x) :
     rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
     exact div_le_div_of_nonneg_left (exp_pos _).le hx (by linarith)
 
+/-- For `x > 0`, `E(x) ≥ 0`. -/
 theorem expInt_nonneg {x : ℝ} (hx : 0 < x) : 0 ≤ expInt x := by
   apply setIntegral_nonneg measurableSet_Ioi
   intro u hu
   have hu' : (0:ℝ) < u := hu
   positivity
 
+/-- For `x > 0`, `E(x) ≤ 1/x`. -/
 theorem expInt_le {x : ℝ} (hx : 0 < x) : expInt x ≤ 1 / x := by
   have h : expInt x ≤ ∫ u in Ioi (0:ℝ), exp (-u) / x := by
     apply setIntegral_mono_on (expInt_integrable hx) ((integrableOn_exp_neg_Ioi 0).div_const x)

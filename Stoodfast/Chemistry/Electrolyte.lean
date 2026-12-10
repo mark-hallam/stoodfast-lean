@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Chemistry layer · ions in a potential: Boltzmann distribution, charge density, Debye length
 
 **Boltzmann distribution of ions.** In thermal equilibrium, an ion of charge number `z` in a
@@ -24,19 +29,25 @@ Sources: P. Debye and E. Hückel, *Phys. Z.* 24 (1923) 185–206; J. N. Israelac
 Bjerrum length) (chapter to check); R. J. Hunter, *Foundations of Colloid Science*, 2nd ed.
 (OUP, 2001), ch. 7 (to check).
 
-What is proved:
-* `chargeDensity_zero`, `chargeDensity_hasDerivAt_zero` — the linearisation, derived from the
+## Main results
+
+* `chargeDensity_zero`, `chargeDensity_hasDerivAt_zero`: the linearisation, derived from the
   Boltzmann distribution and electroneutrality for any finite set of ions.
-* `debye_exp_solves` — `ψ(x) = ψ₀ e^{−x/λ_D}` solves the linearised Poisson–Boltzmann equation
+* `debye_exp_solves`: `ψ(x) = ψ₀ e^{−x/λ_D}` solves the linearised Poisson–Boltzmann equation
   `ψ'' = −ρ'(0) ψ/(ε₀ ε_r)` exactly when `λ_D` is the spec's Debye length.
-* `spec_debye_bjerrum_form` — `λ_D = 1/√(8π l_B N_A I)` with the Bjerrum length
+* `spec_debye_bjerrum_form`: `λ_D = 1/√(8π l_B N_A I)` with the Bjerrum length
   `l_B = e²/(4π ε₀ ε_r k_B T)`.
-* `dim_debye_length` — `λ_D` is a length.
-What is assumed: point ions, mean-field (Poisson–Boltzmann) electrostatics, a uniform
-dielectric constant. Not proved: the validity of mean-field theory (it fails for multivalent
-ions and concentrated electrolytes).
+* `dim_debye_length`: `λ_D` is a length.
+
+## Assumptions
+
+Point ions, mean-field (Poisson–Boltzmann) electrostatics, a uniform dielectric constant.
+
+## Not proved
+
+The validity of mean-field theory (it fails for multivalent ions and concentrated
+electrolytes).
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -94,6 +105,7 @@ theorem chargeDensity_hasDerivAt_zero {n : ℕ} (z c : Fin n → ℝ) (e NA kB T
 def debyeLength (eps0 eps_r k_B T N_A e I : ℝ) : ℝ :=
   sqrt (eps0 * eps_r * k_B * T / (2 * N_A * e ^ 2 * I))
 
+/-- The square of the Debye length: `λ_D² = ε₀ ε_r k_B T / (2 N_A e² I)`. -/
 theorem debyeLength_sq {eps0 eps_r k_B T N_A e I : ℝ} (h0 : 0 < eps0) (hr : 0 < eps_r)
     (hk : 0 < k_B) (hT : 0 < T) (hN : 0 < N_A) (he : 0 < e) (hI : 0 < I) :
     debyeLength eps0 eps_r k_B T N_A e I ^ 2 = eps0 * eps_r * k_B * T / (2 * N_A * e ^ 2 * I) :=
@@ -139,7 +151,8 @@ open Dim
 
 /-- `ε₀ ε_r k_B T/(N_A e² I)` is a squared length: (F m⁻¹)(J K⁻¹)(K) / (mol⁻¹ C² mol m⁻³). -/
 theorem dim_debye_length :
-    (charge * charge * energy⁻¹ * L⁻¹) * (energy * Θ⁻¹) * Θ / (N⁻¹ * charge * charge * concentration)
+    (charge * charge * energy⁻¹ * L⁻¹) * (energy * Θ⁻¹) * Θ /
+        (N⁻¹ * charge * charge * concentration)
       = L ^ (2 : ℤ) := by dim_eq
 
 end Stoodfast.Chemistry.Electrolyte

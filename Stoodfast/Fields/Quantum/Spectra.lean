@@ -1,33 +1,52 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Quantum specs: relativistic electron wavelength, Morse levels, Landau–Zener probability,
 # Bose–Einstein condensate fraction, Breit–Rabi formula
 
-**What is proved (spec by spec).**
-* `relativistic-electron-wavelength` (derived + limits): with de Broglie's `λ = h/p`, the
-  relativistic energy–momentum relation `E² = p²c² + m²c⁴` and total energy
-  `E = m c² + e V`, `λ = h/sqrt(2*m_e*e*V*(1 + e*V/(2*m_e*c**2)))`
-  (`electron_wavelength`); the ratio to `h/√(2 m e V)` tends to 1 as `V → 0`, and the ratio
-  to `h c/(e V)` tends to 1 as `V → ∞`.
-* `morse-oscillator-energy-levels` (limits): the levels tend to `ħω(v + 1/2)` as `D_e → ∞`.
-* `landau-zener-transition-probability` (limits): `(1 − P)/(2π a²/(ħ|α|)) → 1` as `a → 0`
-  (first-order perturbation theory).
-* `bose-einstein-condensate-fraction` (identity + limit): with `T_c` defined by
-  `n λ(T_c)³ = ζ(3/2)`, the fraction equals `1 − (T/T_c)^(3/2)` (`bec_fraction_eq`), and it
-  tends to 1 as `T → 0⁺`.
-* `breit-rabi-hyperfine-zeeman` (limits): the energy at `B = 0` is `hν I/(2I + 1)` and its
-  derivative there is `m μ_B (g_I + (g_J − g_I)/(2I + 1))` (weak-field linear Zeeman
-  effect, `breit_rabi_weak`); for `g_J > g_I` the difference from the hyperfine
-  Paschen–Back form tends to 0 as `B → ∞` (`breit_rabi_strong`).
+## Main results
 
-**Assumed.** The spec formulas for the Morse levels, the Landau–Zener probability, the
+Spec `relativistic-electron-wavelength` (derived + limits):
+* `electron_wavelength`: with de Broglie's `λ = h/p`, the relativistic energy–momentum relation
+  `E² = p²c² + m²c⁴` and total energy `E = m c² + e V`,
+  `λ = h/sqrt(2*m_e*e*V*(1 + e*V/(2*m_e*c**2)))`.
+* `electron_lambda_low`: the ratio to `h/√(2 m e V)` tends to 1 as `V → 0⁺`.
+* `electron_lambda_high`: the ratio to `h c/(e V)` tends to 1 as `V → ∞`.
+
+Spec `morse-oscillator-energy-levels` (limits):
+* `morse_harmonic`: the levels tend to `ħω(v + 1/2)` as `D_e → ∞`.
+* `morse_shift`: the anharmonic shift is exactly `−(ħω(v + 1/2))²/(4 D_e)`.
+
+Spec `landau-zener-transition-probability` (limits):
+* `landau_zener_weak`: `(1 − P)/(2π a²/(ħ|α|)) → 1` as `a → 0` (first-order perturbation
+  theory).
+
+Spec `bose-einstein-condensate-fraction` (identity + limit):
+* `bec_fraction_eq`: with `T_c` defined by `n λ(T_c)³ = ζ(3/2)`, the fraction equals
+  `1 − (T/T_c)^(3/2)`.
+* `bec_fraction_cold`: it tends to 1 as `T → 0⁺`.
+
+Spec `breit-rabi-hyperfine-zeeman` (limits):
+* `breit_rabi_weak`: the energy at `B = 0` is `hν I/(2I + 1)` and its derivative there is
+  `m μ_B (g_I + (g_J − g_I)/(2I + 1))` (weak-field linear Zeeman effect).
+* `breit_rabi_strong`: for `g_J > g_I` the difference from the hyperfine Paschen–Back form
+  tends to 0 as `B → ∞`.
+
+## Assumptions
+
+The spec formulas for the Morse levels, the Landau–Zener probability, the
 condensate fraction and the Breit–Rabi energy (their quantum-mechanical derivations are not
 formalised); for the electron wavelength, de Broglie's relation and special relativity.
 
-**Not proved.** The Schrödinger/Dirac derivations behind these formulas.
+## Not proved
+
+The Schrödinger/Dirac derivations behind these formulas.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -157,6 +176,7 @@ theorem landau_zener_weak {ħ α : ℝ} (hħ : 0 < ħ) (hα : α ≠ 0) :
 /-- `ζ(3/2)` as a real number (Riemann zeta, Mathlib's `riemannZeta`). -/
 def zeta32 : ℝ := (riemannZeta ((3 / 2 : ℝ) : ℂ)).re
 
+/-- `ζ(3/2) > 0`. -/
 theorem zeta32_pos : 0 < zeta32 := riemannZeta_re_pos_of_one_lt (by norm_num)
 
 /-- Thermal de Broglie wavelength `λ = h/√(2π m k_B T)`. -/
@@ -239,7 +259,8 @@ theorem breit_rabi_weak {h ν I gJ gI μB m : ℝ} (hhν : h * ν ≠ 0) (hI : 2
       have := ((hasDerivAt_id (0:ℝ)).const_mul ((gJ - gI) * μB)).div_const (h * ν)
       simpa [hx] using this
     have hin : HasDerivAt (fun B => 1 + 4 * m * x B / (2 * I + 1) + x B ^ 2)
-        (4 * m * ((gJ - gI) * μB / (h * ν)) / (2 * I + 1) + 2 * x 0 * ((gJ - gI) * μB / (h * ν))) 0 := by
+        (4 * m * ((gJ - gI) * μB / (h * ν)) / (2 * I + 1) +
+          2 * x 0 * ((gJ - gI) * μB / (h * ν))) 0 := by
       have := (((hxd.const_mul (4 * m)).div_const (2 * I + 1)).const_add 1).add (hxd.pow 2)
       convert this using 1; simp
     have hx0 : x 0 = 0 := by simp [hx]

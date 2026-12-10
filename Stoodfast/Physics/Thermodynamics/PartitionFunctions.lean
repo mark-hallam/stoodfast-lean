@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Thermodynamics.SlopeLimits
+import Stoodfast.Units.Dimension
 
+/-!
 # Physics layer · thermodynamics · single-molecule partition functions and the
 # Sackur–Tetrode entropy
 
@@ -13,23 +19,38 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
   `S = R (5/2 + ln((k_B T/p) (2π m k_B T/h²)^{3/2}))` with `m = M/N_A`
   (McQuarrie Eq. 5-20 — to check).
 
-**What is proved.**
-* `rotorPartition_summable`, `boxPartition_summable` — the series converge for `Θ/T > 0`.
-* `tendsto_rotor_low_T` — `(q_rot − 1)/(3 e^{−2Θ_r/T}) → 1` as `T → 0⁺` (ground state plus
-  first excited level), `tendsto_rotor_high_T` — `q_rot/(T/Θ_r) → 1` as `T → ∞` (classical
-  rotor; by a telescoping bound `a(q − S) ≤ 1 ≤ a(q + S)`, `S = Σ e^{−aJ(J+1)}`,
-  `a S → 0`), and `tendsto_box_low_T` — `q/e^{−Θ/T} → 1` as `T → 0⁺` (ground
-  level only); both by dominated convergence of the series.
-* `sackurTetrode_boltzmann_form` — the spec's two forms (with the thermal de Broglie
-  wavelength `Λ = h/√(2π m k_B T)`) are equal.
+## Main definitions
 
-**What is assumed.** The level schemes above (definitions).
-**Not proved.** The rotor's Mulholland expansion beyond leading order, the box's
+* `rotorPartition`: `q_rot = Σ_{J≥0} (2J+1) e^{−J(J+1)Θ_r/T}`.
+* `boxPartition`: `q = Σ_{n≥1} e^{−n²Θ/T}`.
+* `sackurTetrode`: the spec's Sackur–Tetrode molar entropy.
+
+## Main results
+
+* `rotorPartition_summable`: the rotor series converges for `Θ_r/T > 0`.
+* `boxPartition_summable`: the box series converges for `Θ/T > 0`.
+* `tendsto_rotor_low_T`: `(q_rot − 1)/(3 e^{−2Θ_r/T}) → 1` as `T → 0⁺` (ground state plus
+  first excited level), by dominated convergence of the series.
+* `tendsto_box_low_T`: `q/e^{−Θ/T} → 1` as `T → 0⁺` (ground level only), by dominated
+  convergence of the series.
+* `rotor_bounds`: the telescoping bound `1 ≤ a(q + S)` and `2 a W ≤ 1`, with
+  `S = Σ e^{−aJ(J+1)}` and `W = Σ J e^{−aJ(J+1)}`.
+* `tendsto_a_mul_tsum_rotE`: `a S → 0` as `a → 0⁺`.
+* `tendsto_rotor_high_T`: `q_rot/(T/Θ_r) → 1` as `T → ∞` (classical rotor).
+* `sackurTetrode_boltzmann_form`: the spec's two forms (with the thermal de Broglie
+  wavelength `Λ = h/√(2π m k_B T)`) are equal.
+* `dim_sackur_tetrode`: the argument of the logarithm is a pure number.
+
+## Assumptions
+
+The level schemes above (definitions).
+
+## Not proved
+
+The rotor's Mulholland expansion beyond leading order, the box's
 high-temperature (Poisson-summation) form; the derivation of the
 Sackur–Tetrode formula from the canonical ensemble.
 -/
-import Stoodfast.Physics.Thermodynamics.SlopeLimits
-import Stoodfast.Units.Dimension
 
 noncomputable section
 
@@ -44,6 +65,7 @@ def rotorPartition (Θr T : ℝ) : ℝ :=
 /-- Particle-in-a-box partition function `Σ_{n≥1} e^{−n²Θ/T}` (spec form, `n = m + 1`). -/
 def boxPartition (Θ T : ℝ) : ℝ := ∑' m : ℕ, exp (-((m : ℝ) + 1) ^ 2 * Θ / T)
 
+/-- `Σ_J (2J+1) e^{−aJ}` converges for `a > 0`. -/
 theorem summable_two_mul_add_one_exp {a : ℝ} (ha : 0 < a) :
     Summable fun J : ℕ => (2 * (J : ℝ) + 1) * exp (-a * J) := by
   have h1 := (summable_pow_mul_exp_neg_nat_mul 1 ha).mul_left 2
@@ -52,6 +74,7 @@ theorem summable_two_mul_add_one_exp {a : ℝ} (ha : 0 < a) :
   simp only [pow_one, pow_zero, one_mul]
   ring
 
+/-- The rigid-rotor series converges for `Θ_r/T > 0`. -/
 theorem rotorPartition_summable {Θr T : ℝ} (h : 0 < Θr / T) :
     Summable fun J : ℕ => (2 * (J : ℝ) + 1) * exp (-(J : ℝ) * ((J : ℝ) + 1) * Θr / T) := by
   refine (summable_two_mul_add_one_exp h).of_nonneg_of_le (fun J => by positivity) fun J => ?_
@@ -62,6 +85,7 @@ theorem rotorPartition_summable {Θr T : ℝ} (h : 0 < Θr / T) :
   rw [this]
   nlinarith [mul_nonneg h.le hJ, mul_nonneg (mul_nonneg h.le hJ) hJ]
 
+/-- The particle-in-a-box series converges for `Θ/T > 0`. -/
 theorem boxPartition_summable {Θ T : ℝ} (h : 0 < Θ / T) :
     Summable fun m : ℕ => exp (-((m : ℝ) + 1) ^ 2 * Θ / T) := by
   refine (summable_pow_mul_exp_neg_nat_mul 0 h).of_nonneg_of_le (fun _ => by positivity)
@@ -186,6 +210,7 @@ gives `a (q − S) ≤ 1 ≤ a (q + S)` with `S = Σ e_J`, and `a S → 0` as `a
 /-- `e_J = e^{−a J (J+1)}`. -/
 def rotE (a : ℝ) (J : ℕ) : ℝ := exp (-a * ((J : ℝ) * ((J : ℝ) + 1)))
 
+/-- `e_{J+1} = e_J e^{−2a(J+1)}`. -/
 theorem rotE_succ (a : ℝ) (J : ℕ) :
     rotE a (J + 1) = rotE a J * exp (-(a * (2 * ((J : ℝ) + 1)))) := by
   simp only [rotE]
@@ -194,12 +219,14 @@ theorem rotE_succ (a : ℝ) (J : ℕ) :
   push_cast
   ring
 
+/-- `e_J ≤ 1` for `a ≥ 0`. -/
 theorem rotE_le_one {a : ℝ} (ha : 0 ≤ a) (J : ℕ) : rotE a J ≤ 1 := by
   unfold rotE
   rw [exp_le_one_iff]
   have : 0 ≤ a * ((J : ℝ) * ((J : ℝ) + 1)) := by positivity
   linarith
 
+/-- `Σ_J J^k e_J` converges for `a > 0` and every `k`. -/
 theorem summable_pow_mul_rotE {a : ℝ} (ha : 0 < a) (k : ℕ) :
     Summable fun J : ℕ => (J : ℝ) ^ k * rotE a J := by
   refine (summable_pow_mul_exp_neg_nat_mul k ha).of_nonneg_of_le
@@ -209,15 +236,18 @@ theorem summable_pow_mul_rotE {a : ℝ} (ha : 0 < a) (k : ℕ) :
   have hJ : (0:ℝ) ≤ J := Nat.cast_nonneg J
   nlinarith [mul_nonneg (mul_nonneg ha.le hJ) hJ]
 
+/-- `1 − e^{−x} ≤ x`. -/
 theorem one_sub_exp_neg_le {x : ℝ} : 1 - exp (-x) ≤ x := by
   linarith [add_one_le_exp (-x)]
 
+/-- `x e^{−x} ≤ 1 − e^{−x}`. -/
 theorem mul_exp_neg_le_one_sub {x : ℝ} : x * exp (-x) ≤ 1 - exp (-x) := by
   have h := add_one_le_exp x
   have hp := exp_pos (-x)
   have he : exp x * exp (-x) = 1 := by rw [← exp_add]; simp
   nlinarith
 
+/-- The telescoping series `Σ_J (e_J − e_{J+1})` sums to `1` (`a > 0`). -/
 theorem hasSum_rotE_diff {a : ℝ} (ha : 0 < a) :
     HasSum (fun J => rotE a J - rotE a (J + 1)) 1 := by
   have hnn : ∀ J, 0 ≤ rotE a J - rotE a (J + 1) := by
@@ -248,7 +278,8 @@ theorem rotor_bounds {a : ℝ} (ha : 0 < a) :
   have hd := hasSum_rotE_diff ha
   constructor
   · -- 1 = Σ diff ≤ Σ 2a (J+1) e_J
-    have hle : ∀ J : ℕ, rotE a J - rotE a (J + 1) ≤ 2 * a * ((J : ℝ) * rotE a J) + 2 * a * rotE a J := by
+    have hle : ∀ J : ℕ,
+        rotE a J - rotE a (J + 1) ≤ 2 * a * ((J : ℝ) * rotE a J) + 2 * a * rotE a J := by
       intro J
       rw [rotE_succ]
       have h := one_sub_exp_neg_le (x := a * (2 * ((J : ℝ) + 1)))
@@ -257,7 +288,8 @@ theorem rotor_bounds {a : ℝ} (ha : 0 < a) :
     have hsum2 : Summable fun J : ℕ => 2 * a * ((J : ℝ) * rotE a J) + 2 * a * rotE a J :=
       (hW.mul_left _).add (hS.mul_left _)
     have := hd.summable.tsum_le_tsum hle hsum2
-    rw [hd.tsum_eq, Summable.tsum_add (hW.mul_left _) (hS.mul_left _), tsum_mul_left, tsum_mul_left] at this
+    rw [hd.tsum_eq, Summable.tsum_add (hW.mul_left _) (hS.mul_left _), tsum_mul_left,
+      tsum_mul_left] at this
     have hq : ∑' J : ℕ, (2 * (J : ℝ) + 1) * rotE a J =
         2 * ∑' J : ℕ, (J : ℝ) * rotE a J + ∑' J : ℕ, rotE a J := by
       rw [← tsum_mul_left, ← Summable.tsum_add (hW.mul_left _) hS]
@@ -265,7 +297,8 @@ theorem rotor_bounds {a : ℝ} (ha : 0 < a) :
     rw [hq]
     linarith
   · -- Σ 2a (J+1) e_{J+1} ≤ Σ diff = 1, and the left side is 2 a W
-    have hle : ∀ J : ℕ, 2 * a * (((J + 1 : ℕ) : ℝ) * rotE a (J + 1)) ≤ rotE a J - rotE a (J + 1) := by
+    have hle : ∀ J : ℕ,
+        2 * a * (((J + 1 : ℕ) : ℝ) * rotE a (J + 1)) ≤ rotE a J - rotE a (J + 1) := by
       intro J
       rw [rotE_succ]
       have h := mul_exp_neg_le_one_sub (x := a * (2 * ((J : ℝ) + 1)))
@@ -279,6 +312,7 @@ theorem rotor_bounds {a : ℝ} (ha : 0 < a) :
     rw [hW.tsum_eq_zero_add]
     simpa using this
 
+/-- `a Σ_J e_J → 0` as `a → 0⁺`. -/
 theorem tendsto_a_mul_tsum_rotE :
     Tendsto (fun a => a * ∑' J : ℕ, rotE a J) (𝓝[>] 0) (𝓝 0) := by
   rw [Metric.tendsto_nhdsWithin_nhds]
@@ -373,7 +407,7 @@ theorem tendsto_rotor_high_T {Θr : ℝ} (hΘ : 0 < Θr) :
   filter_upwards [eventually_gt_atTop 0] with T hT
   have e : ∀ J : ℕ, -(J : ℝ) * ((J : ℝ) + 1) * Θr / T = -(Θr / T) * ((J : ℝ) * ((J : ℝ) + 1)) :=
     fun J => by ring
-  show Θr / T * ∑' J : ℕ, (2 * (J : ℝ) + 1) * rotE (Θr / T) J = rotorPartition Θr T / (T / Θr)
+  change Θr / T * ∑' J : ℕ, (2 * (J : ℝ) + 1) * rotE (Θr / T) J = rotorPartition Θr T / (T / Θr)
   rw [rotorPartition, div_eq_mul_inv _ (T / Θr), inv_div, mul_comm _ (Θr / T)]
   simp only [rotE, e]
 

@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Continuum.IsentropicFlow
+import Stoodfast.Physics.Continuum.JumpConditions
 
+/-!
 # Fields · fluids · compressible one-dimensional gas dynamics
 
 Three formulas of one-dimensional gas dynamics, each proved through the continuum-mechanics root
@@ -21,13 +27,29 @@ Three formulas of one-dimensional gas dynamics, each proved through the continuu
    Limits: `ratio / (2(γ + 1) M²) → 1` as `M → 0`; `ratio → (γ + 1)(γ − 1)/γ²` as `M → ∞`.
 (The Fanno-flow choking length is in `Fanno.lean`.)
 
-**Assumed.** Perfect gas, `γ > 1`, positive temperatures and pressures; the conservation laws
+## Main results
+
+* `stagnationPressure_derived`: the isentropic stagnation pressure formula, derived from
+  energy conservation and the isentrope.
+* `stagnationPressure_zero`, `stagnationPressure_lowMach`: `p₀ = p` at `M = 0`, and the
+  low-Mach increment `(p₀ − p) / (p γ M²/2) → 1` as `M → 0`.
+* `normalShock_derived`: the normal-shock pressure ratio, derived from the Rankine–Hugoniot
+  conditions.
+* `normalShock_weak`, `normalShock_strong`: the weak-shock (`M₁ → 1`) and strong-shock
+  (`M₁ → ∞`) limits.
+* `rayleighT0_derived`: the Rayleigh-flow choking stagnation-temperature ratio, derived from
+  mass and momentum conservation with the starred state sonic.
+* `rayleighT0_lowMach`, `rayleighT0_hypersonic`: its `M → 0` and `M → ∞` limits.
+
+## Assumptions
+
+Perfect gas, `γ > 1`, positive temperatures and pressures; the conservation laws
 are definitions (see the root files).
 
-**Not proved.** The entropy condition for shocks.
+## Not proved
+
+The entropy condition for shocks.
 -/
-import Stoodfast.Physics.Continuum.IsentropicFlow
-import Stoodfast.Physics.Continuum.JumpConditions
 
 noncomputable section
 
@@ -38,9 +60,11 @@ open Stoodfast.Physics.Continuum
 
 /-! ## Helpers -/
 
+/-- `1 / M² → 0` as `M → ∞`. -/
 lemma tendsto_inv_sq_atTop : Tendsto (fun M : ℝ => (M ^ 2)⁻¹) atTop (𝓝 0) :=
   tendsto_inv_atTop_zero.comp (tendsto_pow_atTop two_ne_zero)
 
+/-- `M ↦ M²` sends punctured neighbourhoods of `0` to punctured neighbourhoods of `0`. -/
 lemma tendsto_sq_nhdsNE_zero : Tendsto (fun M : ℝ => M ^ 2) (𝓝[≠] 0) (𝓝[≠] 0) := by
   apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
   · have : Tendsto (fun M : ℝ => M ^ 2) (𝓝 0) (𝓝 (0 ^ 2)) := (continuous_pow 2).tendsto 0
@@ -140,7 +164,8 @@ theorem normalShock_strong {γ : ℝ} (hγ : 0 < γ) :
 
 /-! ## 3. Rayleigh flow: choking stagnation temperature -/
 
-/-- Spec `rayleigh-flow-choking-temperature`: `T₀/T₀* = 2(γ + 1) M² (1 + (γ − 1)/2 M²)/(1 + γ M²)²`. -/
+/-- Spec `rayleigh-flow-choking-temperature`:
+`T₀/T₀* = 2(γ + 1) M² (1 + (γ − 1)/2 M²)/(1 + γ M²)²`. -/
 def rayleighT0Ratio (M γ : ℝ) : ℝ :=
   2 * (γ + 1) * M ^ 2 * (1 + (γ - 1) / 2 * M ^ 2) / (1 + γ * M ^ 2) ^ 2
 
@@ -202,7 +227,8 @@ theorem rayleighT0_hypersonic {γ : ℝ} (hγ : 1 < γ) :
   set g : ℝ → ℝ := fun x => 2 * (γ + 1) * (x + (γ - 1) / 2) / (x + γ) ^ 2
   have hg : ContinuousAt g 0 :=
     ContinuousAt.div (f := fun x : ℝ => 2 * (γ + 1) * (x + (γ - 1) / 2))
-      (g := fun x : ℝ => (x + γ) ^ 2) (by fun_prop) (by fun_prop) (by simp; exact hγ0.ne')
+      (g := fun x : ℝ => (x + γ) ^ 2) (by fun_prop) (by fun_prop)
+      (by simp only [zero_add]; exact pow_ne_zero 2 hγ0.ne')
   have h := hg.tendsto.comp tendsto_inv_sq_atTop
   have hg0 : g 0 = (γ + 1) * (γ - 1) / γ ^ 2 := by simp only [g]; field_simp; ring
   rw [hg0] at h

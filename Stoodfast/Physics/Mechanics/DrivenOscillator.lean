@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Mechanics.Newton
 
+/-!
 # The damped, harmonically driven oscillator: steady state and resonance peak
 
 **What this file says.** A mass `m` on a spring `k` with viscous damping `c`, pushed by a
@@ -17,18 +22,21 @@ ratio is largest at `r² = 1 − 2ζ²`.
 (Lord Rayleigh, *The Theory of Sound*, vol. 1 (1877), §46, to check; Landau & Lifshitz,
 *Mechanics*, 3rd ed., §26, eqs. (26.1)–(26.6), to check).
 
-**What is proved.**
+## Main results
+
 * `driven_steady_solves`: the steady motion obeys Newton's law at every time (`D > 0`).
 * `driven_amplitude_sq`: `A² + B² = F₀²/D`.
 * `D_normalised`: `D = k² ((1 − r²)² + (2ζr)²)` in the dimensionless variables.
-* `resonance_max`: `(1 − s)² + (2ζ)² s ≥ 4ζ²(1 − ζ²)` for every `s`, with equality at
-  `s = 1 − 2ζ²` — so the amplitude ratio `1/√((1 − r²)² + (2ζ r)²)` is largest at
-  `r² = 1 − 2ζ²`.
+* `resonance_complete_square`: `(1 − s)² + (2ζ)² s = (s − (1 − 2ζ²))² + 4ζ²(1 − ζ²)` for
+  every `s`, so the left side is at least `4ζ²(1 − ζ²)`, with equality at `s = 1 − 2ζ²`.
+* `resonance_max`: for `0 < ζ < 1/√2` the amplitude ratio `1/√((1 − r²)² + (2ζ r)²)` is
+  largest at `r² = 1 − 2ζ²`.
 
-**Not proved.** That every solution approaches the steady one (the transient decays); the
+## Not proved
+
+That every solution approaches the steady one (the transient decays); the
 behaviour for `ζ ≥ 1/√2` beyond the inequality above.
 -/
-import Stoodfast.Physics.Mechanics.Newton
 
 noncomputable section
 

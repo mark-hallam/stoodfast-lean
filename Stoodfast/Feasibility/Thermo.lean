@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.FermiDirac
 
+/-!
 # Thermodynamics and electron transport: the (generalised) Einstein relation
 
 **What the formula says.** For electrons in a semiconductor at temperature `T`, the
@@ -19,7 +24,8 @@ there. This file settles the question by proof: with the unnormalised convention
 (The reviewer's form, without the 2, is right only for the *normalised* integrals
 `F_j / Γ(j+1)`.)
 
-**Definitions (with sources).**
+## Definitions (with sources)
+
 * Drift–diffusion electron current density `J = e μ n E + e D dn/dx`, `E = −dφ/dx`
   (S. M. Sze and K. K. Ng, *Physics of Semiconductor Devices*, 3rd ed., Wiley 2007,
   Section 1.5.4, current-density equations).
@@ -31,20 +37,24 @@ there. This file settles the question by proof: with the unnormalised convention
   check).
 * Thermal equilibrium means zero net current, `J = 0`.
 
-**What is proved.**
-1. `einstein_general` — for *any* differentiable statistics `𝓕`, zero current at a point where
-   the field is non-zero forces `D/μ = (k_B T/e) · 𝓕(η)/𝓕'(η)`.
-2. `einstein_boltzmann` — the classical Einstein relation `D/μ = k_B T/e`.
-3. `Physics.FermiDirac.fermi_hasDerivAt` (physics layer) — `d F_j/dη = j · F_{j−1}` for every `j > 0` (differentiation under the
-   integral sign plus integration by parts on `(0, ∞)`; both from Mathlib).
-4. `einstein_fermi_dirac` — the spec's degenerate formula, factor 2 included.
-5. `dim_D_over_mu` — `k_B T / e` has the dimension of `D / μ` (a voltage).
+## Main results
 
-**Limits.** The drift–diffusion law and the equilibrium density are *models* (definitions
+* `einstein_general`: for *any* differentiable statistics `𝓕`, zero current at a point
+  where the field is non-zero forces `D/μ = (k_B T/e) · 𝓕(η)/𝓕'(η)`.
+* `einstein_boltzmann`: the classical Einstein relation `D/μ = k_B T/e`.
+* `Physics.FermiDirac.fermi_hasDerivAt` (physics layer, used here):
+  `d F_j/dη = j · F_{j−1}` for every `j > 0` (differentiation under the integral sign plus
+  integration by parts on `(0, ∞)`; both from Mathlib).
+* `einstein_fermi_dirac`: the spec's degenerate formula, factor 2 included.
+* `dim_D_over_mu`: `k_B T / e` has the dimension of `D / μ` (a voltage).
+* `dim_eta`: the reduced Fermi level `e φ / (k_B T)` is dimensionless.
+
+## Limits
+
+The drift–diffusion law and the equilibrium density are *models* (definitions
 here). Lean proves the relation follows from them exactly; it does not prove that a real
 semiconductor obeys them.
 -/
-import Stoodfast.Physics.StatMech.FermiDirac
 
 noncomputable section
 
@@ -108,23 +118,24 @@ theorem einstein_fermi_dirac (e μ D kT Nc η₀ x dφ : ℝ) (φ : ℝ → ℝ)
     (he : e ≠ 0) (hμ : μ ≠ 0) (hkT : kT ≠ 0) (hNc : Nc ≠ 0) (hdφ : dφ ≠ 0)
     (hφ : HasDerivAt φ dφ x)
     (dn : ℝ)
-    (hn : HasDerivAt (fun y => Nc * (2 / √π * fermi (1/2) (η₀ + e * φ y / kT))) dn x)
-    (hJ : current e μ D (Nc * (2 / √π * fermi (1/2) (η₀ + e * φ x / kT))) dφ dn = 0) :
-    D / μ = kT / e * (2 * fermi (1/2) (η₀ + e * φ x / kT) /
-      fermi (-1/2) (η₀ + e * φ x / kT)) := by
+    (hn : HasDerivAt (fun y => Nc * (2 / √π * fermi (1 / 2) (η₀ + e * φ y / kT))) dn x)
+    (hJ : current e μ D (Nc * (2 / √π * fermi (1 / 2) (η₀ + e * φ x / kT))) dφ dn = 0) :
+    D / μ = kT / e * (2 * fermi (1 / 2) (η₀ + e * φ x / kT) /
+      fermi (-1 / 2) (η₀ + e * φ x / kT)) := by
   set η := η₀ + e * φ x / kT
-  have hF : fermi (-1/2) η ≠ 0 := fermi_ne_zero _ _ (by norm_num)
-  have hd : HasDerivAt (fun t => 2 / √π * fermi (1/2) t) (2 / √π * (1/2 * fermi (-1/2) η)) η := by
+  have hF : fermi (-1 / 2) η ≠ 0 := fermi_ne_zero _ _ (by norm_num)
+  have hd : HasDerivAt (fun t => 2 / √π * fermi (1 / 2) t)
+      (2 / √π * (1/2 * fermi (-1 / 2) η)) η := by
     have := (fermi_hasDerivAt (1/2) η (by norm_num)).const_mul (2 / √π)
     norm_num at this ⊢
     exact this
   have hpi : (2:ℝ) / √π ≠ 0 := by positivity
-  have := einstein_general e μ D kT Nc η₀ x dφ (2 / √π * (1/2 * fermi (-1/2) η)) φ
-    (fun t => 2 / √π * fermi (1/2) t) he hμ hkT hNc hdφ
+  have := einstein_general e μ D kT Nc η₀ x dφ (2 / √π * (1/2 * fermi (-1 / 2) η)) φ
+    (fun t => 2 / √π * fermi (1 / 2) t) he hμ hkT hNc hdφ
     (mul_ne_zero hpi (mul_ne_zero (by norm_num) hF)) hφ hd dn hn hJ
   rw [this]
-  generalize fermi (1/2) η = A at *
-  generalize fermi (-1/2) η = B at *
+  generalize fermi (1 / 2) η = A at *
+  generalize fermi (-1 / 2) η = B at *
   field_simp
 
 /-! ## Units -/

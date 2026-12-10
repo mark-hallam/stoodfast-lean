@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Thermodynamics.LinearODE
+import Stoodfast.Units.Dimension
 
+/-!
 # Physics layer · thermodynamics · enthalpy and entropy from a heat capacity
 
 At constant pressure the enthalpy `H` and entropy `S` of a system change with temperature as
@@ -19,25 +25,39 @@ C. G. Maier and K. K. Kelley, *J. Am. Chem. Soc.* 54, 3243 (1932),
 
 whose special case `b = c = 0` is a constant heat capacity.
 
-**What is proved.**
-* `enthalpyMK_hasDerivAt`, `entropyMK_hasDerivAt` — the closed forms
-  `H(T) = H₀ + a (T − T₀) + (b/2)(T² − T₀²) − c (1/T − 1/T₀)` and
-  `S(T) = S₀ + a ln(T/T₀) + b (T − T₀) − (c/2)(1/T² − 1/T₀²)` satisfy the two relations.
-* `enthalpyMK_unique`, `entropyMK_unique` — they are the *only* functions on `T > 0` that do,
-  with the given values at `T₀`.
-* `integral_cpMK`, `integral_cpMK_div` — the same increments written as integrals over the
-  dimensionless variable `u = T'/T₀` (the form used by the Stoodfast specs).
-* `integral_linear_enthalpy_div_sq` — `∫₁^{T₂/T₁} (H₁ + C_p T₁ (u − 1)) / (R T₁ u²) du` in
-  closed form (the integral behind the van 't Hoff and Clausius–Clapeyron specs).
-* `eq_of_hasDerivAt_eq_Ioi`, `integral_one_eq_sub_of_hasDerivAt_pos` — two small calculus
-  helpers reused by neighbouring files.
+## Main definitions
 
-**What is assumed.** The Maier–Kelley form is an empirical fit; it enters only as the
-definition `cpMK`. No phase change between `T₀` and `T`.
-**Not proved.** That any real substance has a heat capacity of this form.
+* `cpMK`: the Maier–Kelley heat capacity `C_p(T) = a + b T + c / T²`.
+* `enthalpyMK`: `H(T) = H₀ + a (T − T₀) + (b/2)(T² − T₀²) − c (1/T − 1/T₀)`.
+* `entropyMK`: `S(T) = S₀ + a ln(T/T₀) + b (T − T₀) − (c/2)(1/T² − 1/T₀²)`.
+
+## Main results
+
+* `enthalpyMK_hasDerivAt`: the closed form `H(T)` satisfies `dH/dT = C_p(T)`.
+* `entropyMK_hasDerivAt`: the closed form `S(T)` satisfies `dS/dT = C_p(T)/T`.
+* `enthalpyMK_unique`: `H(T)` is the *only* function on `T > 0` with `dH/dT = C_p` and the
+  given value at `T₀`.
+* `entropyMK_unique`: likewise `S(T)` is the only function with `dS/dT = C_p/T` and the given
+  value at `T₀`.
+* `integral_cpMK`: the enthalpy increment written as an integral over the dimensionless
+  variable `u = T'/T₀` (the form used by the Stoodfast specs).
+* `integral_cpMK_div`: the entropy increment written as such an integral.
+* `integral_linear_enthalpy_div_sq`: `∫₁^{T₂/T₁} (H₁ + C_p T₁ (u − 1)) / (R T₁ u²) du` in
+  closed form (the integral behind the van 't Hoff and Clausius–Clapeyron specs).
+* `eq_of_hasDerivAt_eq_Ioi`: two functions on `(0, ∞)` with the same derivative that agree
+  at one point agree everywhere (a calculus helper reused by neighbouring files).
+* `integral_one_eq_sub_of_hasDerivAt_pos`: the fundamental theorem of calculus on `[1, r]`
+  (a calculus helper reused by neighbouring files).
+
+## Assumptions
+
+The Maier–Kelley form is an empirical fit; it enters only as the definition `cpMK`. No phase
+change between `T₀` and `T`.
+
+## Not proved
+
+That any real substance has a heat capacity of this form.
 -/
-import Stoodfast.Physics.Thermodynamics.LinearODE
-import Stoodfast.Units.Dimension
 
 noncomputable section
 
@@ -66,7 +86,7 @@ theorem eq_of_hasDerivAt_eq_Ioi {f g f' : ℝ → ℝ} {x₀ : ℝ} (hx₀ : 0 <
   linarith
 
 /-- Every point between `1` and a positive number is positive. -/
-theorem pos_of_mem_uIcc_one {r u : ℝ} (hr : 0 < r) (hu : u ∈ uIcc (1:ℝ) r) : 0 < u := by
+theorem pos_of_mem_uIcc_one {r u : ℝ} (hr : 0 < r) (hu : u ∈ uIcc (1 : ℝ) r) : 0 < u := by
   rcases Set.mem_uIcc.mp hu with ⟨h1, _⟩ | ⟨h1, _⟩
   · linarith
   · exact lt_of_lt_of_le hr h1
@@ -95,9 +115,11 @@ def enthalpyMK (H₀ a b c T₀ T : ℝ) : ℝ :=
 def entropyMK (S₀ a b c T₀ T : ℝ) : ℝ :=
   S₀ + a * log (T / T₀) + b * (T - T₀) - c / 2 * (1 / T ^ 2 - 1 / T₀ ^ 2)
 
+/-- At `T = T₀` the enthalpy closed form gives back `H₀`. -/
 @[simp] theorem enthalpyMK_self (H₀ a b c T₀ : ℝ) : enthalpyMK H₀ a b c T₀ T₀ = H₀ := by
   simp [enthalpyMK]
 
+/-- At `T = T₀ ≠ 0` the entropy closed form gives back `S₀`. -/
 theorem entropyMK_self (S₀ a b c T₀ : ℝ) (hT₀ : T₀ ≠ 0) : entropyMK S₀ a b c T₀ T₀ = S₀ := by
   simp [entropyMK, div_self hT₀]
 

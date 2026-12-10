@@ -1,13 +1,21 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.Oscillator
 
+/-!
 # Physics layer · statistical mechanics · Planck's radiation law
 
 Black-body radiation in a cavity is a gas of electromagnetic modes, each a quantum harmonic
 oscillator of quantum `hν`. Multiplying the number of modes per unit volume per unit
 frequency by the mean thermal energy of one mode gives Planck's law.
 
-**What is proved here (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `thermalEnergy_eq`: the mean energy of one mode above its zero point,
   `U_osc − hν/2` (with `U_osc` the canonical mean energy of `Oscillator.lean`), is
   `hν/(e^{hν/(kT)} − 1)`.
@@ -19,7 +27,10 @@ frequency by the mean thermal energy of one mode gives Planck's law.
 * `dim_radiance`: `2hν³/c²` has the dimension of a spectral radiance (J m⁻², i.e.
   W m⁻² Hz⁻¹ sr⁻¹).
 
-**What is assumed (definitions, never axioms).**
+## Assumptions
+
+As definitions, never axioms:
+
 * The mode density `8πν²/c³` per unit volume per unit frequency (two polarisations times
   `4πν²/c³`), taken as a cited definition (Rayleigh 1900, Jeans 1905; Kittel & Kroemer
   ch. 4); the counting of standing waves in a box that produces it is NOT proved here.
@@ -27,17 +38,19 @@ frequency by the mean thermal energy of one mode gives Planck's law.
   zero-point energy is not radiated (it is subtracted).
 * Isotropic radiation: radiance `B_ν = c u_ν / (4π)` (definition; Rybicki & Lightman §1.3).
 
-**What is NOT proved.** The mode-counting itself (density of states of the wave equation);
+## Not proved
+
+The mode-counting itself (density of states of the wave equation);
 that real bodies are black.
 
-Sources:
+## References
+
 * M. Planck, *Ann. Phys.* 4, 553 (1901).
 * C. Kittel and H. Kroemer, *Thermal Physics*, 2nd ed. (1980), ch. 4 (Planck distribution,
   mode counting, energy density) — equation numbers to check.
 * G. B. Rybicki and A. P. Lightman, *Radiative Processes in Astrophysics* (1979), §1.3 and
   §1.5 (energy density and specific intensity; Planck, Rayleigh–Jeans and Wien laws).
 -/
-import Stoodfast.Physics.StatMech.Oscillator
 
 noncomputable section
 
@@ -59,6 +72,7 @@ def energyDensity (h c k ν T : ℝ) : ℝ := modeDensity c ν * thermalEnergy h
 /-- Spectral radiance of isotropic radiation, `B_ν = c u_ν/(4π)`. -/
 def radiance (h c k ν T : ℝ) : ℝ := c / (4 * π) * energyDensity h c k ν T
 
+/-- The mean thermal energy of one mode above its zero point is `hν/(e^{hν/(kT)} − 1)`. -/
 theorem thermalEnergy_eq {h k ν T : ℝ} (hh : 0 < h) (hk : 0 < k) (hν : 0 < ν) (hT : 0 < T) :
     thermalEnergy h k ν T = h * ν / (exp (h * ν / (k * T)) - 1) := by
   have hβ : 0 < 1 / (k * T) := by positivity
@@ -66,6 +80,7 @@ theorem thermalEnergy_eq {h k ν T : ℝ} (hh : 0 < h) (hk : 0 < k) (hν : 0 < �
   have : 1 / (k * T) * (h * ν) = h * ν / (k * T) := by ring
   rw [this]; ring
 
+/-- The spectral energy density is `u_ν = 8πhν³/c³ / (e^{hν/(kT)} − 1)`. -/
 theorem energyDensity_eq {h c k ν T : ℝ} (hh : 0 < h) (hk : 0 < k) (hν : 0 < ν)
     (hT : 0 < T) :
     energyDensity h c k ν T = 8 * π * h * ν ^ 3 / c ^ 3 / (exp (h * ν / (k * T)) - 1) := by
@@ -116,7 +131,8 @@ theorem wien {h c k T : ℝ} (hc : 0 < c) (hh : 0 < h) (hk : 0 < k) (hT : 0 < T)
 
 open Dim in
 /-- `2hν³/c²` has the dimension of spectral radiance, J m⁻² (= W m⁻² Hz⁻¹ sr⁻¹). -/
-theorem dim_radiance : SI.dim_h * frequency ^ (3 : ℤ) / velocity ^ (2 : ℤ) = energy / L ^ (2 : ℤ) := by
+theorem dim_radiance :
+    SI.dim_h * frequency ^ (3 : ℤ) / velocity ^ (2 : ℤ) = energy / L ^ (2 : ℤ) := by
   dim_eq
 
 open Dim in

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.MassAction
 
+/-!
 # Medicine layer · two-compartment pharmacokinetics after an intravenous bolus
 
 **The model.** The body is idealised as a central compartment (plasma and well-perfused
@@ -22,33 +27,42 @@ so the plasma concentration is `C = x₁/V₁ = A e^{−α t} + B e^{−β t}` w
 `A = D (α − k₂₁)/(V₁ (α − β))`, `B = D (k₂₁ − β)/(V₁ (α − β))`, and `AUC = D / CL` with
 clearance `CL = k₁₀ V₁`.
 
-Sources:
+## Honest status
+
+This is an idealised, fitted model: real bodies are not two well-mixed
+tanks, and the rate constants and `V₁` are fitted to data. Lean proves that the model is
+consistent and that the textbook formulas follow from it exactly, not that patients obey it.
+
+## Main results
+
+* `alpha_add_beta`, `alpha_mul_beta`, `beta_pos`, `beta_lt_alpha`: the hybrid constants.
+* `twoComp_solves`: the stated pair solves the model.
+* `twoComp_unique`: it is the only solution: the combinations `(k₂₁ − λ) x₁ + k₂₁ x₂`
+  (`λ = α, β`) each obey first-order decay, so the physics layer's `firstOrder_unique` pins
+  them down.
+* `conc_biexp`: `C = A e^{−α t} + B e^{−β t}`.
+* `auc_twoComp`: `∫₀^∞ C dt = D/CL`.
+* `mass_balance_twoComp`: `∫₀^∞ k₁₀ x₁ dt = D` (all the dose is eventually eliminated).
+* Units: `dim_hybrid`, `dim_auc`.
+
+## Assumptions
+
+Linear first-order transfer and elimination; positive rate constants;
+instantaneous mixing within each compartment; an instantaneous bolus.
+
+## Not proved
+
+That a real drug's disposition is two-compartmental; parameter
+estimation from data.
+
+## References
+
 * M. Gibaldi and D. Perrier, *Pharmacokinetics*, 2nd ed. (Marcel Dekker, 1982), ch. 2
   (multicompartment models: the two-compartment model after intravenous injection; hybrid
   constants α, β) (equation numbers to check).
 * M. Rowland and T. N. Tozer, *Clinical Pharmacokinetics and Pharmacodynamics*, 4th ed.
   (Lippincott Williams & Wilkins, 2011), ch. 19 (distribution kinetics) (chapter to check).
-
-**Honest status.** This is an idealised, fitted model: real bodies are not two well-mixed
-tanks, and the rate constants and `V₁` are fitted to data. Lean proves that the model is
-consistent and that the textbook formulas follow from it exactly, not that patients obey it.
-
-**What is proved.**
-* `alpha_add_beta`, `alpha_mul_beta`, `beta_pos`, `beta_lt_alpha` — the hybrid constants.
-* `twoComp_solves` — the stated pair solves the model.
-* `twoComp_unique` — it is the only solution: the combinations `(k₂₁ − λ) x₁ + k₂₁ x₂`
-  (`λ = α, β`) each obey first-order decay, so the physics layer's `firstOrder_unique` pins
-  them down.
-* `conc_biexp` — `C = A e^{−α t} + B e^{−β t}`; `auc_twoComp` — `∫₀^∞ C dt = D/CL`;
-  `mass_balance_twoComp` — `∫₀^∞ k₁₀ x₁ dt = D` (all the dose is eventually eliminated).
-* Units: `dim_hybrid`, `dim_auc`.
-
-**What is assumed.** Linear first-order transfer and elimination; positive rate constants;
-instantaneous mixing within each compartment; an instantaneous bolus.
-**What is NOT proved.** That a real drug's disposition is two-compartmental; parameter
-estimation from data.
 -/
-import Stoodfast.Physics.Kinetics.MassAction
 
 noncomputable section
 
@@ -76,13 +90,16 @@ def beta (k₁₀ k₁₂ k₂₁ : ℝ) : ℝ := ((k₁₀ + k₁₂ + k₂₁)
 section hybrid
 variable {k₁₀ k₁₂ k₂₁ : ℝ}
 
+/-- The discriminant is positive for positive rate constants. -/
 theorem disc_pos (h₁₀ : 0 < k₁₀) (h₁₂ : 0 < k₁₂) (h₂₁ : 0 < k₂₁) : 0 < disc k₁₀ k₁₂ k₂₁ := by
   unfold disc; nlinarith [sq_nonneg (k₁₀ - k₂₁), mul_pos h₁₂ h₁₀, mul_pos h₁₂ h₂₁]
 
+/-- `α + β = k₁₀ + k₁₂ + k₂₁`. -/
 theorem alpha_add_beta (k₁₀ k₁₂ k₂₁ : ℝ) :
     alpha k₁₀ k₁₂ k₂₁ + beta k₁₀ k₁₂ k₂₁ = k₁₀ + k₁₂ + k₂₁ := by
   unfold alpha beta; ring
 
+/-- `α β = k₁₀ k₂₁` for positive rate constants. -/
 theorem alpha_mul_beta (h₁₀ : 0 < k₁₀) (h₁₂ : 0 < k₁₂) (h₂₁ : 0 < k₂₁) :
     alpha k₁₀ k₁₂ k₂₁ * beta k₁₀ k₁₂ k₂₁ = k₁₀ * k₂₁ := by
   have h := sq_sqrt (disc_pos h₁₀ h₁₂ h₂₁).le
@@ -90,11 +107,13 @@ theorem alpha_mul_beta (h₁₀ : 0 < k₁₀) (h₁₂ : 0 < k₁₂) (h₂₁ 
   unfold disc at h ⊢
   linear_combination (-1 / 4 : ℝ) * h
 
+/-- `β < α` for positive rate constants. -/
 theorem beta_lt_alpha (h₁₀ : 0 < k₁₀) (h₁₂ : 0 < k₁₂) (h₂₁ : 0 < k₂₁) :
     beta k₁₀ k₁₂ k₂₁ < alpha k₁₀ k₁₂ k₂₁ := by
   have := sqrt_pos.mpr (disc_pos h₁₀ h₁₂ h₂₁)
   unfold alpha beta; linarith
 
+/-- `β > 0` for positive rate constants. -/
 theorem beta_pos (h₁₀ : 0 < k₁₀) (h₁₂ : 0 < k₁₂) (h₂₁ : 0 < k₂₁) : 0 < beta k₁₀ k₁₂ k₂₁ := by
   have hd := disc_pos h₁₀ h₁₂ h₂₁
   have hs : sqrt (disc k₁₀ k₁₂ k₂₁) < k₁₀ + k₁₂ + k₂₁ := by
@@ -102,6 +121,7 @@ theorem beta_pos (h₁₀ : 0 < k₁₀) (h₁₂ : 0 < k₁₂) (h₂₁ : 0 < 
     unfold disc; nlinarith [mul_pos h₁₀ h₂₁]
   unfold beta; linarith
 
+/-- `α > 0` for positive rate constants. -/
 theorem alpha_pos (h₁₀ : 0 < k₁₀) (h₁₂ : 0 < k₁₂) (h₂₁ : 0 < k₂₁) : 0 < alpha k₁₀ k₁₂ k₂₁ :=
   (beta_pos h₁₀ h₁₂ h₂₁).trans (beta_lt_alpha h₁₀ h₁₂ h₂₁)
 
@@ -110,6 +130,7 @@ end hybrid
 /-- A sum of two decaying exponentials, `a e^{−α t} + b e^{−β t}`. -/
 def biexp (a b α β t : ℝ) : ℝ := a * exp (-α * t) + b * exp (-β * t)
 
+/-- The derivative of `a e^{−α t} + b e^{−β t}` is `−α a e^{−α t} − β b e^{−β t}`. -/
 theorem biexp_hasDerivAt (a b α β t : ℝ) :
     HasDerivAt (biexp a b α β) (-α * (a * exp (-α * t)) + -β * (b * exp (-β * t))) t := by
   have h1 := ((hasDerivAt_id' t).const_mul (-α)).exp.const_mul a
@@ -133,7 +154,8 @@ theorem twoComp_solves (h₁₀ : 0 < k₁₀) (h₁₂ : 0 < k₁₂) (h₂₁ 
     TwoCompartment k₁₀ k₁₂ k₂₁ D (x₁sol k₁₀ k₁₂ k₂₁ D) (x₂sol k₁₀ k₁₂ k₂₁ D) := by
   have hs := alpha_add_beta k₁₀ k₁₂ k₂₁
   have hp := alpha_mul_beta h₁₀ h₁₂ h₂₁
-  have hne : alpha k₁₀ k₁₂ k₂₁ - beta k₁₀ k₁₂ k₂₁ ≠ 0 := (sub_pos.mpr (beta_lt_alpha h₁₀ h₁₂ h₂₁)).ne'
+  have hne : alpha k₁₀ k₁₂ k₂₁ - beta k₁₀ k₁₂ k₂₁ ≠ 0 :=
+    (sub_pos.mpr (beta_lt_alpha h₁₀ h₁₂ h₂₁)).ne'
   simp only [TwoCompartment, x₁sol, x₂sol]
   generalize alpha k₁₀ k₁₂ k₂₁ = α at *
   generalize beta k₁₀ k₁₂ k₂₁ = β at *
@@ -157,7 +179,8 @@ theorem twoComp_unique (h₁₀ : 0 < k₁₀) (h₁₂ : 0 < k₁₂) (h₂₁ 
     x₁ t = x₁sol k₁₀ k₁₂ k₂₁ D t ∧ x₂ t = x₂sol k₁₀ k₁₂ k₂₁ D t := by
   have hs := alpha_add_beta k₁₀ k₁₂ k₂₁
   have hp := alpha_mul_beta h₁₀ h₁₂ h₂₁
-  have hne : alpha k₁₀ k₁₂ k₂₁ - beta k₁₀ k₁₂ k₂₁ ≠ 0 := (sub_pos.mpr (beta_lt_alpha h₁₀ h₁₂ h₂₁)).ne'
+  have hne : alpha k₁₀ k₁₂ k₂₁ - beta k₁₀ k₁₂ k₂₁ ≠ 0 :=
+    (sub_pos.mpr (beta_lt_alpha h₁₀ h₁₂ h₂₁)).ne'
   obtain ⟨h1, h2, h10, h20⟩ := h
   simp only [x₁sol, x₂sol, biexp]
   generalize alpha k₁₀ k₁₂ k₂₁ = α at *
@@ -213,13 +236,16 @@ theorem integral_x₁ (h₁₀ : 0 < k₁₀) (h₁₂ : 0 < k₁₂) (h₂₁ :
   have hb := beta_pos h₁₀ h₁₂ h₂₁
   have hs := alpha_add_beta k₁₀ k₁₂ k₂₁
   have hp := alpha_mul_beta h₁₀ h₁₂ h₂₁
-  have hne : alpha k₁₀ k₁₂ k₂₁ - beta k₁₀ k₁₂ k₂₁ ≠ 0 := (sub_pos.mpr (beta_lt_alpha h₁₀ h₁₂ h₂₁)).ne'
+  have hne : alpha k₁₀ k₁₂ k₂₁ - beta k₁₀ k₁₂ k₂₁ ≠ 0 :=
+    (sub_pos.mpr (beta_lt_alpha h₁₀ h₁₂ h₂₁)).ne'
   simp only [x₁sol, biexp]
   generalize alpha k₁₀ k₁₂ k₂₁ = α at *
   generalize beta k₁₀ k₁₂ k₂₁ = β at *
-  have i1 : Integrable (fun t => D * (α - k₂₁) / (α - β) * exp (-α * t)) (volume.restrict (Ioi 0)) :=
+  have i1 : Integrable (fun t => D * (α - k₂₁) / (α - β) * exp (-α * t))
+      (volume.restrict (Ioi 0)) :=
     (integrableOn_exp_mul_Ioi (by linarith) 0).const_mul _
-  have i2 : Integrable (fun t => D * (k₂₁ - β) / (α - β) * exp (-β * t)) (volume.restrict (Ioi 0)) :=
+  have i2 : Integrable (fun t => D * (k₂₁ - β) / (α - β) * exp (-β * t))
+      (volume.restrict (Ioi 0)) :=
     (integrableOn_exp_mul_Ioi (by linarith) 0).const_mul _
   rw [integral_add i1 i2, integral_const_mul, integral_const_mul,
     integral_exp_mul_Ioi (by linarith) 0, integral_exp_mul_Ioi (by linarith) 0]

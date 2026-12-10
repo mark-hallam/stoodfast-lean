@@ -1,19 +1,26 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Dimensional consistency of the Fowler–Nordheim (Murphy–Good) emission spec
 
 Only the units are checked (kind `units-only`) for `fowler-nordheim-murphy-good-emission`;
 its elliptic-integral barrier functions and the `y → 1` limit are not proved here.
 
-**What is proved.**
-* `dim_fn_prefactor`: `e³ F²/(h φ)` is a current density (A m⁻²);
-* `dim_fn_exponent`: `√m_e φ^(3/2)/(h e F)` is dimensionless;
+## Main results
+
+* `dim_fn_prefactor`: `e³ F²/(h φ)` is a current density (A m⁻²).
+* `dim_fn_exponent`: `√m_e φ^(3/2)/(h e F)` is dimensionless.
 * `dim_fn_nordheim`: the Nordheim parameter `√(e³ F/(4π ε₀))/φ` is dimensionless.
 
-**Not proved.** The emission formula or any of its limits.
+## Not proved
+
+The emission formula or any of its limits.
 -/
-import Stoodfast.Units.Constants
 
 namespace Stoodfast.Fields.Quantum
 

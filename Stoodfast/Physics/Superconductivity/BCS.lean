@@ -1,9 +1,17 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
+import Stoodfast.Units.Constants
 
+/-!
 # Physics layer · superconductivity · the weak-coupling BCS gap and critical field
 
-**What is cited, not derived.** The weak-coupling BCS gap equation in Matsubara form,
+## Assumptions (cited, not derived)
+
+The weak-coupling BCS gap equation in Matsubara form,
 
   `ln(T_c/T) = 2 Σ_{n≥0} [1/(2n+1) − 1/√((2n+1)² + y)]`,  `y = (Δ/(π k_B T))²`,
 
@@ -17,11 +25,15 @@ thermodynamic critical field,
 definition (same sources; the normalisation `H_c0` is fixed by the zero-temperature limit,
 which is proved below).
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * (a) `inv_sub_inv_sqrt`, `sqrt_sub_eq_div`: the spec's cancellation-free rewritings
   `1/m − 1/√(m²+y) = y/(m√(m²+y)(√(m²+y)+m))` and `√(m²+y) − m = y/(√(m²+y)+m)`
-  (`m > 0`, `y ≥ 0`, resp. `m ≥ 0`, `m² + y > 0`); `gapTerm_eq_sub` and `gap_equation`: the spec's summand is the
-  gap-equation summand, so `T = T_c exp(−2 S(y))` is exactly `ln(T_c/T) = 2 Σ [...]`.
+  (`m > 0`, `y ≥ 0`, resp. `m ≥ 0`, `m² + y > 0`); `gapTerm_eq_sub` and `gap_equation`: the
+  spec's summand is the gap-equation summand, so `T = T_c exp(−2 S(y))` is exactly
+  `ln(T_c/T) = 2 Σ [...]`.
 * (b) `summable_gapTerm`: `S(y) = Σ_k y/((2k+1)√((2k+1)²+y)(√((2k+1)²+y)+2k+1))` converges
   for `y ≥ 0`.
 * (c) `gapSum_zero`, `gapSum_strictMonoOn`, `gapSum_continuousOn`, `gapSum_tendsto_atTop`:
@@ -38,7 +50,6 @@ which is proved below).
   at `T = T_c`, and the spec's near-`T_c` limit
   `H_c ~ H_c0 e^γ √(8/(7ζ(3))) (1 − T/T_c)` holds as a ratio tending to 1.
 * `dim_gap`: `π k_B T √y` has the dimension of energy (`y` is dimensionless).
-
 * (e) `gapSum_asymptotic`: `|S(s²) − (γ/2 + (ln s)/2)| ≤ 1/s` for `s > 0`, by a midpoint-rule
   comparison of the Matsubara sum with `∫ dx/√(x²+s²) = ln(x + √(x²+s²))` (`midpoint_sum`) and
   `H_n − ln n → γ`; hence `two_gapSum_sub_log_tendsto` (`2S(y) − ½ ln y → γ`) and
@@ -47,12 +58,12 @@ which is proved below).
   (`|Q(s²) − s²/4| ≤ s`) and `criticalField_zeroTemperature`: `H_c/H_c0 → 1`, which confirms
   the spec's normalisation `2 e^γ`.
 
-**What is NOT proved.** That `Δ(T)` is monotone in `T`. Any numerical value (the spec's
+## Not proved
+
+That `Δ(T)` is monotone in `T`. Any numerical value (the spec's
 `1.764` and `1.74` are numerical consequences of the proved limits, not checked here). That
 real superconductors are weak-coupling BCS superconductors.
 -/
-import Mathlib
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -83,6 +94,7 @@ theorem sqrt_sub_eq_div {m y : ℝ} (hm : 0 ≤ m) (hpos : 0 < m ^ 2 + y) :
 /-- `ζ(3) = Σ_{n ≥ 1} 1/n³` as a real number (the `n = 0` term is `1/0 = 0` in Lean). -/
 def zeta3 : ℝ := ∑' n : ℕ, 1 / (n : ℝ) ^ 3
 
+/-- `Σ_n 1/n³` converges. -/
 theorem summable_inv_cube : Summable (fun n : ℕ => 1 / (n : ℝ) ^ 3) :=
   Real.summable_one_div_nat_pow.2 (by norm_num)
 
@@ -95,12 +107,15 @@ theorem zeta3_eq_riemannZeta : (zeta3 : ℂ) = riemannZeta 3 := by
   push_cast
   ring
 
+/-- `1 ≤ ζ(3)` (the `n = 1` term alone is `1`). -/
 theorem one_le_zeta3 : 1 ≤ zeta3 := by
   have := summable_inv_cube.le_tsum 1 (fun j _ => by positivity)
   simpa [zeta3] using this
 
+/-- `ζ(3) > 0`. -/
 theorem zeta3_pos : 0 < zeta3 := lt_of_lt_of_le one_pos one_le_zeta3
 
+/-- `Σ_k 1/(2k+1)³` converges. -/
 theorem summable_odd_inv_cube : Summable (fun k : ℕ => 1 / (2 * (k : ℝ) + 1) ^ 3) := by
   have h := summable_inv_cube.comp_injective (i := fun k : ℕ => 2 * k + 1)
     (by intro a b h; simp only at h; omega)
@@ -138,35 +153,43 @@ def gapSum (y : ℝ) : ℝ := ∑' k : ℕ, gapTerm y k
 def gapWeight (y : ℝ) (k : ℕ) : ℝ :=
   1 / ((2 * k + 1) * √((2 * k + 1) ^ 2 + y) * (√((2 * k + 1) ^ 2 + y) + 2 * k + 1))
 
+/-- Odd numbers are positive: `0 < 2k+1`. -/
 lemma odd_pos (k : ℕ) : (0 : ℝ) < 2 * k + 1 := by positivity
 
+/-- `2k+1 ≤ √((2k+1)² + y)` for `y ≥ 0`. -/
 lemma odd_le_sqrt (k : ℕ) {y : ℝ} (hy : 0 ≤ y) :
     (2 * (k : ℝ) + 1) ≤ √((2 * k + 1) ^ 2 + y) := by
   exact Real.le_sqrt_of_sq_le (by linarith)
 
+/-- `√((2k+1)² + y) > 0` for `y ≥ 0`. -/
 lemma sqrt_odd_pos (k : ℕ) {y : ℝ} (hy : 0 ≤ y) : 0 < √((2 * (k : ℝ) + 1) ^ 2 + y) :=
   lt_of_lt_of_le (odd_pos k) (odd_le_sqrt k hy)
 
+/-- The denominator of `gapTerm` is positive for `y ≥ 0`. -/
 lemma denom_pos (k : ℕ) {y : ℝ} (hy : 0 ≤ y) :
     0 < (2 * (k : ℝ) + 1) * √((2 * k + 1) ^ 2 + y) * (√((2 * k + 1) ^ 2 + y) + 2 * k + 1) := by
   have h1 := sqrt_odd_pos k hy
   have h0 := odd_pos k
   exact mul_pos (mul_pos h0 h1) (by linarith)
 
+/-- `gapTerm y k = y · gapWeight y k`. -/
 lemma gapTerm_eq_mul (y : ℝ) (k : ℕ) : gapTerm y k = y * gapWeight y k := by
   unfold gapTerm gapWeight; rw [mul_one_div]
 
+/-- `gapWeight y k > 0` for `y ≥ 0`. -/
 lemma gapWeight_pos (k : ℕ) {y : ℝ} (hy : 0 ≤ y) : 0 < gapWeight y k := by
   have := sqrt_odd_pos k hy
   have := odd_pos k
   unfold gapWeight; positivity
 
+/-- `(1/2) · 1/(2k+1)³ = 1/((2k+1)(2k+1)(2k+1+2k+1))`. -/
 lemma half_inv_cube (k : ℕ) : 1 / 2 * (1 / (2 * (k : ℝ) + 1) ^ 3) =
     1 / ((2 * k + 1) * (2 * k + 1) * (2 * k + 1 + 2 * k + 1)) := by
   have := odd_pos k
   field_simp
   ring
 
+/-- `gapWeight y k ≤ 1/(2(2k+1)³)` for `y ≥ 0`. -/
 lemma gapWeight_le (k : ℕ) {y : ℝ} (hy : 0 ≤ y) :
     gapWeight y k ≤ 1 / 2 * (1 / (2 * (k : ℝ) + 1) ^ 3) := by
   have h1 := odd_le_sqrt k hy
@@ -176,10 +199,12 @@ lemma gapWeight_le (k : ℕ) {y : ℝ} (hy : 0 ≤ y) :
   apply one_div_le_one_div_of_le (by positivity)
   gcongr
 
+/-- `gapWeight 0 k = 1/(2(2k+1)³)`. -/
 lemma gapWeight_zero (k : ℕ) : gapWeight 0 k = 1 / 2 * (1 / (2 * (k : ℝ) + 1) ^ 3) := by
   unfold gapWeight
   rw [add_zero, Real.sqrt_sq (odd_pos k).le, half_inv_cube]
 
+/-- `gapTerm y k ≥ 0` for `y ≥ 0`. -/
 lemma gapTerm_nonneg (k : ℕ) {y : ℝ} (hy : 0 ≤ y) : 0 ≤ gapTerm y k := by
   rw [gapTerm_eq_mul]; exact mul_nonneg hy (gapWeight_pos k hy).le
 
@@ -189,6 +214,7 @@ theorem gapTerm_eq_sub (k : ℕ) {y : ℝ} (hy : 0 ≤ y) :
   rw [inv_sub_inv_sqrt (odd_pos k) hy, gapTerm]
   ring_nf
 
+/-- The dominating series `Σ_k 1/(2(2k+1)³)` converges. -/
 lemma summable_weightBound : Summable (fun k : ℕ => 1 / 2 * (1 / (2 * (k : ℝ) + 1) ^ 3)) :=
   summable_odd_inv_cube.mul_left _
 
@@ -202,11 +228,13 @@ theorem summable_gapTerm {y : ℝ} (hy : 0 ≤ y) : Summable (gapTerm y) := by
 /-- The weight series `W(y) = Σ_k gapWeight y k`, so that `S(y) = y W(y)`. -/
 def weightSum (y : ℝ) : ℝ := ∑' k : ℕ, gapWeight y k
 
+/-- `S(y) = y W(y)`. -/
 theorem gapSum_eq_mul (y : ℝ) : gapSum y = y * weightSum y := by
   unfold gapSum weightSum
   rw [← tsum_mul_left]
   congr 1; funext k; exact gapTerm_eq_mul y k
 
+/-- `W` is continuous on `[0, ∞)`. -/
 theorem weightSum_continuousOn : ContinuousOn weightSum (Ici 0) := by
   refine continuousOn_tsum (u := fun k : ℕ => 1 / 2 * (1 / (2 * (k : ℝ) + 1) ^ 3))
     (fun k => ?_) summable_weightBound (fun k y hy => ?_)
@@ -227,16 +255,20 @@ theorem weightSum_zero : weightSum 0 = 7 / 16 * zeta3 := by
 
 /-! ## (c) Shape of `S` and of `T(y)` -/
 
+/-- (c) `S(0) = 0`. -/
 theorem gapSum_zero : gapSum 0 = 0 := by simp [gapSum_eq_mul]
 
+/-- (c) `S` is continuous on `[0, ∞)`. -/
 theorem gapSum_continuousOn : ContinuousOn gapSum (Ici 0) := by
   have : gapSum = fun y => y * weightSum y := funext gapSum_eq_mul
   rw [this]
   exact continuousOn_id.mul weightSum_continuousOn
 
+/-- `S(y) ≥ 0` for `y ≥ 0`. -/
 theorem gapSum_nonneg {y : ℝ} (hy : 0 ≤ y) : 0 ≤ gapSum y :=
   tsum_nonneg (fun k => gapTerm_nonneg k hy)
 
+/-- (c) `S` is strictly increasing on `[0, ∞)`. -/
 theorem gapSum_strictMonoOn : StrictMonoOn gapSum (Ici 0) := by
   intro a ha b hb hab
   simp only [mem_Ici] at ha hb
@@ -249,10 +281,12 @@ theorem gapSum_strictMonoOn : StrictMonoOn gapSum (Ici 0) := by
     have := sqrt_odd_pos 0 ha
     gcongr
 
+/-- `S(y) > 0` for `y > 0`. -/
 theorem gapSum_pos {y : ℝ} (hy : 0 < y) : 0 < gapSum y := by
   have := gapSum_strictMonoOn (a := 0) (b := y) (by simp) (by simp [hy.le]) hy
   rwa [gapSum_zero] at this
 
+/-- The partial sums `Σ_{k<N} 1/(2k+1)` tend to `∞`. -/
 lemma tendsto_sum_odd_inv :
     Tendsto (fun N => ∑ k ∈ Finset.range N, 1 / (2 * (k : ℝ) + 1)) atTop atTop := by
   refine (not_summable_iff_tendsto_nat_atTop_of_nonneg (fun k => by positivity)).1 ?_
@@ -282,7 +316,8 @@ theorem gapSum_tendsto_atTop : Tendsto gapSum atTop atTop := by
     refine this.congr' ?_
     filter_upwards [eventually_ge_atTop 0] with y hy
     rw [gapTerm_eq_sub k hy]
-  filter_upwards [hlim.eventually (eventually_ge_nhds (lt_of_lt_of_le (show B < B + 1 by linarith) hN)),
+  filter_upwards [hlim.eventually
+      (eventually_ge_nhds (lt_of_lt_of_le (show B < B + 1 by linarith) hN)),
     eventually_ge_atTop 0] with y hy hy0
   have hle := (summable_gapTerm hy0).sum_le_tsum (Finset.range N)
     (fun k _ => gapTerm_nonneg k hy0)
@@ -292,12 +327,15 @@ theorem gapSum_tendsto_atTop : Tendsto gapSum atTop atTop := by
 /-- The temperature at gap parameter `y`: `T = T_c exp(−2 S(y))` (spec `exact.inputs.T`). -/
 def temperature (Tc y : ℝ) : ℝ := Tc * exp (-2 * gapSum y)
 
+/-- `T(0) = T_c`. -/
 theorem temperature_zero (Tc : ℝ) : temperature Tc 0 = Tc := by
   simp [temperature, gapSum_zero]
 
+/-- `T(y) > 0` when `T_c > 0`. -/
 theorem temperature_pos {Tc : ℝ} (hTc : 0 < Tc) (y : ℝ) : 0 < temperature Tc y := by
   unfold temperature; positivity
 
+/-- `T(y) ≤ T_c` for `y ≥ 0` when `T_c > 0`. -/
 theorem temperature_le {Tc y : ℝ} (hTc : 0 < Tc) (hy : 0 ≤ y) : temperature Tc y ≤ Tc := by
   unfold temperature
   have := gapSum_nonneg hy
@@ -305,6 +343,7 @@ theorem temperature_le {Tc y : ℝ} (hTc : 0 < Tc) (hy : 0 ≤ y) : temperature 
         gcongr; rw [exp_le_one_iff]; linarith
     _ = Tc := mul_one _
 
+/-- `T(y)` is strictly decreasing in `y` on `[0, ∞)` when `T_c > 0`. -/
 theorem temperature_strictAntiOn {Tc : ℝ} (hTc : 0 < Tc) :
     StrictAntiOn (temperature Tc) (Ici 0) := by
   intro a ha b hb hab
@@ -312,10 +351,12 @@ theorem temperature_strictAntiOn {Tc : ℝ} (hTc : 0 < Tc) :
   have := gapSum_strictMonoOn ha hb hab
   exact mul_lt_mul_of_pos_left (exp_lt_exp.2 (by linarith)) hTc
 
+/-- `T(y)` is continuous in `y` on `[0, ∞)`. -/
 theorem temperature_continuousOn (Tc : ℝ) : ContinuousOn (temperature Tc) (Ici 0) := by
   unfold temperature
   exact continuousOn_const.mul ((continuousOn_const.mul gapSum_continuousOn).rexp)
 
+/-- `T(y) → 0` as `y → ∞`. -/
 theorem temperature_tendsto_atTop (Tc : ℝ) : Tendsto (temperature Tc) atTop (𝓝 0) := by
   unfold temperature
   have : Tendsto (fun y => -2 * gapSum y) atTop atBot :=
@@ -358,10 +399,12 @@ theorem exists_unique_parameter {Tc T : ℝ} (hTc : 0 < Tc) (hT : T ∈ Ioc 0 Tc
 
 /-! ## (d) Near `T_c`: `S(y)/y → (7/16) ζ(3)` and the Ginzburg–Landau limit -/
 
+/-- `W(y) → (7/16) ζ(3)` as `y → 0⁺`. -/
 lemma weightSum_tendsto : Tendsto weightSum (𝓝[>] 0) (𝓝 (7 / 16 * zeta3)) := by
   rw [← weightSum_zero]
   exact (weightSum_continuousOn 0 self_mem_Ici).mono_left (nhdsWithin_mono _ Ioi_subset_Ici_self)
 
+/-- `S(y) → 0` as `y → 0⁺`. -/
 lemma gapSum_tendsto_zero : Tendsto gapSum (𝓝[>] 0) (𝓝 0) := by
   have := (gapSum_continuousOn 0 self_mem_Ici).mono_left (nhdsWithin_mono _ Ioi_subset_Ici_self)
   rwa [gapSum_zero] at this
@@ -407,10 +450,12 @@ theorem param_eq {kB T y : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hy : 0 ≤ y) :
   unfold gap
   rw [mul_div_cancel_left₀ _ (by positivity), Real.sq_sqrt hy]
 
+/-- `T(y)/T_c = e^{−2S(y)}` when `T_c > 0`. -/
 lemma temperature_div {Tc : ℝ} (hTc : 0 < Tc) (y : ℝ) :
     temperature Tc y / Tc = exp (-2 * gapSum y) := by
   unfold temperature; field_simp
 
+/-- `e^{−2S(y)} → 1` as `y → 0⁺`. -/
 lemma exp_tendsto_one : Tendsto (fun y => exp (-2 * gapSum y)) (𝓝[>] 0) (𝓝 1) := by
   have := ((gapSum_tendsto_zero.const_mul (-2)).rexp)
   simpa using this
@@ -460,24 +505,29 @@ def cfSum (y : ℝ) : ℝ := ∑' k : ℕ, cfTerm y k
 def cfWeight (y : ℝ) (k : ℕ) : ℝ :=
   1 / ((√((2 * k + 1) ^ 2 + y) + 2 * k + 1) ^ 2 * √((2 * k + 1) ^ 2 + y))
 
+/-- `cfTerm y k = y² · cfWeight y k`. -/
 lemma cfTerm_eq_mul (y : ℝ) (k : ℕ) : cfTerm y k = y ^ 2 * cfWeight y k := by
   unfold cfTerm cfWeight; rw [div_pow, div_div, ← mul_one_div]
 
+/-- The denominator of `cfWeight` is positive for `y ≥ 0`. -/
 lemma cfDenom_pos (k : ℕ) {y : ℝ} (hy : 0 ≤ y) :
     0 < (√((2 * (k : ℝ) + 1) ^ 2 + y) + 2 * k + 1) ^ 2 * √((2 * k + 1) ^ 2 + y) := by
   have h1 := sqrt_odd_pos k hy
   have h0 := odd_pos k
   exact mul_pos (pow_pos (by linarith) 2) h1
 
+/-- `cfWeight y k > 0` for `y ≥ 0`. -/
 lemma cfWeight_pos (k : ℕ) {y : ℝ} (hy : 0 ≤ y) : 0 < cfWeight y k :=
   one_div_pos.2 (cfDenom_pos k hy)
 
+/-- `(1/4) · 1/(2k+1)³ = 1/((2k+1+2k+1)² (2k+1))`. -/
 lemma quarter_inv_cube (k : ℕ) : 1 / 4 * (1 / (2 * (k : ℝ) + 1) ^ 3) =
     1 / ((2 * k + 1 + 2 * k + 1) ^ 2 * (2 * k + 1)) := by
   have := odd_pos k
   field_simp
   ring
 
+/-- `cfWeight y k ≤ 1/(4(2k+1)³)` for `y ≥ 0`. -/
 lemma cfWeight_le (k : ℕ) {y : ℝ} (hy : 0 ≤ y) :
     cfWeight y k ≤ 1 / 4 * (1 / (2 * (k : ℝ) + 1) ^ 3) := by
   have h1 := odd_le_sqrt k hy
@@ -487,10 +537,12 @@ lemma cfWeight_le (k : ℕ) {y : ℝ} (hy : 0 ≤ y) :
   apply one_div_le_one_div_of_le (by positivity)
   gcongr
 
+/-- `cfWeight 0 k = 1/(4(2k+1)³)`. -/
 lemma cfWeight_zero (k : ℕ) : cfWeight 0 k = 1 / 4 * (1 / (2 * (k : ℝ) + 1) ^ 3) := by
   unfold cfWeight
   rw [add_zero, Real.sqrt_sq (odd_pos k).le, quarter_inv_cube]
 
+/-- `cfTerm y k ≥ 0` for `y ≥ 0`. -/
 lemma cfTerm_nonneg (k : ℕ) {y : ℝ} (hy : 0 ≤ y) : 0 ≤ cfTerm y k := by
   rw [cfTerm_eq_mul]; exact mul_nonneg (sq_nonneg y) (cfWeight_pos k hy).le
 
@@ -500,6 +552,7 @@ theorem cfTerm_eq_sub (k : ℕ) {y : ℝ} (hy : 0 ≤ y) :
   rw [sqrt_sub_eq_div (odd_pos k).le (by have := odd_pos k; positivity), cfTerm]
   ring_nf
 
+/-- The dominating series `Σ_k 1/(4(2k+1)³)` converges. -/
 lemma summable_cfBound : Summable (fun k : ℕ => 1 / 4 * (1 / (2 * (k : ℝ) + 1) ^ 3)) :=
   summable_odd_inv_cube.mul_left _
 
@@ -513,11 +566,13 @@ theorem summable_cfTerm {y : ℝ} (hy : 0 ≤ y) : Summable (cfTerm y) := by
 /-- `P(y) = Σ_k cfWeight y k`, so that `Q(y) = y² P(y)`. -/
 def cfWeightSum (y : ℝ) : ℝ := ∑' k : ℕ, cfWeight y k
 
+/-- `Q(y) = y² P(y)`. -/
 theorem cfSum_eq_mul (y : ℝ) : cfSum y = y ^ 2 * cfWeightSum y := by
   unfold cfSum cfWeightSum
   rw [← tsum_mul_left]
   congr 1; funext k; exact cfTerm_eq_mul y k
 
+/-- `P` is continuous on `[0, ∞)`. -/
 theorem cfWeightSum_continuousOn : ContinuousOn cfWeightSum (Ici 0) := by
   refine continuousOn_tsum (u := fun k : ℕ => 1 / 4 * (1 / (2 * (k : ℝ) + 1) ^ 3))
     (fun k => ?_) summable_cfBound (fun k y hy => ?_)
@@ -529,6 +584,7 @@ theorem cfWeightSum_continuousOn : ContinuousOn cfWeightSum (Ici 0) := by
   · rw [Real.norm_of_nonneg (cfWeight_pos k hy).le]
     exact cfWeight_le k hy
 
+/-- `P(y) > 0` for `y ≥ 0`. -/
 theorem cfWeightSum_pos {y : ℝ} (hy : 0 ≤ y) : 0 < cfWeightSum y := by
   have hs : Summable (cfWeight y) := Summable.of_nonneg_of_le (fun k => (cfWeight_pos k hy).le)
     (fun k => cfWeight_le k hy) summable_cfBound
@@ -553,6 +609,7 @@ def criticalField (Hc0 T Tc y : ℝ) : ℝ :=
 theorem criticalField_zero (Hc0 Tc : ℝ) : criticalField Hc0 (temperature Tc 0) Tc 0 = 0 := by
   simp [criticalField, cfSum_eq_mul]
 
+/-- (f) For `y > 0` (that is `T < T_c`) and `H_c0, T_c > 0` the critical field is positive. -/
 theorem criticalField_pos {Hc0 Tc y : ℝ} (hH : 0 < Hc0) (hTc : 0 < Tc) (hy : 0 < y) :
     0 < criticalField Hc0 (temperature Tc y) Tc y := by
   have := temperature_pos hTc y
@@ -571,11 +628,13 @@ theorem criticalField_sq {Hc0 T Tc y : ℝ} (hH : Hc0 ≠ 0) (hy : 0 ≤ y) :
   rw [Real.sq_sqrt hQ]
   ring
 
+/-- `P(y) → (7/32) ζ(3)` as `y → 0⁺`. -/
 lemma cfWeightSum_tendsto : Tendsto cfWeightSum (𝓝[>] 0) (𝓝 (7 / 32 * zeta3)) := by
   rw [← cfWeightSum_zero]
   exact (cfWeightSum_continuousOn 0 self_mem_Ici).mono_left
     (nhdsWithin_mono _ Ioi_subset_Ici_self)
 
+/-- `2 √((7/32) ζ(3)) = √(8/(7ζ(3))) · (7/8) ζ(3)`. -/
 lemma sqrt_coeff : 2 * √(7 / 32 * zeta3) = √(8 / (7 * zeta3)) * (7 / 8 * zeta3) := by
   have hz := zeta3_pos
   have h : √(7 / 32 * zeta3) = √(8 / (7 * zeta3)) * √((7 / 16 * zeta3) ^ 2) := by
@@ -699,7 +758,8 @@ lemma hasDerivAt_logSqrt {s : ℝ} (hs : 0 < s) (x : ℝ) :
   have hr : 0 < √(x ^ 2 + s ^ 2) := Real.sqrt_pos.2 hq
   have hr2 : √(x ^ 2 + s ^ 2) ^ 2 = x ^ 2 + s ^ 2 := Real.sq_sqrt hq.le
   have habs : |x| < √(x ^ 2 + s ^ 2) := by
-    rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_lt_sqrt (sq_nonneg _) (by linarith [sq_pos_of_pos hs])
+    rw [← Real.sqrt_sq_eq_abs]
+    exact Real.sqrt_lt_sqrt (sq_nonneg _) (by linarith [sq_pos_of_pos hs])
   have hpos : 0 < x + √(x ^ 2 + s ^ 2) := by linarith [neg_abs_le x]
   have hd : HasDerivAt (fun x => x ^ 2 + s ^ 2) (2 * x) x := by
     convert (hasDerivAt_pow 2 x).add_const (s ^ 2) using 1; ring
@@ -710,6 +770,7 @@ lemma hasDerivAt_logSqrt {s : ℝ} (hs : 0 < s) (x : ℝ) :
   field_simp
   ring
 
+/-- For `s > 0`, `x ↦ 1/√(x² + s²)` is antitone on `[0, ∞)`. -/
 lemma antitone_invSqrt {s : ℝ} (hs : 0 < s) :
     AntitoneOn (fun x : ℝ => 1 / √(x ^ 2 + s ^ 2)) (Ici 0) := by
   intro a ha b hb hab
@@ -841,9 +902,11 @@ theorem gap_zeroTemperature {kB Tc : ℝ} (hkB : 0 < kB) (hTc : 0 < Tc) :
 
 /-! ### The critical-field series at large `y` -/
 
+/-- For `s > 0`, `√(x² + s²) − x > 0`. -/
 lemma sqrt_sub_self_pos {s : ℝ} (hs : 0 < s) (x : ℝ) : 0 < √(x ^ 2 + s ^ 2) - x := by
   have habs : |x| < √(x ^ 2 + s ^ 2) := by
-    rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_lt_sqrt (sq_nonneg _) (by linarith [sq_pos_of_pos hs])
+    rw [← Real.sqrt_sq_eq_abs]
+    exact Real.sqrt_lt_sqrt (sq_nonneg _) (by linarith [sq_pos_of_pos hs])
   linarith [le_abs_self x]
 
 /-- Antiderivative of `(√(x²+s²) − x)²/√(x²+s²)`: `F(x) = −(√(x²+s²) − x)²/2`. -/
@@ -860,11 +923,13 @@ lemma hasDerivAt_cfAnti {s : ℝ} (hs : 0 < s) (x : ℝ) :
   field_simp
   ring
 
+/-- For `s > 0`, `x ≥ 0`: `(√(x²+s²) − x)²/√(x²+s²) = (s²)²/((√(x²+s²) + x)² √(x²+s²))`. -/
 lemma cfIntegrand_eq {s x : ℝ} (hs : 0 < s) (hx : 0 ≤ x) :
     (√(x ^ 2 + s ^ 2) - x) ^ 2 / √(x ^ 2 + s ^ 2) =
       (s ^ 2) ^ 2 / ((√(x ^ 2 + s ^ 2) + x) ^ 2 * √(x ^ 2 + s ^ 2)) := by
   rw [sqrt_sub_eq_div hx (by positivity), div_pow, div_div]
 
+/-- For `s > 0`, `x ↦ (√(x²+s²) − x)²/√(x²+s²)` is antitone on `[0, ∞)`. -/
 lemma antitone_cfIntegrand {s : ℝ} (hs : 0 < s) :
     AntitoneOn (fun x : ℝ => (√(x ^ 2 + s ^ 2) - x) ^ 2 / √(x ^ 2 + s ^ 2)) (Ici 0) := by
   intro a ha b hb hab

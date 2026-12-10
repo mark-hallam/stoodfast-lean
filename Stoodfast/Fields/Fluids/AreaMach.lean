@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Continuum.IsentropicFlow
 
+/-!
 # Fields · fluids · the area–Mach-number relation of quasi-one-dimensional isentropic flow
 
 **The spec.** The supersonic Mach number in a nozzle at area ratio `AR = A/A* > 1` is
@@ -8,7 +13,8 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
 
   `F(x) = (γ + 1)/(2(γ − 1)) · ln(2/(γ + 1) · (1 + (γ − 1)/2 · e^{2x})) − x − ln AR`.
 
-**What is proved.**
+## Main results
+
 * `areaRatio_derived` (derivation through the root): for two stations of steady isentropic flow
   of a perfect gas with the same stagnation temperature (energy conservation, root
   `stagnationTemperature`) and the same isentrope (root `Isentrope`), where the second station
@@ -19,10 +25,11 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
 * `areaMach_existsUnique` (well-posedness): for `γ > 1` and `AR > 1`, `F` has exactly one root
   with `x > 0` (one supersonic Mach number `M > 1`).
 
-**Not proved.** The two stated limits (hypersonic exit and near-throat expansions); the
+## Not proved
+
+The two stated limits (hypersonic exit and near-throat expansions); the
 subsonic branch.
 -/
-import Stoodfast.Physics.Continuum.IsentropicFlow
 
 noncomputable section
 

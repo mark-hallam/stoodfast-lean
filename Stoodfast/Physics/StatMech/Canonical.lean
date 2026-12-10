@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # The canonical ensemble
 
 A system that can be in any one of countably many states `i`, with energies `E i`, held at
@@ -12,7 +17,10 @@ temperature `T` by a heat bath, is found in state `i` with the Boltzmann probabi
 read off from it. This file is the root that the oscillator, the spin paramagnet and the
 materials formulas built on them import.
 
-**What is proved here (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `boltzmannProb_nonneg`, `tsum_boltzmannProb`: the Boltzmann weights are non-negative and,
   when the series for `Z` converges, sum to 1; `boltzmannProb_div`: the ratio of two
   probabilities is the Boltzmann factor `exp(−β (E_i − E_j))`.
@@ -31,15 +39,21 @@ materials formulas built on them import.
   `S = −k Σ p_i ln p_i`; `hasDerivAt_helmholtz`: `dF/dT = −S` (so the two definitions agree
   with thermodynamics).
 
-**What is assumed (as definitions, never axioms).** The canonical distribution itself
+## Assumptions
+
+As definitions, never axioms: the canonical distribution itself
 (`p_i ∝ exp(−β E_i)`); `β = 1/(kT)`; `F = −kT ln Z`; `S = (U − F)/T`; that the energy levels
 do not depend on temperature (fixed volume and fields).
 
-**What is NOT proved.** That a system in contact with a heat bath is described by the
+## Not proved
+
+That a system in contact with a heat bath is described by the
 canonical distribution (this needs the microcanonical postulate for system plus bath, which
 is outside this file); the fluctuation formula and the Gibbs entropy for systems with
 infinitely many levels (the finite case is proved; the infinite case needs further
 summability hypotheses).
+
+## References
 
 Sources (definitions used):
 * F. Reif, *Fundamentals of Statistical and Thermal Physics* (McGraw-Hill, 1965), ch. 6
@@ -50,7 +64,6 @@ Sources (definitions used):
 * J. W. Gibbs, *Elementary Principles in Statistical Mechanics* (1902) — the canonical
   distribution and the entropy `−k Σ p ln p`.
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -92,6 +105,7 @@ def entropy (E : ι → ℝ) (k T : ℝ) : ℝ := (meanEnergy E (1 / (k * T)) - 
 
 /-! ## Probabilities -/
 
+/-- The partition function is non-negative (always). -/
 theorem partitionFunction_nonneg (E : ι → ℝ) (β : ℝ) : 0 ≤ partitionFunction E β :=
   tsum_nonneg fun _ => (exp_pos _).le
 
@@ -105,6 +119,9 @@ theorem partitionFunction_pos [Nonempty ι] {E : ι → ℝ} {β : ℝ}
 theorem partitionFunction_eq_sum [Fintype ι] (E : ι → ℝ) (β : ℝ) :
     partitionFunction E β = ∑ i, exp (-β * E i) := tsum_fintype _
 
+-- The statement is kept stable: other files and docs depend on this signature.
+set_option linter.unusedFintypeInType false in
+/-- `Z > 0` for a finite system with at least one state. -/
 theorem partitionFunction_pos_fintype [Fintype ι] [Nonempty ι] (E : ι → ℝ) (β : ℝ) :
     0 < partitionFunction E β := partitionFunction_pos (Summable.of_finite)
 
@@ -112,6 +129,8 @@ theorem partitionFunction_pos_fintype [Fintype ι] [Nonempty ι] (E : ι → ℝ
 theorem boltzmannProb_nonneg (E : ι → ℝ) (β : ℝ) (i : ι) : 0 ≤ boltzmannProb E β i :=
   div_nonneg (exp_pos _).le (partitionFunction_nonneg E β)
 
+/-- Each Boltzmann probability is positive when the system has at least one state and the
+series for `Z` converges. -/
 theorem boltzmannProb_pos [Nonempty ι] {E : ι → ℝ} {β : ℝ}
     (hs : Summable fun i => exp (-β * E i)) (i : ι) : 0 < boltzmannProb E β i :=
   div_pos (exp_pos _) (partitionFunction_pos hs)
@@ -123,6 +142,7 @@ theorem tsum_boltzmannProb [Nonempty ι] {E : ι → ℝ} {β : ℝ}
   rw [tsum_div_const]
   exact div_self (partitionFunction_pos hs).ne'
 
+/-- The Boltzmann probabilities are summable whenever the series for `Z` converges. -/
 theorem summable_boltzmannProb {E : ι → ℝ} {β : ℝ}
     (hs : Summable fun i => exp (-β * E i)) : Summable (boltzmannProb E β) :=
   hs.div_const _
@@ -148,6 +168,7 @@ theorem meanEnergy_eq_div (E : ι → ℝ) (β : ℝ) :
   simp only [meanEnergy, mean, boltzmannProb, ← mul_div_assoc]
   rw [tsum_div_const]
 
+/-- A canonical average as one quotient: `⟨A⟩ = (Σ A_i exp(−β E_i)) / Z`. -/
 theorem mean_eq_div (A E : ι → ℝ) (β : ℝ) :
     mean A E β = (∑' i, A i * exp (-β * E i)) / partitionFunction E β := by
   simp only [mean, boltzmannProb, ← mul_div_assoc]
@@ -254,6 +275,8 @@ lemma exists_lower_bound [Fintype ι] (E : ι → ℝ) : ∀ i, -(∑ j, |E j|) 
     Finset.single_le_sum (f := fun j => |E j|) (fun j _ => abs_nonneg _) (Finset.mem_univ i)
   linarith [neg_abs_le (E i)]
 
+-- The statement is kept stable: other files and docs depend on this signature.
+set_option linter.unusedFintypeInType false in
 /-- **Mean energy from the partition function, finite system** (no hypotheses):
 `U = −d(ln Z)/dβ`. -/
 theorem meanEnergy_eq_neg_deriv_log_fintype [Fintype ι] [Nonempty ι] (E : ι → ℝ) (β : ℝ) :
@@ -262,6 +285,8 @@ theorem meanEnergy_eq_neg_deriv_log_fintype [Fintype ι] [Nonempty ι] (E : ι �
 
 /-! ## Heat capacity and energy fluctuations (finite systems) -/
 
+-- The statement is kept stable: other files and docs depend on this signature.
+set_option linter.unusedFintypeInType false in
 /-- For a finite system, `dU/dβ = −(⟨E²⟩ − ⟨E⟩²)` (Reif ch. 6, energy dispersion). -/
 theorem hasDerivAt_meanEnergy_fintype [Fintype ι] [Nonempty ι] (E : ι → ℝ) (β : ℝ) :
     HasDerivAt (meanEnergy E) (-energyVariance E β) β := by
@@ -291,6 +316,8 @@ theorem hasDerivAt_meanEnergy_fintype [Fintype ι] [Nonempty ι] (E : ι → ℝ
   field_simp
   ring
 
+-- The statement is kept stable: other files and docs depend on this signature.
+set_option linter.unusedFintypeInType false in
 /-- The variance is a mean square deviation, so it is non-negative (finite system). -/
 theorem energyVariance_nonneg [Fintype ι] [Nonempty ι] (E : ι → ℝ) (β : ℝ) :
     0 ≤ energyVariance E β := by
@@ -325,6 +352,8 @@ theorem hasDerivAt_comp_beta {U : ℝ → ℝ} {U' k T : ℝ} (hk : k ≠ 0) (hT
   refine this.congr_deriv ?_
   ring
 
+-- The statement is kept stable: other files and docs depend on this signature.
+set_option linter.unusedFintypeInType false in
 /-- **Heat capacity = energy fluctuations** (finite system):
 `C = dU/dT = (⟨E²⟩ − ⟨E⟩²)/(kT²)` at `β = 1/(kT)`. -/
 theorem heatCapacity_eq_variance [Fintype ι] [Nonempty ι] (E : ι → ℝ) {k T : ℝ} (hk : k ≠ 0)
@@ -332,6 +361,8 @@ theorem heatCapacity_eq_variance [Fintype ι] [Nonempty ι] (E : ι → ℝ) {k 
   have := hasDerivAt_comp_beta hk hT (hasDerivAt_meanEnergy_fintype E (1 / (k * T)))
   rw [heatCapacity, this.deriv, neg_neg]
 
+-- The statement is kept stable: other files and docs depend on this signature.
+set_option linter.unusedFintypeInType false in
 /-- The heat capacity of a finite system is non-negative. -/
 theorem heatCapacity_nonneg [Fintype ι] [Nonempty ι] (E : ι → ℝ) {k T : ℝ} (hk : 0 < k)
     (hT : T ≠ 0) : 0 ≤ heatCapacity E k T := by
@@ -342,7 +373,8 @@ theorem heatCapacity_nonneg [Fintype ι] [Nonempty ι] (E : ι → ℝ) {k T : �
 
 /-- `S = U/T + k ln Z` (unfolding the definitions; Reif ch. 6). -/
 theorem entropy_eq (E : ι → ℝ) {k T : ℝ} (hT : T ≠ 0) :
-    entropy E k T = meanEnergy E (1 / (k * T)) / T + k * log (partitionFunction E (1 / (k * T))) := by
+    entropy E k T =
+      meanEnergy E (1 / (k * T)) / T + k * log (partitionFunction E (1 / (k * T))) := by
   simp only [entropy, helmholtz]
   field_simp
   ring
@@ -385,6 +417,8 @@ theorem hasDerivAt_helmholtz [Nonempty ι] {E : ι → ℝ} {m β₀ k T : ℝ} 
   field_simp
   ring
 
+-- The statement is kept stable: other files and docs depend on this signature.
+set_option linter.unusedFintypeInType false in
 /-- `S = −dF/dT` for a finite system (no summability hypotheses). -/
 theorem hasDerivAt_helmholtz_fintype [Fintype ι] [Nonempty ι] (E : ι → ℝ) {k T : ℝ}
     (hk : k ≠ 0) (hT : T ≠ 0) : HasDerivAt (helmholtz E k) (-entropy E k T) T :=

@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
+import Stoodfast.Units.Constants
 
+/-!
 # Materials · band structure · the first Kronig–Penney gap
 
 **The model.** In the Kronig–Penney model with delta-function barriers (period `a`, barrier
@@ -18,24 +24,28 @@ At the zone boundary `k a = π` the first band ends at `x = π` (for every `P`) 
 band starts at the `x ∈ (π, 2π)` with `P = −x cos(x/2)/sin(x/2)`; the gap is
 `E_g = ħ² (x² − π²)/(2 m_e a²)` (the spec's parametric form, parameter `x`).
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `kp_edge_lower`: `x = π` satisfies the condition at `k a = π` for every `P`.
 * `kp_edge_upper`: for `x ∈ (π, 2π)` and the spec's `P(x)`, the condition at `k a = π` holds.
 * `barrierStrength_pi`, `barrierStrength_strictMonoOn`, `barrierStrength_continuousOn`,
   `barrierStrength_tendsto`: `P(π) = 0`, `P` is continuous and strictly increasing on
-  `[π, 2π)` and `P → +∞` as `x → 2π⁻`; hence `exists_unique_x`: for every `P ≥ 0` there is
-  exactly one `x ∈ [π, 2π)`, so the parametrisation covers every barrier strength once.
+  `[π, 2π)` and `P → +∞` as `x → 2π⁻`.
+* `exists_unique_x`: hence for every `P ≥ 0` there is exactly one `x ∈ [π, 2π)`, so the
+  parametrisation covers every barrier strength once.
 * `bandGap_weak`: the spec's weak-potential limit `E_g / (2 P ħ²/(m_e a²)) → 1` as `x → π⁺`
   (`P → 0⁺`), the nearly-free-electron gap `2|V_G|`.
 * `bandGap_strong`: `E_g → 3π²ħ²/(2 m_e a²)` as `x → 2π⁻` (`P → ∞`, isolated wells).
 * `dim_bandGap`: `ħ²/(m_e a²)` is an energy.
 
-**What is NOT proved.** The Kronig–Penney condition itself (transfer-matrix solution of the
+## Not proved
+
+The Kronig–Penney condition itself (transfer-matrix solution of the
 Schrödinger equation with delta barriers); that the gap found is the *first* gap (that no
 other solution of `cos x + P sin x/x = −1` lies in `(π, x)`); real crystals.
 -/
-import Mathlib
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -55,6 +65,7 @@ def bandGap (hbar me a x : ℝ) : ℝ := hbar ^ 2 * (x ^ 2 - π ^ 2) / (2 * me *
 /-- Lower edge: `x = π` solves `cos(ka) = −1` for every barrier strength. -/
 theorem kp_edge_lower (P : ℝ) : kpRHS P π = cos π := by simp [kpRHS]
 
+/-- For `x ∈ (π, 2π)`, `sin(x/2) > 0`. -/
 lemma sin_half_pos {x : ℝ} (hx : x ∈ Ioo π (2 * π)) : 0 < sin (x / 2) :=
   sin_pos_of_pos_of_lt_pi (by linarith [hx.1, pi_pos]) (by linarith [hx.2])
 
@@ -69,8 +80,10 @@ theorem kp_edge_upper {x : ℝ} (hx : x ∈ Ioo π (2 * π)) :
   field_simp
   ring
 
+/-- `P(π) = 0`: the upper edge meets the lower edge for a vanishing barrier. -/
 theorem barrierStrength_pi : barrierStrength π = 0 := by simp [barrierStrength]
 
+/-- `u ↦ −cos u / sin u` is strictly increasing on `[π/2, π)`. -/
 lemma neg_cot_strictMonoOn :
     StrictMonoOn (fun u => -cos u / sin u) (Ico (π / 2) π) := by
   intro u hu v hv huv
@@ -83,6 +96,7 @@ lemma neg_cot_strictMonoOn :
   rw [sin_sub] at this
   linarith
 
+/-- `−cos u / sin u ≥ 0` for `u ∈ [π/2, π)`. -/
 lemma neg_cot_nonneg {u : ℝ} (hu : u ∈ Ico (π / 2) π) : 0 ≤ -cos u / sin u := by
   have hs : 0 < sin u := sin_pos_of_pos_of_lt_pi (by linarith [hu.1, pi_pos]) hu.2
   have hc : cos u ≤ 0 := cos_nonpos_of_pi_div_two_le_of_le hu.1 (by linarith [hu.2, pi_pos])
@@ -104,9 +118,11 @@ theorem barrierStrength_strictMonoOn : StrictMonoOn barrierStrength (Ico π (2 *
         mul_le_mul_of_nonneg_right hxy.le h0
     _ < y * (-cos (y / 2) / sin (y / 2)) := mul_lt_mul_of_pos_left hf (by linarith)
 
+/-- `P(x)` is continuous on `[π, 2π)`. -/
 theorem barrierStrength_continuousOn : ContinuousOn barrierStrength (Ico π (2 * π)) := by
   unfold barrierStrength
-  refine ContinuousOn.div (continuous_id.neg.mul (continuous_cos.comp (continuous_id.div_const (2:ℝ)))).continuousOn
+  refine ContinuousOn.div
+    (continuous_id.neg.mul (continuous_cos.comp (continuous_id.div_const (2:ℝ)))).continuousOn
     (continuous_sin.comp (continuous_id.div_const (2:ℝ))).continuousOn (fun x hx => ?_)
   exact (sin_pos_of_pos_of_lt_pi (by linarith [hx.1, pi_pos]) (by linarith [hx.2])).ne'
 

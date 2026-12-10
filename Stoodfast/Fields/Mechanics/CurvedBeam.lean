@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Mechanics spec: Winkler's curved-beam stress — the straight-beam limit
 
 **What this file says.** The spec `winkler-curved-beam-stress` gives the stress at the inner
@@ -11,14 +16,20 @@ fibre of a curved rectangular bar (depth `h`, width `b`, inner radius `r_i`) und
 (E. Winkler (1858); R. J. Roark and W. C. Young, *Roark's Formulas for Stress and Strain*,
 curved beams, to check).
 
-**What is proved.** `winkler_straight`: `σ / (6M/(b h²)) → 1` as `r_i → ∞` — Navier's
-straight-beam value `M c/I` at the extreme fibre. The proof expands `log(1 + u)` to third
-order with Mathlib's bound on the remainder of the logarithm series.
+## Main results
 
-**Assumed.** The spec's formula (plane sections, hyperbolic stress distribution).
-**Not proved.** Winkler's derivation of the formula.
+* `winkler_straight`: `σ / (6M/(b h²)) → 1` as `r_i → ∞` — Navier's straight-beam value
+  `M c/I` at the extreme fibre. The proof expands `log(1 + u)` to third order with Mathlib's
+  bound on the remainder of the logarithm series (`logR3_bound`, `logR3_div`).
+
+## Assumptions
+
+The spec's formula (plane sections, hyperbolic stress distribution).
+
+## Not proved
+
+Winkler's derivation of the formula.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -29,6 +40,7 @@ open Real Set Filter Topology Finset
 /-- Remainder `R(u) = log(1 + u) − (u − u²/2 + u³/3)`. -/
 def logR3 (u : ℝ) : ℝ := log (1 + u) - (u - u ^ 2 / 2 + u ^ 3 / 3)
 
+/-- For `0 ≤ u ≤ 1/2`, the remainder satisfies `|R(u)| ≤ 2 u⁴`. -/
 theorem logR3_bound {u : ℝ} (h0 : 0 ≤ u) (h1 : u ≤ 1 / 2) : |logR3 u| ≤ 2 * u ^ 4 := by
   have h2 : |(-u)| < 1 := by rw [abs_neg, abs_of_nonneg h0]; linarith
   have hb := abs_log_sub_add_sum_range_le h2 3
@@ -47,7 +59,8 @@ theorem logR3_bound {u : ℝ} (h0 : 0 ≤ u) (h1 : u ≤ 1 / 2) : |logR3 u| ≤ 
 /-- `R(u)/u^k → 0` for `k ≤ 3` as `u → 0⁺`. -/
 theorem logR3_div {k : ℕ} (hk : k ≤ 3) : Tendsto (fun u => logR3 u / u ^ k) (𝓝[>] 0) (𝓝 0) := by
   have hb : Tendsto (fun u : ℝ => 2 * u) (𝓝[>] 0) (𝓝 0) := by
-    have : Tendsto (fun u : ℝ => 2 * u) (𝓝 0) (𝓝 (2 * 0)) := (continuous_const.mul continuous_id).tendsto 0
+    have : Tendsto (fun u : ℝ => 2 * u) (𝓝 0) (𝓝 (2 * 0)) :=
+      (continuous_const.mul continuous_id).tendsto 0
     simpa using this.mono_left nhdsWithin_le_nhds
   apply squeeze_zero_norm' _ hb
   filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (Iio_mem_nhds
@@ -134,8 +147,9 @@ theorem winkler_straight {M b h : ℝ} (hM : 0 < M) (hb : 0 < b) (hh : 0 < h) :
   unfold logR3 at hNu ⊢
   generalize log (1 + u) = L at hLpos hNu ⊢
   have hq : h / u + h / 2 - h / L ≠ 0 := by
-    have e : h / u + h / 2 - h / L = h * (u ^ 3 * (1 / 12 + u / 6 + (L - (u - u ^ 2 / 2 + u ^ 3 / 3)) *
-        (1 + u / 2) / u ^ 3)) / (u * L) := by field_simp; ring
+    have e : h / u + h / 2 - h / L = h * (u ^ 3 * (1 / 12 + u / 6 +
+        (L - (u - u ^ 2 / 2 + u ^ 3 / 3)) * (1 + u / 2) / u ^ 3)) / (u * L) := by
+      field_simp; ring
     rw [e]; positivity
   have hu' := hu0.ne'
   have hL' := hLpos.ne'

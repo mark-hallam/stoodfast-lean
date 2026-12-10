@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Feasibility.Medicine
 
+/-!
 # Medicine layer · repeated intravenous dosing: accumulation and steady state
 
 **The model.** Equal intravenous bolus doses `D` are given every `τ` into the one-compartment
@@ -14,31 +19,40 @@ As `N → ∞` it tends to the steady state `(D/V) e^{−k t} · R` with the **a
 `R = 1/(1 − e^{−k τ})` (a geometric series), and the area under the steady-state curve over
 one dosing interval is `D/CL`, so the average steady-state concentration is `D/(CL τ)`.
 
-Sources:
+## Honest status
+
+An idealised fitted model (linear, one compartment, instantaneous doses).
+Lean proves its consequences, not that patients follow it.
+
+## Main results
+
+* `multiDose_solves`: between doses the regimen curve obeys the one-compartment equation
+  `C' = −k C`.
+* `multiDose_jump`: each new dose raises the concentration by exactly `D/V`.
+* `multiDose_zero`: before any dose there is no drug. Together with the two results above
+  this characterises the regimen as repeated boluses into the single-dose model.
+* `multiDose_closed`: the closed form (geometric sum).
+* `multiDose_tendsto`: accumulation to the steady state `(D/V) e^{−k t} R`.
+* `accumulation_factor_gt_one`: `R > 1`.
+* `steady_auc`: the steady-state area over one interval is `D/CL`.
+* `steady_average`: the average steady-state concentration is `D/(CL τ)`.
+
+## Assumptions
+
+`0 < V`, `0 < CL`, `0 < τ`; superposition (linearity) of the model.
+
+## Not proved
+
+Non-linear (saturable) elimination; irregular dosing; infusions.
+
+## References
+
 * M. Rowland and T. N. Tozer, *Clinical Pharmacokinetics and Pharmacodynamics*, 4th ed.
   (Lippincott Williams & Wilkins, 2011), ch. 11 (multiple-dose regimens; accumulation index;
   average plateau concentration) (chapter to check).
 * M. Gibaldi and D. Perrier, *Pharmacokinetics*, 2nd ed. (Marcel Dekker, 1982), ch. 3
   (multiple dosing; the principle of superposition) (to check).
-
-**Honest status.** An idealised fitted model (linear, one compartment, instantaneous doses).
-Lean proves its consequences, not that patients follow it.
-
-**What is proved.**
-* `multiDose_solves` — between doses the regimen curve obeys the one-compartment equation
-  `C' = −k C`; `multiDose_jump` — each new dose raises the concentration by exactly `D/V`;
-  `multiDose_zero` — before any dose there is no drug. Together these characterise the
-  regimen as repeated boluses into the single-dose model.
-* `multiDose_closed` — the closed form (geometric sum).
-* `multiDose_tendsto` — accumulation to the steady state `(D/V) e^{−k t} R`;
-  `accumulation_factor_gt_one` — `R > 1`.
-* `steady_auc` — the steady-state area over one interval is `D/CL`; `steady_average` — the
-  average steady-state concentration is `D/(CL τ)`.
-
-**What is assumed.** `0 < V`, `0 < CL`, `0 < τ`; superposition (linearity) of the model.
-**What is NOT proved.** Non-linear (saturable) elimination; irregular dosing; infusions.
 -/
-import Stoodfast.Feasibility.Medicine
 
 noncomputable section
 
@@ -55,6 +69,7 @@ def accumulationFactor (V CL τ : ℝ) : ℝ := 1 / (1 - exp (-(k V CL) * τ))
 
 variable {D V CL τ : ℝ}
 
+/-- **Before any dose** there is no drug: with `N = 0` doses the concentration is `0`. -/
 theorem multiDose_zero (t : ℝ) : multiDose D V CL τ 0 t = 0 := by simp [multiDose]
 
 /-- **Between doses** the regimen curve obeys `C' = −k C`. -/
@@ -84,6 +99,7 @@ theorem multiDose_jump (N : ℕ) :
   · apply sum_congr rfl; intro j _; ring_nf
   · simp [conc]
 
+/-- Shifting a single-dose curve by `j` intervals multiplies it by `(e^{−k s})^j`. -/
 theorem conc_shift (D V CL t s : ℝ) (j : ℕ) :
     conc D V CL (t + j * s) = conc D V CL t * exp (-(k V CL) * s) ^ j := by
   simp only [conc]
@@ -105,6 +121,7 @@ theorem multiDose_closed (hk : k V CL * τ ≠ 0) (N : ℕ) (t : ℝ) :
   field_simp
   ring
 
+/-- `e^{−k τ} < 1` for `V, CL, τ > 0`. -/
 theorem exp_neg_k_tau_lt_one (hV : 0 < V) (hCL : 0 < CL) (hτ : 0 < τ) :
     exp (-(k V CL) * τ) < 1 := by
   rw [show (1:ℝ) = exp 0 from exp_zero.symm, exp_lt_exp]

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.PhononIntegrals
 
+/-!
 # Materials · Debye heat capacity (through the physics layer)
 
 Debye (1912) replaced Einstein's single frequency by a continuum of sound-wave modes with
@@ -10,7 +15,10 @@ all). Each mode is a canonical harmonic oscillator (`Oscillator.lean`). The mola
 
   `C_V = dU/dT = 9R (T/Θ)³ ∫₀^{Θ/T} t⁴ eᵗ/(eᵗ − 1)² dt`,  `Θ = ħω_D/k`, `R = N_A k`.
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `integral_dos`: the density of states counts `3 N_A` modes.
 * `hasDerivAt_molarEnergy`, `heatCapacity_eq`: differentiating under the integral sign
   (dominated convergence, justified: the one-mode heat capacity is at most `k`) and
@@ -20,18 +28,23 @@ all). Each mode is a canonical harmonic oscillator (`Oscillator.lean`). The mola
   `∫₀^∞ t⁴ eᵗ/(eᵗ−1)² dt = 4π⁴/15` (`PhononIntegrals.integral_kernel_four`, from Mathlib's
   `ζ(4) = π⁴/90`).
 
-**Assumed (definitions).** The Debye density of states `9 N_A ω²/ω_D³` on `[0, ω_D]` (cited
+## Assumptions
+
+As definitions: the Debye density of states `9 N_A ω²/ω_D³` on `[0, ω_D]` (cited
 model: linear dispersion with one sound speed for all three branches, cut off so that there
 are `3 N_A` modes); independent canonical oscillators; `C_V = dU/dT` at fixed volume.
 
-**NOT proved.** The Debye density of states from a lattice model; that a real crystal follows
+## Not proved
+
+The Debye density of states from a lattice model; that a real crystal follows
 it (real phonon spectra are not Debye-like at high frequency).
 
-Sources: P. Debye, *Ann. Phys.* 39, 789 (1912); C. Kittel, *Introduction to Solid State
+## References
+
+P. Debye, *Ann. Phys.* 39, 789 (1912); C. Kittel, *Introduction to Solid State
 Physics*, 8th ed. (2005), ch. 5 (Debye model for density of states; Debye T³ law) — equation
 numbers to check; N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (1976), ch. 23.
 -/
-import Stoodfast.Physics.StatMech.PhononIntegrals
 
 noncomputable section
 
@@ -66,16 +79,21 @@ theorem integral_dos {NA ωD : ℝ} (hω : ωD ≠ 0) : ∫ ω in (0 : ℝ)..ωD
 def closedF (NA k hbar ωD T ω : ℝ) : ℝ :=
   dos NA ωD ω * (hbar * ω * (1 / 2 + 1 / (exp (1 / (k * T) * (hbar * ω)) - 1)))
 
+/-- For `k, T, ħ, ω > 0` the integrand `g(ω) U_osc(ħω; 1/(kT))` equals its closed form
+`closedF`. -/
 lemma F_eq_closed {NA k hbar ωD T ω : ℝ} (hk : 0 < k) (hT : 0 < T) (hh : 0 < hbar)
     (hω : 0 < ω) :
     dos NA ωD ω * meanEnergy (level (hbar * ω)) (1 / (k * T)) = closedF NA k hbar ωD T ω := by
   rw [meanEnergy_eq (by positivity) (by positivity), closedF, planckOcc]
 
+/-- `x/(eˣ − 1) ≤ 1` for `x > 0`. -/
 lemma mul_planckOcc_le {x : ℝ} (hx : 0 < x) : x * (1 / (exp x - 1)) ≤ 1 := by
   have h := add_one_le_exp x
   have hpos : 0 < exp x - 1 := exp_sub_one_pos hx
   rw [mul_one_div, div_le_one hpos]; linarith
 
+/-- Differentiation under the integral sign: `dU/dT = ∫₀^{ω_D} g(ω) k E(ħω/(kT)) dω`, with
+`E(x) = x² eˣ/(eˣ − 1)²` the Einstein function `einsteinFn`. -/
 theorem hasDerivAt_molarEnergy {NA k hbar ωD T : ℝ} (hNA : 0 ≤ NA) (hk : 0 < k) (hT : 0 < T)
     (hh : 0 < hbar) (hωD : 0 < ωD) :
     HasDerivAt (molarEnergy NA k hbar ωD)
@@ -101,7 +119,8 @@ theorem hasDerivAt_molarEnergy {NA k hbar ωD T : ℝ} (hNA : 0 ≤ NA) (hk : 0 
       exact ((hmeasC T').aestronglyMeasurable).congr (hae T' hT').symm)
     (by
       have hg : IntervalIntegrable (fun ω => dos NA ωD ω * (hbar * ω / 2 + k * T)) volume 0 ωD :=
-        (by unfold dos; fun_prop : Continuous fun ω => dos NA ωD ω * (hbar * ω / 2 + k * T)).intervalIntegrable _ _
+        (by unfold dos; fun_prop :
+          Continuous fun ω => dos NA ωD ω * (hbar * ω / 2 + k * T)).intervalIntegrable _ _
       refine hg.mono_fun' (((hmeasC T).aestronglyMeasurable).congr (hae T hT).symm) ?_
       filter_upwards [ae_restrict_mem measurableSet_uIoc] with ω hω
       rw [hIoc] at hω

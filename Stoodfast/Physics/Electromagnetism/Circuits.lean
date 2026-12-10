@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Dimension
 
+/-!
 # Physics layer · electromagnetism · RC and RL transients (lumped circuits)
 
 **The model.** Kirchhoff's voltage law for a source `V` in series with a resistor `R` and a
@@ -15,18 +20,29 @@ with time constant `τ = R C` (respectively `τ = L/R`) and final value `y∞ = 
 example 7.13, number to check); P. Horowitz and W. Hill, *The Art of Electronics*, 3rd ed.
 (Cambridge, 2015), §1.4.2 (RC circuits; section number to check).
 
-**What is proved.**
-* `relaxation_unique` (core lemma): every solution of `y' = (y∞ − y)/τ` on all of `ℝ` (τ ≠ 0)
-  is `y(t) = y∞ + (y(0) − y∞) e^{−t/τ}`; `relaxation_solves` (existence).
-* `rc_charging`: a capacitor charged from `q(0) = 0` through `R` has `q(t) = C V (1 − e^{−t/(RC)})`.
+## Main definitions
+
+* `Relaxes`: the relaxation equation `y' = (y∞ − y)/τ` holds at every time.
+
+## Main results
+
+* `relaxation_unique` (core lemma): every solution of `y' = (y∞ − y)/τ` on all of `ℝ`
+  (τ ≠ 0) is `y(t) = y∞ + (y(0) − y∞) e^{−t/τ}`.
+* `relaxation_solves`: that function does solve the relaxation equation (existence).
+* `rc_charging`: a capacitor charged from `q(0) = 0` through `R` has
+  `q(t) = C V (1 − e^{−t/(RC)})`.
 * `rl_rise`: an inductor energised from `I(0) = 0` has `I(t) = (V/R)(1 − e^{−R t/L})`.
-* Units: `dim_RC`, `dim_L_over_R` (both time constants are times).
+* `dim_RC`: the RC time constant has the dimension of time.
+* `dim_L_over_R`: the RL time constant `L/R` has the dimension of time.
 
-**What is assumed.** Ideal lumped elements, constant `V`, `R, C, L ≠ 0`.
+## Assumptions
 
-**Not proved.** Anything about distributed circuits or radiation.
+Ideal lumped elements, constant `V`, `R, C, L ≠ 0`.
+
+## Not proved
+
+Anything about distributed circuits or radiation.
 -/
-import Stoodfast.Units.Dimension
 
 noncomputable section
 

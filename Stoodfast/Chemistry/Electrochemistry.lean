@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Chemistry.Equilibrium
 
+/-!
 # Chemistry layer · electrochemistry: Nernst equation, cell voltage against temperature,
 # concentration cell with transference
 
@@ -16,25 +21,36 @@ OUP 2018, Topics 6A–6D; equation numbers to check).**
   `t₋(a) = t₀ + b √a` (A. J. Bard and L. R. Faulkner, *Electrochemical Methods*, 2nd ed.,
   Wiley 2001, section 2.3 — to check; the √a dependence is an empirical model).
 
-**What is proved.**
-* `nernst` — the Nernst equation `E = E° − (R T/(n F)) ln Q` from the three relations;
+## Main definitions
+
+* `nernstPotential`: the Nernst potential `E° − (R T/(n F)) ln Q`.
+* `cellVoltage`: the spec `reversible-cell-voltage-temperature`, exact form.
+* `transferenceEMF`: the spec `transference-concentration-cell-emf`, exact form.
+
+## Main results
+
+* `nernst`: the Nernst equation `E = E° − (R T/(n F)) ln Q` from the three relations;
   `nernst_standard` (`Q = 1` gives `E°`) and `nernst_slope_form` (the same law written as
   `E° − R T ln Q/(n F)`).
-* `cellVoltage` (spec `reversible-cell-voltage-temperature`, exact form), `cellVoltage_eq`
-  (both integrals evaluated), `cellVoltage_of_gibbs` (the spec follows from `E = −Δ_rG/(nF)`
-  with any `Δ_rH`, `Δ_rS` obeying the heat-capacity relations), `cellVoltage_hasDerivAt`
-  (`dE/dT = Δ_rS(T)/(n F)`), limits `cellVoltage_no_cp` (the linear form) and
-  `cellVoltage_near_ref` (`E − [E(T₀) + ΔS₀ (T − T₀)/(nF)] = o(T − T₀)`).
-* `transferenceEMF` (spec `transference-concentration-cell-emf`, exact form),
-  `transferenceEMF_eq` (integral evaluated:
-  `(2RT/F)(t₀ ln(a₂/a₁) + 2b(√a₂ − √a₁))`), `transferenceEMF_hasDerivAt` (it solves
-  `dE/d ln a₂ = (2RT/F) t₋(a₂)` with `E = 0` at `a₂ = a₁`), limits `transferenceEMF_const`
-  (`b = 0`) and `tendsto_transferenceEMF_b` (`b → 0`).
+* `cellVoltage_eq`: both integrals of `cellVoltage` evaluated.
+* `cellVoltage_of_gibbs`: the spec follows from `E = −Δ_rG/(nF)` with any `Δ_rH`, `Δ_rS`
+  obeying the heat-capacity relations.
+* `cellVoltage_hasDerivAt`: `dE/dT = Δ_rS(T)/(n F)`.
+* `cellVoltage_no_cp`, `cellVoltage_near_ref`: limits, the linear form and
+  `E − [E(T₀) + ΔS₀ (T − T₀)/(nF)] = o(T − T₀)`.
+* `transferenceEMF_eq`: integral evaluated, `(2RT/F)(t₀ ln(a₂/a₁) + 2b(√a₂ − √a₁))`.
+* `transferenceEMF_hasDerivAt`: it solves `dE/d ln a₂ = (2RT/F) t₋(a₂)` (with `E = 0` at
+  `a₂ = a₁`, `transferenceEMF_self`).
+* `transferenceEMF_const`, `tendsto_transferenceEMF_b`: limits `b = 0` and `b → 0`.
 
-**What is assumed.** The relations above, as hypotheses or definitions; reversibility.
-**Not proved.** Liquid-junction models beyond the stated `t₋(a)`; activity coefficients.
+## Assumptions
+
+The relations above, as hypotheses or definitions; reversibility.
+
+## Not proved
+
+Liquid-junction models beyond the stated `t₋(a)`; activity coefficients.
 -/
-import Stoodfast.Chemistry.Equilibrium
 
 noncomputable section
 
@@ -128,6 +144,7 @@ theorem cellVoltage_near_ref (dH0 dS0 a b c n F T₀ : ℝ) (hT₀ : 0 < T₀) :
 def transferenceEMF (R T F t₀ b a₁ a₂ : ℝ) : ℝ :=
   2 * R * T / F * ∫ u in log a₁..log a₂, (t₀ + b * exp (u / 2))
 
+/-- `u ↦ t₀ u + 2b e^{u/2}` is an antiderivative of `t₀ + b e^{u/2}`. -/
 theorem hasDerivAt_transference_antideriv (t₀ b u : ℝ) :
     HasDerivAt (fun u => t₀ * u + 2 * b * exp (u / 2)) (t₀ + b * exp (u / 2)) u := by
   have h := ((hasDerivAt_id' u).const_mul t₀).add
@@ -135,6 +152,7 @@ theorem hasDerivAt_transference_antideriv (t₀ b u : ℝ) :
   convert h using 1
   ring
 
+/-- `∫ₓʸ (t₀ + b e^{u/2}) du = (t₀ y + 2b e^{y/2}) − (t₀ x + 2b e^{x/2})`. -/
 theorem integral_transference (t₀ b x y : ℝ) :
     ∫ u in x..y, (t₀ + b * exp (u / 2)) =
       t₀ * y + 2 * b * exp (y / 2) - (t₀ * x + 2 * b * exp (x / 2)) :=
@@ -142,6 +160,7 @@ theorem integral_transference (t₀ b x y : ℝ) :
     (fun u _ => hasDerivAt_transference_antideriv t₀ b u)
     (by apply Continuous.intervalIntegrable; fun_prop)
 
+/-- For `a > 0`, `exp(ln a / 2) = √a`. -/
 theorem exp_log_div_two {a : ℝ} (ha : 0 < a) : exp (log a / 2) = sqrt a := by
   rw [sqrt_eq_rpow, rpow_def_of_pos ha]
   ring_nf
@@ -166,6 +185,7 @@ theorem transferenceEMF_hasDerivAt (R T F t₀ b a₁ ℓ : ℝ) :
   funext x
   simp only [transferenceEMF, log_exp, integral_transference]
 
+/-- The cell with equal activities on both sides has zero EMF. -/
 theorem transferenceEMF_self (R T F t₀ b a₁ : ℝ) : transferenceEMF R T F t₀ b a₁ a₁ = 0 := by
   simp [transferenceEMF]
 

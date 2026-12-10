@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.MassAction
 
+/-!
 # Biochemistry layer · ligand binding at equilibrium: single site and the Hill equation
 
 **Single site.** A protein `P` binds a ligand `L` in one elementary step `P + L ⇌ PL`
@@ -19,32 +24,46 @@ gives `d[PLₙ]/dt = k_on [P][L]ⁿ − k_off [PLₙ]`, and at stationarity
 
 with the Hill plot `ln(θ/(1 − θ)) = n ln[L] − ln K_d`, a straight line of slope `n` in `ln[L]`.
 
-Sources:
+## Main definitions
+
+* `Kd`: the dissociation constant `K_d = k_off / k_on`.
+* `Binding`: single-site binding `P + L ⇌ PL` under mass action.
+* `Hill`: all-or-none binding `P + n L ⇌ PLₙ` under mass action.
+
+## Main results
+
+* `Binding.protein_conserved`, `Binding.ligand_conserved`: `[P] + [PL]` and `[L] + [PL]` are
+  constant (derived from the rate equations).
+* `fraction_bound`: at any instant at which the complex is stationary,
+  `θ = [L]/(K_d + [L])`.
+* `fraction_bound_half`: `θ = 1/2` at `[L] = K_d`.
+* `Hill.protein_conserved`, `Hill.ligand_conserved`: `[P] + [PLₙ]` and `[L] + n[PLₙ]`
+  are constant.
+* `hill_fraction`, `hill_fraction_K`: the Hill equation in both forms at stationarity.
+* `hill_one`: with `n = 1` the Hill equation is the single-site law.
+* `hill_half`: `θ = 1/2` at `[L] = K_{0.5}`.
+* `hill_logit`, `hill_plot_slope`: the Hill plot is a line of slope `n`.
+
+## Assumptions
+
+Each mechanism is elementary and obeys mass action (ideal, dilute, well
+mixed); stationarity of the complex at the instant considered. The Hill mechanism's single
+`(n+1)`-molecular step is an idealisation (the all-or-none limit of strong cooperativity).
+
+## Not proved
+
+That a real protein binds all-or-none; sequential or allosteric models
+(Adair, Monod–Wyman–Changeux, Koshland–Némethy–Filmer); the approach to equilibrium.
+
+## References
+
 * A. V. Hill, *J. Physiol.* 40 (Proc. Physiol. Soc.), iv–vii (1910) — the Hill equation for
   oxygen binding by haemoglobin.
 * J. N. Weiss, *FASEB J.* 11, 835 (1997) — the Hill equation as the all-or-none limit of
   cooperative binding.
 * J. M. Berg, J. L. Tymoczko, G. J. Gatto and L. Stryer, *Biochemistry*, 8th ed.
   (W. H. Freeman, 2015), section 7.2 (fraction bound, Hill plot) (section to check).
-
-**What is proved.**
-* `Binding.protein_conserved`, `Binding.ligand_conserved` — `[P] + [PL]` and `[L] + [PL]` are
-  constant (derived from the rate equations).
-* `fraction_bound` — at any instant at which the complex is stationary,
-  `θ = [L]/(K_d + [L])`; `fraction_bound_half` (`θ = 1/2` at `[L] = K_d`).
-* `Hill.protein_conserved`, `Hill.ligand_conserved` — `[P] + [PLₙ]` and `[L] + n[PLₙ]`
-  are constant.
-* `hill_fraction`, `hill_fraction_K` — the Hill equation in both forms at stationarity;
-  `hill_one` (with `n = 1` it is the single-site law); `hill_half` (`θ = 1/2` at
-  `[L] = K_{0.5}`); `hill_logit`, `hill_plot_slope` — the Hill plot is a line of slope `n`.
-
-**What is assumed.** Each mechanism is elementary and obeys mass action (ideal, dilute, well
-mixed); stationarity of the complex at the instant considered. The Hill mechanism's single
-`(n+1)`-molecular step is an idealisation (the all-or-none limit of strong cooperativity).
-**What is NOT proved.** That a real protein binds all-or-none; sequential or allosteric models
-(Adair, Monod–Wyman–Changeux, Koshland–Némethy–Filmer); the approach to equilibrium.
 -/
-import Stoodfast.Physics.Kinetics.MassAction
 
 noncomputable section
 
@@ -65,8 +84,11 @@ def Kd (kon koff : ℝ) : ℝ := koff / kon
 /-- **Single-site binding** `P + L ⇌ PL` under mass action. `P L B` are the concentrations of
 free protein, free ligand and complex. -/
 structure Binding (kon koff : ℝ) (P L B : ℝ → ℝ) : Prop where
+  /-- Free protein: `d[P]/dt = −k_on [P][L] + k_off [PL]`. -/
   dP : ∀ t, HasDerivAt P (-(massActionRate kon [P t, L t]) + massActionRate koff [B t]) t
+  /-- Free ligand: `d[L]/dt = −k_on [P][L] + k_off [PL]`. -/
   dL : ∀ t, HasDerivAt L (-(massActionRate kon [P t, L t]) + massActionRate koff [B t]) t
+  /-- Complex: `d[PL]/dt = k_on [P][L] − k_off [PL]`. -/
   dB : ∀ t, HasDerivAt B (massActionRate kon [P t, L t] - massActionRate koff [B t]) t
 
 variable {kon koff : ℝ} {P L B : ℝ → ℝ}
@@ -107,10 +129,13 @@ theorem fraction_bound_half (K : ℝ) (hK : K ≠ 0) : K / (K + K) = 1 / 2 := by
 /-- **All-or-none binding** `P + n L ⇌ PLₙ` under mass action (Hill 1910): the forward step's
 rate is `k_on [P][L]ⁿ` (`massActionRate` of the list `[P, L, …, L]`). `B = [PLₙ]`. -/
 structure Hill (n : ℕ) (kon koff : ℝ) (P L B : ℝ → ℝ) : Prop where
+  /-- Free protein: `d[P]/dt = −k_on [P][L]ⁿ + k_off [PLₙ]`. -/
   dP : ∀ t, HasDerivAt P
     (-(massActionRate kon (P t :: List.replicate n (L t))) + massActionRate koff [B t]) t
+  /-- Free ligand: `d[L]/dt = n (−k_on [P][L]ⁿ + k_off [PLₙ])`. -/
   dL : ∀ t, HasDerivAt L
     (n * (-(massActionRate kon (P t :: List.replicate n (L t))) + massActionRate koff [B t])) t
+  /-- Complex: `d[PLₙ]/dt = k_on [P][L]ⁿ − k_off [PLₙ]`. -/
   dB : ∀ t, HasDerivAt B
     (massActionRate kon (P t :: List.replicate n (L t)) - massActionRate koff [B t]) t
 

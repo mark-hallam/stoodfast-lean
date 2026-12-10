@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Mechanics.EllipticK
 
+/-!
 # Mechanics spec: Hertz elliptical contact — the circular-contact limit
 
 **What this file says.** The spec `hertz-elliptical-contact` gives the semi-axis of the
@@ -11,13 +16,21 @@ elliptical contact patch as
 (H. Hertz, J. reine angew. Math. 92, 156 (1882); K. L. Johnson, *Contact Mechanics* (1985),
 §4.2, to check).
 
-**What is proved.** `hertz_circular`: as `k → 1⁻` (circular contact) the expression tends to
-`(24 P E_s² A²/π³)^(1/3)`. The key step `hertzJ_tendsto` shows `J(k) → π/4`, by bounding the
-integrand between `sin² t` and `sin² t (1 + m + m²)` with `m = 1 − k²`.
+## Main results
 
-**Assumed.** The spec's formula. **Not proved.** Hertz's derivation; the slender-ellipse limit.
+* `hertz_circular`: as `k → 1⁻` (circular contact) the expression tends to
+  `(24 P E_s² A²/π³)^(1/3)`.
+* `hertzJ_tendsto`: the key step, `J(k) → π/4`, by bounding the integrand between `sin² t`
+  and `sin² t (1 + m + m²)` with `m = 1 − k²` (`hertzJ_bounds`).
+
+## Assumptions
+
+The spec's formula.
+
+## Not proved
+
+Hertz's derivation; the slender-ellipse limit.
 -/
-import Stoodfast.Physics.Mechanics.EllipticK
 
 noncomputable section
 
@@ -28,6 +41,7 @@ open Real Set Filter Topology intervalIntegral Stoodfast.Physics.Mechanics
 /-- `J` as a function of `m = 1 − k²`. -/
 def hertzJ (m : ℝ) : ℝ := ∫ t in (0:ℝ)..(π / 2), sin t ^ 2 / √(1 - m * sin t ^ 2)
 
+/-- For `0 ≤ m ≤ 1/2`, `π/4 ≤ J(m) ≤ (1 + m + m²) π/4`. -/
 theorem hertzJ_bounds {m : ℝ} (h0 : 0 ≤ m) (h1 : m ≤ 1 / 2) :
     π / 4 ≤ hertzJ m ∧ hertzJ m ≤ (1 + m + m ^ 2) * (π / 4) := by
   have hπ := pi_pos
@@ -58,14 +72,16 @@ theorem hertzJ_bounds {m : ℝ} (h0 : 0 ≤ m) (h1 : m ≤ 1 / 2) :
   have hsq := integral_sin_sq_half_pi
   constructor
   · rw [← hsq]
-    exact integral_mono_on (by linarith) ((by fun_prop : Continuous fun t => sin t ^ 2).intervalIntegrable _ _)
-      hint (fun t _ => (hpt t).1)
+    exact integral_mono_on (by linarith)
+      ((by fun_prop : Continuous fun t => sin t ^ 2).intervalIntegrable _ _) hint
+      (fun t _ => (hpt t).1)
   · have := integral_mono_on (by linarith : (0:ℝ) ≤ π / 2) hint
       ((by fun_prop : Continuous fun t => (1 + m + m ^ 2) * sin t ^ 2).intervalIntegrable _ _)
       (fun t _ => (hpt t).2)
     rw [integral_const_mul, hsq] at this
     exact this
 
+/-- `J(m) → π/4` as `m → 0⁺` (that is, as `k → 1⁻`). -/
 theorem hertzJ_tendsto : Tendsto hertzJ (𝓝[≥] 0) (𝓝 (π / 4)) := by
   have hhi : Tendsto (fun m : ℝ => (1 + m + m ^ 2) * (π / 4)) (𝓝[≥] 0) (𝓝 (π / 4)) := by
     have : Tendsto (fun m : ℝ => (1 + m + m ^ 2) * (π / 4)) (𝓝 0) (𝓝 ((1 + 0 + 0 ^ 2) * (π / 4))) :=
@@ -94,7 +110,7 @@ theorem hertz_circular {P Es A : ℝ} (hP : 0 < P) (hE : 0 < Es) (hA : 0 < A) :
         (show (-1:ℝ) < 1 by norm_num))] with k h1 h2
       have h1' : k < 1 := h1
       have h2' : -1 < k := h2
-      show 0 ≤ 1 - k ^ 2
+      change 0 ≤ 1 - k ^ 2
       nlinarith
   have hJ := hertzJ_tendsto.comp hm
   have hk3 : Tendsto (fun k : ℝ => k ^ 3) (𝓝[<] 1) (𝓝 1) := by
@@ -102,7 +118,8 @@ theorem hertz_circular {P Es A : ℝ} (hP : 0 < P) (hE : 0 < Es) (hA : 0 < A) :
     simpa using this.mono_left nhdsWithin_le_nhds
   have hbase := (tendsto_const_nhds (x := 3 * P * Es ^ 2 * A ^ 2)).div
     (((tendsto_const_nhds (x := 2 * π)).mul hk3).mul (hJ.pow 2)) (by positivity)
-  have hval : 3 * P * Es ^ 2 * A ^ 2 / (2 * π * 1 * (π / 4) ^ 2) = 24 * P * Es ^ 2 * A ^ 2 / π ^ 3 := by
+  have hval :
+      3 * P * Es ^ 2 * A ^ 2 / (2 * π * 1 * (π / 4) ^ 2) = 24 * P * Es ^ 2 * A ^ 2 / π ^ 3 := by
     field_simp; ring
   rw [hval] at hbase
   have := hbase.rpow_const (p := 1 / 3) (Or.inr (by norm_num))

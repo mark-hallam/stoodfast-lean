@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · optics · paraxial thick lens and prism deviation
 
 **Formulas (cited definitions).**
@@ -11,19 +16,22 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
   at both faces): `D = θᵢ + asin(n sin(A − asin(sin θᵢ/n))) − A` (Hecht, prism section, to
   check).
 
-**What is proved (no `sorry`, no new axioms).**
-* `focal_thin`, `focal_tendsto_thin`: at `d = 0` the formula is the lensmaker's equation, and
-  `f → 1/((n − 1)(1/R₁ − 1/R₂))` as `d → 0`.
+## Main results
+
+No `sorry`, no new axioms.
+* `focal_thin`: at `d = 0` the formula is the lensmaker's equation.
+* `focal_tendsto_thin`: `f → 1/((n − 1)(1/R₁ − 1/R₂))` as `d → 0`.
 * `focal_ball`: for a ball lens (`R₂ = −R₁`, `d = 2R₁`), `f = n R₁/(2(n − 1))` exactly.
 * `deviation_symmetric`: at the symmetric incidence `θᵢ = asin(n sin(A/2))` (when
   `0 ≤ A ≤ π` and `n sin(A/2) ≤ 1`), `D = 2 asin(n sin(A/2)) − A` exactly (minimum-deviation
   configuration; that it is the *minimum* is NOT proved).
 * `deviation_thin_prism`: at normal incidence, `D/((n − 1)A) → 1` as `A → 0` (thin prism).
 
-**What is NOT proved.** The paraxial derivations; that the symmetric passage minimises `D`;
+## Not proved
+
+The paraxial derivations; that the symmetric passage minimises `D`;
 the thin-prism law away from normal incidence.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -38,6 +46,8 @@ def focal (n R1 R2 d : ℝ) : ℝ := 1 / ((n - 1) * (1 / R1 - 1 / R2 + (n - 1) *
 theorem focal_thin (n R1 R2 : ℝ) : focal n R1 R2 0 = 1 / ((n - 1) * (1 / R1 - 1 / R2)) := by
   simp [focal]
 
+/-- Thin-lens limit: when the lensmaker's denominator is nonzero,
+`f → 1/((n − 1)(1/R₁ − 1/R₂))` as `d → 0`. -/
 theorem focal_tendsto_thin {n R1 R2 : ℝ} (h : (n - 1) * (1 / R1 - 1 / R2) ≠ 0) :
     Tendsto (focal n R1 R2) (𝓝 0) (𝓝 (1 / ((n - 1) * (1 / R1 - 1 / R2)))) := by
   rw [← focal_thin]
@@ -71,6 +81,7 @@ theorem deviation_symmetric {n A : ℝ} (hn : 0 < n) (hA0 : 0 ≤ A) (hAπ : A �
     arcsin_sin (by linarith [pi_pos]) (by linarith), show A - A / 2 = A / 2 by ring]
   ring
 
+/-- `A ↦ asin(n sin A)` has derivative `n` at `A = 0`. -/
 lemma hasDerivAt_asin_n_sin {n : ℝ} : HasDerivAt (fun A => arcsin (n * sin A)) n 0 := by
   have hin : HasDerivAt (fun A => n * sin A) (n * cos 0) 0 := (hasDerivAt_sin 0).const_mul n
   have ha : HasDerivAt arcsin (1 / √(1 - 0 ^ 2)) (n * sin 0) := by

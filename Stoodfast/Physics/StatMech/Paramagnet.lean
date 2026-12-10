@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.Canonical
 
+/-!
 # Physics layer · statistical mechanics · the spin-J paramagnet (Brillouin function)
 
 An ion of total angular momentum `J` in a magnetic field `B` has the `2J + 1` Zeeman levels
@@ -8,7 +13,10 @@ An ion of total angular momentum `J` in a magnetic field `B` has the `2J + 1` Ze
 are `m_k = k − N/2`, `k = 0, ..., N`. This file puts them in the canonical ensemble of
 `Canonical.lean` and derives the Brillouin magnetization.
 
-**What is proved here (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `partitionSum_eq`: `Σ_m e^{y m} = sinh((N+1)y/2) / sinh(y/2)` for `y ≠ 0`
   (geometric series), where `y = g μ_B B/(kT)`.
 * `meanM_eq`: the mean of `m` is `((N+1)/2) coth((N+1)y/2) − (1/2) coth(y/2)` for `y ≠ 0`,
@@ -25,14 +33,19 @@ are `m_k = k − N/2`, `k = 0, ..., N`. This file puts them in the canonical ens
 * `meanM_tendsto_atTop`: `⟨m⟩ → J` as `y → ∞`; hence `saturation_B` (`M → n g μ_B J` as
   `B → ∞`) and `saturation_T` (as `T → 0⁺`).
 
-**What is assumed (definitions, never axioms).** The Zeeman ladder `E_m = −g μ_B B m` with
+## Assumptions
+
+As definitions, never axioms: the Zeeman ladder `E_m = −g μ_B B m` with
 `m = −J..J` in integer steps (quantum mechanics of angular momentum); independent ions
 (no exchange interaction), so `M = n ⟨μ⟩`; the canonical ensemble with `β = 1/(kT)`.
 
-**What is NOT proved.** The quantum mechanics behind the Zeeman ladder and the Landé
+## Not proved
+
+The quantum mechanics behind the Zeeman ladder and the Landé
 factor; that a real salt is an ideal paramagnet (it is not near its ordering temperature).
 
-Sources:
+## References
+
 * L. Brillouin, *J. Phys. Radium* 8, 74 (1927) — the Brillouin function.
 * C. Kittel, *Introduction to Solid State Physics*, 8th ed. (2005), ch. 11 (Langevin and
   Brillouin paramagnetism; Curie law) — equation numbers to check.
@@ -40,7 +53,6 @@ Sources:
   Brillouin function) — section number to check.
 * P. Curie, *Ann. Chim. Phys.* 5, 289 (1895) — the `1/T` law.
 -/
-import Stoodfast.Physics.StatMech.Canonical
 
 noncomputable section
 
@@ -77,9 +89,11 @@ def brillouin (J x : ℝ) : ℝ :=
 
 /-! ## Link to the canonical ensemble -/
 
+/-- `Σ_m e^{y m} > 0`. -/
 theorem partitionSum_pos (N : ℕ) (y : ℝ) : 0 < partitionSum N y :=
   Finset.sum_pos (fun _ _ => exp_pos _) univ_nonempty
 
+/-- The canonical mean moment is `g μ_B ⟨m⟩(y)` at `y = β g μ_B B`. -/
 theorem meanMoment_eq (N : ℕ) (g μB B β : ℝ) :
     meanMoment N g μB B β = g * μB * meanM N (β * (g * μB * B)) := by
   rw [meanMoment, mean_eq_div, partitionFunction_eq_sum, tsum_fintype, meanM, momentSum,
@@ -92,6 +106,7 @@ theorem meanMoment_eq (N : ℕ) (g μB B β : ℝ) :
 
 /-! ## Closed form -/
 
+/-- Geometric series: `Σ_m e^{y m} = sinh((N+1)y/2) / sinh(y/2)` for `y ≠ 0`. -/
 theorem partitionSum_eq (N : ℕ) {y : ℝ} (hy : y ≠ 0) :
     partitionSum N y = sinh ((N + 1) * y / 2) / sinh (y / 2) := by
   have hterm : ∀ k : ℕ, exp (y * ((k : ℝ) - N / 2)) = exp (-(y * N / 2)) * exp y ^ k := by
@@ -118,6 +133,7 @@ theorem partitionSum_eq (N : ℕ) {y : ℝ} (hy : y ≠ 0) :
   field_simp
   ring
 
+/-- `d/dy Σ_m e^{y m} = Σ_m m e^{y m}` (`momentSum`). -/
 lemma hasDerivAt_partitionSum (N : ℕ) (y : ℝ) :
     HasDerivAt (partitionSum N) (momentSum N y) y := by
   unfold partitionSum momentSum
@@ -227,22 +243,26 @@ theorem spec_half_eq_tanh {z : ℝ} (hz : z ≠ 0) :
 
 /-! ## Weak field: Curie's law -/
 
+/-- `Σ_{k<n} k = n (n − 1)/2`. -/
 lemma sum_range_cast (n : ℕ) : ∑ k ∈ range n, (k : ℝ) = n * (n - 1) / 2 := by
   induction n with
   | zero => simp
   | succ n ih => rw [sum_range_succ, ih]; push_cast; ring
 
+/-- `Σ_{k<n} k² = n (n − 1)(2n − 1)/6`. -/
 lemma sum_range_cast_sq (n : ℕ) : ∑ k ∈ range n, (k : ℝ) ^ 2 = n * (n - 1) * (2 * n - 1) / 6 := by
   induction n with
   | zero => simp
   | succ n ih => rw [sum_range_succ, ih]; push_cast; ring
 
+/-- The magnetic quantum numbers `m = −J..J` sum to `0`. -/
 lemma sum_mval (N : ℕ) : ∑ k : Fin (N + 1), mval N k = 0 := by
   simp only [mval]
   rw [Fin.sum_univ_eq_sum_range (fun k : ℕ => (k : ℝ) - N / 2) (N + 1), sum_sub_distrib,
     sum_range_cast, sum_const, card_range, nsmul_eq_mul]
   push_cast; ring
 
+/-- `Σ_m m² = (N + 1) · N (N + 2)/12`, i.e. `(2J + 1) J (J + 1)/3`. -/
 lemma sum_mval_sq (N : ℕ) :
     ∑ k : Fin (N + 1), mval N k ^ 2 = (N + 1) * (N * (N + 2) / 12) := by
   simp only [mval]
@@ -351,6 +371,7 @@ theorem curie_T {N : ℕ} {J : ℝ} (hJ : 2 * J = N) (hN : 1 ≤ N)
 
 /-! ## Strong field: saturation -/
 
+/-- `coth u → 1` as `u → ∞`. -/
 lemma coth_tendsto_atTop : Tendsto (fun u => cosh u / sinh u) atTop (𝓝 1) := by
   have h1 : Tendsto (fun u : ℝ => (1 + exp (-u) ^ 2) / (1 - exp (-u) ^ 2)) atTop
       (𝓝 ((1 + 0 ^ 2) / (1 - 0 ^ 2))) :=
@@ -374,8 +395,8 @@ theorem meanM_tendsto_atTop (N : ℕ) : Tendsto (meanM N) atTop (𝓝 ((N : ℝ)
   set a : ℝ := (N + 1) / 2 with ha
   have ha0 : 0 < a := by positivity
   have h1 := (coth_tendsto_atTop.comp (tendsto_id.const_mul_atTop ha0)).const_mul a
-  have h2 := (coth_tendsto_atTop.comp (tendsto_id.atTop_div_const (by norm_num : (0:ℝ) < 2))).const_mul
-    (1 / 2 : ℝ)
+  have h2 := (coth_tendsto_atTop.comp
+    (tendsto_id.atTop_div_const (by norm_num : (0:ℝ) < 2))).const_mul (1 / 2 : ℝ)
   have h := h1.sub h2
   have hv : a * 1 - 1 / 2 * 1 = (N : ℝ) / 2 := by rw [ha]; ring
   rw [hv] at h
@@ -395,7 +416,8 @@ theorem saturation_B {N : ℕ} {J : ℝ} (hJ : 2 * J = N) {n g e hbar m_e k_B T 
     rw [mul_assoc]; positivity
   have h := ((meanM_tendsto_atTop N).comp (tendsto_id.const_mul_atTop hc)).const_mul
     (n * (g * (e * hbar / (2 * m_e))))
-  have hv : n * (g * (e * hbar / (2 * m_e))) * ((N : ℝ) / 2) = n * g * (e * hbar / (2 * m_e)) * J := by
+  have hv : n * (g * (e * hbar / (2 * m_e))) * ((N : ℝ) / 2) =
+      n * g * (e * hbar / (2 * m_e)) * J := by
     rw [← hJ]; ring
   rw [hv] at h
   refine h.congr fun B => ?_
@@ -412,7 +434,8 @@ theorem saturation_T {N : ℕ} {J : ℝ} (hJ : 2 * J = N) {n g e hbar m_e k_B B 
   have hy : Tendsto (fun T : ℝ => g * (e * hbar / (2 * m_e)) * B / k_B * T⁻¹) (𝓝[>] 0) atTop :=
     tendsto_inv_nhdsGT_zero.const_mul_atTop hc
   have h := ((meanM_tendsto_atTop N).comp hy).const_mul (n * (g * (e * hbar / (2 * m_e))))
-  have hv : n * (g * (e * hbar / (2 * m_e))) * ((N : ℝ) / 2) = n * g * (e * hbar / (2 * m_e)) * J := by
+  have hv : n * (g * (e * hbar / (2 * m_e))) * ((N : ℝ) / 2) =
+      n * g * (e * hbar / (2 * m_e)) * J := by
     rw [← hJ]; ring
   rw [hv] at h
   refine h.congr' ?_

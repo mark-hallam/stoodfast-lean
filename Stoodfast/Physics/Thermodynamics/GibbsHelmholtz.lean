@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Thermodynamics.HeatCapacity
 
+/-!
 # Physics layer · thermodynamics · the Gibbs–Helmholtz relation
 
 At fixed pressure, let the enthalpy `H(T)` and entropy `S(T)` of a system (or the
@@ -13,23 +18,36 @@ to Thermostatistics*, 2nd ed., Wiley 1985, ch. 5 — section to check; P. Atkins
 and J. Keeler, *Atkins' Physical Chemistry*, 11th ed., OUP 2018, Topic 3D, Eq. 3D.5 for
 `G = H − TS` and Topic 3E for the Gibbs–Helmholtz equation, Eq. 3E.10 — to check).
 
-**What is proved.**
-* `gibbs_hasDerivAt` — `dG/dT = −S(T)` (the heat-capacity terms cancel).
-* `gibbs_helmholtz` — the Gibbs–Helmholtz equation `d(G/T)/dT = −H(T)/T²`, for *any*
-  heat capacity (not only a constant one).
-* `neg_gibbs_div_RT_hasDerivAt` — the form used by chemistry and phase equilibrium:
-  `d/dT (−G/(R T)) = H(T)/(R T²)`.
-* `gibbsMK`, `gibbsMK_eq`, `gibbsMK_const` — the closed form of `G(T)` for the Maier–Kelley
-  heat capacity `C_p = a + bT + c/T²` and for a constant heat capacity, and
-  `gibbs_unique` — that this closed form is the only `G = H − TS` built from an `H`, `S`
-  obeying the two heat-capacity relations with given values at `T₀`.
+## Main definitions
 
-**What is assumed.** Only the two heat-capacity relations and the definition `G = H − TS`
-(no phase change in the temperature range).
-**Not proved.** The relations `dH/dT = C_p`, `dS/dT = C_p/T` themselves (they are the
+* `gibbs`: the Gibbs energy `G(T) = H(T) − T S(T)`.
+* `gibbsMK`: the Gibbs energy for the Maier–Kelley heat capacity `C_p = a + bT + c/T²`.
+
+## Main results
+
+* `gibbs_hasDerivAt`: `dG/dT = −S(T)` (the heat-capacity terms cancel).
+* `gibbs_helmholtz`: the Gibbs–Helmholtz equation `d(G/T)/dT = −H(T)/T²`, for *any*
+  heat capacity (not only a constant one).
+* `neg_gibbs_div_RT_hasDerivAt`: the form used by chemistry and phase equilibrium:
+  `d/dT (−G/(R T)) = H(T)/(R T²)`.
+* `gibbsMK_eq`: the closed form of `G(T)` for the Maier–Kelley heat capacity.
+* `gibbsMK_const`: the closed form for a constant heat capacity,
+  `G(T) = H₀ − T S₀ + C_p ((T − T₀) − T ln(T/T₀))`.
+* `gibbsMK_hasDerivAt`: `dG/dT = −S` for the Maier–Kelley closed form.
+* `gibbs_unique`: this closed form is the only `G = H − TS` built from an `H`, `S` obeying
+  the two heat-capacity relations with given values at `T₀`.
+* `dim_gibbs_helmholtz`: the units of `d(G/T)/dT = −H/T²` agree.
+
+## Assumptions
+
+Only the two heat-capacity relations and the definition `G = H − TS` (no phase change in
+the temperature range).
+
+## Not proved
+
+The relations `dH/dT = C_p`, `dS/dT = C_p/T` themselves (they are the
 definition of `C_p` at constant pressure together with `dH = T dS` at fixed pressure).
 -/
-import Stoodfast.Physics.Thermodynamics.HeatCapacity
 
 noncomputable section
 
@@ -44,7 +62,7 @@ def gibbs (H S : ℝ → ℝ) (T : ℝ) : ℝ := H T - T * S T
 theorem gibbs_hasDerivAt {H S : ℝ → ℝ} {Cp T : ℝ} (hT : T ≠ 0) (hH : HasDerivAt H Cp T)
     (hS : HasDerivAt S (Cp / T) T) : HasDerivAt (gibbs H S) (-S T) T := by
   have h := hH.sub ((hasDerivAt_id' T).mul hS)
-  show HasDerivAt (fun x => H x - x * S x) _ T
+  change HasDerivAt (fun x => H x - x * S x) _ T
   convert h using 1
   field_simp
   ring
@@ -77,6 +95,8 @@ theorem neg_gibbs_div_RT_hasDerivAt {H S : ℝ → ℝ} {Cp T R : ℝ} (hR : R �
 def gibbsMK (H₀ S₀ a b c T₀ : ℝ) : ℝ → ℝ :=
   gibbs (enthalpyMK H₀ a b c T₀) (entropyMK S₀ a b c T₀)
 
+/-- The Maier–Kelley Gibbs energy written out: `G(T) = H(T) − T S(T)` with the closed forms
+of `H` and `S` for `C_p = a + bT + c/T²`. -/
 theorem gibbsMK_eq (H₀ S₀ a b c T₀ T : ℝ) :
     gibbsMK H₀ S₀ a b c T₀ T =
       (H₀ + a * (T - T₀) + b / 2 * (T ^ 2 - T₀ ^ 2) - c * (1 / T - 1 / T₀))

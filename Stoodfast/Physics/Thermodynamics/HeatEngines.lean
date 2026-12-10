@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Thermodynamics.IdealGas
 
+/-!
 # Physics layer · thermodynamics · the air-standard Diesel cycle
 
 The air-standard Diesel cycle for `n` moles of an ideal gas with constant molar heat
@@ -15,18 +20,28 @@ Engineering Approach*, 8th ed., McGraw-Hill 2015, section 9-6 — to check):
 Heat in `Q_in = n C_p (T₃ − T₂)`, heat out `Q_out = n C_V (T₄ − T₁)`, efficiency
 `η = 1 − Q_out/Q_in`.
 
-**What is proved.**
-* `diesel_efficiency` — with the two adiabats taken as *any* solutions of the adiabatic
+## Main definitions
+
+* `dieselEfficiency`: `η = 1 − (r_c^γ − 1)/(γ r^(γ−1) (r_c − 1))`.
+
+## Main results
+
+* `diesel_efficiency`: with the two adiabats taken as *any* solutions of the adiabatic
   equation `dT/dV = −(γ − 1) T/V` (from `IdealGas`) and the isobar from `p V = n R T`,
   `η = 1 − (r_c^γ − 1)/(γ r^(γ−1) (r_c − 1))`, the spec `diesel-cycle-efficiency`.
-* `tendsto_diesel_otto` — as `r_c → 1` the efficiency tends to the Otto value `1 − r^(1−γ)`.
-* `tendsto_diesel_large_r` — as `r → ∞` (for `γ > 1`) the efficiency tends to 1.
+* `tendsto_rpow_sub_one_div`: `(r_c^γ − 1)/(r_c − 1) → γ` as `r_c → 1`.
+* `tendsto_diesel_otto`: as `r_c → 1` the efficiency tends to the Otto value `1 − r^(1−γ)`.
+* `tendsto_diesel_large_r`: as `r → ∞` (for `γ > 1`) the efficiency tends to 1.
 
-**What is assumed.** Ideal gas, constant heat capacities, reversible adiabats and the
-air-standard idealisation (heat addition and rejection replace combustion and exhaust).
-**Not proved.** Anything about real engines.
+## Assumptions
+
+Ideal gas, constant heat capacities, reversible adiabats and the air-standard idealisation
+(heat addition and rejection replace combustion and exhaust).
+
+## Not proved
+
+Anything about real engines.
 -/
-import Stoodfast.Physics.Thermodynamics.IdealGas
 
 noncomputable section
 

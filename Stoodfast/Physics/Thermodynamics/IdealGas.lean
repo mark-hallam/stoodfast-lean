@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Thermodynamics.LinearODE
+import Stoodfast.Units.Dimension
 
+/-!
 # Physics layer · thermodynamics · the ideal gas
 
 The ideal gas: `n` moles at temperature `T` in volume `V` exert the pressure
@@ -14,26 +20,38 @@ section 3.4 — to check; P. Atkins, J. de Paula and J. Keeler, *Atkins' Physica
 expansion, Eq. 2A.9), Topic 2B (`C_p − C_V = nR`, Eq. 2B.9) and Topic 2E (adiabatic
 changes, Eq. 2E.2a and 2E.6) — equation numbers to check).
 
-**What is proved.**
-* `idealGas_pV` — `p V = n R T` for the defining pressure.
-* `isothermal_work` — the work done *by* the gas in a reversible isothermal expansion,
+## Main definitions
+
+* `idealPressure`: `p = n R T / V`.
+* `gammaIdeal`: the heat-capacity ratio `γ = (C_V + R)/C_V`.
+
+## Main results
+
+* `idealGas_pV`: `p V = n R T` for the defining pressure.
+* `isothermal_work`: the work done *by* the gas in a reversible isothermal expansion,
   `∫_{V₁}^{V₂} p dV = n R T ln(V₂/V₁)`.
-* `mayer` — with `H = U + pV` and `pV = nRT`, `dH/dT = n C_V + n R` (Mayer's relation
+* `mayer`: with `H = U + pV` and `pV = nRT`, `dH/dT = n C_V + n R` (Mayer's relation
   `C_p − C_V = n R`).
-* `adiabat_ode_of_first_law` — the first law for a reversible adiabatic change of an ideal
+* `gammaIdeal_sub_one`: `γ − 1 = R / C_V`.
+* `adiabat_ode_of_first_law`: the first law for a reversible adiabatic change of an ideal
   gas, `n C_V dT = −p dV`, gives the equation `dT/dV = −(γ − 1) T / V` with `γ = C_p/C_V`
   and `C_p = C_V + R` (molar).
-* `adiabat_TV_const` — every positive-volume solution of that equation keeps
-  `T V^(γ−1)` constant (uniqueness, through `eq_mul_exp_of_hasDerivAt_Ioi`), and
-  `adiabat_solution_hasDerivAt` — `T₁ (V₁/V)^(γ−1)` is a solution (existence).
-* `adiabat_pVgamma_const` — then `p V^γ` is constant too.
+* `adiabat_TV_const`: every positive-volume solution of that equation keeps
+  `T V^(γ−1)` constant (uniqueness, through `eq_mul_exp_of_hasDerivAt_Ioi`).
+* `adiabat_solution_hasDerivAt`: `T₁ (V₁/V)^(γ−1)` is a solution (existence).
+* `adiabat_pVgamma_const`: then `p V^γ` is constant too.
+* `dim_idealPressure`: `n R T / V` has the unit of a pressure.
+* `dim_isothermal_work`: `n R T` has the unit of an energy.
 
-**What is assumed.** The ideal-gas equation of state and Joule's law (both definitions here);
-reversibility; for the adiabat, a constant molar `C_V > 0`.
-**Not proved.** That any real gas is ideal; irreversible processes.
+## Assumptions
+
+The ideal-gas equation of state and Joule's law (both definitions here); reversibility; for
+the adiabat, a constant molar `C_V > 0`.
+
+## Not proved
+
+That any real gas is ideal; irreversible processes.
 -/
-import Stoodfast.Physics.Thermodynamics.LinearODE
-import Stoodfast.Units.Dimension
 
 noncomputable section
 
@@ -66,6 +84,7 @@ theorem mayer {U : ℝ → ℝ} {n R Cv T : ℝ} (hU : HasDerivAt U (n * Cv) T) 
 /-- Heat-capacity ratio `γ = C_p / C_V` with the molar `C_p = C_V + R`. -/
 def gammaIdeal (R Cv : ℝ) : ℝ := (Cv + R) / Cv
 
+/-- `γ − 1 = R / C_V` for `C_V ≠ 0`. -/
 theorem gammaIdeal_sub_one (R Cv : ℝ) (hCv : Cv ≠ 0) : gammaIdeal R Cv - 1 = R / Cv := by
   unfold gammaIdeal
   field_simp

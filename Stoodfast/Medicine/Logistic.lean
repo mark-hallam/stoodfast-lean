@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.ForwardUniqueness
+import Stoodfast.Units.Constants
 
+/-!
 # Medicine layer · logistic growth (Verhulst)
 
 **The model.** A population (of cells, bacteria, a tumour, people) grows at per-capita rate
@@ -10,30 +16,37 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
 
 Its solution is the logistic curve `N(t) = K N₀ / (N₀ + (K − N₀) e^{−r t})`.
 
-Sources:
-* P.-F. Verhulst, *Corresp. Math. Phys.* 10, 113 (1838).
-* J. D. Murray, *Mathematical Biology I: An Introduction*, 3rd ed. (Springer, 2002), section
-  1.1 (continuous growth models; the logistic equation) (section to check).
+## Honest status
 
-**Honest status.** An idealised phenomenological model; `r` and `K` are fitted. Lean proves
+An idealised phenomenological model; `r` and `K` are fitted. Lean proves
 that the stated curve solves the model, is its only solution forward in time, and tends to
 `K`; not that any real population grows logistically.
 
-**What is proved.**
-* `logistic_den_pos` — for `N₀ > 0`, `K > 0`, `r ≥ 0` the denominator is positive for all
+## Main results
+
+* `logistic_den_pos`: for `N₀ > 0`, `K > 0`, `r ≥ 0` the denominator is positive for all
   `t ≥ 0`, so the curve is defined for all forward time.
-* `logistic_solves` — the curve solves the equation for `t ≥ 0`.
-* `logistic_unique` — any solution for `t ≥ 0` equals the curve (Grönwall, via the physics
+* `logistic_solves`: the curve solves the equation for `t ≥ 0`.
+* `logistic_unique`: any solution for `t ≥ 0` equals the curve (Grönwall, via the physics
   layer's `eq_zero_of_hasDerivAt_mul_Ici`).
-* `logistic_tendsto` — `N(t) → K` as `t → ∞` (for `r > 0`).
-* `logistic_inverse_linear` — `1/N − 1/K` decays exponentially with rate `r` (the classical
+* `logistic_tendsto`: `N(t) → K` as `t → ∞` (for `r > 0`).
+* `logistic_inverse_linear`: `1/N − 1/K` decays exponentially with rate `r` (the classical
   linearisation by the substitution `u = 1/N`).
 
-**What is assumed.** The model equation; `N₀ > 0`, `K > 0`, `r ≥ 0`.
-**What is NOT proved.** Backward-in-time behaviour; stochastic or delayed versions.
+## Assumptions
+
+The model equation; `N₀ > 0`, `K > 0`, `r ≥ 0`.
+
+## Not proved
+
+Backward-in-time behaviour; stochastic or delayed versions.
+
+## References
+
+* P.-F. Verhulst, *Corresp. Math. Phys.* 10, 113 (1838).
+* J. D. Murray, *Mathematical Biology I: An Introduction*, 3rd ed. (Springer, 2002), section
+  1.1 (continuous growth models; the logistic equation) (section to check).
 -/
-import Stoodfast.Physics.Kinetics.ForwardUniqueness
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -53,6 +66,8 @@ def logistic (r K N₀ t : ℝ) : ℝ := K * N₀ / logisticDen r K N₀ t
 
 variable {r K N₀ : ℝ}
 
+/-- For `N₀ > 0`, `K > 0`, `r ≥ 0` the denominator `N₀ + (K − N₀) e^{−r t}` is positive for
+all `t ≥ 0`. -/
 theorem logistic_den_pos (hN : 0 < N₀) (hK : 0 < K) (hr : 0 ≤ r) {t : ℝ} (ht : 0 ≤ t) :
     0 < logisticDen r K N₀ t := by
   unfold logisticDen
@@ -63,6 +78,8 @@ theorem logistic_den_pos (hN : 0 < N₀) (hK : 0 < K) (hr : 0 ≤ r) {t : ℝ} (
   · nlinarith
   · nlinarith
 
+/-- Wherever its denominator is nonzero, the logistic curve satisfies
+`N' = r N (1 − N/K)`. -/
 theorem logistic_hasDerivAt {t : ℝ} (hd : logisticDen r K N₀ t ≠ 0) :
     HasDerivAt (logistic r K N₀) (r * logistic r K N₀ t * (1 - logistic r K N₀ t / K)) t := by
   have hE := ((hasDerivAt_id' t).const_mul (-r)).exp
@@ -117,7 +134,8 @@ theorem logistic_tendsto (hN : 0 < N₀) (hr : 0 < r) :
   have := (tendsto_const_nhds (x := K * N₀)).div hden hN.ne'
   rwa [mul_div_assoc, div_self hN.ne', mul_one] at this
 
-/-- **Linearisation by `u = 1/N`**: along the logistic curve, `1/N − 1/K = (1/N₀ − 1/K) e^{−r t}`. -/
+/-- **Linearisation by `u = 1/N`**: along the logistic curve,
+`1/N − 1/K = (1/N₀ − 1/K) e^{−r t}`. -/
 theorem logistic_inverse_linear (hN : 0 < N₀) (hK : 0 < K) (t : ℝ) :
     1 / logistic r K N₀ t - 1 / K = (1 / N₀ - 1 / K) * exp (-r * t) := by
   simp only [logistic, logisticDen]

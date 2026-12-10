@@ -1,22 +1,30 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · optics · on-axis intensity of a defocused circular pupil
 
 **Formula (cited definition).** For a uniform circular pupil with defocus parameter `u`, the
 normalised on-axis intensity (Strehl ratio) is `S(u) = (sin(u/4)/(u/4))²` (M. Born and E. Wolf,
 *Principles of Optics*, §8.8, to check). The pupil-average derivation is NOT reproduced.
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
 * `strehl_envelope`: `S(u) = 16 sin²(u/4)/u²` exactly (the spec's "large defocus envelope" form
   is an identity, valid for every `u`).
 * `strehl_small_defocus`: `(1 − S(u))/(u²/48) → 1` as `u → 0`, i.e. `S ≈ 1 − u²/48`.
 * `strehl_le_one`: `0 ≤ S ≤ 1`.
 
-**What is NOT proved.** The derivation from the diffraction integral; aberrations other than
+## Not proved
+
+The derivation from the diffraction integral; aberrations other than
 defocus.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -34,6 +42,7 @@ theorem strehl_envelope (u : ℝ) : strehl u = 16 * sin (u / 4) ^ 2 / u ^ 2 := b
   · simp [h]
   · field_simp; ring
 
+/-- The Strehl ratio lies in `[0, 1]`: `0 ≤ S(u) ≤ 1` for every `u`. -/
 theorem strehl_le_one (u : ℝ) : 0 ≤ strehl u ∧ strehl u ≤ 1 := by
   refine ⟨sq_nonneg _, ?_⟩
   unfold strehl

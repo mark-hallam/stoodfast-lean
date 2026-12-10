@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.Sommerfeld
 
+/-!
 # Physics layer · statistical mechanics · the Sommerfeld term for real orders
 
 `Sommerfeld.lean` proves the `π²/6` term exactly for integer orders by a reflection trick.
@@ -13,7 +18,9 @@ particular the half-integer orders of a three-dimensional electron gas), as a li
 Physics* (1976), Appendix C — equation number to check). Convention: unnormalised
 `F_j(η) = ∫₀^∞ x^j / (1 + exp(x − η)) dx`.
 
-**Method.** Integration by parts gives `(j+1) F_j(η) = ∫₀^∞ x^{j+1} w(x − η) dx` with the
+## Method
+
+Integration by parts gives `(j+1) F_j(η) = ∫₀^∞ x^{j+1} w(x − η) dx` with the
 bell-shaped weight `w = f(1 − f) = −∂f/∂x`. Splitting at the Fermi level and reflecting
 (`w` is even) gives `∫₀^∞ [(η+u)^a + 1_{u≤η}(η−u)^a] w(u) du` with `a = j + 1`
 (`moment_split`). A third-order Taylor bound for `(1+v)^a + (1−v)^a`
@@ -21,17 +28,19 @@ bell-shaped weight `w = f(1 − f) = −∂f/∂x`. Splitting at the Fermi level
 convergence then give the limit, using `∫₀^∞ w = 1/2` and `∫₀^∞ u² w = 2F_1(0) = π²/6`
 (`Sommerfeld.lean`).
 
-**What is proved.**
-* `abs_pp_sub_le` — `|(1+v)^a + (1−v)^a − 2 − a(a−1)v²| ≤ 8|a(a−1)(a−2)| v³` for
+## Main results
+
+* `abs_pp_sub_le`: `|(1+v)^a + (1−v)^a − 2 − a(a−1)v²| ≤ 8|a(a−1)(a−2)| v³` for
   `0 < a ≤ 3`, `0 ≤ v ≤ 1/2`.
-* `moment_split`, `integral_bell`, `integral_sq_bell` — the integral identities above.
-* `fermi_sommerfeld_second` — `η² [(j+1) F_j(η)/η^{j+1} − 1] → j(j+1)π²/6` for
+* `moment_split`, `integral_bell`, `integral_sq_bell`: the integral identities above.
+* `fermi_sommerfeld_second`: `η² [(j+1) F_j(η)/η^{j+1} − 1] → j(j+1)π²/6` for
   `−1 < j ≤ 2`.
 
-**What is NOT proved.** Orders `j > 2` by this route (the Taylor bound uses `a ≤ 3`; integer
+## Not proved
+
+Orders `j > 2` by this route (the Taylor bound uses `a ≤ 3`; integer
 orders up to 4 are exact in `Sommerfeld.lean`); terms beyond second order for non-integer `j`.
 -/
-import Stoodfast.Physics.StatMech.Sommerfeld
 
 noncomputable section
 namespace Stoodfast.Physics.FermiDirac
@@ -42,6 +51,7 @@ def pp (b t : ℝ) : ℝ := (1 + t) ^ b + (1 - t) ^ b
 /-- `mm b t = (1+t)^b − (1−t)^b`. -/
 def mm (b t : ℝ) : ℝ := (1 + t) ^ b - (1 - t) ^ b
 
+/-- `d/dt [(1+t)^b + (1−t)^b] = b [(1+t)^{b−1} − (1−t)^{b−1}]` for `−1 < t < 1`. -/
 lemma hasDerivAt_pp (b t : ℝ) (h1 : 0 < 1 + t) (h2 : 0 < 1 - t) :
     HasDerivAt (pp b) (b * mm (b - 1) t) t := by
   have e1 := ((hasDerivAt_id' t).const_add 1).rpow_const (p := b) (Or.inl h1.ne')
@@ -49,6 +59,7 @@ lemma hasDerivAt_pp (b t : ℝ) (h1 : 0 < 1 + t) (h2 : 0 < 1 - t) :
   refine (e1.add e2).congr_deriv ?_
   unfold mm; ring
 
+/-- `d/dt [(1+t)^b − (1−t)^b] = b [(1+t)^{b−1} + (1−t)^{b−1}]` for `−1 < t < 1`. -/
 lemma hasDerivAt_mm (b t : ℝ) (h1 : 0 < 1 + t) (h2 : 0 < 1 - t) :
     HasDerivAt (mm b) (b * pp (b - 1) t) t := by
   have e1 := ((hasDerivAt_id' t).const_add 1).rpow_const (p := b) (Or.inl h1.ne')
@@ -56,6 +67,7 @@ lemma hasDerivAt_mm (b t : ℝ) (h1 : 0 < 1 + t) (h2 : 0 < 1 - t) :
   refine (e1.sub e2).congr_deriv ?_
   unfold pp; ring
 
+/-- For `−3 ≤ b ≤ 0` and `0 ≤ t ≤ 1/2`, both `(1+t)^b` and `(1−t)^b` are at most `8`. -/
 lemma rpow_le_eight (b t : ℝ) (hb0 : b ≤ 0) (hb3 : -3 ≤ b) (ht0 : 0 ≤ t) (ht : t ≤ 1 / 2) :
     (1 + t) ^ b ≤ 8 ∧ (1 - t) ^ b ≤ 8 := by
   constructor
@@ -65,6 +77,7 @@ lemma rpow_le_eight (b t : ℝ) (hb0 : b ≤ 0) (hb3 : -3 ≤ b) (ht0 : 0 ≤ t)
       _ ≤ (1 / 2 : ℝ) ^ (-3 : ℝ) := rpow_le_rpow_of_exponent_ge (by norm_num) (by norm_num) hb3
       _ = 8 := by rw [rpow_neg (by norm_num)]; norm_num
 
+/-- For `−3 ≤ b ≤ 0` and `0 ≤ t ≤ 1/2`, `|(1+t)^b − (1−t)^b| ≤ 8`. -/
 lemma abs_mm_le (b t : ℝ) (hb0 : b ≤ 0) (hb3 : -3 ≤ b) (ht0 : 0 ≤ t) (ht : t ≤ 1 / 2) :
     |mm b t| ≤ 8 := by
   obtain ⟨h1, h2⟩ := rpow_le_eight b t hb0 hb3 ht0 ht
@@ -85,7 +98,8 @@ theorem abs_pp_sub_le (a v : ℝ) (ha0 : 0 < a) (ha3 : a ≤ 3) (hv0 : 0 ≤ v) 
     intro t ht
     have h := (convex_Icc (0:ℝ) t).norm_image_sub_le_of_norm_hasDerivWithin_le
       (f := pp (a - 2)) (f' := fun s => (a - 2) * mm (a - 2 - 1) s) (C := 8 * |a - 2|)
-      (fun s hs => (hasDerivAt_pp (a - 2) s (by linarith [hs.1]) (by linarith [hs.2, ht.2])).hasDerivWithinAt)
+      (fun s hs => (hasDerivAt_pp (a - 2) s (by linarith [hs.1])
+        (by linarith [hs.2, ht.2])).hasDerivWithinAt)
       (fun s hs => by
         rw [Real.norm_eq_abs, abs_mul, mul_comm 8]
         exact mul_le_mul_of_nonneg_left (abs_mm_le _ _ (by linarith) (by linarith) hs.1
@@ -94,7 +108,8 @@ theorem abs_pp_sub_le (a v : ℝ) (ha0 : 0 < a) (ha3 : a ≤ 3) (hv0 : 0 ≤ v) 
     rw [pp0, Real.norm_eq_abs, Real.norm_eq_abs, sub_zero, abs_of_nonneg ht.1] at h
     exact h
   -- step 2: |mm(a−1) t − 2(a−1)t| ≤ 8|a−1||a−2| v t
-  have s2 : ∀ t ∈ Icc (0:ℝ) v, |mm (a - 1) t - 2 * (a - 1) * t| ≤ 8 * |a - 1| * |a - 2| * v * t := by
+  have s2 : ∀ t ∈ Icc (0:ℝ) v,
+      |mm (a - 1) t - 2 * (a - 1) * t| ≤ 8 * |a - 1| * |a - 2| * v * t := by
     intro t ht
     have h := (convex_Icc (0:ℝ) t).norm_image_sub_le_of_norm_hasDerivWithin_le
       (f := fun s => mm (a - 1) s - 2 * (a - 1) * s)
@@ -148,8 +163,10 @@ theorem abs_pp_sub_le (a v : ℝ) (ha0 : 0 < a) (ha3 : a ≤ 3) (hv0 : 0 ≤ v) 
 /-- The bell-shaped weight `w(u) = f(u)(1 − f(u))` at `η = 0` (equal to `−∂f/∂u`). -/
 def bell (u : ℝ) : ℝ := occ 0 u * (1 - occ 0 u)
 
+/-- Shifting the Fermi level: `occ η x = occ 0 (x − η)`. -/
 lemma occ_shift (η x : ℝ) : occ η x = occ 0 (x - η) := by simp [occ]
 
+/-- The bell weight is even: `w(−u) = w(u)`. -/
 lemma bell_neg (u : ℝ) : bell (-u) = bell u := by
   have h : occ 0 (-u) = 1 - occ 0 u := by
     simp only [occ, sub_zero, exp_neg]
@@ -158,13 +175,16 @@ lemma bell_neg (u : ℝ) : bell (-u) = bell u := by
     ring
   simp only [bell, h]; ring
 
+/-- The bell weight is non-negative. -/
 lemma bell_nonneg (u : ℝ) : 0 ≤ bell u := by
   have h1 := occ_pos 0 u; have h2 := occ_le_one 0 u
   unfold bell; nlinarith
 
+/-- The bell weight is continuous. -/
 lemma bell_continuous : Continuous bell := by
   unfold bell; exact (occ_continuous 0).mul (continuous_const.sub (occ_continuous 0))
 
+/-- `(u + η)^a w(u)` is integrable on `(0, ∞)` for `a, η > 0`. -/
 lemma split_up_integrableOn (a η : ℝ) (ha : 0 < a) (hη : 0 < η) :
     IntegrableOn (fun u => (u + η) ^ a * bell u) (Ioi 0) := by
   set g : ℝ → ℝ := fun x => x ^ a * (occ η x * (1 - occ η x)) with hg
@@ -180,6 +200,7 @@ lemma split_up_integrableOn (a η : ℝ) (ha : 0 < a) (hη : 0 < η) :
   refine this.congr_fun (fun u _ => ?_) measurableSet_Ioi
   simp only [Function.comp_apply, hgx, add_sub_cancel_right]
 
+/-- `1_{u≤η} (η − u)^a w(u)` is integrable on `(0, ∞)` for `a > 0`. -/
 lemma split_down_integrableOn (a η : ℝ) (ha : 0 < a) :
     IntegrableOn ((Iic η).indicator (fun u => (η - u) ^ a * bell u)) (Ioi 0) := by
   have hcont : ContinuousOn (fun u => (η - u) ^ a * bell u) (Icc 0 η) := by
@@ -235,6 +256,7 @@ theorem moment_split (a η : ℝ) (ha : 0 < a) (hη : 0 < η) :
   rw [integral_add hupi hindi, hind, ← hdown, ← hup, add_comm, ← hsplit]
 
 
+/-- `∫₀^∞ w(u) du = 1/2`. -/
 lemma integral_bell : ∫ u in Ioi (0:ℝ), bell u = 1 / 2 := by
   have hderiv : ∀ x ∈ Ici (0:ℝ), HasDerivAt (fun y => -occ 0 y) (bell x) x := by
     intro x _
@@ -256,6 +278,7 @@ lemma integral_bell : ∫ u in Ioi (0:ℝ), bell u = 1 / 2 := by
   rw [integral_Ioi_of_hasDerivAt_of_tendsto' hderiv hint hlim]
   simp [occ]; norm_num
 
+/-- `∫₀^∞ u² w(u) du = π²/6`. -/
 lemma integral_sq_bell : ∫ u in Ioi (0:ℝ), u ^ 2 * bell u = π ^ 2 / 6 := by
   have h := moment_occ_deriv 2 0 two_pos
   rw [show (2:ℝ) - 1 = 1 by norm_num, fermi_one_zero] at h
@@ -263,6 +286,7 @@ lemma integral_sq_bell : ∫ u in Ioi (0:ℝ), u ^ 2 * bell u = π ^ 2 / 6 := by
   refine setIntegral_congr_fun measurableSet_Ioi (fun u _ => ?_)
   simp only [bell, rpow_two]
 
+/-- `u^k w(u)` is integrable on `(0, ∞)` for every natural `k`. -/
 lemma integrableOn_pow_bell (k : ℕ) : IntegrableOn (fun u => u ^ k * bell u) (Ioi 0) := by
   have := moment_integrableOn (k:ℝ) 0 (by have := k.cast_nonneg (α := ℝ); linarith)
   refine this.congr_fun (fun u _ => ?_) measurableSet_Ioi
@@ -278,6 +302,7 @@ def sq (a η u : ℝ) : ℝ :=
 /-- Constant of the domination bound. -/
 def sqConst (a : ℝ) : ℝ := |a * (a - 1)| + 8 * |a * (a - 1) * (a - 2)| + 25
 
+/-- Domination bound: `|sq a η u| ≤ sqConst a · (u² + u³)` for `0 < a ≤ 3`, `η ≥ 1`, `u > 0`. -/
 lemma abs_sq_le (a η u : ℝ) (ha0 : 0 < a) (ha3 : a ≤ 3) (hη : 1 ≤ η) (hu : 0 < u) :
     |sq a η u| ≤ sqConst a * (u ^ 2 + u ^ 3) := by
   have hη0 : 0 < η := by linarith
@@ -296,7 +321,7 @@ lemma abs_sq_le (a η u : ℝ) (ha0 : 0 < a) (ha3 : a ≤ 3) (hη : 1 ≤ η) (h
   rw [abs_mul, abs_of_nonneg (by positivity : (0:ℝ) ≤ η ^ 2)]
   rcases le_or_gt v (1 / 2) with hv | hv
   · have huη : u ∈ Iic η := by
-      show u ≤ η
+      change u ≤ η
       have : u = v * η := by rw [hvdef]; field_simp
       nlinarith
     rw [indicator_of_mem huη]
@@ -344,6 +369,7 @@ lemma abs_sq_le (a η u : ℝ) (ha0 : 0 < a) (ha3 : a ≤ 3) (hη : 1 ≤ η) (h
       _ ≤ 25 * u ^ 2 + 25 * u ^ 3 := by rw [e2]; nlinarith
       _ ≤ _ := by nlinarith
 
+/-- Pointwise limit: `sq a η u → a(a − 1) u²` as `η → ∞`, for `0 < a ≤ 3` and `u > 0`. -/
 lemma tendsto_sq (a u : ℝ) (ha0 : 0 < a) (ha3 : a ≤ 3) (hu : 0 < u) :
     Tendsto (fun η => sq a η u) atTop (𝓝 (a * (a - 1) * u ^ 2)) := by
   set K := 8 * |a * (a - 1) * (a - 2)|
@@ -355,7 +381,7 @@ lemma tendsto_sq (a u : ℝ) (ha0 : 0 < a) (ha3 : a ≤ 3) (hu : 0 < u) :
   set v := u / η with hvdef
   have hv0 : 0 ≤ v := (div_pos hu hη0).le
   have hv : v ≤ 1 / 2 := by rw [hvdef, div_le_iff₀ hη0]; linarith
-  have huη : u ∈ Iic η := by show u ≤ η; linarith
+  have huη : u ∈ Iic η := by change u ≤ η; linarith
   have hT := abs_pp_sub_le a v ha0 ha3 hv0 hv
   have e : sq a η u - a * (a - 1) * u ^ 2 = η ^ 2 * (pp a v - 2 - a * (a - 1) * v ^ 2) := by
     unfold sq pp

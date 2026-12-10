@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Continuum.IsentropicFlow
+import Stoodfast.Physics.Continuum.JumpConditions
 
+/-!
 # Fields · fluids · supersonic Pitot tube (Rayleigh Pitot formula)
 
 **The spec.** A Pitot tube in a supersonic stream reads the stagnation pressure `p₀₂` behind the
@@ -10,7 +16,8 @@ normal shock standing in front of it. The free-stream Mach number `M₁` is the 
 
 with `P = p₀₂/p₁` (Rayleigh's Pitot formula in logarithmic form).
 
-**What is proved.**
+## Main results
+
 * `pitot_derived` (derivation through the roots): if stations 1 and 2 satisfy the
   Rankine–Hugoniot conditions with a real jump (root `normalShock_pressureRatio`), and the gas
   behind the shock is brought to rest isentropically (roots `Isentrope`,
@@ -19,13 +26,15 @@ with `P = p₀₂/p₁` (Rayleigh's Pitot formula in logarithmic form).
 * `pitot_existsUnique` (well-posedness): for `γ > 1` and `P > ((γ + 1)/2)^{γ/(γ−1)}` (the sonic
   Pitot ratio) `g` has exactly one root `x > 1`.
 
+## References
+
 (Anderson, *Modern Compressible Flow*, 3rd ed., 2003, §3.7 and eq. 3.83, Rayleigh Pitot tube
 formula; Liepmann & Roshko, *Elements of Gasdynamics*, 1957, §2.10; numbers to check.)
 
-**Not proved.** The two stated limits (hypersonic and weak-shock).
+## Not proved
+
+The two stated limits (hypersonic and weak-shock).
 -/
-import Stoodfast.Physics.Continuum.IsentropicFlow
-import Stoodfast.Physics.Continuum.JumpConditions
 
 noncomputable section
 

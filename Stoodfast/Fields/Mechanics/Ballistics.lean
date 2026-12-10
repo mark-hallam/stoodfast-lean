@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Mechanics spec: ballistic range on a spherical planet — the flat-Earth limit
 
 **What this file says.** The spec `spherical-earth-ballistic-range` gives the ground range of
@@ -9,15 +14,22 @@ planet of radius `R` with surface gravity `g` (an arc of a Kepler ellipse):
 
   `2 R arccos((1 − q cos²θ)/√(1 + q (q − 2) cos²θ))`,  `q = v²/(g R)`.
 
-**What is proved.** `ballistic_flat_earth`: for `v, g > 0` and `0 < θ < π/2`, the range tends
-to `v² sin(2θ)/g` as `R → ∞` (the flat-Earth range). The proof uses
-`sin(arccos X) = √(1 − X²) = q cos θ sin θ/√D` with `D = 1 + q(q − 2) cos²θ`, and
-`arccos X / sin(arccos X) → 1`.
+## Main results
 
-**Assumed.** The spec's closed form (from the conic orbit through the launch point).
-**Not proved.** That closed form from Newton's laws.
+* `ballistic_flat_earth`: for `v, g > 0` and `0 < θ < π/2`, the range tends to
+  `v² sin(2θ)/g` as `R → ∞` (the flat-Earth range). The proof uses
+  `sin(arccos X) = √(1 − X²) = q cos θ sin θ/√D` with `D = 1 + q(q − 2) cos²θ`
+  (`ballistic_D_eq`, `one_sub_ballX_sq`), and `arccos X / sin(arccos X) → 1`
+  (`div_sin_tendsto`).
+
+## Assumptions
+
+The spec's closed form (from the conic orbit through the launch point).
+
+## Not proved
+
+That closed form from Newton's laws.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -34,6 +46,7 @@ theorem ballistic_D_eq (q θ : ℝ) :
 /-- The argument of `arccos`. -/
 def ballX (q θ : ℝ) : ℝ := (1 - q * cos θ ^ 2) / √(1 + q * (q - 2) * cos θ ^ 2)
 
+/-- If `D = 1 + q (q − 2) cos²θ > 0` then `1 − X² = (q cos θ sin θ)²/D`, where `X = ballX q θ`. -/
 theorem one_sub_ballX_sq {q θ : ℝ} (hD : 0 < 1 + q * (q - 2) * cos θ ^ 2) :
     1 - ballX q θ ^ 2 = (q * cos θ * sin θ) ^ 2 / (1 + q * (q - 2) * cos θ ^ 2) := by
   unfold ballX
@@ -116,7 +129,7 @@ theorem ballistic_flat_earth {v g θ : ℝ} (hv : 0 < v) (hg : 0 < g) (hθ0 : 0 
   have hsin_ne : sin (arccos (ballX (v ^ 2 / (g * R)) θ)) ≠ 0 := by
     rw [h1]; positivity
   rw [h1]
-  show _ = 2 * R * arccos (ballX (v ^ 2 / (g * R)) θ)
+  change _ = 2 * R * arccos (ballX (v ^ 2 / (g * R)) θ)
   generalize arccos (ballX (v ^ 2 / (g * R)) θ) = A
   generalize √(1 + v ^ 2 / (g * R) * (v ^ 2 / (g * R) - 2) * cos θ ^ 2) = S at hsD ⊢
   have hR' := hR.ne'

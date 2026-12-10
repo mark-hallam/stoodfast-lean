@@ -1,24 +1,35 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.FermiDiracLimits
+import Stoodfast.Transport.Thermoelectrics
 
+/-!
 # Transport layer · non-degenerate limits of the thermoelectric formulas
 
 These are the "non-degenerate semiconductor" limits stated in the Stoodfast specs, proved
 from the physics layer's Fermi–Dirac limit theorems (`FermiDiracLimits.lean`) through the
 transport layer's formulas (`Thermoelectrics.lean`).
 
-* `pisarenko_nondegenerate` — spec `pisarenko`, limit "non-degenerate (Pisarenko)":
+## Main results
+
+* `pisarenko_nondegenerate`: spec `pisarenko`, limit "non-degenerate (Pisarenko)":
   `S − (k_B/e)(2 − ln(n/N_c)) → 0` as `η → −∞` (the classical Pisarenko relation,
   N. Pisarenko 1940; see also G. J. Snyder and E. S. Toberer, *Nature Mater.* 7, 105 (2008)).
-* `lorenz_*_nondegenerate` — the three Lorenz-number limits `2, 3, 4 × (k_B/e)²` in physical
-  units.
-* `einstein_nondegenerate` — spec `einstein-relation`: `D/μ → k_B T/e`.
+* `lorenz_acoustic_nondegenerate`, `lorenz_polar_nondegenerate`,
+  `lorenz_impurity_nondegenerate`: the three Lorenz-number limits `2, 3, 4 × (k_B/e)²` in
+  physical units.
+* `einstein_nondegenerate`: spec `einstein-relation`: `D/μ → k_B T/e`.
+* `hall_factor_limits`: spec `hall-factor`: the non-degenerate value `3π/8` and the metal
+  value `1` of the acoustic-scattering Hall factor.
 
-**Not proved here:** the degenerate ("metal", Sommerfeld) limits, which need the `π²/6`
+## Not proved
+
+Not proved here: the degenerate ("metal", Sommerfeld) limits, which need the `π²/6`
 term of the Fermi–Dirac integrals.
 -/
-import Stoodfast.Physics.StatMech.FermiDiracLimits
-import Stoodfast.Transport.Thermoelectrics
 
 noncomputable section
 

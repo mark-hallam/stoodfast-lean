@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Dimension
 
+/-!
 # Physics layer · continuum mechanics · hydrostatic balance
 
 **The model.** A fluid at rest under uniform gravity `g` (acting in the `−z` direction) has a
@@ -12,20 +17,24 @@ Sources: G. K. Batchelor, *An Introduction to Fluid Dynamics* (Cambridge, 1967),
 rest; section number to check); L. D. Landau and E. M. Lifshitz, *Fluid Mechanics*, 2nd ed.
 (Pergamon, 1987), §3 (hydrostatics).
 
-**What is proved.**
-* `incompressible_unique` (main theorem): for constant density `ρ`, the only pressure profile on
-  `[0, H]` in hydrostatic balance with `p(0) = p₀` is `p(z) = p₀ − ρ g z`
-  (`incompressible_solves` shows it is a solution).
+## Main results
+
+* `incompressible_unique` (main theorem): for constant density `ρ`, the only pressure profile
+  on `[0, H]` in hydrostatic balance with `p(0) = p₀` is `p(z) = p₀ − ρ g z`.
+* `incompressible_solves`: that profile is a solution.
 * `isothermal_unique`: for an ideal gas at constant temperature, `ρ = p M / (R T)`, the only
   positive-height solution through `p(z₀)` is `p(z) = p(z₀) exp(−M g (z − z₀)/(R T))`
   (direct proof: `p(z) exp(M g (z − z₀)/(R T))` has zero derivative).
-* Units: `dim_hydrostatic` (`ρ g z` is a pressure).
+* `dim_hydrostatic`: units (`ρ g z` is a pressure).
 
-**What is assumed.** Fluid at rest; uniform `g`; the density law stated in each theorem.
+## Assumptions
 
-**Not proved.** Anything about fluids in motion, variable gravity, or stratified stability.
+Fluid at rest; uniform `g`; the density law stated in each theorem.
+
+## Not proved
+
+Anything about fluids in motion, variable gravity, or stratified stability.
 -/
-import Stoodfast.Units.Dimension
 
 noncomputable section
 
@@ -41,11 +50,13 @@ def Hydrostatic (p ρ : ℝ → ℝ) (g : ℝ) (S : Set ℝ) : Prop :=
 /-- The linear pressure profile of a liquid of constant density, `p(z) = p₀ − ρ g z`. -/
 def liquidPressure (p₀ ρ g z : ℝ) : ℝ := p₀ - ρ * g * z
 
+/-- The linear profile `p(z) = p₀ − ρ g z` is in hydrostatic balance (constant density `ρ`)
+at every height. -/
 theorem incompressible_solves (p₀ ρ g : ℝ) (S : Set ℝ) :
     Hydrostatic (liquidPressure p₀ ρ g) (fun _ => ρ) g S := by
   intro z _
   have := ((hasDerivAt_id' z).const_mul (ρ * g)).const_sub p₀
-  show HasDerivAt (fun x => p₀ - ρ * g * x) _ z
+  change HasDerivAt (fun x => p₀ - ρ * g * x) _ z
   convert this using 1; ring
 
 /-- **Main theorem (incompressible hydrostatics).** For constant density `ρ`, any pressure profile

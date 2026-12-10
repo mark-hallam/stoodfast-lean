@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · optics · guided waves: directional coupler, fibre coupling, Goos–Hänchen shift
 
 **Formulas (cited definitions, not derived here).**
@@ -14,24 +19,28 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
   `D = λ₀ sin θ/(π n₁ √(sin²θ − n_r²))` (Artmann's stationary-phase formula, K. Artmann,
   *Ann. Phys.* 437, 87 (1948), to check).
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
 * `coupler_phase_matched`: at `Δβ = 0`, `P = sin²(κ z)` exactly.
 * `coupler_short`: `P/(κ² z²) → 1` as `z → 0`.
 * `coupler_mismatch`: `(P − (2κ/Δβ)² sin²(Δβ z/2))/(2κ/Δβ)² → 0` as `Δβ → ∞` (the spec's
   strong-mismatch form is the leading term, with vanishing relative error).
 * `coupling_aligned_mismatch`: aligned beams (`d = θ = 0`) with `w₂ → ∞`:
   `η/(4w₁²/w₂²) → 1`.
-* `coupling_offset_small`, `coupling_tilt_small`: equal waists, `(1 − η)/(d²/w²) → 1` as
-  `d → 0` (no tilt) and `(1 − η)/(π w θ/λ)² → 1` as `θ → 0` (no offset): each term of the
-  spec's small-misalignment law `1 − d²/w² − (π w θ/λ)²`.
+* `coupling_offset_small`: equal waists, `(1 − η)/(d²/w²) → 1` as `d → 0` (no tilt).
+* `coupling_tilt_small`: equal waists, `(1 − η)/(π w θ/λ)² → 1` as `θ → 0` (no offset).
+  Together these give each term of the spec's small-misalignment law
+  `1 − d²/w² − (π w θ/λ)²`.
 * `goosHanchen_grazing`: `D → λ₀/(π n₁ √(1 − n_r²))` as `θ → π/2`.
 * `goosHanchen_critical`: `D / (λ₀ n_r/(π n₁ √(2 n_r √(1 − n_r²)(θ − θ_c)))) → 1` as
   `θ → θ_c⁺`, `θ_c = asin n_r` (inverse-square-root divergence).
 
-**What is NOT proved.** The coupled-mode, overlap-integral and stationary-phase derivations;
+## Not proved
+
+The coupled-mode, overlap-integral and stationary-phase derivations;
 the joint small-misalignment limit in `(d, θ)` together (only each variable separately).
 -/
-import Mathlib
 
 noncomputable section
 
@@ -46,7 +55,8 @@ def crossPower (κ dβ z : ℝ) : ℝ :=
   κ ^ 2 / (κ ^ 2 + (dβ / 2) ^ 2) * sin (√(κ ^ 2 + (dβ / 2) ^ 2) * z) ^ 2
 
 /-- Phase matched (spec `limits[0]`): `P = sin²(κ z)` at `Δβ = 0` (`κ ≠ 0`). -/
-theorem coupler_phase_matched {κ : ℝ} (hκ : κ ≠ 0) (z : ℝ) : crossPower κ 0 z = sin (κ * z) ^ 2 := by
+theorem coupler_phase_matched {κ : ℝ} (hκ : κ ≠ 0) (z : ℝ) :
+    crossPower κ 0 z = sin (κ * z) ^ 2 := by
   unfold crossPower
   rw [zero_div, zero_pow two_ne_zero, add_zero, div_self (pow_ne_zero 2 hκ), one_mul,
     Real.sqrt_sq_eq_abs]
@@ -96,7 +106,8 @@ theorem coupler_mismatch {κ : ℝ} (hκ : κ ≠ 0) (z : ℝ) :
   -- the frequency difference tends to 0
   have hD : Tendsto (fun dβ : ℝ => √(κ ^ 2 + (dβ / 2) ^ 2) - dβ / 2) atTop (𝓝 0) := by
     have hden : Tendsto (fun dβ : ℝ => √(κ ^ 2 + (dβ / 2) ^ 2) + dβ / 2) atTop atTop :=
-      tendsto_atTop_mono (fun x => by simp only [id]; linarith [Real.sqrt_nonneg (κ ^ 2 + (x / 2) ^ 2)])
+      tendsto_atTop_mono
+        (fun x => by simp only [id]; linarith [Real.sqrt_nonneg (κ ^ 2 + (x / 2) ^ 2)])
         (tendsto_id.atTop_div_const (by norm_num : (0:ℝ) < 2))
     refine (tendsto_const_nhds (x := κ ^ 2)).div_atTop hden |>.congr' ?_
     filter_upwards [eventually_gt_atTop 0] with dβ hd
@@ -234,10 +245,11 @@ theorem coupling_aligned_mismatch {w1 : ℝ} (hw : w1 ≠ 0) (lam : ℝ) :
   filter_upwards [eventually_gt_atTop 0] with w2 hw2
   unfold coupling
   simp only [sin_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero,
-    zero_mul, zero_div, neg_zero, exp_zero, mul_one]
+    zero_mul, zero_div, exp_zero, mul_one]
   field_simp
   ring
 
+/-- `(1 − e^{−u})/u → 1` as `u → 0`, `u ≠ 0`. -/
 lemma tendsto_one_sub_exp_neg_div :
     Tendsto (fun u : ℝ => (1 - exp (-u)) / u) (𝓝[≠] 0) (𝓝 1) := by
   have h : HasDerivAt (fun u : ℝ => -exp (-u)) 1 0 := by

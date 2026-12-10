@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Fields · electromagnetism · TM₀₁₀ resonance of a cylindrical cavity (units only)
 
 **The spec.** A pill-box cavity of radius `a` resonates in the TM₀₁₀ mode at
@@ -10,14 +15,18 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
 independent of the length `L` (D. M. Pozar, *Microwave Engineering*, 4th ed., 2012, §6.7;
 J. D. Jackson, *Classical Electrodynamics*, 3rd ed., 1999, §8.7; to check).
 
-**What is proved.** Only dimensional consistency (`dim_cavityFrequency`: `c/a` is a frequency)
-and that the value is the same for every length (`cavityFrequency_length_free`, trivially, since
-`L` does not enter).
+## Main results
 
-**Not proved.** That `2.404825557695773` is the first zero of `J₀` (Bessel functions are not used
+Only dimensional consistency and length independence are proved:
+* `dim_cavityFrequency`: `c/a` (speed over length) is a frequency.
+* `cavityFrequency_length_free`: the value is the same for every length and wall conductivity
+  (trivially, since `L` and `σ` do not enter).
+
+## Not proved
+
+That `2.404825557695773` is the first zero of `J₀` (Bessel functions are not used
 here), and the eigenvalue problem for the cavity fields.
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 

@@ -1,28 +1,40 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Mechanics.TwoBody
 
+/-!
 # Astrophysics specs about orbits: Hohmann transfer and the binary mass function
 
-**What is proved (spec by spec).**
-* `hohmann-transfer-delta-v` (derived): circular speeds `√(GM/r)` follow from the radial
-  balance `m r ω² = G M m/r²` (`circular_speed`); the transfer-orbit speeds at the apsides
-  follow from conservation of angular momentum (`r₁ v_p = r₂ v_a`) and energy
-  (`hohmann_apsis_speeds`); together they give the spec's total
-  `sqrt(G*M/r1)*(sqrt(2*r2/(r1 + r2)) - 1) + sqrt(G*M/r2)*(1 - sqrt(2*r1/(r1 + r2)))`
-  (`hohmann_delta_v`). Limit: `→ (√2 − 1)√(GM/r₁)` as `r₂ → ∞`.
-* `binary-mass-function-companion` (derived + well-posedness + limits): for two stars on
-  circular orbits (`TwoBody.lean`) seen at inclination `i`, `P K₁³/(2πG)` equals
-  `(M₂ sin i)³/(M₁ + M₂)²` (`mass_function_circular`); the equation
-  `x³/(c (1 + x)²) = 1` has exactly one positive root (`massfn_existsUnique`); the light- and
-  heavy-companion limits hold.
+## Main results
 
-**Assumed.** Newtonian gravity; circular orbits for the speeds and the mass function; the
+Spec `hohmann-transfer-delta-v` (derived):
+* `circular_speed`: circular speeds `√(GM/r)` follow from the radial balance
+  `m r ω² = G M m/r²`.
+* `hohmann_apsis_speeds`: the transfer-orbit speeds at the apsides follow from conservation
+  of angular momentum (`r₁ v_p = r₂ v_a`) and energy.
+* `hohmann_delta_v`: together they give the spec's total
+  `sqrt(G*M/r1)*(sqrt(2*r2/(r1 + r2)) - 1) + sqrt(G*M/r2)*(1 - sqrt(2*r1/(r1 + r2)))`.
+* `hohmann_far`: limit `→ (√2 − 1)√(GM/r₁)` as `r₂ → ∞`.
+
+Spec `binary-mass-function-companion` (derived + well-posedness + limits):
+* `mass_function_circular`: for two stars on circular orbits (`TwoBody.lean`) seen at
+  inclination `i`, `P K₁³/(2πG)` equals `(M₂ sin i)³/(M₁ + M₂)²`.
+* `massfn_existsUnique`: the equation `x³/(c (1 + x)²) = 1` has exactly one positive root.
+* `massfn_heavy`, `massfn_light`: the heavy- and light-companion limits.
+
+## Assumptions
+
+Newtonian gravity; circular orbits for the speeds and the mass function; the
 transfer orbit is a Kepler orbit with apsides `r₁`, `r₂` (velocity perpendicular to the
 radius there), so the two conservation laws apply.
 
-**Not proved.** The near-equal-orbits limit of the Hohmann spec; eccentric binaries.
+## Not proved
+
+The near-equal-orbits limit of the Hohmann spec; eccentric binaries.
 -/
-import Stoodfast.Physics.Mechanics.TwoBody
 
 noncomputable section
 
@@ -44,6 +56,8 @@ theorem circular_speed {G M m r ω : ℝ} (hm : 0 < m) (hr : 0 < r)
     field_simp at this ⊢; nlinarith [this]
   rw [← h, sqrt_sq (by positivity)]
 
+-- the statement is kept stable; an unused hypothesis stays in the signature
+set_option linter.unusedVariables false in
 /-- **Apsis speeds of the transfer orbit.** If the speeds `v_p` (at `r₁`) and `v_a` (at `r₂`)
 of an orbit whose apsides are `r₁ < r₂` satisfy conservation of angular momentum
 `r₁ v_p = r₂ v_a` and of energy `v_p²/2 − GM/r₁ = v_a²/2 − GM/r₂`, then
@@ -88,6 +102,8 @@ theorem hohmann_delta_v {G M m r1 r2 ω1 ω2 vp va : ℝ} (hG : 0 < G) (hM : 0 <
   rw [circular_speed hm h1 hb1, circular_speed hm (by linarith) hb2, ep, ea]
   unfold hohmannDV; ring
 
+-- the statement is kept stable; an unused hypothesis stays in the signature
+set_option linter.unusedVariables false in
 /-- **Limit "very distant final orbit".** `Δv → (√2 − 1)√(GM/r₁)` as `r₂ → ∞`. -/
 theorem hohmann_far {G M r1 : ℝ} (hG : 0 < G) (hM : 0 < M) (h1 : 0 < r1) :
     Tendsto (fun r2 => hohmannDV G M r1 r2) atTop (𝓝 ((√2 - 1) * √(G * M / r1))) := by
@@ -140,7 +156,8 @@ theorem mass_function_circular {G M1 M2 r1 r2 ω i : ℝ} (hG : 0 < G) (hM1 : 0 
   have hω2' : |ω| ^ 2 = G * (M1 + M2) / (r1 + r2) ^ 3 := by
     rw [sq_abs, hω2]; unfold reducedMass; field_simp
   have hπ := pi_pos.ne'
-  have e : (2 * π / |ω|) * (r1 * |ω| * sin i) ^ 3 / (2 * π * G) = r1 ^ 3 * |ω| ^ 2 * sin i ^ 3 / G := by
+  have e : (2 * π / |ω|) * (r1 * |ω| * sin i) ^ 3 / (2 * π * G) =
+      r1 ^ 3 * |ω| ^ 2 * sin i ^ 3 / G := by
     field_simp
   rw [e, hω2']
   set a := r1 + r2
@@ -175,7 +192,7 @@ theorem massfn_existsUnique {c : ℝ} (hc : 0 < c) :
   have hmem : c ∈ Icc ((fun x : ℝ => x ^ 3 / (1 + x) ^ 2) 0)
       ((fun x : ℝ => x ^ 3 / (1 + x) ^ 2) (c + 2)) := by
     refine ⟨?_, hhi⟩
-    show (0:ℝ) ^ 3 / (1 + 0) ^ 2 ≤ c
+    change (0:ℝ) ^ 3 / (1 + 0) ^ 2 ≤ c
     norm_num; exact hc.le
   obtain ⟨x, hx, hxv⟩ := intermediate_value_Icc (by linarith) hcont hmem
   simp only at hxv
@@ -280,7 +297,7 @@ theorem massfn_light {x : ℝ → ℝ} (hx : ∀ c, 0 < c → 0 < x c)
     norm_num
   have h3 := e1.trans e2
   have : 0 < c ^ (1 / 3 : ℝ) := rpow_pos_of_pos hc' _
-  show (1 + x c) ^ (2 / 3 : ℝ) = x c / c ^ (1 / 3 : ℝ)
+  change (1 + x c) ^ (2 / 3 : ℝ) = x c / c ^ (1 / 3 : ℝ)
   rw [eq_div_iff this.ne', mul_comm]
   exact h3.symm
 

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Feasibility.Biochemistry
 
+/-!
 # Biochemistry layer · enzyme kinetics: inhibition and the Lineweaver–Burk plot
 
 This file extends the Michaelis–Menten derivation of `Stoodfast/Feasibility/Biochemistry.lean`
@@ -28,31 +33,43 @@ stationary,
 the slope by `1 + [I]/K_i` and leaves the intercept; non-competitive inhibition multiplies
 both by `1 + [I]/K_i` and leaves the `1/[S]`-intercept `−1/K_M`.
 
-Sources:
+## Main definitions
+
+* `Ki`: the inhibitor dissociation constant `K_i = k₋ᵢ / kᵢ`.
+* `CompetitiveMechanism`: competitive inhibition under mass action.
+* `MixedMechanism`: mixed inhibition under mass action.
+
+## Main results
+
+* `CompetitiveMechanism.enzyme_conserved`, `MixedMechanism.enzyme_conserved`: total enzyme
+  (free plus all complexes) is constant, derived from the rate equations.
+* `competitive_rate`, `mixed_rate`, `noncompetitive_rate`, `uncompetitive_rate`: the four
+  rate laws, exactly, at any instant at which the enzyme complexes are stationary.
+* `competitive_apparent_Km`: competitive inhibition is Michaelis–Menten with
+  `K_M^app = K_M (1 + [I]/K_i)`.
+* `competitive_no_inhibitor`: with no free inhibitor it is exactly Michaelis–Menten.
+* `lineweaver_burk`, `lb_competitive`, `lb_noncompetitive`, `lb_x_intercept`: the
+  double-reciprocal identities.
+
+## Assumptions
+
+The listed mechanisms are elementary and obey mass action (ideal, dilute,
+well mixed); the stationarity of the complexes at the instant considered (the quasi-steady-
+state hypothesis of Briggs and Haldane, a hypothesis here, not a theorem).
+
+## Not proved
+
+How close a real time course stays to the quasi-steady state; that a
+real enzyme follows any of these mechanisms; inhibition with `ESI` turning over.
+
+## References
+
 * I. H. Segel, *Enzyme Kinetics* (Wiley, 1975), ch. 3 (simple inhibition systems:
   competitive, non-competitive, mixed) (chapter to check).
 * A. Cornish-Bowden, *Fundamentals of Enzyme Kinetics*, 4th ed. (Wiley-Blackwell, 2012),
   ch. 6 (reversible inhibition) (chapter to check).
 * H. Lineweaver and D. Burk, *J. Am. Chem. Soc.* 56, 658 (1934) — the double-reciprocal plot.
-
-**What is proved.**
-* `CompetitiveMechanism.enzyme_conserved`, `MixedMechanism.enzyme_conserved` — total enzyme
-  (free plus all complexes) is constant, derived from the rate equations.
-* `competitive_rate`, `mixed_rate`, `noncompetitive_rate`, `uncompetitive_rate` — the four
-  rate laws, exactly, at
-  any instant at which the enzyme complexes are stationary; `competitive_apparent_Km`
-  (competitive inhibition is Michaelis–Menten with `K_M^app = K_M (1 + [I]/K_i)`),
-  `competitive_no_inhibitor` (with no free inhibitor it is exactly Michaelis–Menten).
-* `lineweaver_burk`, `lb_competitive`, `lb_noncompetitive`, `lb_x_intercept` — the
-  double-reciprocal identities.
-
-**What is assumed.** The listed mechanisms are elementary and obey mass action (ideal, dilute,
-well mixed); the stationarity of the complexes at the instant considered (the quasi-steady-
-state hypothesis of Briggs and Haldane, a hypothesis here, not a theorem).
-**What is NOT proved.** How close a real time course stays to the quasi-steady state; that a
-real enzyme follows any of these mechanisms; inhibition with `ESI` turning over.
 -/
-import Stoodfast.Feasibility.Biochemistry
 
 noncomputable section
 
@@ -69,13 +86,19 @@ def Ki (ki kmi : ℝ) : ℝ := kmi / ki
 (`k₁`, `k₋₁`, `k₂`) and `E + I ⇌ EI` (`kᵢ`, `k₋ᵢ`). `E S C P X I` are the concentrations of
 free enzyme, substrate, `ES`, product, `EI` and free inhibitor. -/
 structure CompetitiveMechanism (k₁ km₁ k₂ ki kmi : ℝ) (E S C P X I : ℝ → ℝ) : Prop where
+  /-- Free enzyme: `d[E]/dt = −k₁[E][S] + k₋₁[ES] + k₂[ES] − kᵢ[E][I] + k₋ᵢ[EI]`. -/
   dE : ∀ t, HasDerivAt E (-(massActionRate k₁ [E t, S t]) + massActionRate km₁ [C t] +
     massActionRate k₂ [C t] - massActionRate ki [E t, I t] + massActionRate kmi [X t]) t
+  /-- Substrate: `d[S]/dt = −k₁[E][S] + k₋₁[ES]`. -/
   dS : ∀ t, HasDerivAt S (-(massActionRate k₁ [E t, S t]) + massActionRate km₁ [C t]) t
+  /-- Complex: `d[ES]/dt = k₁[E][S] − k₋₁[ES] − k₂[ES]`. -/
   dC : ∀ t, HasDerivAt C
     (massActionRate k₁ [E t, S t] - massActionRate km₁ [C t] - massActionRate k₂ [C t]) t
+  /-- Product: `d[P]/dt = k₂[ES]`. -/
   dP : ∀ t, HasDerivAt P (massActionRate k₂ [C t]) t
+  /-- Enzyme–inhibitor complex: `d[EI]/dt = kᵢ[E][I] − k₋ᵢ[EI]`. -/
   dX : ∀ t, HasDerivAt X (massActionRate ki [E t, I t] - massActionRate kmi [X t]) t
+  /-- Free inhibitor: `d[I]/dt = −kᵢ[E][I] + k₋ᵢ[EI]`. -/
   dI : ∀ t, HasDerivAt I (-(massActionRate ki [E t, I t]) + massActionRate kmi [X t]) t
 
 variable {k₁ km₁ k₂ ki kmi kj kmj : ℝ} {E S C P X Y I : ℝ → ℝ}
@@ -131,14 +154,21 @@ theorem competitive_no_inhibitor (Vm K Kᵢ s : ℝ) :
 `E + I ⇌ EI` (`kᵢ`, `k₋ᵢ`) and `ES + I ⇌ ESI` (`kⱼ`, `k₋ⱼ`). `X = [EI]`, `Y = [ESI]`; the
 `ESI` complex does not turn over. -/
 structure MixedMechanism (k₁ km₁ k₂ ki kmi kj kmj : ℝ) (E S C P X Y I : ℝ → ℝ) : Prop where
+  /-- Free enzyme: `d[E]/dt = −k₁[E][S] + k₋₁[ES] + k₂[ES] − kᵢ[E][I] + k₋ᵢ[EI]`. -/
   dE : ∀ t, HasDerivAt E (-(massActionRate k₁ [E t, S t]) + massActionRate km₁ [C t] +
     massActionRate k₂ [C t] - massActionRate ki [E t, I t] + massActionRate kmi [X t]) t
+  /-- Substrate: `d[S]/dt = −k₁[E][S] + k₋₁[ES]`. -/
   dS : ∀ t, HasDerivAt S (-(massActionRate k₁ [E t, S t]) + massActionRate km₁ [C t]) t
+  /-- Complex: `d[ES]/dt = k₁[E][S] − k₋₁[ES] − k₂[ES] − kⱼ[ES][I] + k₋ⱼ[ESI]`. -/
   dC : ∀ t, HasDerivAt C (massActionRate k₁ [E t, S t] - massActionRate km₁ [C t] -
     massActionRate k₂ [C t] - massActionRate kj [C t, I t] + massActionRate kmj [Y t]) t
+  /-- Product: `d[P]/dt = k₂[ES]`. -/
   dP : ∀ t, HasDerivAt P (massActionRate k₂ [C t]) t
+  /-- Enzyme–inhibitor complex: `d[EI]/dt = kᵢ[E][I] − k₋ᵢ[EI]`. -/
   dX : ∀ t, HasDerivAt X (massActionRate ki [E t, I t] - massActionRate kmi [X t]) t
+  /-- Ternary complex: `d[ESI]/dt = kⱼ[ES][I] − k₋ⱼ[ESI]`. -/
   dY : ∀ t, HasDerivAt Y (massActionRate kj [C t, I t] - massActionRate kmj [Y t]) t
+  /-- Free inhibitor: `d[I]/dt = −kᵢ[E][I] + k₋ᵢ[EI] − kⱼ[ES][I] + k₋ⱼ[ESI]`. -/
   dI : ∀ t, HasDerivAt I (-(massActionRate ki [E t, I t]) + massActionRate kmi [X t] -
     massActionRate kj [C t, I t] + massActionRate kmj [Y t]) t
 

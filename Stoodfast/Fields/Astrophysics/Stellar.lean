@@ -1,30 +1,47 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Astrophysics specs about stars and gas: the n = 1 polytrope, Saha ionisation, the
 # Bonnor–Ebert mass
 
-**What is proved (spec by spec).**
-* `lane-emden-polytrope` (solves-model + limits): `θ(ξ) = sin ξ/ξ` solves the Lane–Emden
-  equation of index 1, `θ'' + (2/ξ) θ' + θ = 0` (`laneEmden1_solves`), with `θ → 1` at the
-  centre; the enclosed mass `M(ξ) = 4π ρ_c a³ (sin ξ − ξ cos ξ)` satisfies mass continuity
-  `dM/dξ = 4π a³ ξ² ρ_c θ(ξ)` and `M(0) = 0` (`laneEmden1_mass_deriv`), so at `ξ = π q` it is
-  the spec's `4*pi*rho_c*(K/(2*pi*G))^(3/2)*(sin(pi*q) - pi*q*cos(pi*q))`. Limits: near the
-  centre the ratio to `(4/3)π ρ_c (q π a)³` tends to 1; near the surface the difference from
-  `4π² ρ_c a³ (1 − π²(1 − q)²/2)` is `o((1 − q)²)`.
-* `saha-ionization-fraction` (solves-model, unique + limits): `x = 2/(1 + √(1 + 4n/S))` is
-  the unique solution in `(0, 1)` of Saha's balance `x² n/(1 − x) = S` (`saha_unique`);
-  `x/√(S/n) → 1` as `n/S → ∞` and `(1 − x)/(n/S) → 1` as `n/S → 0`.
-* `bonnor-ebert-critical-mass` (identity): the molecular-cloud form with the isothermal sound
-  speed `√(k_B T/(μ m_p))` equals the spec's expression (`bonnorEbert_soundspeed`).
+## Main results
 
-**Assumed.** Hydrostatic polytrope `P = K ρ²` (so `a² = K/(2πG)`), and the Saha equation as
+Spec `lane-emden-polytrope` (solves-model + limits):
+* `laneEmden1_solves`: `θ(ξ) = sin ξ/ξ` solves the Lane–Emden equation of index 1,
+  `θ'' + (2/ξ) θ' + θ = 0`; `theta1_centre`: `θ → 1` at the centre.
+* `laneEmden1_mass_deriv`: the enclosed mass `M(ξ) = 4π ρ_c a³ (sin ξ − ξ cos ξ)` satisfies
+  mass continuity `dM/dξ = 4π a³ ξ² ρ_c θ(ξ)` and `M(0) = 0`.
+* `laneEmden_spec_eq`: at `ξ = π q` it is the spec's
+  `4*pi*rho_c*(K/(2*pi*G))^(3/2)*(sin(pi*q) - pi*q*cos(pi*q))`.
+* `laneEmden_centre`: near the centre the ratio to `(4/3)π ρ_c (q π a)³` tends to 1.
+* `laneEmden_surface`: near the surface the difference from
+  `4π² ρ_c a³ (1 − π²(1 − q)²/2)` is `o((1 − q)²)`.
+
+Spec `saha-ionization-fraction` (solves-model, unique + limits):
+* `saha_unique`: `x = 2/(1 + √(1 + 4n/S))` is the unique solution in `(0, 1)` of Saha's
+  balance `x² n/(1 − x) = S`.
+* `saha_weak`: `x/√(S/n) → 1` as `n/S → ∞`.
+* `saha_full`: `(1 − x)/(n/S) → 1` as `n/S → 0`.
+
+Spec `bonnor-ebert-critical-mass` (identity):
+* `bonnorEbert_soundspeed`: the molecular-cloud form with the isothermal sound speed
+  `√(k_B T/(μ m_p))` equals the spec's expression.
+
+## Assumptions
+
+Hydrostatic polytrope `P = K ρ²` (so `a² = K/(2πG)`), and the Saha equation as
 the model of ionisation balance (`S = g_r (2π m_e k_B T/h²)^(3/2) exp(−χ/(k_B T))`).
 
-**Not proved.** The Saha equation itself (from statistical mechanics); the numerical constant
+## Not proved
+
+The Saha equation itself (from statistical mechanics); the numerical constant
 1.182 of the Bonnor–Ebert mass (from the isothermal Lane–Emden equation).
 -/
-import Mathlib
 
 noncomputable section
 
@@ -68,6 +85,8 @@ theorem theta1_centre : Tendsto theta1 (𝓝[≠] 0) (𝓝 1) := by
 /-- Enclosed mass `M(ξ) = 4π ρ_c a³ (sin ξ − ξ cos ξ)`. -/
 def laneEmdenMass (ρc a ξ : ℝ) : ℝ := 4 * π * ρc * a ^ 3 * (sin ξ - ξ * cos ξ)
 
+-- the statement is kept stable; an unused hypothesis stays in the signature
+set_option linter.unusedVariables false in
 /-- **Mass continuity.** `dM/dξ = 4π a³ ξ² ρ_c θ(ξ)` (that is `dM/dr = 4π r² ρ` with
 `r = a ξ`, `ρ = ρ_c θ`), and `M(0) = 0`. -/
 theorem laneEmden1_mass_deriv (ρc a : ℝ) {ξ : ℝ} (hξ : 0 < ξ) :
@@ -96,7 +115,8 @@ theorem sin_sub_mul_cos_div : Tendsto (fun x => (sin x - x * cos x) / (x ^ 3 / 3
     intro x hx
     have h1 := sin_bound hx
     have h2 := cos_bound hx
-    have e : sin x - x * cos x - x ^ 3 / 3 = (sin x - (x - x ^ 3 / 6)) - x * (cos x - (1 - x ^ 2 / 2)) := by
+    have e : sin x - x * cos x - x ^ 3 / 3 =
+        (sin x - (x - x ^ 3 / 6)) - x * (cos x - (1 - x ^ 2 / 2)) := by
       ring
     rw [e]
     calc |(sin x - (x - x ^ 3 / 6)) - x * (cos x - (1 - x ^ 2 / 2))|

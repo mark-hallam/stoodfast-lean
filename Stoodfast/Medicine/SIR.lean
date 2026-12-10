@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.MassAction
 
+/-!
 # Medicine layer · the SIR epidemic model (Kermack–McKendrick)
 
 **The model.** A closed population is split into susceptible `S`, infectious `I` and removed
@@ -13,32 +18,40 @@ governs a bimolecular reaction), and infectious people are removed at the first-
 
 With population size `N = S + I + R` the basic reproduction number is `R₀ = β N/γ`.
 
-Sources:
+## Honest status
+
+An idealised model: homogeneous mixing, constant rates, no births or
+deaths, permanent immunity, an infinite-population (deterministic) limit. Lean proves the
+model's internal consequences, not that any real epidemic follows it.
+
+## Main results
+
+* `sir_total`: `S + I + R` is constant (derived from the equations).
+* `sir_S_pos`, `sir_I_pos`: positive initial `S` and `I` stay positive for all time (each
+  is its initial value times an exponential of an integral; fundamental theorem of calculus).
+* `sir_S_antitone`: susceptibles never increase (for `β ≥ 0`).
+* `sir_conserved`: `S + I − (γ/β) ln S` is constant along every solution with `S > 0`.
+* `sir_threshold`: the epidemic initially grows, `I'(0) > 0`, if and only if
+  `R₀ · S(0)/N > 1`.
+* `sir_peak_iff`: `I` is stationary exactly when `S = γ/β = N/R₀`.
+
+## Assumptions
+
+The model equations; `β > 0`, `γ > 0` where stated.
+
+## Not proved
+
+The final-size relation and the limits `t → ∞` (the existence of
+`S(∞)`); stochastic or spatial effects; existence of a global solution (solutions are assumed
+given).
+
+## References
+
 * W. O. Kermack and A. G. McKendrick, *Proc. R. Soc. Lond. A* 115, 700 (1927).
 * J. D. Murray, *Mathematical Biology I: An Introduction*, 3rd ed. (Springer, 2002), section
   10.2 (the simple epidemic model; threshold; the conserved quantity
   `S + I − (γ/β) ln S`) (section to check).
-
-**Honest status.** An idealised model: homogeneous mixing, constant rates, no births or
-deaths, permanent immunity, an infinite-population (deterministic) limit. Lean proves the
-model's internal consequences, not that any real epidemic follows it.
-
-**What is proved.**
-* `sir_total` — `S + I + R` is constant (derived from the equations).
-* `sir_S_pos`, `sir_I_pos` — positive initial `S` and `I` stay positive for all time (each
-  is its initial value times an exponential of an integral; fundamental theorem of calculus).
-* `sir_S_antitone` — susceptibles never increase (for `β ≥ 0`).
-* `sir_conserved` — `S + I − (γ/β) ln S` is constant along every solution with `S > 0`.
-* `sir_threshold` — the epidemic initially grows, `I'(0) > 0`, if and only if
-  `R₀ · S(0)/N > 1`.
-* `sir_peak_iff` — `I` is stationary exactly when `S = γ/β = N/R₀`.
-
-**What is assumed.** The model equations; `β > 0`, `γ > 0` where stated.
-**What is NOT proved.** The final-size relation and the limits `t → ∞` (the existence of
-`S(∞)`); stochastic or spatial effects; existence of a global solution (solutions are assumed
-given).
 -/
-import Stoodfast.Physics.Kinetics.MassAction
 
 noncomputable section
 
@@ -49,8 +62,11 @@ open Real Set Stoodfast.Physics.Kinetics
 /-- The Kermack–McKendrick SIR model with mass-action incidence (Kermack & McKendrick 1927;
 Murray §10.2). -/
 structure SIRModel (β γ : ℝ) (S I R : ℝ → ℝ) : Prop where
+  /-- Susceptibles: `S' = −β S I`. -/
   dS : ∀ t, HasDerivAt S (-(massActionRate β [S t, I t])) t
+  /-- Infectious: `I' = β S I − γ I`. -/
   dI : ∀ t, HasDerivAt I (massActionRate β [S t, I t] - massActionRate γ [I t]) t
+  /-- Removed: `R' = γ I`. -/
   dR : ∀ t, HasDerivAt R (massActionRate γ [I t]) t
 
 /-- Basic reproduction number `R₀ = β N / γ`. -/

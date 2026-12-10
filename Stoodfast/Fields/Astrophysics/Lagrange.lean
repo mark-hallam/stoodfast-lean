@@ -1,21 +1,34 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
-
-# Astrophysics spec: the distance of the Lagrange point L1
-
-**What is proved.** For a test mass co-rotating on the line of two bodies (mass ratio `q`,
-separation `a`), the radial balance (two gravitational pulls and the centripetal term
-`ω² X` with `ω² = G M (1 + q)/a³`, as for the circular orbits of `TwoBody.lean`) vanishes
-iff the spec's quintic does (`l1_balance_iff_quintic`); the balance has exactly one root in
-`(0, 1)` (`l1_existsUnique`, strict monotonicity and intermediate values); and
-`y/(q/3)^(1/3) → 1` as `q → 0` (Hill limit, `l1_hill_limit`).
-
-**Assumed.** The circular restricted three-body problem: the test mass co-rotates with the
-two bodies on their line of centres.
-
-**Not proved.** Stability of L1; the other Lagrange points.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
 -/
 import Mathlib
+
+/-!
+# Astrophysics spec: the distance of the Lagrange point L1
+
+For a test mass co-rotating on the line of two bodies (mass ratio `q`, separation `a`), the
+radial balance (two gravitational pulls and the centripetal term `ω² X` with
+`ω² = G M (1 + q)/a³`, as for the circular orbits of `TwoBody.lean`) is studied against the
+spec's quintic.
+
+## Main results
+
+* `l1_balance_iff_quintic`: for `0 < y < 1` the balance vanishes iff the spec's quintic does.
+* `l1_existsUnique`: for `q > 0` the quintic has exactly one root in `(0, 1)` (strict
+  monotonicity of the balance and intermediate values).
+* `l1_hill_limit`: `y/(q/3)^(1/3) → 1` as `q → 0⁺` (Hill limit).
+
+## Assumptions
+
+The circular restricted three-body problem: the test mass co-rotates with the
+two bodies on their line of centres.
+
+## Not proved
+
+Stability of L1; the other Lagrange points.
+-/
 
 noncomputable section
 
@@ -51,6 +64,7 @@ theorem l1_balance_iff_quintic {q y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
     · exfalso; have : 0 < y ^ 2 * (1 - y) ^ 2 := by positivity
       linarith
 
+/-- For `q > 0` the radial balance `l1Balance q` is strictly decreasing on `(0, 1)`. -/
 theorem l1Balance_strictAntiOn {q : ℝ} (hq : 0 < q) : StrictAntiOn (l1Balance q) (Ioo 0 1) := by
   intro x hx y hy hxy
   obtain ⟨hx0, hx1⟩ := hx
@@ -105,7 +119,7 @@ theorem l1_existsUnique {q : ℝ} (hq : 0 < q) : ∃! y, y ∈ Ioo 0 1 ∧ l1Qui
     have hy0' : y ≠ 0 := (lt_of_lt_of_le hy0pos hy.1).ne'
     have hy1' : 1 - y ≠ 0 := by have := lt_of_le_of_lt hy.2 hy1lt; linarith
     apply ContinuousAt.continuousWithinAt
-    show ContinuousAt (fun y => q / y ^ 2 - 1 / (1 - y) ^ 2 + 1 - (1 + q) * y) y
+    change ContinuousAt (fun y => q / y ^ 2 - 1 / (1 - y) ^ 2 + 1 - (1 + q) * y) y
     exact (((continuousAt_const.div (continuousAt_id.pow 2) (pow_ne_zero 2 hy0')).sub
       (continuousAt_const.div ((continuousAt_const.sub continuousAt_id).pow 2)
         (pow_ne_zero 2 hy1'))).add continuousAt_const).sub
@@ -175,7 +189,7 @@ theorem l1_hill_limit {y : ℝ → ℝ} (hy : ∀ q, 0 < q → y q ∈ Ioo 0 1)
   have e : 3 * (1 - y q) ^ 2 / (3 * (1 - y q) + q * (1 - y q) ^ 2 + y q ^ 2) =
       y q ^ 3 / (q / 3) := by
     rw [div_eq_div_iff (by linarith) (by positivity)]; linear_combination -hf
-  show _ = y q / (q / 3) ^ (1 / 3 : ℝ)
+  change _ = y q / (q / 3) ^ (1 / 3 : ℝ)
   rw [e, div_rpow (by positivity) (by positivity), ← rpow_natCast, ← rpow_mul h0.le,
     show ((3:ℕ):ℝ) * (1 / 3) = 1 by norm_num, rpow_one]
 

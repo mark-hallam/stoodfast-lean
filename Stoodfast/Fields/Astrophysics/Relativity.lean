@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Mechanics.EllipticK
 
+/-!
 # Astrophysics spec: perihelion precession in the Schwarzschild geometry
 
 **What this file says.** The spec `schwarzschild-perihelion-precession` gives the advance of
@@ -10,18 +15,22 @@ the periapsis per orbit as
 
 Writing `ε = 2GM/(c² a (1 − e²))` it is `S(ε) = 2 ∫₀^π dχ/√(1 − ε (3 − e cos χ)) − 2π`.
 
-**What is proved.**
-* `precession_circular` (exact limit, `e = 0`): `S = 2π (1/√(1 − 6GM/(c² a)) − 1)`;
-* `precession_weak_field` (limit): `S(ε)/(3π ε) → 1` as `ε → 0⁺` (for `0 ≤ e ≤ 1`), and
-  `precession_weak_field_M`: the spec's `Δφ` divided by Einstein's `6πGM/(c² a (1 − e²))`
+## Main results
+
+* `precession_circular` (exact limit, `e = 0`): `S = 2π (1/√(1 − 6GM/(c² a)) − 1)`.
+* `precession_weak_field` (limit): `S(ε)/(3π ε) → 1` as `ε → 0⁺` (for `0 ≤ e ≤ 1`).
+* `precession_weak_field_M`: the spec's `Δφ` divided by Einstein's `6πGM/(c² a (1 − e²))`
   tends to 1 as `M → 0⁺`.
 
-**Assumed.** The spec's integral (the derivation from the Schwarzschild geodesic equation,
+## Assumptions
+
+The spec's integral (the derivation from the Schwarzschild geodesic equation,
 given in the spec's notes, is not formalised).
 
-**Not proved.** The second-order weak-field term; the geodesic equation.
+## Not proved
+
+The second-order weak-field term; the geodesic equation.
 -/
-import Stoodfast.Physics.Mechanics.EllipticK
 
 noncomputable section
 
@@ -44,6 +53,7 @@ theorem precession_circular (G M c a : ℝ) :
   rw [integral_const, smul_eq_mul, sub_zero]
   ring
 
+/-- `∫₀^π (3 − e cos χ) dχ = 3π`. -/
 theorem integral_three_sub_cos (e : ℝ) : ∫ χ in (0:ℝ)..π, (3 - e * cos χ) = 3 * π := by
   rw [integral_sub, integral_const_mul, integral_cos]
   · simp; ring
@@ -106,14 +116,16 @@ theorem precession_weak_field {e : ℝ} (he0 : 0 ≤ e) (he1 : e ≤ 1) :
         have := (inv_sqrt_bounds h0 h1).2
         have : (ε * (3 - e * cos χ)) ^ 2 ≤ 16 * ε ^ 2 := by nlinarith
         linarith
-    rw [integral_add (((by fun_prop : Continuous fun χ => 1 + ε * (3 - e * cos χ) / 2)).intervalIntegrable _ _)
+    rw [integral_add
+      (((by fun_prop : Continuous fun χ => 1 + ε * (3 - e * cos χ) / 2)).intervalIntegrable _ _)
       intervalIntegrable_const,
       integral_add intervalIntegrable_const
       ((by fun_prop : Continuous fun χ => ε * (3 - e * cos χ) / 2).intervalIntegrable _ _),
       integral_div, integral_const_mul, integral_three_sub_cos] at this
     simp only [integral_const, sub_zero, smul_eq_mul, mul_one] at this
     unfold precessionS
-    linarith [this, show ε * (3 * π) = 3 * π * ε by ring, show π * (16 * ε ^ 2) = 16 * π * ε ^ 2 by ring]
+    linarith [this, show ε * (3 * π) = 3 * π * ε by ring,
+      show π * (16 * ε ^ 2) = 16 * π * ε ^ 2 by ring]
   have hup : Tendsto (fun ε : ℝ => 1 + 32 * ε / 3) (𝓝[>] 0) (𝓝 1) := by
     have : Tendsto (fun ε : ℝ => 1 + 32 * ε / 3) (𝓝 0) (𝓝 (1 + 32 * 0 / 3)) :=
       (by fun_prop : Continuous fun ε : ℝ => 1 + 32 * ε / 3).tendsto 0

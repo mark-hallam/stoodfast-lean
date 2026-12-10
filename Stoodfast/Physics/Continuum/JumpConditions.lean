@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Dimension
 
+/-!
 # Physics layer · continuum mechanics · one-dimensional conservation laws between two stations
 
 **The model.** For steady one-dimensional flow of a calorically perfect gas through a control
@@ -19,21 +24,23 @@ eq. 3.57) and §3.8 (Rayleigh flow; equation numbers to check); H. W. Liepmann a
 *Elements of Gasdynamics* (Wiley, 1957), §2.7–2.8 (to check); L. D. Landau and
 E. M. Lifshitz, *Fluid Mechanics*, 2nd ed. (1987), §85 and §89.
 
-**What is proved.**
-* `normalShock_pressureRatio` (main theorem): if the three conservation laws hold and the state
-  actually changes (`v₂ ≠ v₁`), then `p₂/p₁ = 1 + 2γ/(γ + 1) · (M₁² − 1)` with
+## Main results
+
+* `normalShock_pressureRatio` (main theorem): if the three conservation laws hold and the
+  state actually changes (`v₂ ≠ v₁`), then `p₂/p₁ = 1 + 2γ/(γ + 1) · (M₁² − 1)` with
   `M₁² = u₁²/(γ p₁ v₁)`.
 * `rayleigh_pressure`: mass and momentum alone give `p₁ (1 + γ M₁²) = p₂ (1 + γ M₂²)`.
 * `rayleigh_temperatureRatio`: with `p v = R T` they give
   `T₁/T₂ = M₁² (1 + γ M₂²)² / (M₂² (1 + γ M₁²)²)`.
 
-**What is assumed.** The conservation laws (definitions); perfect gas; `γ > 1`; positive
-pressures and volumes.
+## Assumptions
 
-**Not proved.** The entropy condition selecting compression shocks (`M₁ ≥ 1`); viscous shock
-structure.
+The conservation laws (definitions); perfect gas; `γ > 1`; positive pressures and volumes.
+
+## Not proved
+
+The entropy condition selecting compression shocks (`M₁ ≥ 1`); viscous shock structure.
 -/
-import Stoodfast.Units.Dimension
 
 noncomputable section
 
@@ -44,9 +51,13 @@ open Real
 /-- The three Rankine–Hugoniot conservation laws between states `(p₁, v₁, u₁)` and
 `(p₂, v₂, u₂)` with mass flux `m` (Anderson, *Modern Compressible Flow*, §3.2 and §3.6). -/
 structure RankineHugoniot (γ m p₁ v₁ u₁ p₂ v₂ u₂ : ℝ) : Prop where
+  /-- Mass flux at station 1: `u₁ = m v₁`. -/
   mass₁ : u₁ = m * v₁
+  /-- Mass flux at station 2: `u₂ = m v₂`. -/
   mass₂ : u₂ = m * v₂
+  /-- Momentum balance: `p₁ + m² v₁ = p₂ + m² v₂`. -/
   momentum : p₁ + m ^ 2 * v₁ = p₂ + m ^ 2 * v₂
+  /-- Energy balance: `γ/(γ − 1) p₁ v₁ + u₁²/2 = γ/(γ − 1) p₂ v₂ + u₂²/2`. -/
   energy : γ / (γ - 1) * p₁ * v₁ + u₁ ^ 2 / 2 = γ / (γ - 1) * p₂ * v₂ + u₂ ^ 2 / 2
 
 /-- **Main theorem (normal shock pressure ratio).** Across a discontinuity satisfying the
@@ -76,8 +87,11 @@ theorem normalShock_pressureRatio {γ m p₁ v₁ u₁ p₂ v₂ u₂ : ℝ} (h�
 /-- Mass and momentum conservation without the energy balance (Rayleigh flow: frictionless
 constant-area flow with heat addition; Anderson, §3.8). -/
 structure RayleighLine (m p₁ v₁ u₁ p₂ v₂ u₂ : ℝ) : Prop where
+  /-- Mass flux at station 1: `u₁ = m v₁`. -/
   mass₁ : u₁ = m * v₁
+  /-- Mass flux at station 2: `u₂ = m v₂`. -/
   mass₂ : u₂ = m * v₂
+  /-- Momentum balance: `p₁ + m² v₁ = p₂ + m² v₂`. -/
   momentum : p₁ + m ^ 2 * v₁ = p₂ + m ^ 2 * v₂
 
 /-- **Rayleigh line, pressure.** `p₁ (1 + γ M₁²) = p₂ (1 + γ M₂²)` with `M² = u²/(γ p v)`. -/
@@ -99,7 +113,7 @@ theorem rayleigh_temperatureRatio {γ R m p₁ T₁ u₁ p₂ T₂ u₂ : ℝ} (
       ((u₂ ^ 2 / (γ * R * T₂)) * (1 + γ * (u₁ ^ 2 / (γ * R * T₁))) ^ 2) := by
   have hP := rayleigh_pressure hγ hp₁ hp₂ h
   obtain ⟨h1, h2, _⟩ := h
-  have hm : m ≠ 0 := by rintro rfl; simp at h2; exact hu₂ h2
+  have hm : m ≠ 0 := by rintro rfl; rw [zero_mul] at h2; exact hu₂ h2
   -- `γ M² = m² v / p`, so `1 + γ M² = (p + m² v)/p`.
   have e1 : 1 + γ * (u₁ ^ 2 / (γ * R * T₁)) = 1 + γ * (u₁ ^ 2 / (γ * p₁ * (R * T₁ / p₁))) := by
     field_simp

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Physics layer · thermodynamics · two heat-transfer formulas: coaxial-disk view factor and
 # fin efficiency with a convective tip
 
@@ -12,18 +17,30 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
   `η = k t m (sinh mL + (h/(k m)) cosh mL) / ((cosh mL + (h/(k m)) sinh mL) h (2L + t))`
   (Incropera et al., Table 3.4, case A, and Eq. 3.86 — to check).
 
-**What is proved (limits of the spec expressions).**
-* `viewFactor_close` — `F → 1` as `h → 0` when `r₂ > r₁`;
-  `viewFactor_far` — `F/(r₂²/h²) → 1` as `h → ∞`;
-  `viewFactor_small_emitter` — `F → r₂²/(h² + r₂²)` as `r₁ → 0⁺`.
-* `finEfficiency_short` — `η → 1` as `L → 0⁺`; `finEfficiency_long` —
-  `η/(k t m/(h (2L + t))) → 1` as `L → ∞`.
+## Main definitions
 
-**What is assumed.** Nothing beyond the formulas (and positive dimensions).
-**Not proved.** The derivations of the two formulas (view-factor integral; fin equation);
+* `viewFactor`: the spec's exact coaxial-disk view factor.
+* `finEfficiency`: the spec's exact fin efficiency with a convective tip.
+
+## Main results
+
+Limits of the spec expressions:
+* `viewFactor_eq`: the rationalised form `F = 2c/(X + √(X² − 4c))`, `c = (r₂/r₁)²`.
+* `viewFactor_close`: `F → 1` as `h → 0` when `r₂ > r₁`.
+* `viewFactor_far`: `F/(r₂²/h²) → 1` as `h → ∞`.
+* `viewFactor_small_emitter`: `F → r₂²/(h² + r₂²)` as `r₁ → 0⁺`.
+* `finEfficiency_short`: `η → 1` as `L → 0`.
+* `finEfficiency_long`: `η/(k t m/(h (2L + t))) → 1` as `L → ∞`.
+
+## Assumptions
+
+Nothing beyond the formulas (and positive dimensions).
+
+## Not proved
+
+The derivations of the two formulas (view-factor integral; fin equation);
 the thin-fin limit of the fin efficiency.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -35,12 +52,14 @@ open Real Set Filter Topology
 
 /-- The spec's exact form. -/
 def viewFactor (r1 r2 h : ℝ) : ℝ :=
-  ((1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2) - sqrt ((1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2) ^ 2 - 4 * (r2 / r1) ^ 2)) / 2
+  ((1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2) -
+    sqrt ((1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2) ^ 2 - 4 * (r2 / r1) ^ 2)) / 2
 
 /-- Rationalised form `F = 2c/(X + √(X² − 4c))`, `c = (r₂/r₁)²`, valid since `X ≥ 1 + c`. -/
 theorem viewFactor_eq (r1 r2 h : ℝ) (h1 : 0 < r1) :
     viewFactor r1 r2 h = 2 * (r2 / r1) ^ 2 /
-      ((1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2) + sqrt ((1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2) ^ 2 - 4 * (r2 / r1) ^ 2)) := by
+      ((1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2) +
+        sqrt ((1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2) ^ 2 - 4 * (r2 / r1) ^ 2)) := by
   set X := 1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2 with hX
   set c := (r2 / r1) ^ 2 with hc
   have hcX : 1 + c ≤ X := by
@@ -157,7 +176,8 @@ theorem viewFactor_small_emitter (r2 h : ℝ) (h2 : 0 < r2) (hh : 0 < h) :
   filter_upwards [self_mem_nhdsWithin] with r1 (hr1 : 0 < r1)
   simp only [Pi.div_apply]
   rw [viewFactor_ratio r1 r2 h hr1]
-  have e1 : (r2 / r1) ^ 2 / (1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2) = r2 ^ 2 / (r1 ^ 2 + h ^ 2 + r2 ^ 2) := by
+  have e1 : (r2 / r1) ^ 2 / (1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2) =
+      r2 ^ 2 / (r1 ^ 2 + h ^ 2 + r2 ^ 2) := by
     field_simp; ring
   have e2 : 4 * (r2 / r1) ^ 2 / (1 + (h ^ 2 + r2 ^ 2) / r1 ^ 2) ^ 2 =
       4 * r1 ^ 2 * r2 ^ 2 / (r1 ^ 2 + h ^ 2 + r2 ^ 2) ^ 2 := by
@@ -169,8 +189,10 @@ theorem viewFactor_small_emitter (r2 h : ℝ) (h2 : 0 < r2) (hh : 0 < h) :
 /-- The spec's exact form (`m = √(2h/(k t))`). -/
 def finEfficiency (h k t L : ℝ) : ℝ :=
   k * t * sqrt (2 * h / (k * t)) *
-    (sinh (sqrt (2 * h / (k * t)) * L) + h / (k * sqrt (2 * h / (k * t))) * cosh (sqrt (2 * h / (k * t)) * L)) /
-    ((cosh (sqrt (2 * h / (k * t)) * L) + h / (k * sqrt (2 * h / (k * t))) * sinh (sqrt (2 * h / (k * t)) * L)) *
+    (sinh (sqrt (2 * h / (k * t)) * L) +
+      h / (k * sqrt (2 * h / (k * t))) * cosh (sqrt (2 * h / (k * t)) * L)) /
+    ((cosh (sqrt (2 * h / (k * t)) * L) +
+      h / (k * sqrt (2 * h / (k * t))) * sinh (sqrt (2 * h / (k * t)) * L)) *
       h * (2 * L + t))
 
 /-- **Very short fin:** `η → 1` as `L → 0`. -/
@@ -180,9 +202,11 @@ theorem finEfficiency_short (h k t : ℝ) (hh : 0 < h) (hk : 0 < k) (ht : 0 < t)
   have hmpos : 0 < m := sqrt_pos.mpr (by positivity)
   have hm2 : m ^ 2 = 2 * h / (k * t) := sq_sqrt (by positivity)
   have hcont : ContinuousAt (fun L => finEfficiency h k t L) 0 := by
-    have hn : Continuous (fun L : ℝ => k * t * m * (sinh (m * L) + h / (k * m) * cosh (m * L))) := by
+    have hn : Continuous
+        (fun L : ℝ => k * t * m * (sinh (m * L) + h / (k * m) * cosh (m * L))) := by
       fun_prop
-    have hd : Continuous (fun L : ℝ => (cosh (m * L) + h / (k * m) * sinh (m * L)) * h * (2 * L + t)) := by
+    have hd : Continuous
+        (fun L : ℝ => (cosh (m * L) + h / (k * m) * sinh (m * L)) * h * (2 * L + t)) := by
       fun_prop
     exact hn.continuousAt.div hd.continuousAt
       (by simp only [mul_zero, cosh_zero, sinh_zero, add_zero, zero_add]; positivity)

@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.FermiDiracLimits
+import Stoodfast.Physics.StatMech.FermiGas
 
+/-!
 # Materials · Bloch spin-wave reduction of the magnetization
 
 At low temperature a ferromagnet's magnetization is reduced by thermally excited magnons
@@ -15,31 +21,44 @@ and the reduction is `ΔM = g μ_B n_m`, the spec's expression.
 Mathlib has no polylogarithm; here `Li_s(z) = Σ_{n≥1} zⁿ/n^s` is defined directly as a series
 (`polylog`), for `0 ≤ z ≤ 1`, `s > 1`.
 
-**What is proved (no `sorry`, no new axioms).**
+## Main definitions
+
+* `polylog`: the polylogarithm `Li_s(z) = Σ_{n≥1} zⁿ/n^s` as a series.
+* `magnonDensity`: the radial Bose integral for the magnon number per volume.
+* `deficit`: the spec's magnetization reduction.
+
+## Main results
+
+No `sorry`, no new axioms.
+
 * `magnonDensity_eq`: the radial Bose integral equals `(kT/(4πD))^{3/2} Li_{3/2}(e^{−Δ/(kT)})`
   for `D, kT > 0`, `Δ ≥ 0` (expand `1/(eʸ − 1) = Σ e^{−(n+1)y}`, integrate termwise with the
   Gaussian moment `∫₀^∞ q² e^{−bq²} dq = (√π/4) b^{−3/2}`, termwise integration justified).
 * `deficit_eq`: `g μ_B n_m` is the `materials/bloch-spin-wave-magnetization` spec expression.
 * `deficit_zero_field`: at `B = 0` it equals `g μ_B ζ(3/2) (kT/(4πD))^{3/2}` exactly (Bloch
-  `T^{3/2}` law, with Mathlib's `riemannZeta`), and `zero_field_limit`: it tends to that value
-  as `B → 0⁺` (dominated convergence for series).
+  `T^{3/2}` law, with Mathlib's `riemannZeta`).
+* `zero_field_limit`: it tends to that value as `B → 0⁺` (dominated convergence for series).
 * `large_gap_limit`: `ΔM ÷ (g μ_B (kT/(4πD))^{3/2} e^{−gμ_B B/(kT)}) → 1` as `B → ∞`
   (Boltzmann magnons).
 
-**Assumed (definitions).** Ideal magnon gas with quadratic dispersion `Dq² + Δ` extended to
+## Assumptions
+
+These are definitions. Ideal magnon gas with quadratic dispersion `Dq² + Δ` extended to
 all `q` (continuum, `k_BT` far below the zone-boundary magnon energy), Bose–Einstein
 occupation, one magnon branch, each magnon lowering the moment by `g μ_B`; the reduction of
 `∫ d³q/(2π)³` to the radial integral `(1/(2π²)) ∫ q² dq` (spherical coordinates, cited).
 
-**NOT proved.** Higher-order dispersion (Dyson `T^{5/2}`), magnon interactions, dipolar
+## Not proved
+
+Higher-order dispersion (Dyson `T^{5/2}`), magnon interactions, dipolar
 effects; the spherical-coordinate reduction itself.
 
-Sources: F. Bloch, *Z. Phys.* 61, 206 (1930); C. Kittel, *Introduction to Solid State
+## References
+
+F. Bloch, *Z. Phys.* 61, 206 (1930); C. Kittel, *Introduction to Solid State
 Physics*, 8th ed. (2005), ch. 12 (magnons, Bloch `T^{3/2}` law) — equation numbers to check;
 F. J. Dyson, *Phys. Rev.* 102, 1230 (1956).
 -/
-import Stoodfast.Physics.StatMech.FermiDiracLimits
-import Stoodfast.Physics.StatMech.FermiGas
 
 noncomputable section
 
@@ -54,16 +73,20 @@ def polylog (s z : ℝ) : ℝ := ∑' n : ℕ, z ^ (n + 1) / ((n : ℝ) + 1) ^ s
 def magnonDensity (D kT Δ : ℝ) : ℝ :=
   1 / (2 * π ^ 2) * ∫ q in Ioi (0 : ℝ), q ^ 2 / (exp ((D * q ^ 2 + Δ) / kT) - 1)
 
-/-- The spec's expression `g e ħ/(2m_e) (k_BT/(4πD))^{3/2} Li_{3/2}(exp(−g e ħ B/(2 m_e k_B T)))`. -/
+/-- The spec's expression
+`g e ħ/(2m_e) (k_BT/(4πD))^{3/2} Li_{3/2}(exp(−g e ħ B/(2 m_e k_B T)))`. -/
 def deficit (g e hbar m_e k_B T D B : ℝ) : ℝ :=
   g * e * hbar / (2 * m_e) * (k_B * T / (4 * π * D)) ^ (3 / 2 : ℝ) *
     polylog (3 / 2) (exp (-(g * e * hbar * B / (2 * m_e * k_B * T))))
 
+/-- The series `Σ_{n≥0} 1/(n+1)^{3/2}` converges. -/
 lemma summable_inv_succ_rpow : Summable fun n : ℕ => 1 / ((n : ℝ) + 1) ^ (3 / 2 : ℝ) := by
-  have h := (summable_nat_add_iff 1).2 (Real.summable_one_div_nat_rpow.2 (by norm_num : (1:ℝ) < 3 / 2))
+  have h := (summable_nat_add_iff 1).2
+    (Real.summable_one_div_nat_rpow.2 (by norm_num : (1:ℝ) < 3 / 2))
   refine h.congr fun n => ?_
   push_cast; ring_nf
 
+/-- Gaussian moment: `∫₀^∞ q² e^{−bq²} dq = (√π/4) b^{−3/2}` for `b > 0`. -/
 lemma gauss_moment {b : ℝ} (hb : 0 < b) :
     ∫ q in Ioi (0 : ℝ), q ^ 2 * exp (-(b * q ^ 2)) = sqrt π / 4 * b ^ (-(3 / 2) : ℝ) := by
   have h := integral_rpow_mul_exp_neg_mul_rpow (p := 2) (q := 2) (b := b) (by norm_num)
@@ -78,6 +101,7 @@ lemma gauss_moment {b : ℝ} (hb : 0 < b) :
     exact Stoodfast.Physics.FermiDirac.gamma_half_add_one
   rw [hg]; norm_num; ring
 
+/-- `q ↦ q² e^{−bq²}` is integrable on `(0, ∞)` for `b > 0`. -/
 lemma integrable_term {b : ℝ} (hb : 0 < b) :
     IntegrableOn (fun q : ℝ => q ^ 2 * exp (-(b * q ^ 2))) (Ioi 0) := by
   have h := integrableOn_rpow_mul_exp_neg_mul_rpow (s := 2) (p := 2) (b := b) (by norm_num)
@@ -88,7 +112,8 @@ lemma integrable_term {b : ℝ} (hb : 0 < b) :
 /-- **Magnon density, derived**: `(1/(2π²)) ∫₀^∞ q²/(e^{(Dq²+Δ)/kT} − 1) dq =
 (kT/(4πD))^{3/2} Li_{3/2}(e^{−Δ/kT})`. -/
 theorem magnonDensity_eq {D kT Δ : ℝ} (hD : 0 < D) (hkT : 0 < kT) (hΔ : 0 ≤ Δ) :
-    magnonDensity D kT Δ = (kT / (4 * π * D)) ^ (3 / 2 : ℝ) * polylog (3 / 2) (exp (-(Δ / kT))) := by
+    magnonDensity D kT Δ =
+      (kT / (4 * π * D)) ^ (3 / 2 : ℝ) * polylog (3 / 2) (exp (-(Δ / kT))) := by
   set a := D / kT with ha
   have ha0 : 0 < a := by positivity
   set z := exp (-(Δ / kT)) with hz
@@ -133,7 +158,8 @@ theorem magnonDensity_eq {D kT Δ : ℝ} (hD : 0 < D) (hkT : 0 < kT) (hΔ : 0 �
     rw [mul_rpow (by positivity) ha0.le, rpow_neg (by positivity), one_div]; ring
   have hsumm : Summable fun n : ℕ => ∫ q in Ioi (0 : ℝ), ‖F n q‖ := by
     have hb := (summable_inv_succ_rpow.mul_left (sqrt π / 4 * a ^ (-(3 / 2) : ℝ)))
-    refine Summable.of_nonneg_of_le (fun n => integral_nonneg fun q => norm_nonneg _) (fun n => ?_) hb
+    refine Summable.of_nonneg_of_le (fun n => integral_nonneg fun q => norm_nonneg _)
+      (fun n => ?_) hb
     have : ∫ q in Ioi (0 : ℝ), ‖F n q‖ = ∫ q in Ioi (0 : ℝ), F n q := by
       refine setIntegral_congr_fun measurableSet_Ioi fun q _ => ?_
       rw [Real.norm_eq_abs, abs_of_nonneg]
@@ -149,7 +175,8 @@ theorem magnonDensity_eq {D kT Δ : ℝ} (hD : 0 < D) (hkT : 0 < kT) (hΔ : 0 �
   rw [magnonDensity, setIntegral_congr_fun measurableSet_Ioi hser,
     ← integral_tsum_of_summable_integral_norm hintF hsumm]
   simp only [hint, hpow]
-  have : ∀ n : ℕ, z ^ (n + 1) * (sqrt π / 4 * (a ^ (-(3 / 2) : ℝ) * (1 / ((n : ℝ) + 1) ^ (3 / 2 : ℝ))))
+  have : ∀ n : ℕ,
+      z ^ (n + 1) * (sqrt π / 4 * (a ^ (-(3 / 2) : ℝ) * (1 / ((n : ℝ) + 1) ^ (3 / 2 : ℝ))))
       = sqrt π / 4 * a ^ (-(3 / 2) : ℝ) * (z ^ (n + 1) / ((n : ℝ) + 1) ^ (3 / 2 : ℝ)) := fun n => by
     ring
   simp only [this]
@@ -193,7 +220,8 @@ theorem tsum_eq_zeta_three_halves :
 `g μ_B ζ(3/2) (kT/(4πD))^{3/2}`. -/
 theorem deficit_zero_field (g e hbar m_e k_B T D : ℝ) :
     deficit g e hbar m_e k_B T D 0 =
-      g * e * hbar / (2 * m_e) * (riemannZeta (3 / 2)).re * (k_B * T / (4 * π * D)) ^ (3 / 2 : ℝ) := by
+      g * e * hbar / (2 * m_e) * (riemannZeta (3 / 2)).re *
+        (k_B * T / (4 * π * D)) ^ (3 / 2 : ℝ) := by
   rw [deficit, ← tsum_eq_zeta_three_halves, polylog]
   simp only [mul_zero, zero_div, neg_zero, exp_zero, one_pow]
   ring
@@ -204,7 +232,8 @@ theorem polylog_exp_tendsto_zero :
       (𝓝 (∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ (3 / 2 : ℝ))) := by
   unfold polylog
   refine tendsto_tsum_of_dominated_convergence summable_inv_succ_rpow (fun n => ?_) ?_
-  · have hc : Continuous fun x : ℝ => exp (-x) ^ (n + 1) / ((n : ℝ) + 1) ^ (3 / 2 : ℝ) := by fun_prop
+  · have hc : Continuous fun x : ℝ => exp (-x) ^ (n + 1) / ((n : ℝ) + 1) ^ (3 / 2 : ℝ) := by
+      fun_prop
     have := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ici 0))
     simpa using this
   · filter_upwards [self_mem_nhdsWithin] with x hx n

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.Oscillator
 
+/-!
 # Materials · heat capacity of an Einstein solid (through the physics layer)
 
 A crystal is modelled as `3N` independent quantum harmonic oscillators sharing one angular
@@ -14,7 +19,10 @@ earlier stand-alone feasibility file `Stoodfast/Feasibility/Materials.lean` defi
 `U = −∂ ln Z/∂β`; here `U` is the Boltzmann-weighted average, and `U = −∂ ln Z/∂β` is a
 theorem of the physics layer).
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `hasDerivAt_molarEnergy`, `heatCapacity_eq`: `d/dT [3 N_A U_osc(β = 1/(kT))]` is the
   spec's expression `3R (Θ_E/T)² exp(Θ_E/T)/(exp(Θ_E/T) − 1)²` with `R = N_A k`,
   `Θ_E = ħω/k`.
@@ -23,16 +31,21 @@ theorem of the physics layer).
   exponential freeze-out).
 * `dim_cv`: the formula has the dimension of `R` (J K⁻¹ mol⁻¹).
 
-**Assumed (definitions).** The Einstein model (3 N_A identical independent oscillators per
+## Assumptions
+
+As definitions: the Einstein model (3 N_A identical independent oscillators per
 mole); `C_V = dU/dT` at fixed `ω`; the canonical ensemble at `β = 1/(kT)`.
 
-**NOT proved.** That a real crystal follows the model (it does not at low temperature, where
+## Not proved
+
+That a real crystal follows the model (it does not at low temperature, where
 the Debye `T³` law holds; see `Debye.lean`).
 
-Sources: A. Einstein, *Ann. Phys.* 22, 180 (1907); C. Kittel, *Introduction to Solid State
+## References
+
+A. Einstein, *Ann. Phys.* 22, 180 (1907); C. Kittel, *Introduction to Solid State
 Physics*, 8th ed. (2005), ch. 5 (Einstein model) — section to check.
 -/
-import Stoodfast.Physics.StatMech.Oscillator
 
 noncomputable section
 
@@ -51,6 +64,8 @@ def heatCapacity (NA k ε T : ℝ) : ℝ := deriv (molarEnergy NA k ε) T
 def einsteinCv (R Theta_E T : ℝ) : ℝ :=
   3 * R * (Theta_E / T) ^ 2 * exp (Theta_E / T) / (exp (Theta_E / T) - 1) ^ 2
 
+/-- The molar energy has derivative `3R (Θ_E/T)² e^{Θ_E/T}/(e^{Θ_E/T} − 1)²` in `T`, with
+`R = N_A k`, `Θ_E = ε/k` (for `k, T, ε > 0`). -/
 theorem hasDerivAt_molarEnergy {NA k ε T : ℝ} (hk : 0 < k) (hT : 0 < T) (hε : 0 < ε) :
     HasDerivAt (molarEnergy NA k ε) (einsteinCv (NA * k) (ε / k) T) T := by
   have h := (hasDerivAt_meanEnergy_T hε hk hT).const_mul (3 * NA)

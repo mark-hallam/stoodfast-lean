@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.FermiDirac
 
+/-!
 # Transport layer · electron transport from the Boltzmann equation
 
 **Where this sits.** This file is built on the physics layer's Fermi–Dirac integrals
@@ -17,9 +22,6 @@ thermal conductivity `κ_e` of a single band are moments of the *transport distr
 
 so the Lorenz number is `L = κ_e/(σT) = (k_B/e)² · [K_2/K_0 − (K_1/K_0)²]` in reduced
 energy `x = E/(k_B T)`.
-Sources: N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (1976), Ch. 13,
-Eqs. (13.21)–(13.25) (equation numbers to check); G. D. Mahan and J. O. Sofo,
-*Proc. Natl. Acad. Sci.* 93, 7436 (1996) (transport distribution).
 
 For a parabolic band with relaxation time `τ ∝ E^r`, `Σ(E) ∝ E^{r + 3/2}`. Writing
 `s = r + 3/2` (M. Lundstrom, *Fundamentals of Carrier Transport*, 2nd ed., CUP 2000, Ch. 3–4):
@@ -27,18 +29,26 @@ For a parabolic band with relaxation time `τ ∝ E^r`, `Σ(E) ∝ E^{r + 3/2}`.
 * polar-optical-phonon scattering (high-temperature form): `r = +1/2`, `s = 2`;
 * ionised-impurity scattering (Brooks–Herring / Conwell–Weisskopf power law): `r = 3/2`, `s = 3`.
 
-**What is proved.**
-* `K0_eq`, `K1_eq`, `K2_eq` — the three kinetic integrals in terms of `F_j`.
-* `seebeck_eq` — `S = (k_B/e) · [(s+1) F_s / (s F_{s−1}) − η]`.
-* `lorenz_eq` — `L = (k_B/e)² · [s(s+2) F_{s−1} F_{s+1} − (s+1)² F_s²] / (s F_{s−1})²`.
-* `hallFactor_eq` — the Hall factor `r_H = ⟨τ²⟩⟨1⟩/⟨τ⟩²` for acoustic scattering is
+## Main results
+
+* `K0_eq`, `K1_eq`, `K2_eq`: the three kinetic integrals in terms of `F_j`.
+* `seebeck_eq`: `S = (k_B/e) · [(s+1) F_s / (s F_{s−1}) − η]`.
+* `lorenz_eq`: `L = (k_B/e)² · [s(s+2) F_{s−1} F_{s+1} − (s+1)² F_s²] / (s F_{s−1})²`.
+* `hallFactor_eq`: the Hall factor `r_H = ⟨τ²⟩⟨1⟩/⟨τ⟩²` for acoustic scattering is
   `3 F_{1/2} F_{−1/2} / (4 F_0²)`.
 
-**Limits.** The Boltzmann equation, the relaxation-time approximation, the parabolic band
+## Limits
+
+The Boltzmann equation, the relaxation-time approximation, the parabolic band
 and the power-law scattering time are models, stated as definitions. Lean proves the
 reduction to Fermi–Dirac integrals is exact; it does not prove a real material obeys them.
+
+## References
+
+N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (1976), Ch. 13,
+Eqs. (13.21)–(13.25) (equation numbers to check); G. D. Mahan and J. O. Sofo,
+*Proc. Natl. Acad. Sci.* 93, 7436 (1996) (transport distribution).
 -/
-import Stoodfast.Physics.StatMech.FermiDirac
 
 noncomputable section
 
@@ -63,17 +73,21 @@ def K (n : ℕ) (s η : ℝ) : ℝ := ∫ x in Ioi (0:ℝ), x ^ s * (x - η) ^ n
 private lemma mint (a η : ℝ) (ha : -1 < a) :
     IntegrableOn (fun x : ℝ => x ^ a * negDf η x) (Ioi 0) := moment_integrableOn a η ha
 
+/-- `K_0 = M_s`: the zeroth kinetic integral is an elementary moment. -/
 theorem K0_moment (s η : ℝ) : K 0 s η = moment s η := by
   simp [K, moment]
 
+/-- `K_1 = M_{s+1} − η M_s` (for `s > −1`). -/
 theorem K1_moment (s η : ℝ) (hs : -1 < s) : K 1 s η = moment (s + 1) η - η * moment s η := by
   simp only [K, moment, pow_one]
-  rw [← integral_const_mul, ← integral_sub (mint (s + 1) η (by linarith)) ((mint s η hs).const_mul η)]
+  rw [← integral_const_mul,
+    ← integral_sub (mint (s + 1) η (by linarith)) ((mint s η hs).const_mul η)]
   refine setIntegral_congr_fun measurableSet_Ioi fun x hx => ?_
   have hx0 : (0:ℝ) < x := hx
   simp only [rpow_add_one hx0.ne']
   ring
 
+/-- `K_2 = M_{s+2} − 2η M_{s+1} + η² M_s` (for `s > −1`). -/
 theorem K2_moment (s η : ℝ) (hs : -1 < s) :
     K 2 s η = moment (s + 2) η - 2 * η * moment (s + 1) η + η ^ 2 * moment s η := by
   simp only [K, moment]

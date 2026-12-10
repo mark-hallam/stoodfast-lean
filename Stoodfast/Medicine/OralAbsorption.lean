@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.Consecutive
 
+/-!
 # Medicine layer · oral dosing: one compartment with first-order absorption (Bateman function)
 
 **The model.** A fraction `F` (bioavailability) of an oral dose `D` reaches an absorption
@@ -19,31 +24,40 @@ pharmacokinetic units. For `k_a ≠ k` (the Bateman function)
   `C(t) = F D k_a / (V (k_a − k)) · (e^{−k t} − e^{−k_a t})`,
   `t_max = ln(k_a/k)/(k_a − k)`,  `AUC = ∫₀^∞ C dt = F D / CL`.
 
-Sources:
+## Honest status
+
+A fitted, idealised model (first-order absorption, one well-mixed
+compartment, linear elimination). Lean proves the model's consequences, not that patients
+follow it.
+
+## Main results
+
+* `oral_to_consecutive`: the oral model *is* a consecutive first-order system.
+* `oral_unique`: every solution has `C(t) = bateman …`.
+* `oral_solves`: the Bateman function solves the model.
+* `oral_tmax`: the peak time is `ln(k_a/k)/(k_a − k)`.
+* `oral_le_peak`: it is the global maximum.
+* `oral_cmax`: `C_max = (F D/V) (k_a/k)^{k/(k − k_a)}`.
+* `oral_auc`: `AUC = F D / CL`.
+
+## Assumptions
+
+The model above with `0 < k_a`, `0 < V`, `0 < CL`, `k_a ≠ CL/V`.
+
+## Not proved
+
+Flip-flop identification from data; lag times; non-linear absorption;
+the case `k_a = k` (treated only as a limit in the kinetics file).
+
+## References
+
 * M. Rowland and T. N. Tozer, *Clinical Pharmacokinetics and Pharmacodynamics*, 4th ed.
   (Lippincott Williams & Wilkins, 2011), ch. 6 (extravascular dose; first-order absorption;
   `t_max`, `C_max`, `AUC = F · Dose / CL`) (chapter to check).
 * M. Gibaldi and D. Perrier, *Pharmacokinetics*, 2nd ed. (Marcel Dekker, 1982), ch. 1
   (one-compartment model with first-order absorption) (equation numbers to check).
 * H. Bateman, *Proc. Cambridge Philos. Soc.* 15, 423 (1910).
-
-**Honest status.** A fitted, idealised model (first-order absorption, one well-mixed
-compartment, linear elimination). Lean proves the model's consequences, not that patients
-follow it.
-
-**What is proved.**
-* `oral_to_consecutive` — the oral model *is* a consecutive first-order system.
-* `oral_unique` — every solution has `C(t) = bateman …`; `oral_solves` — the Bateman function
-  solves the model.
-* `oral_tmax` — the peak time is `ln(k_a/k)/(k_a − k)`; `oral_le_peak` — it is the global
-  maximum; `oral_cmax` — `C_max = (F D/V) (k_a/k)^{k/(k − k_a)}`.
-* `oral_auc` — `AUC = F D / CL`.
-
-**What is assumed.** The model above with `0 < k_a`, `0 < V`, `0 < CL`, `k_a ≠ CL/V`.
-**What is NOT proved.** Flip-flop identification from data; lag times; non-linear absorption;
-the case `k_a = k` (treated only as a limit in the kinetics file).
 -/
-import Stoodfast.Physics.Kinetics.Consecutive
 
 noncomputable section
 
@@ -76,6 +90,8 @@ theorem oral_to_consecutive (hV : V ≠ 0) {Ag C : ℝ → ℝ} (h : OralModel F
   · refine (((hA t).const_sub (F * D)).sub (hC t)).congr_deriv ?_
     simp only [massActionRate_one]; field_simp; ring
 
+/-- The kinetics layer's intermediate amount `consB`, divided by `V`, is the Bateman
+function. -/
 theorem consB_eq_bateman (hV : V ≠ 0) (t : ℝ) :
     consB ka (CL / V) (F * D) t / V = bateman F D V CL ka t := by
   simp only [consB, bateman]

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Astrophysics spec: Lagrange's time of flight (Lambert's problem) — the parabolic limit
 
 **What this file says.** The spec `lambert-time-of-flight` is Lagrange's form of the time of
@@ -12,13 +17,22 @@ semi-major axis `a`:
 with `s± = r₁ + r₂ ± c` (J.-L. Lagrange (1778); R. H. Battin, *An Introduction to the
 Mathematics and Methods of Astrodynamics* (1999), §6.6, to check).
 
-**What is proved.** `lambert_parabolic`: as `a → ∞` the time tends to Euler's parabolic time
-`(s₊√s₊ − s₋√s₋)/(6√μ)`, from `a√a (2α − sin 2α) → x√x/6` (`lagrange_term_limit`), which uses
-`(z − sin z)/z³ → 1/6` and `arcsin w/w → 1`.
+## Main results
 
-**Assumed.** Lagrange's formula. **Not proved.** Its derivation from Kepler's equation.
+* `lambert_parabolic`: as `a → ∞` the time tends to Euler's parabolic time
+  `(s₊√s₊ − s₋√s₋)/(6√μ)`.
+* `lagrange_term_limit`: `a√a (2α − sin 2α) → x√x/6` as `a → ∞`.
+* `sub_sin_div_cube`: `(z − sin z)/z³ → 1/6` as `z → 0⁺`.
+* `arcsin_div_self`: `arcsin w/w → 1` as `w → 0⁺`.
+
+## Assumptions
+
+Lagrange's formula.
+
+## Not proved
+
+Its derivation from Kepler's equation.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -124,7 +138,8 @@ theorem lambert_parabolic {r1 r2 θ μ : ℝ} (hμ : 0 < μ)
         (r1 + r2 - √(r1 * r1 + r2 * r2 - 2 * r1 * r2 * cos θ)) *
           √(r1 + r2 - √(r1 * r1 + r2 * r2 - 2 * r1 * r2 * cos θ))) / (6 * √μ))) := by
   set c := √(r1 * r1 + r2 * r2 - 2 * r1 * r2 * cos θ)
-  have hp : 0 < r1 + r2 + c := by have := sqrt_nonneg (r1 * r1 + r2 * r2 - 2 * r1 * r2 * cos θ); linarith
+  have hp : 0 < r1 + r2 + c := by
+    have := sqrt_nonneg (r1 * r1 + r2 * r2 - 2 * r1 * r2 * cos θ); linarith
   have h := ((lagrange_term_limit hp).sub (lagrange_term_limit hm)).div_const (√μ)
   rw [show ((r1 + r2 + c) * √(r1 + r2 + c) / 6 - (r1 + r2 - c) * √(r1 + r2 - c) / 6) / √μ =
     ((r1 + r2 + c) * √(r1 + r2 + c) - (r1 + r2 - c) * √(r1 + r2 - c)) / (6 * √μ) by

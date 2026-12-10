@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.MassAction
 
+/-!
 # Medicine: one-compartment pharmacokinetics after an intravenous bolus
 
 **What the formula says.** After a single dose `D` of a drug injected all at once into a
@@ -13,34 +18,42 @@ unit time). The plasma concentration then falls exponentially,
 with elimination rate constant `k = CL / V`, half-life `t½ = ln 2 / k`, and area under the
 concentration–time curve `AUC = ∫₀^∞ C(t) dt = D / CL`.
 
-Sources (definitions and results as used here):
+## References
+
+Definitions and results as used here:
+
 * M. Rowland and T. N. Tozer, *Clinical Pharmacokinetics and Pharmacodynamics*, 4th ed.
   (Lippincott Williams & Wilkins, 2011), Chapter 3 (intravenous dose; clearance,
   volume of distribution, half-life, AUC = Dose / CL).
 * M. Gibaldi and D. Perrier, *Pharmacokinetics*, 2nd ed. (Marcel Dekker, 1982), Chapter 1
   (one-compartment model, Eqs. 1.1–1.20).
 
-**Honest status.** This is a *fitted model*, not a law derivable from first principles:
+## Honest status
+
+This is a *fitted model*, not a law derivable from first principles:
 real bodies are not one well-mixed tank, and `V` and `CL` are fitted to data. So Lean
 cannot prove the model is *true of patients*. What Lean proves here is that the model is
-internally consistent and that the textbook formulas follow exactly from its definition:
+internally consistent and that the textbook formulas follow exactly from its definition.
 
-1. `conc_solves` — the stated `C(t)` solves the model's differential equation
-   `V · dC/dt = -CL · C` with `C(0) = D / V`.
-2. `conc_unique` — it is the *only* differentiable solution (so the formula is not one
-   guess among many).
-3. `conc_half_life` — the concentration halves every `ln 2 / k`.
-4. `auc_eq` — the area under the curve is exactly `D / CL`.
-5. `mass_balance` — the total amount eliminated over all time, `∫₀^∞ CL · C(t) dt`,
-   equals the dose: no drug is created or lost by the model.
-6. Units: `dim_k`, `dim_kt`, `dim_auc` — the rate constant has dimension 1/time, the
-   exponent `k t` is dimensionless, and `D / CL` has the dimension of an AUC
-   (concentration × time).
+## Main results
+
+* `conc_solves`: the stated `C(t)` solves the model's differential equation
+  `V · dC/dt = -CL · C` with `C(0) = D / V`.
+* `conc_unique`: it is the *only* differentiable solution (so the formula is not one
+  guess among many).
+* `conc_half_life`: the concentration halves every `ln 2 / k`.
+* `auc_eq`: the area under the curve is exactly `D / CL`.
+* `mass_balance`: the total amount eliminated over all time, `∫₀^∞ CL · C(t) dt`,
+  equals the dose: no drug is created or lost by the model.
+* `dim_k`, `dim_kt`, `dim_auc`: units; the rate constant has dimension 1/time, the
+  exponent `k t` is dimensionless, and `D / CL` has the dimension of an AUC
+  (concentration × time).
+
+## Assumptions
 
 Modelling assumptions appear as definitions and hypotheses (`0 < V`, `0 < CL`), never as
 axioms.
 -/
-import Stoodfast.Physics.Kinetics.MassAction
 
 noncomputable section
 

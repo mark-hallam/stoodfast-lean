@@ -1,21 +1,29 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · optics · the Sellmeier dispersion formula
 
 **Formula (cited definition, empirical).** `n(λ) = √(1 + Σᵢ Bᵢ λ²/(λ² − λᵢ²))`, three terms
 (W. Sellmeier, *Ann. Phys.* 219, 272 (1871), to check). Empirical: only consistency and limits
 are proved.
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
 * `sellmeier_static`: `n(λ) → √(1 + B₁ + B₂ + B₃)` as `λ → ∞` (the static index, spec
   `limits[0]`).
 
-**What is NOT proved.** The spec's second entry (the Cauchy form with an infrared correction,
+## Not proved
+
+The spec's second entry (the Cauchy form with an infrared correction,
 valid for `λ₁, λ₂ ≪ λ ≪ λ₃`) is a first-order approximation in two small ratios, not a limit of
 one variable; it is not formalised. The oscillator-model origin of the formula.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -28,7 +36,9 @@ def sellmeier (B1 B2 B3 lam1 lam2 lam3 lam : ℝ) : ℝ :=
   √(1 + B1 * lam ^ 2 / (lam ^ 2 - lam1 ^ 2) + B2 * lam ^ 2 / (lam ^ 2 - lam2 ^ 2) +
     B3 * lam ^ 2 / (lam ^ 2 - lam3 ^ 2))
 
-lemma term_tendsto (B l : ℝ) : Tendsto (fun lam : ℝ => B * lam ^ 2 / (lam ^ 2 - l ^ 2)) atTop (𝓝 B) := by
+/-- Each Sellmeier term tends to its coefficient: `B λ²/(λ² − l²) → B` as `λ → ∞`. -/
+lemma term_tendsto (B l : ℝ) :
+    Tendsto (fun lam : ℝ => B * lam ^ 2 / (lam ^ 2 - l ^ 2)) atTop (𝓝 B) := by
   have h : Tendsto (fun lam : ℝ => l ^ 2 / lam ^ 2) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop (tendsto_pow_atTop two_ne_zero)
   have := (tendsto_const_nhds (x := B)).div ((tendsto_const_nhds (x := (1 : ℝ))).sub h)

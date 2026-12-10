@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.FermiGas
+import Stoodfast.Physics.StatMech.FermiDiracLimits
 
+/-!
 # Materials · heat capacity of the free-electron gas at fixed density
 
 An ideal gas of electrons in a parabolic band (`FermiGas.lean`) has, per unit volume,
@@ -14,7 +20,10 @@ potential `η` is then a function of `T`, and the spec's parametric form follows
   `T = T_F (2/(3 F_{1/2}(η)))^{2/3}`,
   `c = d(u/n)/dT = k (5/2 · F_{3/2}/F_{1/2} − 9/2 · F_{1/2}/F_{−1/2})`.
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `temperature_eq`, `density_paramT`: the fixed-density condition is equivalent to
   `T = T_F (2/(3F_{1/2}(η)))^{2/3}` (the spec's input map).
 * `energyPerElectron_eq`: `u/n = kT F_{3/2}(η)/F_{1/2}(η)`.
@@ -27,21 +36,25 @@ potential `η` is then a function of `T`, and the spec's parametric form follows
 * `nondegenerate_limit`: the target tends to `3/2 k` as `η → −∞` (classical equipartition;
   spec limit 2), from `FermiDiracLimits.fermi_ratio_tendsto_atBot`.
 
-**Assumed.** The parabolic-band gas of `FermiGas.lean`; `n = (2/3) C (k T_F)^{3/2}` as the
+## Assumptions
+
+The parabolic-band gas of `FermiGas.lean`; `n = (2/3) C (k T_F)^{3/2}` as the
 definition of `T_F`; existence and continuity at `T₀` of the fixed-density chemical potential
 `η(T)` (taken as a hypothesis: it exists because `T(η)` is continuous and strictly
 decreasing, but that is not proved here).
 
-**NOT proved here.** The degenerate (Sommerfeld) limit `c ≈ (π²/2) k T/T_F` (spec limit 1); it
+## Not proved
+
+Not proved here: the degenerate (Sommerfeld) limit `c ≈ (π²/2) k T/T_F` (spec limit 1); it
 needs the `π²/6` Sommerfeld term of the half-integer integrals and is proved, for the same
 target expression, in the separate file `Stoodfast/Materials/FreeElectronHeatCapacity.lean`
 (which takes the expression as its definition; this file supplies its derivation).
 
-Sources: A. Sommerfeld, *Z. Phys.* 47, 1 (1928); N. W. Ashcroft and N. D. Mermin, *Solid
+## References
+
+A. Sommerfeld, *Z. Phys.* 47, 1 (1928); N. W. Ashcroft and N. D. Mermin, *Solid
 State Physics* (1976), ch. 2; J. S. Blakemore, *Solid-State Electron.* 25, 1067 (1982).
 -/
-import Stoodfast.Physics.StatMech.FermiGas
-import Stoodfast.Physics.StatMech.FermiDiracLimits
 
 noncomputable section
 
@@ -62,10 +75,14 @@ def paramT (TF η : ℝ) : ℝ := TF * (2 / (3 * fermi (1 / 2) η)) ^ (2 / 3 : �
 def target (k η : ℝ) : ℝ :=
   k * (5 / 2 * fermi (3 / 2) η / fermi (1 / 2) η - 9 / 2 * fermi (1 / 2) η / fermi (-1 / 2) η)
 
+/-- `F_{1/2}(η) > 0`. -/
 lemma F12_pos (η : ℝ) : 0 < fermi (1 / 2) η := fermi_pos _ _ (by norm_num)
+/-- `F_{3/2}(η) > 0`. -/
 lemma F32_pos (η : ℝ) : 0 < fermi (3 / 2) η := fermi_pos _ _ (by norm_num)
+/-- `F_{−1/2}(η) > 0`. -/
 lemma Fm12_pos (η : ℝ) : 0 < fermi (-1 / 2) η := fermi_pos _ _ (by norm_num)
 
+/-- The parametric temperature `T(η)` is positive when `T_F > 0`. -/
 lemma paramT_pos {TF : ℝ} (hTF : 0 < TF) (η : ℝ) : 0 < paramT TF η := by
   have := F12_pos η
   unfold paramT; positivity

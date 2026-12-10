@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Dimension
+import Stoodfast.Bridge.NulliusKernel
 
+/-!
 # Bridge: the Nullius kernel and the Stoodfast units library agree
 
 Nullius checks every candidate law with a small dimension checker (`NulliusKernel`,
@@ -18,21 +24,34 @@ library (`Stoodfast.Dim`, a proved commutative group over the seven SI base quan
   have the same Stoodfast dimension.
 
 So Nullius can switch to the Stoodfast library without changing any past verdict.
+
+## Main definitions
+
+* `Q.toRat`, `Dim.toDim`: the rational number and the Stoodfast dimension a kernel exponent
+  and a kernel dimension stand for.
+* `dimS`: the dimension of a kernel expression, computed in `Stoodfast.Dim`.
+
+## Main results
+
+* `Q.beq_iff`, `Dim.beq_iff`: the kernel's equality tests mean true equality of exponents.
+* `Dim.toDim_mul`, `Dim.toDim_pow`: the kernel's multiplication and power are the group
+  operations of `Stoodfast.Dim`.
+* `dim_ok`: every dimension the kernel computes is well formed.
+* `Ex.dim_eq_dimS`: for every expression, the kernel's dimension is the Stoodfast dimension.
+* `homogeneous_iff` (the main theorem): the kernel accepts `lhs = rhs` exactly when both sides
+  have the same Stoodfast dimension.
 -/
-import Stoodfast.Units.Dimension
-import Stoodfast.Bridge.NulliusKernel
 
 noncomputable section
 
 namespace Stoodfast.Bridge
-
-open Classical
 
 namespace Q
 
 /-- The rational number a kernel exponent stands for. -/
 def toRat (a : NulliusKernel.Q) : ℚ := (a.num : ℚ) / (a.den : ℚ)
 
+/-- A kernel exponent is well formed exactly when its denominator is nonzero. -/
 lemma ok_iff (a : NulliusKernel.Q) : a.ok = true ↔ a.den ≠ 0 := by
   simp [NulliusKernel.Q.ok]
 
@@ -47,14 +66,17 @@ theorem beq_iff (a b : NulliusKernel.Q) (ha : a.ok = true) (hb : b.ok = true) :
   · intro h; exact_mod_cast h
   · intro h; exact_mod_cast h
 
+/-- The kernel's sum of two well-formed exponents is well formed. -/
 theorem add_ok (a b : NulliusKernel.Q) (ha : a.ok = true) (hb : b.ok = true) :
     (a.add b).ok = true := by
   rw [ok_iff] at *; simp [NulliusKernel.Q.add, ha, hb]
 
+/-- The kernel's product of two well-formed exponents is well formed. -/
 theorem mul_ok (a b : NulliusKernel.Q) (ha : a.ok = true) (hb : b.ok = true) :
     (a.mul b).ok = true := by
   rw [ok_iff] at *; simp [NulliusKernel.Q.mul, ha, hb]
 
+/-- For well-formed exponents, the kernel's addition is addition of rational numbers. -/
 theorem toRat_add (a b : NulliusKernel.Q) (ha : a.ok = true) (hb : b.ok = true) :
     toRat (a.add b) = toRat a + toRat b := by
   rw [ok_iff] at ha hb
@@ -64,6 +86,7 @@ theorem toRat_add (a b : NulliusKernel.Q) (ha : a.ok = true) (hb : b.ok = true) 
   push_cast
   field_simp
 
+/-- The kernel's multiplication of exponents is multiplication of rational numbers. -/
 theorem toRat_mul (a b : NulliusKernel.Q) : toRat (a.mul b) = toRat a * toRat b := by
   simp only [toRat, NulliusKernel.Q.mul]
   push_cast
@@ -87,6 +110,7 @@ def toDim (d : NulliusKernel.Dim) : Stoodfast.Dim :=
     | .amount => Q.toRat d.mol
     | .luminousIntensity => Q.toRat d.cd
 
+/-- A kernel dimension is well formed exactly when all seven of its exponents are. -/
 theorem ok_iff (d : NulliusKernel.Dim) : d.ok = true ↔
     d.kg.ok = true ∧ d.m.ok = true ∧ d.s.ok = true ∧ d.A.ok = true ∧ d.K.ok = true ∧
       d.mol.ok = true ∧ d.cd.ok = true := by
@@ -109,11 +133,14 @@ theorem beq_iff (a b : NulliusKernel.Dim) (ha : a.ok = true) (hb : b.ok = true) 
     exact ⟨⟨⟨⟨⟨⟨e .mass, e .length⟩, e .time⟩, e .current⟩, e .temperature⟩, e .amount⟩,
       e .luminousIntensity⟩
 
+/-- The kernel's dimensionless dimension is well formed. -/
 theorem one_ok : NulliusKernel.Dim.one.ok = true := by decide
 
+/-- The kernel's dimensionless dimension stands for `1` in `Stoodfast.Dim`. -/
 theorem toDim_one : toDim NulliusKernel.Dim.one = 1 := by
   ext x; cases x <;> simp [toDim, NulliusKernel.Dim.one, Q.toRat]
 
+/-- The kernel's product of two well-formed dimensions is well formed. -/
 theorem mul_ok (a b : NulliusKernel.Dim) (ha : a.ok = true) (hb : b.ok = true) :
     (a.mul b).ok = true := by
   rw [ok_iff] at *
@@ -122,6 +149,7 @@ theorem mul_ok (a b : NulliusKernel.Dim) (ha : a.ok = true) (hb : b.ok = true) :
   exact ⟨Q.add_ok _ _ a1 b1, Q.add_ok _ _ a2 b2, Q.add_ok _ _ a3 b3, Q.add_ok _ _ a4 b4,
     Q.add_ok _ _ a5 b5, Q.add_ok _ _ a6 b6, Q.add_ok _ _ a7 b7⟩
 
+/-- A well-formed kernel dimension raised to a well-formed exponent is well formed. -/
 theorem pow_ok (a : NulliusKernel.Dim) (k : NulliusKernel.Q) (ha : a.ok = true)
     (hk : k.ok = true) : (a.pow k).ok = true := by
   rw [ok_iff] at *
@@ -146,6 +174,7 @@ end Dim
 
 open NulliusKernel (Ex)
 
+open Classical in
 /-- The dimension of a kernel expression, computed with the Stoodfast units library
 (the same rules as `NulliusKernel.Ex.dim`, but on the proved group `Stoodfast.Dim`). -/
 def dimS : Ex → Option Stoodfast.Dim
@@ -205,6 +234,7 @@ theorem dim_ok : ∀ (e : Ex) (d : NulliusKernel.Dim), e.dim = some d → d.ok =
 /-- **The kernel computes the Stoodfast dimension.** For every expression, the kernel's
 answer, read as a `Stoodfast.Dim`, is exactly `dimS`. -/
 theorem Ex.dim_eq_dimS : ∀ e : Ex, (e.dim).map Dim.toDim = dimS e := by
+  classical
   intro e
   induction e with
   | q n d => by_cases h : d.ok = true <;> simp [Ex.dim, dimS, h]
@@ -215,7 +245,8 @@ theorem Ex.dim_eq_dimS : ∀ e : Ex, (e.dim).map Dim.toDim = dimS e := by
     simp only [Dim.beq_iff x y (dim_ok a x ha) (dim_ok b y hb)]
   | mul a b iha ihb =>
     simp only [Ex.dim, dimS, ← iha, ← ihb]
-    rcases ha : a.dim with _ | x <;> rcases hb : b.dim with _ | y <;> simp
+    rcases ha : a.dim with _ | x <;> rcases hb : b.dim with _ | y <;>
+      simp only [Option.map_none, Option.map_some, Option.some.injEq]
     exact Dim.toDim_mul x y (dim_ok a x ha) (dim_ok b y hb)
   | pow a k iha =>
     simp only [Ex.dim, dimS, ← iha]
@@ -223,13 +254,14 @@ theorem Ex.dim_eq_dimS : ∀ e : Ex, (e.dim).map Dim.toDim = dimS e := by
     split_ifs <;> simp [Dim.toDim_pow]
   | powe a b iha ihb =>
     simp only [Ex.dim, dimS, ← iha, ← ihb]
-    rcases ha : a.dim with _ | x <;> rcases hb : b.dim with _ | y <;> simp
+    rcases ha : a.dim with _ | x <;> rcases hb : b.dim with _ | y <;>
+      simp only [Bool.and_eq_true, Option.map_none, Option.map_ite, Option.map_some]
     rw [← Dim.toDim_one]
     simp only [Dim.beq_iff x _ (dim_ok a x ha) Dim.one_ok,
       Dim.beq_iff y _ (dim_ok b y hb) Dim.one_ok]
   | fn s a iha =>
     simp only [Ex.dim, dimS, ← iha]
-    rcases ha : a.dim with _ | x <;> simp
+    rcases ha : a.dim with _ | x <;> simp only [Option.map_none, Option.map_ite, Option.map_some]
     rw [← Dim.toDim_one]
     simp only [Dim.beq_iff x _ (dim_ok a x ha) Dim.one_ok]
 
@@ -238,9 +270,12 @@ homogeneous exactly when both sides have one and the same dimension in the Stood
 library. -/
 theorem homogeneous_iff (lhs rhs : Ex) :
     NulliusKernel.homogeneous lhs rhs = true ↔ ∃ d, dimS lhs = some d ∧ dimS rhs = some d := by
+  classical
   rw [← Ex.dim_eq_dimS, ← Ex.dim_eq_dimS]
   unfold NulliusKernel.homogeneous
-  rcases ha : lhs.dim with _ | x <;> rcases hb : rhs.dim with _ | y <;> simp
+  rcases ha : lhs.dim with _ | x <;> rcases hb : rhs.dim with _ | y <;>
+    simp only [Bool.false_eq_true, Option.map_none, Option.map_some, reduceCtorEq,
+      Option.some.injEq, and_self, false_and, and_false, exists_const, exists_eq_left']
   exact (Dim.beq_iff x y (dim_ok lhs x ha) (dim_ok rhs y hb)).trans eq_comm
 
 end Stoodfast.Bridge

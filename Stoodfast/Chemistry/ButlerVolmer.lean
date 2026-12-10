@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Chemistry layer · Butler–Volmer kinetics: overpotential and the Stern–Geary relation
 
 **Butler–Volmer equation.** For a one-step electrode reaction with exchange current density
@@ -24,19 +29,28 @@ secant polarisation resistance `R_p = ΔE/i_net`, `i_corr = ΔE/(R_p (e^{ln10 Δ
 e^{−ln10 ΔE/b_c}))` exactly. Source: M. Stern and A. L. Geary, *J. Electrochem. Soc.* 104
 (1957) 56–63.
 
-What is proved:
-* `bv_strictMono`, `bv_surjective`, `spec_bv_unique_root` — existence and uniqueness of the
-  root (so the spec's `root(...)` is well defined, whatever starting guess is used).
-* `bv_symmetric_root` — for `α_a = α_c` the root is `2 asinh(j/(2j₀))/(α_a + α_c)` (the spec's
+## Main results
+
+* `bv_strictMono`, `bv_surjective`: the Butler–Volmer curve is a strictly increasing
+  bijection of `ℝ`.
+* `spec_bv_unique_root`: existence and uniqueness of the root (so the spec's `root(...)` is
+  well defined, whatever starting guess is used).
+* `bv_symmetric_root`: for `α_a = α_c` the root is `2 asinh(j/(2j₀))/(α_a + α_c)` (the spec's
   starting guess is the exact answer in the symmetric case).
-* `spec_bv_low_field` — `η / (RT j/(F j₀ (α_a + α_c))) → 1` as `j → 0⁺`.
-* `spec_bv_tafel` — `η / ((RT/(α_a F)) ln(j/j₀)) → 1` as `j → ∞`.
-* `spec_stern_geary_derived`, `spec_stern_geary_small_signal`, `spec_stern_geary_anodic`.
-What is assumed: Butler–Volmer kinetics (one-step, no mass-transport limitation, constant
-transfer coefficients); Tafel behaviour of both corrosion branches.
-Not proved: the Butler–Volmer law from transition-state theory.
+* `spec_bv_low_field`: `η / (RT j/(F j₀ (α_a + α_c))) → 1` as `j → 0⁺`.
+* `spec_bv_tafel`: `η / ((RT/(α_a F)) ln(j/j₀)) → 1` as `j → ∞`.
+* `spec_stern_geary_derived`, `spec_stern_geary_small_signal`, `spec_stern_geary_anodic`:
+  the Stern–Geary secant formula, its small-signal limit and its large-anodic-step limit.
+
+## Assumptions
+
+Butler–Volmer kinetics (one-step, no mass-transport limitation, constant transfer
+coefficients); Tafel behaviour of both corrosion branches.
+
+## Not proved
+
+The Butler–Volmer law from transition-state theory.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -47,8 +61,11 @@ open Real Filter Topology
 /-- The Butler–Volmer current ratio `j/j₀ = exp(α_a u) − exp(−α_c u)`. -/
 def bv (αa αc u : ℝ) : ℝ := exp (αa * u) - exp (-αc * u)
 
+/-- The Butler–Volmer current ratio vanishes at zero overpotential. -/
 theorem bv_zero (αa αc : ℝ) : bv αa αc 0 = 0 := by simp [bv]
 
+/-- For `α_a, α_c > 0` the Butler–Volmer curve `u ↦ exp(α_a u) − exp(−α_c u)` is strictly
+increasing. -/
 theorem bv_strictMono {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) : StrictMono (bv αa αc) := by
   intro u v huv
   unfold bv
@@ -56,8 +73,10 @@ theorem bv_strictMono {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) : StrictMono
   have h2 : exp (-αc * v) < exp (-αc * u) := exp_lt_exp.mpr (by nlinarith)
   linarith
 
+/-- The Butler–Volmer curve is continuous. -/
 theorem bv_continuous (αa αc : ℝ) : Continuous (bv αa αc) := by unfold bv; fun_prop
 
+/-- The Butler–Volmer curve tends to `+∞` as `u → +∞`. -/
 theorem bv_tendsto_atTop {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) :
     Tendsto (bv αa αc) atTop atTop := by
   have h1 : Tendsto (fun u => exp (αa * u)) atTop atTop :=
@@ -69,6 +88,7 @@ theorem bv_tendsto_atTop {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) :
   filter_upwards with u
   simp [bv, sub_eq_add_neg]
 
+/-- The Butler–Volmer curve tends to `−∞` as `u → −∞`. -/
 theorem bv_tendsto_atBot {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) :
     Tendsto (bv αa αc) atBot atBot := by
   have h1 : Tendsto (fun u => exp (αa * u)) atBot (𝓝 0) :=
@@ -81,6 +101,7 @@ theorem bv_tendsto_atBot {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) :
   filter_upwards with u
   simp [bv, sub_eq_add_neg, add_comm]
 
+/-- The Butler–Volmer curve takes every real value. -/
 theorem bv_surjective {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) : Function.Surjective (bv αa αc) :=
   (bv_continuous αa αc).surjective (bv_tendsto_atTop ha hc) (bv_tendsto_atBot ha hc)
 
@@ -91,6 +112,7 @@ def bvIso {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) : ℝ ≃o ℝ :=
 /-- The unique root `u*(y)` of `y = exp(α_a u) − exp(−α_c u)`. -/
 def bvRoot {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) (y : ℝ) : ℝ := (bvIso ha hc).symm y
 
+/-- `bvRoot` inverts the curve: `bv α_a α_c (u*(y)) = y`. -/
 theorem bv_bvRoot {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) (y : ℝ) :
     bv αa αc (bvRoot ha hc y) = y :=
   StrictMono.orderIsoOfSurjective_self_symm_apply _ _ _ y
@@ -137,10 +159,12 @@ theorem bv_symmetric_root {α j j0 : ℝ} (ha : 0 < α) :
 theorem bvRoot_continuous {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) :
     Continuous (bvRoot ha hc) := (bvIso ha hc).symm.continuous
 
+/-- The root at zero current is zero: `u*(0) = 0`. -/
 theorem bvRoot_zero {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) : bvRoot ha hc 0 = 0 := by
   apply (bv_strictMono ha hc).injective
   rw [bv_bvRoot, bv_zero]
 
+/-- A positive current ratio `y > 0` has a positive root `u*(y) > 0`. -/
 theorem bvRoot_pos {αa αc : ℝ} (ha : 0 < αa) (hc : 0 < αc) {y : ℝ} (hy : 0 < y) :
     0 < bvRoot ha hc y := by
   have h := (bvIso ha hc).symm.strictMono hy
@@ -289,7 +313,8 @@ theorem spec_stern_geary_anodic {R_p b_a b_c : ℝ} (hR : 0 < R_p) (ha : 0 < b_a
   set s := log 10 / b_a + log 10 / b_c
   have hspos : 0 < s := by positivity
   have h0 : Tendsto (fun x => 1 - exp (-s * x)) atTop (𝓝 (1 - 0)) :=
-    tendsto_const_nhds.sub (tendsto_exp_atBot.comp (tendsto_id.const_mul_atTop_of_neg (by linarith)))
+    tendsto_const_nhds.sub
+      (tendsto_exp_atBot.comp (tendsto_id.const_mul_atTop_of_neg (by linarith)))
   rw [sub_zero] at h0
   have h := h0.inv₀ one_ne_zero
   rw [inv_one] at h

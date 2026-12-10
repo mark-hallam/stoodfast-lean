@@ -1,28 +1,41 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Mechanics specs: steady precession of a heavy top, and the effective mass of a spring
 
-**What is proved (spec by spec).**
-* `heavy-top-steady-precession` (solves-model + limits): the spec's
-  `Ω = 2*m*g_n*l/(I3*omega3 + sqrt(I3**2*omega3**2 - 4*I1*m*g_n*l*cos(theta)))` is a root of
-  the steady-precession condition `I₁ Ω² cos θ − I₃ ω₃ Ω + m g l = 0` (`heavy_top_solves`);
-  it is the root that stays finite as `cos θ → 0`; at `θ = π/2` it is exactly
-  `m g l/(I₃ ω₃)`; and its ratio to the gyroscope value `m g l/(I₃ ω₃)` tends to 1 as
-  `ω₃ → ∞`.
-* `spring-effective-mass` (limits + well-posedness): for every mass ratio `ρ = m_s/M > 0`
-  the frequency equation `x sin x = ρ cos x` has exactly one root in `(0, π/2)`
-  (`spring_root_existsUnique`); with `ω = x √(k/m_s)`, `ω/√(k/(M + m_s/3)) → 1` as
-  `m_s → 0` (Rayleigh's one-third rule) and `ω/((π/2)√(k/m_s)) → 1` as `M → 0` (quarter-wave
-  rod).
+## Main results
 
-**Assumed.** The steady-precession condition of the Lagrange top (from the `θ` equation of
+Spec `heavy-top-steady-precession` (solves-model + limits):
+* `heavy_top_solves`: the spec's
+  `Ω = 2*m*g_n*l/(I3*omega3 + sqrt(I3**2*omega3**2 - 4*I1*m*g_n*l*cos(theta)))` is a root of
+  the steady-precession condition `I₁ Ω² cos θ − I₃ ω₃ Ω + m g l = 0`; it is the root that
+  stays finite as `cos θ → 0`.
+* `heavy_top_horizontal`: at `θ = π/2` it is exactly `m g l/(I₃ ω₃)`.
+* `heavy_top_fast`: its ratio to the gyroscope value `m g l/(I₃ ω₃)` tends to 1 as
+  `ω₃ → ∞`.
+
+Spec `spring-effective-mass` (limits + well-posedness):
+* `spring_root_existsUnique`: for every mass ratio `ρ = m_s/M > 0` the frequency equation
+  `x sin x = ρ cos x` has exactly one root in `(0, π/2)`.
+* `spring_light`: with `ω = x √(k/m_s)`, `ω/√(k/(M + m_s/3)) → 1` as `m_s → 0`
+  (Rayleigh's one-third rule).
+* `spring_massless_end`: `ω/((π/2)√(k/m_s)) → 1` as `M → 0` (quarter-wave rod).
+
+## Assumptions
+
+The steady-precession condition of the Lagrange top (from the `θ` equation of
 motion with `θ̇ = θ̈ = 0`); the frequency equation of a uniform spring with an end mass
 (from the one-dimensional wave equation).
 
-**Not proved.** Those two model equations from the underlying dynamics.
+## Not proved
+
+Those two model equations from the underlying dynamics.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -92,6 +105,8 @@ theorem heavy_top_fast {m g l I1 I3 θ : ℝ} (hI3 : 0 < I3) (hmgl : 0 < m * g *
 to check; the exact equation from the wave equation of the spring). -/
 def springFn (ρ x : ℝ) : ℝ := x * sin x - ρ * cos x
 
+/-- For `ρ > 0`, the frequency function `x sin x − ρ cos x` is strictly increasing on
+`[0, π/2]`. -/
 theorem springFn_strictMonoOn {ρ : ℝ} (hρ : 0 < ρ) : StrictMonoOn (springFn ρ) (Icc 0 (π / 2)) := by
   intro x hx y hy hxy
   obtain ⟨hx0, hx1⟩ := hx
@@ -125,9 +140,10 @@ theorem spring_root_existsUnique {ρ : ℝ} (hρ : 0 < ρ) :
 def springRoot (ρ : ℝ) : ℝ :=
   if h : 0 < ρ then Classical.choose (spring_root_existsUnique h).exists else 0
 
+/-- For `ρ > 0`, the root lies in `(0, π/2)` and solves `x sin x − ρ cos x = 0`. -/
 theorem springRoot_spec {ρ : ℝ} (hρ : 0 < ρ) :
     springRoot ρ ∈ Ioo 0 (π / 2) ∧ springFn ρ (springRoot ρ) = 0 := by
-  unfold springRoot; rw [dif_pos hρ]
+  unfold springRoot; rw [dite_eq_left hρ]
   exact Classical.choose_spec (spring_root_existsUnique hρ).exists
 
 /-- `1 ≤ ρ/x² ≤ 1/cos x` at the root. -/

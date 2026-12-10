@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · optics · unpolarised reflectance of an absorbing medium
 
 **Formula (cited definition).** For a medium of complex index `N = n + i k` in vacuum, at angle
@@ -10,7 +15,9 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
 (Fresnel equations for absorbing media: M. Born and E. Wolf, *Principles of Optics*, §14.2;
 the `r_p = −r_s (u − sin θ tan θ)/(u + sin θ tan θ)` identity is in the spec's notes, to check).
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
 * `reflectance_normal`: at `θ = 0`, `R = ((n − 1)² + k²)/((n + 1)² + k²)` exactly (`n > 0`;
   at `n = k = 0` the spec's expression gives `1/2` through a `0/0` term).
 * `reflectance_dielectric`: at `k = 0` with `sin²θ < n²` and `cos θ > 0`, `R` equals the
@@ -19,10 +26,11 @@ the `r_p = −r_s (u − sin θ tan θ)/(u + sin θ tan θ)` identity is in the 
   `((n² cos θ − √(n² − sin²θ))/(n² cos θ + √(n² − sin²θ)))²` exactly (via
   `rs_mul_rp_factor`, a polynomial identity using `cos²θ = 1 − sin²θ`).
 
-**What is NOT proved.** The grazing-incidence limit `R → 1` as `θ → π/2`; the derivation of the
+## Not proved
+
+The grazing-incidence limit `R → 1` as `θ → π/2`; the derivation of the
 Fresnel equations; total internal reflection (`sin²θ ≥ n²` with `k = 0`).
 -/
-import Mathlib
 
 noncomputable section
 
@@ -32,16 +40,20 @@ open Real
 
 /-- The spec's unpolarised reflectance (written exactly as the spec's expression). -/
 def reflectance (n k θ : ℝ) : ℝ :=
-  ((cos θ - √((√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2) + n ^ 2 - k ^ 2 - sin θ ^ 2) / 2)) ^ 2
+  ((cos θ - √((√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2)
+        + n ^ 2 - k ^ 2 - sin θ ^ 2) / 2)) ^ 2
       + (√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2) - n ^ 2 + k ^ 2 + sin θ ^ 2) / 2) /
-    ((cos θ + √((√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2) + n ^ 2 - k ^ 2 - sin θ ^ 2) / 2)) ^ 2
+    ((cos θ + √((√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2)
+        + n ^ 2 - k ^ 2 - sin θ ^ 2) / 2)) ^ 2
       + (√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2) - n ^ 2 + k ^ 2 + sin θ ^ 2) / 2) *
   (1 + ((√((√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2) + n ^ 2 - k ^ 2 - sin θ ^ 2) / 2)
           - sin θ * tan θ) ^ 2
-        + (√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2) - n ^ 2 + k ^ 2 + sin θ ^ 2) / 2) /
+        + (√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2)
+          - n ^ 2 + k ^ 2 + sin θ ^ 2) / 2) /
       ((√((√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2) + n ^ 2 - k ^ 2 - sin θ ^ 2) / 2)
           + sin θ * tan θ) ^ 2
-        + (√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2) - n ^ 2 + k ^ 2 + sin θ ^ 2) / 2)) / 2
+        + (√((n ^ 2 - k ^ 2 - sin θ ^ 2) ^ 2 + 4 * n ^ 2 * k ^ 2)
+          - n ^ 2 + k ^ 2 + sin θ ^ 2) / 2)) / 2
 
 /-- Normal incidence (spec `limits[0]`): `R = ((n − 1)² + k²)/((n + 1)² + k²)`. -/
 theorem reflectance_normal {n : ℝ} (hn0 : 0 < n) (k : ℝ) :
@@ -65,16 +77,21 @@ theorem reflectance_normal {n : ℝ} (hn0 : 0 < n) (k : ℝ) :
 `(c − a)/(c + a) · (ac − S)/(ac + S) = −(n²c − a)/(n²c + a)`. -/
 lemma rs_mul_rp_factor {a c S : ℝ} (hc : c ^ 2 = 1 - S) (h1 : c + a ≠ 0) (h2 : a * c + S ≠ 0)
     (h3 : (a ^ 2 + S) * c + a ≠ 0) :
-    (c - a) / (c + a) * ((a * c - S) / (a * c + S)) = -(((a ^ 2 + S) * c - a) / ((a ^ 2 + S) * c + a)) := by
+    (c - a) / (c + a) * ((a * c - S) / (a * c + S)) =
+      -(((a ^ 2 + S) * c - a) / ((a ^ 2 + S) * c + a)) := by
   rw [div_mul_div_comm, neg_div', div_eq_div_iff (mul_ne_zero h1 h2) h3]
   linear_combination (2 * a * c * (S + a ^ 2)) * hc
 
+-- The hypothesis `hn` is unused by the proof but kept: the statement is kept stable.
+set_option linter.unusedVariables false in
 /-- Non-absorbing medium (spec `limits[1]`): at `k = 0`, `R` is the average of the dielectric
 Fresnel reflectances. -/
-theorem reflectance_dielectric {n θ : ℝ} (hn : 0 < n) (hc : 0 < cos θ) (hs : sin θ ^ 2 < n ^ 2) :
+theorem reflectance_dielectric {n θ : ℝ} (hn : 0 < n) (hc : 0 < cos θ)
+    (hs : sin θ ^ 2 < n ^ 2) :
     reflectance n 0 θ =
       (((cos θ - √(n ^ 2 - sin θ ^ 2)) / (cos θ + √(n ^ 2 - sin θ ^ 2))) ^ 2 +
-        ((n ^ 2 * cos θ - √(n ^ 2 - sin θ ^ 2)) / (n ^ 2 * cos θ + √(n ^ 2 - sin θ ^ 2))) ^ 2) / 2 := by
+        ((n ^ 2 * cos θ - √(n ^ 2 - sin θ ^ 2)) /
+          (n ^ 2 * cos θ + √(n ^ 2 - sin θ ^ 2))) ^ 2) / 2 := by
   set S := sin θ ^ 2 with hS
   set c := cos θ with hcdef
   have hD : 0 < n ^ 2 - S := by linarith

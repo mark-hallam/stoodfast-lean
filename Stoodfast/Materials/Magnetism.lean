@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
+import Stoodfast.Units.Constants
 
+/-!
 # Materials · magnetism · the Stoner–Wohlfarth switching field
 
 **The model.** A single-domain particle with uniaxial anisotropy `K` and saturation
@@ -16,7 +22,17 @@ The spec's switching field is
 
   `H_sw = (2K/(μ₀ M_s)) / (cos^{2/3} ψ + sin^{2/3} ψ)^{3/2}`.
 
-**What is proved (no `sorry`, no new axioms).**
+## Main definitions
+
+* `energy`, `dEnergy`, `d2Energy`: the Stoner–Wohlfarth energy and its first two
+  derivatives in `θ`.
+* `switchingField`: the spec's switching field `H_sw`.
+* `anisotropyField`: the anisotropy field `H_K = 2K/(μ₀ M_s)`.
+
+## Main results
+
+No `sorry`, no new axioms.
+
 * `hasDerivAt_energy`, `hasDerivAt_dEnergy`: `E'` and `E''` as written are the derivatives.
 * `astroid`: for `0 < ψ < π/2`, at `H = H_sw` there is an angle `θ` (explicitly
   `cos θ = −cos^{1/3}ψ / r`, `sin θ = sin^{1/3}ψ / r`, `r = √(cos^{2/3}ψ + sin^{2/3}ψ)`) at
@@ -27,15 +43,17 @@ The spec's switching field is
   (`H_K = 2K/(μ₀ M_s)`), the spec's leading correction `H_K (1 − 3ψ^{2/3}/2)`.
 * `dim_switchingField`: `K/(μ₀ M_s)` has the dimension of a magnetic field (A m⁻¹).
 
-**What is assumed.** The Stoner–Wohlfarth energy (coherent rotation, uniaxial anisotropy,
+## Assumptions
+
+The Stoner–Wohlfarth energy (coherent rotation, uniaxial anisotropy,
 no demagnetising or thermal effects), as a definition.
 
-**What is NOT proved.** That `H_sw` is the *smallest* field at which the metastable minimum
+## Not proved
+
+That `H_sw` is the *smallest* field at which the metastable minimum
 disappears (only that the degenerate critical point exists at `H_sw`); any statement for
 `ψ` outside `(0, π/2)`; thermal activation; real particles.
 -/
-import Mathlib
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -53,6 +71,7 @@ def dEnergy (K μ0 Ms H ψ θ : ℝ) : ℝ := 2 * K * sin θ * cos θ + μ0 * Ms
 def d2Energy (K μ0 Ms H ψ θ : ℝ) : ℝ :=
   2 * K * (cos θ ^ 2 - sin θ ^ 2) + μ0 * Ms * H * cos (θ - ψ)
 
+/-- `E'(θ)` as written (`dEnergy`) is the derivative of the energy in `θ`. -/
 theorem hasDerivAt_energy (K μ0 Ms H ψ θ : ℝ) :
     HasDerivAt (energy K μ0 Ms H ψ) (dEnergy K μ0 Ms H ψ θ) θ := by
   have h1 := ((hasDerivAt_sin θ).pow 2).const_mul K
@@ -61,6 +80,7 @@ theorem hasDerivAt_energy (K μ0 Ms H ψ θ : ℝ) :
   · ext x; simp [energy]
   · simp [dEnergy]; ring
 
+/-- `E''(θ)` as written (`d2Energy`) is the derivative of `dEnergy` in `θ`. -/
 theorem hasDerivAt_dEnergy (K μ0 Ms H ψ θ : ℝ) :
     HasDerivAt (dEnergy K μ0 Ms H ψ) (d2Energy K μ0 Ms H ψ θ) θ := by
   have h1 := (((hasDerivAt_sin θ).const_mul (2 * K)).mul (hasDerivAt_cos θ))
@@ -73,12 +93,15 @@ theorem hasDerivAt_dEnergy (K μ0 Ms H ψ θ : ℝ) :
 def switchingField (K μ0 Ms ψ : ℝ) : ℝ :=
   2 * K / (μ0 * Ms) / (cos ψ ^ (2 / 3 : ℝ) + sin ψ ^ (2 / 3 : ℝ)) ^ (3 / 2 : ℝ)
 
+/-- `(c^{1/3})³ = c` for `c ≥ 0`. -/
 lemma cube_rpow_third {c : ℝ} (hc : 0 ≤ c) : (c ^ (1 / 3 : ℝ)) ^ 3 = c := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul hc]; norm_num
 
+/-- `c^{2/3} = (c^{1/3})²` for `c ≥ 0`. -/
 lemma rpow_two_thirds {c : ℝ} (hc : 0 ≤ c) : c ^ (2 / 3 : ℝ) = (c ^ (1 / 3 : ℝ)) ^ 2 := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul hc]; norm_num
 
+/-- `D^{3/2} = (√D)³` for `D ≥ 0`. -/
 lemma rpow_three_halves {D : ℝ} (hD : 0 ≤ D) : D ^ (3 / 2 : ℝ) = √D ^ 3 := by
   rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hD]; norm_num
 
@@ -129,6 +152,7 @@ theorem astroid {K μ0 Ms ψ : ℝ} (hK : 0 < K) (hμ : 0 < μ0) (hM : 0 < Ms)
 /-- The anisotropy field `H_K = 2K/(μ₀ M_s)`. -/
 def anisotropyField (K μ0 Ms : ℝ) : ℝ := 2 * K / (μ0 * Ms)
 
+/-- `H_sw` is continuous in `ψ` at any `ψ₀` where `cos^{2/3}ψ₀ + sin^{2/3}ψ₀ > 0`. -/
 lemma continuousAt_switching (K μ0 Ms ψ₀ : ℝ)
     (hD : 0 < cos ψ₀ ^ (2 / 3 : ℝ) + sin ψ₀ ^ (2 / 3 : ℝ)) :
     ContinuousAt (switchingField K μ0 Ms) ψ₀ := by
@@ -205,7 +229,8 @@ theorem switchingField_correction {K μ0 Ms : ℝ} (hK : 0 < K) (hμ : 0 < μ0) 
   have hlin : Tendsto (fun ψ => (D ψ - 1) / ψ ^ (2 / 3 : ℝ)) (𝓝[>] 0) (𝓝 1) := by
     have hsin : Tendsto (fun ψ => (sin ψ / ψ) ^ (2 / 3 : ℝ)) (𝓝[>] 0) (𝓝 1) := by
       have := (Real.continuousAt_rpow_const 1 (2 / 3 : ℝ) (Or.inl one_ne_zero)).tendsto.comp
-        (Real.tendsto_sin_div_nhdsNE_zero.mono_left (nhdsWithin_mono _ (show Ioi (0:ℝ) ⊆ {0}ᶜ from fun x hx => ne_of_gt hx)))
+        (Real.tendsto_sin_div_nhdsNE_zero.mono_left
+          (nhdsWithin_mono _ (show Ioi (0:ℝ) ⊆ {0}ᶜ from fun x hx => ne_of_gt hx)))
       rw [Real.one_rpow] at this
       exact this
     have hcos : Tendsto (fun ψ => (cos ψ ^ (2 / 3 : ℝ) - 1) / ψ ^ (2 / 3 : ℝ)) (𝓝[>] 0)

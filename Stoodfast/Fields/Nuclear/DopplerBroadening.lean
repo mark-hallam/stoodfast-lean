@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · nuclear · Doppler broadening of a Breit–Wigner resonance (the ψ function)
 
 **Formula (cited definition).** For a target gas with Maxwellian thermal motion, the
@@ -13,16 +18,19 @@ G. Placzek, *Phys. Rev.* 51, 450 (1937); J. R. Lamarsh, *Introduction to Nuclear
 Theory* (1966), §2, to check). It is taken as a definition (the free-gas averaging is NOT
 reproduced).
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
 * `psi_cold`: cold target, `ψ(x, ξ) → 1/(1 + x²)` as `ξ → ∞` (the bare Lorentzian), by
   dominated convergence and the Gaussian integral.
 * `psi_hot`: hot target, `ψ(x, ξ) / ((√π ξ/2) e^{−x²ξ²/4}) → 1` as `ξ → 0⁺` (a Gaussian line
   of height `√π ξ/2`), by the substitution `u = (v − x) ξ/2`, dominated convergence and
   `∫ dv/(1 + v²) = π`.
 
-**What is NOT proved.** The derivation from the free-gas model; the next correction term.
+## Not proved
+
+The derivation from the free-gas model; the next correction term.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -33,9 +41,11 @@ open Real Filter Topology MeasureTheory
 /-- `ψ(x, ξ) = (1/√π) ∫ e^{−u²}/(1 + (x + 2u/ξ)²) du`. -/
 def psi (x ξ : ℝ) : ℝ := (∫ u, exp (-u ^ 2) / (1 + (x + 2 * u / ξ) ^ 2)) / √π
 
+/-- The Gaussian `u ↦ e^{−u²}` is integrable on `ℝ`. -/
 lemma integrable_gauss : Integrable (fun u : ℝ => exp (-u ^ 2)) := by
   simpa using integrable_exp_neg_mul_sq (b := 1) one_pos
 
+/-- The Gaussian integral `∫ e^{−u²} du = √π`. -/
 lemma integral_gauss : ∫ u : ℝ, exp (-u ^ 2) = √π := by
   simpa using integral_gaussian 1
 
@@ -93,7 +103,8 @@ theorem psi_hot (x : ℝ) :
     refine tendsto_integral_filter_of_dominated_convergence
       (fun v => exp (x ^ 2) * (1 + v ^ 2)⁻¹) (Eventually.of_forall fun ξ => ?_) ?_
       (integrable_inv_one_add_sq.const_mul _) ?_
-    · have hn : Continuous (fun v : ℝ => exp (-(ξ / 2 * (v - x)) ^ 2) * exp (x ^ 2 * ξ ^ 2 / 4)) := by
+    · have hn : Continuous
+          (fun v : ℝ => exp (-(ξ / 2 * (v - x)) ^ 2) * exp (x ^ 2 * ξ ^ 2 / 4)) := by
         fun_prop
       have hd : Continuous (fun v : ℝ => 1 + v ^ 2) := by fun_prop
       exact (hn.div hd (fun v => by positivity)).aestronglyMeasurable

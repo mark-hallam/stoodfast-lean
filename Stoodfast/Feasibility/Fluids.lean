@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Laminar flow through a concentric annulus (annular Poiseuille flow)
 
 **What the formula says.** A Newtonian liquid of viscosity `μ` is pushed along the ring-shaped
@@ -10,18 +15,24 @@ flow rate is
 
   `Q = π G / (8 μ) · (Ro⁴ − Ri⁴ − (Ro² − Ri²)² / ln(Ro / Ri))`.
 
-**The model (definitions, not axioms).** For steady, fully developed, axial flow `u = u(r)` of
+## The model
+
+Definitions, not axioms. For steady, fully developed, axial flow `u = u(r)` of
 an incompressible Newtonian fluid the axial Navier–Stokes (Stokes) equation reduces to
 
   `(1/r) d/dr (r du/dr) = −G/μ`,
 
 with no-slip conditions `u(Ri) = u(Ro) = 0`, and the flow rate is `Q = ∫_{Ri}^{Ro} 2π r u(r) dr`.
-Sources: R. B. Bird, W. E. Stewart, E. N. Lightfoot, *Transport Phenomena*, 2nd ed. (Wiley,
+
+## References
+
+R. B. Bird, W. E. Stewart, E. N. Lightfoot, *Transport Phenomena*, 2nd ed. (Wiley,
 2002), §2.4 (flow through an annulus) and §3.6 (use of the equations of change);
 H. Lamb, *Hydrodynamics*, 6th ed. (Cambridge, 1932), article on flow through pipes
 (article number to be traced).
 
-**What is proved.**
+## Main results
+
 * `profile_solves_ode`: the velocity profile
   `u(r) = G/(4μ) · [Ro² − r² + (Ro² − Ri²) · ln(r/Ro) / ln(Ro/Ri)]`
   satisfies `(1/r) d/dr (r du/dr) = −G/μ` at every `r > 0` (stated with Mathlib's `deriv`).
@@ -35,20 +46,24 @@ H. Lamb, *Hydrodynamics*, 6th ed. (Cambridge, 1932), article on flow through pip
   flow rate.
 * `narrowGap_limit`: as `Ri → Ro⁻` the exact flow rate divided by the slot (parallel-plate)
   approximation `G π (Ro + Ri)(Ro − Ri)³ / (12 μ)` tends to 1.
-* Units: `dim_flowRate` (the right-hand side has dimension volume / time), plus the radius
-  ratio inside `ln` is dimensionless and the profile has dimension of velocity.
+* `dim_flowRate`, `radius_ratio_dimensionless`, `dim_profile`: units; the right-hand side
+  has dimension volume / time, the radius ratio inside `ln` is dimensionless and the
+  profile has dimension of velocity.
 
-**Assumptions.** Real-number model; `0 < Ri < Ro`. The reduction of the Navier–Stokes equations
+## Assumptions
+
+Real-number model; `0 < Ri < Ro`. The reduction of the Navier–Stokes equations
 to the ODE (steady, fully developed, axisymmetric, no swirl, constant `G`, Newtonian) is the
 modelling step and is taken as the *definition* of the problem; it is not derived here.
 `μ ≠ 0` is needed only where we divide by it.
 
-**Not proved.** The derivation of the ODE from the full Navier–Stokes equations; the
+## Not proved
+
+The derivation of the ODE from the full Navier–Stokes equations; the
 numerical known value from Shah & London; stability / onset of turbulence. Uniqueness is among
 solutions given as a derivative pair (`u` with derivative `u'`, and `r u'` differentiable) on
 the closed interval `[Ri, Ro]` (two-sided derivatives at the walls).
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -62,7 +77,8 @@ open Real Set Filter Topology intervalIntegral
 duct of circular cross-sections, `(1/r) d/dr (r du/dr) = −G/μ`, at radius `r`.
 (Bird, Stewart & Lightfoot, *Transport Phenomena*, 2nd ed., 2002, §2.4 and §3.6, the
 `z`-component of the equation of motion in cylindrical coordinates; Lamb, *Hydrodynamics*,
-6th ed., 1932, article on flow through pipes.) Here `G = −dp/dz > 0` drives flow in the `+z` direction. -/
+6th ed., 1932, article on flow through pipes.) Here `G = −dp/dz > 0` drives flow in the
+`+z` direction. -/
 def AxialMomentumAt (G μ : ℝ) (u : ℝ → ℝ) (r : ℝ) : Prop :=
   (1 / r) * deriv (fun s => s * deriv u s) r = -(G / μ)
 
@@ -363,7 +379,7 @@ theorem narrowGap_limit {G μ Ro : ℝ} (hG : G ≠ 0) (hμ : μ ≠ 0) (hRo : 0
       rw [div_self hRo.ne', sub_self] at this
       exact this.mono_left nhdsWithin_le_nhds
     · filter_upwards [self_mem_nhdsWithin] with Ri (hRi : Ri < Ro)
-      show 0 < 1 - Ri / Ro
+      change 0 < 1 - Ri / Ro
       rw [sub_pos, div_lt_one hRo]; exact hRi
   apply (narrowGap_aux.comp hmap).congr'
   have hpos : ∀ᶠ Ri in 𝓝[<] Ro, 0 < Ri := nhdsWithin_le_nhds (lt_mem_nhds hRo)

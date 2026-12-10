@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Transport layer · diffusion and kinetic-theory transport coefficients
 
 Specs linked (Nullius ledger library, `transport/`):
@@ -21,8 +26,21 @@ Specs linked (Nullius ledger library, `transport/`):
   `∫₀^{1−λ} 2b db = (1 − λ)²` (the steric partition coefficient of a sphere in a cylinder),
   and the small-solute limit is proved as first-order agreement at `λ = 0`. The polynomial
   wall-drag factor is an empirical fit (Renkin 1954 / Bungay–Brenner type): not derived.
+
+## Main results
+
+* `stefan_flux`: any Stefan-tube profile with `y(0) = y₁`, `y(L) = y₂` carries the flux
+  `N = P D/(R T L) · ln((1 − y₂)/(1 − y₁))`.
+* `stefan_dilute_limit`: as both end mole fractions scale to `0`, the exact flux divided by
+  Fick's flux tends to 1.
+* `viscosity_hard_sphere`: the Chapman–Enskog viscosity at unit collision integral is the
+  hard-sphere form.
+* `diffusivity_hard_sphere`: the Chapman–Enskog diffusivity at unit collision integral is
+  `3/(8 n σ²) · √(k_BT/(2π μ))` with `n = p/(k_B T)`.
+* `partition_integral`: `∫₀^{1−λ} 2b db = (1 − λ)²`.
+* `hindrance_small_solute`: the hindrance factor and `1 − 4.10444 λ` agree to first order at
+  `λ = 0`.
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 

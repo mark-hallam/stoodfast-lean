@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.SommerfeldExpansion
 
+/-!
 # Materials · electronic heat capacity of a free-electron gas: its two limits
 
 For an ideal three-dimensional Fermi gas at fixed density the heat capacity per electron is,
@@ -13,19 +18,21 @@ with the temperature fixed by the density through `T = T_F (2/(3 F_{1/2}(η)))^{
 These two expressions are taken here as the spec's parametric definition (parameter `η`);
 they are NOT derived in this file from the grand-canonical ensemble.
 
-**What is proved.**
-* `spec_free_electron_heat_capacity_degenerate` — the Sommerfeld (metal) limit:
+## Main results
+
+* `spec_free_electron_heat_capacity_degenerate`: the Sommerfeld (metal) limit:
   `C_e / (π²/2 · k_B T/T_F) → 1` as `η → +∞` (A. Sommerfeld, *Z. Phys.* 47, 1 (1928);
   Ashcroft and Mermin, *Solid State Physics* (1976), ch. 2). It rests on the second-order
   Sommerfeld term for the half-integer orders `3/2, 1/2, −1/2`
   (`Stoodfast.Physics.FermiDirac.fermi_sommerfeld_second`).
-* `spec_free_electron_heat_capacity_classical` — the classical limit `C_e → 3/2 k_B`
+* `spec_free_electron_heat_capacity_classical`: the classical limit `C_e → 3/2 k_B`
   as `η → −∞` (equipartition).
 
-**What is NOT proved.** The heat-capacity formula itself from statistical mechanics; the
+## Not proved
+
+The heat-capacity formula itself from statistical mechanics; the
 next-order correction `−3π²/10 (T/T_F)²`; that real metals are free-electron gases.
 -/
-import Stoodfast.Physics.StatMech.SommerfeldExpansion
 
 noncomputable section
 

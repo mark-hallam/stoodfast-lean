@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Dimension
 
+/-!
 # Physics layer · continuum mechanics · steady, fully developed, unidirectional viscous flow
 
 **The model.** For an incompressible Newtonian fluid of viscosity `μ` flowing steadily in one
@@ -22,7 +27,8 @@ Each equation is written in first-order *derivative-pair* form, so that boundary
 explicit: `u` has derivative `u'` and `u'` (respectively `r u'`) has the stated derivative at
 every point of the closed interval.
 
-**What is proved.**
+## Main results
+
 * `plane_unique`: two solutions of `μ u'' = −G` on `[a, b]` with the same wall values agree.
 * `planePoiseuille_solves`, `planePoiseuille_noSlip`: `u(y) = G/(2μ) · y (h − y)` solves the
   plane equation with `u(0) = u(h) = 0`.
@@ -30,20 +36,25 @@ every point of the closed interval.
   carries the flow rate per unit width `∫₀ʰ u dy = G h³ / (12 μ)`.
 * `axial_unique_pipe`: in a full pipe `[0, R]` any two solutions of the axisymmetric equation
   that are regular on the axis (differentiable there) and agree on the wall agree everywhere.
-  (On the axis `r u' = 0`, which forces the integration constant of `(r u')' = −G r/μ` to vanish.)
+  (On the axis `r u' = 0`, which forces the integration constant of `(r u')' = −G r/μ` to
+  vanish.)
 * `hagenPoiseuille_solves`, `hagenPoiseuille_noSlip`: `u(r) = G/(4μ) (R² − r²)` is such a
   solution.
 * `hagenPoiseuille_flowRate_eq` (main pipe theorem): every regular no-slip solution carries
-  `Q = ∫₀ᴿ 2π r u dr = π G R⁴ / (8 μ)`, and `meanVelocity_eq`: `Q / (π R²) = G R² / (8 μ)`.
-* Units: `dim_planeFlowRate`, `dim_pipeFlowRate`.
+  `Q = ∫₀ᴿ 2π r u dr = π G R⁴ / (8 μ)`.
+* `meanVelocity_eq`: `Q / (π R²) = G R² / (8 μ)`.
+* `dim_planeFlowRate`, `dim_pipeFlowRate`: units.
 
-**What is assumed.** The reduced momentum equations (definitions), no slip at walls, constant
-`G` and `μ ≠ 0`; `h > 0`, `R > 0` where needed.
+## Assumptions
 
-**Not proved.** The reduction from Navier–Stokes itself; stability or the onset of turbulence;
-anything about non-Newtonian fluids.
+The reduced momentum equations (definitions), no slip at walls, constant `G` and `μ ≠ 0`;
+`h > 0`, `R > 0` where needed.
+
+## Not proved
+
+The reduction from Navier–Stokes itself; stability or the onset of turbulence; anything about
+non-Newtonian fluids.
 -/
-import Stoodfast.Units.Dimension
 
 noncomputable section
 
@@ -102,6 +113,7 @@ def planePoiseuille (G μ h : ℝ) (y : ℝ) : ℝ := G / (2 * μ) * (y * (h - y
 /-- Its derivative `G/(2μ) (h − 2y)`. -/
 def planePoiseuille' (G μ h : ℝ) (y : ℝ) : ℝ := G / (2 * μ) * (h - 2 * y)
 
+/-- The plane Poiseuille profile solves `μ u'' = −G` on any interval `[a, b]` (for `μ ≠ 0`). -/
 theorem planePoiseuille_solves (G : ℝ) {μ : ℝ} (hμ : μ ≠ 0) (h a b : ℝ) :
     SolvesPlane G μ (planePoiseuille G μ h) (planePoiseuille' G μ h) a b := by
   intro y _
@@ -111,10 +123,11 @@ theorem planePoiseuille_solves (G : ℝ) {μ : ℝ} (hμ : μ ≠ 0) (h a b : �
     · funext x; simp [planePoiseuille]
     · simp only [planePoiseuille']; ring
   · have := (((hasDerivAt_id' y).const_mul 2).const_sub h).const_mul (G / (2 * μ))
-    show HasDerivAt (fun y => G / (2 * μ) * (h - 2 * y)) _ y
+    change HasDerivAt (fun y => G / (2 * μ) * (h - 2 * y)) _ y
     convert this using 1
     field_simp
 
+/-- The plane Poiseuille profile vanishes at both walls: `u(0) = u(h) = 0`. -/
 theorem planePoiseuille_noSlip (G μ h : ℝ) :
     planePoiseuille G μ h 0 = 0 ∧ planePoiseuille G μ h h = 0 := by
   simp [planePoiseuille]
@@ -122,6 +135,7 @@ theorem planePoiseuille_noSlip (G μ h : ℝ) :
 /-- Flow rate per unit width of a plane flow on `[0, h]`: `q = ∫₀ʰ u(y) dy`. -/
 def planeFlowRate (u : ℝ → ℝ) (h : ℝ) : ℝ := ∫ y in (0:ℝ)..h, u y
 
+/-- The plane Poiseuille profile carries `∫₀ʰ u dy = G h³/(12 μ)`. -/
 theorem planeFlowRate_poiseuille (G : ℝ) {μ : ℝ} (hμ : μ ≠ 0) (h : ℝ) :
     planeFlowRate (planePoiseuille G μ h) h = G * h ^ 3 / (12 * μ) := by
   unfold planeFlowRate planePoiseuille
@@ -233,27 +247,31 @@ def hagenPoiseuille (G μ R : ℝ) (r : ℝ) : ℝ := G / (4 * μ) * (R ^ 2 - r 
 /-- Its derivative `−G r / (2μ)`. -/
 def hagenPoiseuille' (G μ : ℝ) (r : ℝ) : ℝ := -(G / (2 * μ) * r)
 
+/-- The Hagen–Poiseuille profile solves the axisymmetric equation on any interval `[a, b]`
+(for `μ ≠ 0`). -/
 theorem hagenPoiseuille_solves (G : ℝ) {μ : ℝ} (hμ : μ ≠ 0) (R a b : ℝ) :
     SolvesAxial G μ (hagenPoiseuille G μ R) (hagenPoiseuille' G μ) a b := by
   intro r _
   have h2 : HasDerivAt (fun s : ℝ => s ^ 2) (2 * r) r := by simpa using hasDerivAt_pow 2 r
   constructor
   · have := (h2.const_sub (R ^ 2)).const_mul (G / (4 * μ))
-    show HasDerivAt (fun y => G / (4 * μ) * (R ^ 2 - y ^ 2)) _ r
+    change HasDerivAt (fun y => G / (4 * μ) * (R ^ 2 - y ^ 2)) _ r
     convert this using 1
     simp only [hagenPoiseuille']; field_simp; ring
   · have := h2.const_mul (-(G / (2 * μ)))
-    show HasDerivAt (fun s => s * -(G / (2 * μ) * s)) _ r
+    change HasDerivAt (fun s => s * -(G / (2 * μ) * s)) _ r
     convert this using 1
     · funext s; ring
     · field_simp
 
+/-- The Hagen–Poiseuille profile vanishes at the wall: `u(R) = 0`. -/
 theorem hagenPoiseuille_noSlip (G μ R : ℝ) : hagenPoiseuille G μ R R = 0 := by
   simp [hagenPoiseuille]
 
 /-- Volume flow rate through a pipe of radius `R`: `Q = ∫₀ᴿ 2π r u(r) dr`. -/
 def pipeFlowRate (u : ℝ → ℝ) (R : ℝ) : ℝ := ∫ r in (0:ℝ)..R, 2 * π * r * u r
 
+/-- The Hagen–Poiseuille profile carries `Q = ∫₀ᴿ 2π r u dr = π G R⁴/(8 μ)`. -/
 theorem pipeFlowRate_hagenPoiseuille (G : ℝ) {μ : ℝ} (hμ : μ ≠ 0) (R : ℝ) :
     pipeFlowRate (hagenPoiseuille G μ R) R = π * G * R ^ 4 / (8 * μ) := by
   unfold pipeFlowRate hagenPoiseuille

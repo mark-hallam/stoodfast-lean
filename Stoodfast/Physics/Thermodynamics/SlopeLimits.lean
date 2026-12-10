@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Physics layer · thermodynamics · three standard first-order limits
 
 Many "dilute" or "close to the reference" limits of thermodynamic formulas reduce to one of
@@ -11,12 +16,25 @@ Many "dilute" or "close to the reference" limits of thermodynamic formulas reduc
 This file proves them once (pure mathematics: the definition of the derivative) so the
 physics and chemistry files can reuse them.
 
-**What is proved.** `tendsto_slope_of_eq_zero`, `tendsto_exp_sub_one_div`,
-`tendsto_log_div_sub_one`, `tendsto_exp_sub_one_div_of_tendsto` (composition with any
-function tending to `0` through non-zero values), `tendsto_log_div_sub_one_of_tendsto`.
-**What is assumed.** Nothing. **Not proved.** Nothing beyond these statements.
+## Main results
+
+* `tendsto_slope_of_eq_zero`: if `f(x) = 0` and `f'(x) = d` then `f(y)/(y − x) → d` as
+  `y → x`.
+* `tendsto_exp_sub_one_div`: `(eˣ − 1)/x → 1` as `x → 0`.
+* `tendsto_log_div_sub_one`: `ln x/(x − 1) → 1` as `x → 1`.
+* `tendsto_exp_sub_one_div_of_tendsto`: `(e^g − 1)/g → 1` for any `g` tending to `0` through
+  non-zero values.
+* `tendsto_log_div_sub_one_of_tendsto`: `ln g/(g − 1) → 1` for any `g` tending to `1`
+  through values `≠ 1`.
+
+## Assumptions
+
+Nothing.
+
+## Not proved
+
+Nothing beyond these statements.
 -/
-import Mathlib
 
 noncomputable section
 

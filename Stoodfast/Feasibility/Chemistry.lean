@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Chemistry: how an equilibrium constant changes with temperature (van 't Hoff)
 
 **What the formula says.** For a chemical reaction with standard reaction enthalpy `ΔH₁`
@@ -11,7 +16,10 @@ constant at a new temperature `T₂` is (Stoodfast spec `vant-hoff-equilibrium-c
 
 and with `ΔCp = 0` this is the everyday van 't Hoff form `ln (K₂/K₁) = −(ΔH/R)(1/T₂ − 1/T₁)`.
 
-**Definitions used (each from the textbook, none assumed as an axiom).**
+## Definitions used
+
+Each from the textbook, none assumed as an axiom.
+
 * Standard reaction Gibbs energy `ΔG°(T) = ΔH°(T) − T ΔS°(T)`
   (P. Atkins, J. de Paula and J. Keeler, *Atkins' Physical Chemistry*, 11th ed., OUP 2018,
   Topic 3D, definition of the Gibbs energy G = H − TS).
@@ -20,22 +28,24 @@ and with `ΔCp = 0` this is the everyday van 't Hoff form `ln (K₂/K₁) = −(
 * Heat-capacity change: `dΔH°/dT = ΔCp` (Kirchhoff's law, Atkins Topic 2C, Eq. 2C.7a) and
   `dΔS°/dT = ΔCp / T` (Atkins Topic 3B, variation of entropy with temperature, Eq. 3B.6).
 
-**What is proved.**
-1. `gibbs_helmholtz_vant_hoff` — the *general* van 't Hoff equation
-   `d(ln K)/dT = ΔH°(T) / (R T²)` for *any* differentiable `ΔH°`, `ΔS°` obeying the two
-   heat-capacity relations above (it does not need `ΔCp` constant).
-2. `kirchhoff_H`, `kirchhoff_S` — with constant `ΔCp`, the closed forms
-   `ΔH°(T) = ΔH₁ + ΔCp (T − T₁)` and `ΔS°(T) = ΔS₁ + ΔCp ln(T/T₁)` satisfy those relations.
-3. `vant_hoff_integrated` — the spec's closed form for `ln K₂ − ln K₁` follows exactly.
-4. `spec_integral_eq` — the integral in the spec's `exact` expression equals that closed
-   form (fundamental theorem of calculus), so the spec and the derivation agree.
-5. `vant_hoff_constant_enthalpy` — the everyday form is the `ΔCp = 0` case.
-6. Units: `dim_H_over_RT`, `dim_Cp_over_R` — the exponents are dimensionless.
+## Main results
 
-**Limit of the claim.** This is exact thermodynamics given the definitions. That `ΔCp` is
+* `gibbs_helmholtz_vant_hoff`: the *general* van 't Hoff equation
+  `d(ln K)/dT = ΔH°(T) / (R T²)` for *any* differentiable `ΔH°`, `ΔS°` obeying the two
+  heat-capacity relations above (it does not need `ΔCp` constant).
+* `kirchhoff_H`, `kirchhoff_S`: with constant `ΔCp`, the closed forms
+  `ΔH°(T) = ΔH₁ + ΔCp (T − T₁)` and `ΔS°(T) = ΔS₁ + ΔCp ln(T/T₁)` satisfy those relations.
+* `vant_hoff_integrated`: the spec's closed form for `ln K₂ − ln K₁` follows exactly.
+* `spec_integral_eq`: the integral in the spec's `exact` expression equals that closed
+  form (fundamental theorem of calculus), so the spec and the derivation agree.
+* `vant_hoff_constant_enthalpy`: the everyday form is the `ΔCp = 0` case.
+* `dim_H_over_RT`, `dim_Cp_over_R`: units; the exponents are dimensionless.
+
+## Limit of the claim
+
+This is exact thermodynamics given the definitions. That `ΔCp` is
 constant over the temperature range is a modelling assumption stated as a hypothesis.
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 

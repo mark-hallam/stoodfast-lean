@@ -1,9 +1,17 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
+import Stoodfast.Units.Constants
 
+/-!
 # Materials · thin films · the Fuchs–Sondheimer resistivity
 
-**The formula (cited, not derived).** For a metal film of thickness `d`, bulk resistivity
+## The formula (cited, not derived)
+
+For a metal film of thickness `d`, bulk resistivity
 `ρ₀`, bulk mean free path `λ` and surface specularity `p`, the Fuchs–Sondheimer theory gives
 (K. Fuchs, *Proc. Camb. Phil. Soc.* 34, 100 (1938); E. H. Sondheimer, *Adv. Phys.* 1, 1 (1952),
 eq. numbers to check)
@@ -14,22 +22,26 @@ eq. numbers to check)
 It is taken as a definition (the Boltzmann-equation derivation with Fuchs boundary conditions
 is NOT reproduced here).
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `integral_weight`: `∫₁^∞ (1/t³ − 1/t⁵) dt = 1/4`.
 * `kernel_nonneg`, `kernel_le`: for `0 ≤ p < 1`, `d, λ > 0`, `t ≥ 1` the integrand lies between
-  `0` and `1/t³ − 1/t⁵`, so `J(d)` is a convergent integral with `0 ≤ J(d) ≤ 1/4`
-  (`integrable_kernel`, `fsIntegral_nonneg`, `fsIntegral_le`).
+  `0` and `1/t³ − 1/t⁵`.
+* `integrable_kernel`, `fsIntegral_nonneg`, `fsIntegral_le`: hence `J(d)` is a convergent
+  integral with `0 ≤ J(d) ≤ 1/4`.
 * `fsIntegral_tendsto`: `J(d) → 1/4` as `d → ∞` (dominated convergence).
 * `resistivity_thick`: the spec's thick-film limit `ρ ≈ ρ₀ (1 + 3λ(1 − p)/(8d))`, stated as
   `(ρ − ρ₀) / (ρ₀ · 3λ(1 − p)/(8d)) → 1` as `d → ∞` (for `p < 1`).
 * `dim_ratio`: `λ/d` is dimensionless.
 
-**What is NOT proved.** The very-thin-film limit `ρ ≈ ρ₀ 4λ/(3d(ln(λ/d) + 1 − γ))` (it needs
+## Not proved
+
+The very-thin-film limit `ρ ≈ ρ₀ 4λ/(3d(ln(λ/d) + 1 − γ))` (it needs
 the logarithmic asymptotics of `J(d)` as `d → 0`); that the denominator stays positive for
 every `d` (only that it tends to 1); the derivation of the formula; real films.
 -/
-import Mathlib
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -48,13 +60,16 @@ def kernel (p lam d t : ℝ) : ℝ :=
 def fsIntegral (p lam d : ℝ) : ℝ := ∫ t in Ioi 1, kernel p lam d t
 
 /-- The spec's resistivity `ρ₀ / (1 − 3(1 − p)λ/(2d) · J(d))`. -/
-def resistivity (rho0 p lam d : ℝ) : ℝ := rho0 / (1 - 3 * (1 - p) * lam / (2 * d) * fsIntegral p lam d)
+def resistivity (rho0 p lam d : ℝ) : ℝ :=
+  rho0 / (1 - 3 * (1 - p) * lam / (2 * d) * fsIntegral p lam d)
 
+/-- For `t > 0`, `1/t³ − 1/t⁵ = t^{−3} − t^{−5}` (real powers). -/
 lemma weight_eq_rpow {t : ℝ} (ht : 0 < t) : weight t = t ^ (-3 : ℝ) - t ^ (-5 : ℝ) := by
   unfold weight
   rw [Real.rpow_neg ht.le, Real.rpow_neg ht.le, one_div, one_div]
   norm_cast
 
+/-- The weight `1/t³ − 1/t⁵` is nonnegative for `t ≥ 1`. -/
 lemma weight_nonneg {t : ℝ} (ht : 1 ≤ t) : 0 ≤ weight t := by
   unfold weight
   have h3 : 0 < t ^ 3 := by positivity
@@ -64,6 +79,7 @@ lemma weight_nonneg {t : ℝ} (ht : 1 ≤ t) : 0 ≤ weight t := by
     _ ≤ t ^ 3 * t ^ 2 := by gcongr; nlinarith
     _ = t ^ 5 := by ring
 
+/-- The weight `1/t³ − 1/t⁵` is integrable on `(1, ∞)`. -/
 lemma integrableOn_weight : IntegrableOn weight (Ioi 1) := by
   have h := (integrableOn_Ioi_rpow_of_lt (by norm_num : (-3 : ℝ) < -1) one_pos).sub
     (integrableOn_Ioi_rpow_of_lt (by norm_num : (-5 : ℝ) < -1) one_pos)
@@ -79,28 +95,34 @@ theorem integral_weight : ∫ t in Ioi 1, weight t = 1 / 4 := by
     integral_Ioi_rpow_of_lt (by norm_num) one_pos]
   norm_num
 
+/-- The integrand factorises as `(1/t³ − 1/t⁵) · (1 − e^{−dt/λ})/(1 − p e^{−dt/λ})`. -/
 lemma kernel_eq (p lam d t : ℝ) :
     kernel p lam d t = weight t * ((1 - exp (-d * t / lam)) / (1 - p * exp (-d * t / lam))) := by
   unfold kernel weight; ring
 
+/-- For `0 ≤ p < 1` and `0 < z ≤ 1`, the factor `(1 − z)/(1 − p z)` lies in `[0, 1]`. -/
 lemma factor_mem {p z : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hz0 : 0 < z) (hz1 : z ≤ 1) :
     0 ≤ (1 - z) / (1 - p * z) ∧ (1 - z) / (1 - p * z) ≤ 1 := by
   have hpz : p * z < 1 := by nlinarith
   have hden : 0 < 1 - p * z := by linarith
   refine ⟨div_nonneg (by linarith) hden.le, (div_le_one hden).2 (by nlinarith)⟩
 
+/-- `e^{−dt/λ} ≤ 1` for `λ > 0`, `d ≥ 0`, `t ≥ 0`. -/
 lemma exp_le_one_of {lam d t : ℝ} (hl : 0 < lam) (hd : 0 ≤ d) (ht : 0 ≤ t) :
     exp (-d * t / lam) ≤ 1 := by
   rw [exp_le_one_iff]
   have : 0 ≤ d * t / lam := by positivity
   rw [neg_mul, neg_div]; linarith
 
+/-- The integrand is nonnegative for `0 ≤ p < 1`, `λ > 0`, `d ≥ 0`, `t ≥ 1`. -/
 theorem kernel_nonneg {p lam d t : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hl : 0 < lam) (hd : 0 ≤ d)
     (ht : 1 ≤ t) : 0 ≤ kernel p lam d t := by
   rw [kernel_eq]
   exact mul_nonneg (weight_nonneg ht)
     (factor_mem hp0 hp1 (exp_pos _) (exp_le_one_of hl hd (by linarith))).1
 
+/-- The integrand is at most the weight `1/t³ − 1/t⁵` for `0 ≤ p < 1`, `λ > 0`, `d ≥ 0`,
+`t ≥ 1`. -/
 theorem kernel_le {p lam d t : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hl : 0 < lam) (hd : 0 ≤ d)
     (ht : 1 ≤ t) : kernel p lam d t ≤ weight t := by
   rw [kernel_eq]
@@ -110,9 +132,11 @@ theorem kernel_le {p lam d t : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hl : 0 < lam)
           (weight_nonneg ht)
     _ = weight t := mul_one _
 
+/-- The integrand is measurable in `t`. -/
 lemma kernel_measurable (p lam d : ℝ) : Measurable (kernel p lam d) := by
   unfold kernel; fun_prop
 
+/-- The integrand is integrable on `(1, ∞)` for `0 ≤ p < 1`, `λ > 0`, `d ≥ 0`. -/
 theorem integrable_kernel {p lam d : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hl : 0 < lam)
     (hd : 0 ≤ d) : IntegrableOn (kernel p lam d) (Ioi 1) := by
   refine integrableOn_weight.mono' (kernel_measurable p lam d).aestronglyMeasurable ?_
@@ -120,10 +144,12 @@ theorem integrable_kernel {p lam d : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hl : 0 
   rw [Real.norm_of_nonneg (kernel_nonneg hp0 hp1 hl hd (le_of_lt ht))]
   exact kernel_le hp0 hp1 hl hd (le_of_lt ht)
 
+/-- `J(d) ≥ 0` for `0 ≤ p < 1`, `λ > 0`, `d ≥ 0`. -/
 theorem fsIntegral_nonneg {p lam d : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hl : 0 < lam)
     (hd : 0 ≤ d) : 0 ≤ fsIntegral p lam d :=
   setIntegral_nonneg measurableSet_Ioi (fun _ ht => kernel_nonneg hp0 hp1 hl hd (le_of_lt ht))
 
+/-- `J(d) ≤ 1/4` for `0 ≤ p < 1`, `λ > 0`, `d ≥ 0`. -/
 theorem fsIntegral_le {p lam d : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hl : 0 < lam)
     (hd : 0 ≤ d) : fsIntegral p lam d ≤ 1 / 4 := by
   rw [← integral_weight]

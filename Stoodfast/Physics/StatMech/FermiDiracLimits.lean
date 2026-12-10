@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.FermiDirac
 
+/-!
 # Physics layer · statistical mechanics · limits of the Fermi–Dirac integrals
 
 This file continues `Stoodfast/Physics/StatMech/FermiDirac.lean`. With the unnormalised
@@ -8,17 +13,19 @@ convention `F_j(η) = ∫₀^∞ x^j / (1 + exp(x − η)) dx` (J. McDougall and
 *Phil. Trans. R. Soc. A* 237, 67 (1938)) it proves the two classical limiting regimes of an
 ideal Fermi gas and the ratio limits that the transport formulas are built from.
 
-What is proved (all for real orders `j > −1`, nothing assumed beyond the definition):
+## Main results
 
-* `fermi_zero` — the closed form `F_0(η) = log(1 + exp η)`
+All for real orders `j > −1`, nothing assumed beyond the definition.
+
+* `fermi_zero`: the closed form `F_0(η) = log(1 + exp η)`
   (J. S. Blakemore, *Solid-State Electron.* 25, 1067 (1982), the order-zero case; equation
   number to check).
-* `fermi_le_gamma_mul_exp`, `gamma_mul_exp_div_le_fermi` — the two-sided bound
+* `fermi_le_gamma_mul_exp`, `gamma_mul_exp_div_le_fermi`: the two-sided bound
   `Γ(j+1) e^η / (1 + e^η) ≤ F_j(η) ≤ Γ(j+1) e^η`.
-* `fermi_div_exp_tendsto_atBot` — the non-degenerate (Boltzmann) limit
+* `fermi_div_exp_tendsto_atBot`: the non-degenerate (Boltzmann) limit
   `F_j(η) / e^η → Γ(j+1)` as `η → −∞` (Blakemore 1982, the classical limit; equation number
   to check).
-* `fermi_div_rpow_tendsto_atTop` — the degenerate leading order
+* `fermi_div_rpow_tendsto_atTop`: the degenerate leading order
   `F_j(η) / η^(j+1) → 1/(j+1)` as `η → +∞` (the leading term of the Sommerfeld expansion:
   A. Sommerfeld, *Z. Phys.* 47, 1 (1928); N. W. Ashcroft and N. D. Mermin, *Solid State
   Physics* (1976), Chapter 2 and Appendix C).
@@ -29,13 +36,15 @@ What is proved (all for real orders `j > −1`, nothing assumed beyond the defin
   `lorenz_acoustic_tendsto_atBot`, `lorenz_r1_tendsto_atBot`, `lorenz_r2_tendsto_atBot`,
   `seebeck_ratio_tendsto_atBot`).
 
-What is NOT proved here: any correction beyond the leading order in the degenerate limit
-(the `π²/6` Sommerfeld term is not yet proved in this library, for any order), and no statement that a real
-material obeys the parabolic-band model. The names "Hall factor", "Lorenz number" and so on
+## Not proved
+
+Any correction beyond the leading order in the degenerate limit in this file (the `π²/6`
+Sommerfeld term is proved separately: `Sommerfeld.lean` for orders 0 to 4 and
+`SommerfeldExpansion.lean` for real `−1 < j ≤ 2`), and no statement that a real material
+obeys the parabolic-band model. The names "Hall factor", "Lorenz number" and so on
 only label which combination of integrals is being bounded; the transport layer is where
 those combinations are derived.
 -/
-import Stoodfast.Physics.StatMech.FermiDirac
 
 noncomputable section
 
@@ -77,12 +86,14 @@ theorem fermi_zero (η : ℝ) : fermi 0 η = log (1 + exp η) := by
 
 /-! ## Non-degenerate (Boltzmann) regime -/
 
+/-- `exp(−x) x^j` is integrable on `(0, ∞)` for `j > −1`. -/
 lemma gamma_integrableOn (j : ℝ) (hj : -1 < j) :
     IntegrableOn (fun x : ℝ => exp (-x) * x ^ j) (Ioi 0) := by
   have h := GammaIntegral_convergent (s := j + 1) (by linarith)
   simp only [add_sub_cancel_right] at h
   exact h
 
+/-- `∫₀^∞ exp(−x) x^j dx = Γ(j + 1)` for `j > −1`. -/
 lemma gamma_integral (j : ℝ) (hj : -1 < j) :
     ∫ x in Ioi (0:ℝ), exp (-x) * x ^ j = Real.Gamma (j + 1) := by
   rw [Real.Gamma_eq_integral (by linarith)]
@@ -333,26 +344,33 @@ theorem fermi_ratio_tendsto_atTop (a b : ℝ) (ha : -1 < a) (hb : -1 < b) :
 
 /-! ## Gamma values used below -/
 
+/-- `Γ(0 + 1) = 1`. -/
 lemma gamma_zero_add_one : Real.Gamma (0 + 1) = 1 := by rw [zero_add]; exact Real.Gamma_one
 
+/-- `Γ(1 + 1) = 1`. -/
 lemma gamma_one_add_one : Real.Gamma (1 + 1) = 1 := by
   rw [one_add_one_eq_two]; exact Real.Gamma_two
 
+/-- `Γ(2 + 1) = 2`. -/
 lemma gamma_two_add_one : Real.Gamma (2 + 1) = 2 := by
   rw [show (2 + 1 : ℝ) = ((2 : ℕ) : ℝ) + 1 by norm_num, Real.Gamma_nat_eq_factorial]
   norm_num [Nat.factorial]
 
+/-- `Γ(3 + 1) = 6`. -/
 lemma gamma_three_add_one : Real.Gamma (3 + 1) = 6 := by
   rw [show (3 + 1 : ℝ) = ((3 : ℕ) : ℝ) + 1 by norm_num, Real.Gamma_nat_eq_factorial]
   norm_num [Nat.factorial]
 
+/-- `Γ(4 + 1) = 24`. -/
 lemma gamma_four_add_one : Real.Gamma (4 + 1) = 24 := by
   rw [show (4 + 1 : ℝ) = ((4 : ℕ) : ℝ) + 1 by norm_num, Real.Gamma_nat_eq_factorial]
   norm_num [Nat.factorial]
 
+/-- `Γ(1/2 + 1) = √π / 2`. -/
 lemma gamma_half_add_one : Real.Gamma (1 / 2 + 1) = sqrt π / 2 := by
   rw [Real.Gamma_add_one (by norm_num), Real.Gamma_one_half_eq]; ring
 
+/-- `Γ(−1/2 + 1) = √π`. -/
 lemma gamma_neg_half_add_one : Real.Gamma (-1 / 2 + 1) = sqrt π := by
   rw [show (-1 / 2 + 1 : ℝ) = 1 / 2 by norm_num, Real.Gamma_one_half_eq]
 

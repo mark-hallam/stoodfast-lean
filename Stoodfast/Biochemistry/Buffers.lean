@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Chemistry.AcidBase
 
+/-!
 # Biochemistry layer · buffers: the Henderson–Hasselbalch equation
 
 A weak acid dissociates in one reversible step `HA ⇌ H⁺ + A⁻` (forward rate constant `k_f`,
@@ -14,31 +19,37 @@ equation**
 
 and the fraction of the acid in the base form, `[A⁻]/([HA] + [A⁻]) = 1/(1 + 10^{pK_a − pH})`.
 
-Sources:
+## Main results
+
+* `Ka_of_balance`: `k_f/k_r = [H⁺][A⁻]/[HA]` from balanced mass-action rates.
+* `henderson_hasselbalch`: the equation above, from the same balance.
+* `fraction_base`: `[A⁻]/([HA] + [A⁻]) = 1/(1 + 10^{pK_a − pH})`.
+* `half_at_pKa`: `pH = pK_a` exactly when `[A⁻] = [HA]`.
+* `hh_weak_acid`: for a weak acid alone at analytical concentration `c` and degree of
+  dissociation `α` (reusing the chemistry layer's `ostwald_from_detailed_balance`),
+  `pH = pK_a + log₁₀(α/(1 − α))`.
+
+## Assumptions
+
+Ideal-dilute solution: activities equal concentrations relative to the
+standard concentration `c° = 1 mol/L` (so all `log₁₀` arguments are dimensionless numbers);
+the dissociation step obeys mass action; equilibrium (balanced rates).
+
+## Not proved
+
+Activity corrections (Debye–Hückel); that `[HA]` and `[A⁻]` equal the
+amounts of acid and salt added (the usual buffer approximation, which neglects water
+autoionisation and acid dissociation shifts).
+
+## References
+
 * L. J. Henderson, *Am. J. Physiol.* 21, 173 (1908); K. A. Hasselbalch, *Biochem. Z.* 78, 112
   (1917).
 * D. C. Harris, *Quantitative Chemical Analysis*, 9th ed. (Freeman, 2016), ch. 9 (buffers;
   the Henderson–Hasselbalch equation) (chapter to check).
 * J. M. Berg, J. L. Tymoczko, G. J. Gatto and L. Stryer, *Biochemistry*, 8th ed.
   (W. H. Freeman, 2015), section 1.3 (to check).
-
-**What is proved.**
-* `Ka_of_balance` — `k_f/k_r = [H⁺][A⁻]/[HA]` from balanced mass-action rates.
-* `henderson_hasselbalch` — the equation above, from the same balance.
-* `fraction_base` — `[A⁻]/([HA] + [A⁻]) = 1/(1 + 10^{pK_a − pH})`; `half_at_pKa`
-  (`pH = pK_a` exactly when `[A⁻] = [HA]`).
-* `hh_weak_acid` — for a weak acid alone at analytical concentration `c` and degree of
-  dissociation `α` (reusing the chemistry layer's `ostwald_from_detailed_balance`),
-  `pH = pK_a + log₁₀(α/(1 − α))`.
-
-**What is assumed.** Ideal-dilute solution: activities equal concentrations relative to the
-standard concentration `c° = 1 mol/L` (so all `log₁₀` arguments are dimensionless numbers);
-the dissociation step obeys mass action; equilibrium (balanced rates).
-**What is NOT proved.** Activity corrections (Debye–Hückel); that `[HA]` and `[A⁻]` equal the
-amounts of acid and salt added (the usual buffer approximation, which neglects water
-autoionisation and acid dissociation shifts).
 -/
-import Stoodfast.Chemistry.AcidBase
 
 noncomputable section
 

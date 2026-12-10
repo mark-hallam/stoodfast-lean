@@ -1,31 +1,45 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Mechanics.Gravity
 
+/-!
 # Mechanics specs about orbits and gravity: Kepler's third law, gravity with altitude,
 # Kepler's equation
 
 Each theorem states a Nullius spec's `exact` expression (or one of its `limits`) and proves
 it from the physics layer (`Stoodfast/Physics/Mechanics/`).
 
-**What is proved.**
-* `kepler` spec: `kepler_spec` — for two bodies attracting by Newtonian gravity and moving on
-  circles about their centre of mass, the period is `2*pi*sqrt(a^3/(G*(M + m)))`
-  (`TwoBody.lean`); `kepler_spec_light_body` — it tends to `2*pi*sqrt(a^3/(G*M))` as
-  `m → 0`.
-* `gravity-with-altitude`: `gravity_with_altitude_spec` (`g0*(R_p/(R_p + h))**2` is
-  `G M/(R_p + h)²`), and both limits (`gravity_low_altitude_spec`,
-  `gravity_far_field_spec`).
-* `kepler-equation-orbit-position`: for `0 ≤ ecc < 1`, `x − ecc sin x = M` has exactly one
-  real root (`kepler_eq_existsUnique`); the root `keplerAnomaly` tends to `M` as `ecc → 0`
-  (circular-orbit limit) and `(E − (M + ecc sin M))/ecc → 0` (first-order limit).
+## Main results
 
-**Assumed.** Newton's laws and inverse-square gravity; circular orbits for Kepler's third
+Spec `kepler`:
+* `kepler_spec`: for two bodies attracting by Newtonian gravity and moving on circles about
+  their centre of mass, the period is `2*pi*sqrt(a^3/(G*(M + m)))` (`TwoBody.lean`).
+* `kepler_orbit_exists`: such a circular orbit exists, so the hypothesis is not empty.
+* `kepler_spec_light_body`: the period tends to `2*pi*sqrt(a^3/(G*M))` as `m → 0`.
+
+Spec `gravity-with-altitude`:
+* `gravity_with_altitude_spec`: `g0*(R_p/(R_p + h))**2` is `G M/(R_p + h)²`.
+* `gravity_low_altitude_spec`, `gravity_far_field_spec`: both limits.
+
+Spec `kepler-equation-orbit-position`:
+* `kepler_eq_existsUnique`: for `0 ≤ ecc < 1`, `x − ecc sin x = M` has exactly one real root.
+* `keplerAnomaly_circular_limit`: the root `keplerAnomaly` tends to `M` as `ecc → 0`
+  (circular-orbit limit).
+* `keplerAnomaly_small_ecc`: `(E − (M + ecc sin M))/ecc → 0` (first-order limit).
+
+## Assumptions
+
+Newton's laws and inverse-square gravity; circular orbits for Kepler's third
 law (for ellipses `a` is the semi-major axis — not proved here).
 
-**Not proved.** Elliptic orbits; the derivation of Kepler's equation from the orbit
+## Not proved
+
+Elliptic orbits; the derivation of Kepler's equation from the orbit
 (it is taken as the definition of the eccentric anomaly).
 -/
-import Stoodfast.Physics.Mechanics.Gravity
 
 noncomputable section
 
@@ -110,6 +124,7 @@ theorem gravity_far_field_spec {g0 R_p : ℝ} (hg : 0 < g0) (hR : 0 < R_p) :
 anomaly `M` equals `E − e sin E`). -/
 def keplerFn (e x : ℝ) : ℝ := x - e * sin x
 
+/-- For `0 ≤ e < 1`, Kepler's function `x ↦ x − e sin x` is strictly increasing. -/
 theorem keplerFn_strictMono {e : ℝ} (he0 : 0 ≤ e) (he1 : e < 1) : StrictMono (keplerFn e) := by
   intro x y hxy
   unfold keplerFn
@@ -118,9 +133,11 @@ theorem keplerFn_strictMono {e : ℝ} (he0 : 0 ≤ e) (he1 : e < 1) : StrictMono
     have := le_abs_self (sin y - sin x); rw [abs_of_pos (by linarith : 0 < y - x)] at h; linarith
   nlinarith
 
+/-- Kepler's function `x ↦ x − e sin x` is continuous. -/
 theorem keplerFn_continuous (e : ℝ) : Continuous (keplerFn e) := by
   unfold keplerFn; fun_prop
 
+/-- For `e ≥ 0`, Kepler's function `x ↦ x − e sin x` takes every real value. -/
 theorem keplerFn_surjective {e : ℝ} (he0 : 0 ≤ e) : Function.Surjective (keplerFn e) := by
   apply (keplerFn_continuous e).surjective
   · apply tendsto_atTop_mono (fun x => show x - e ≤ keplerFn e x by
@@ -143,10 +160,11 @@ theorem kepler_eq_existsUnique {e : ℝ} (he0 : 0 ≤ e) (he1 : e < 1) (M : ℝ)
 def keplerAnomaly (e M : ℝ) : ℝ :=
   if h : 0 ≤ e then Classical.choose (keplerFn_surjective h M) else M
 
+/-- For `e ≥ 0`, the eccentric anomaly solves Kepler's equation `E − e sin E − M = 0`. -/
 theorem keplerAnomaly_spec {e : ℝ} (he0 : 0 ≤ e) (M : ℝ) :
     keplerAnomaly e M - e * sin (keplerAnomaly e M) - M = 0 := by
   unfold keplerAnomaly
-  rw [dif_pos he0]
+  rw [dite_eq_left he0]
   have := Classical.choose_spec (keplerFn_surjective he0 M)
   unfold keplerFn at this
   exact sub_eq_zero.mpr this

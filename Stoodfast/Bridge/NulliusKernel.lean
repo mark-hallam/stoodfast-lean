@@ -1,10 +1,30 @@
 /-
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+
+/-!
+# Bridge · verbatim copy of the Nullius kernel
+
 Verbatim copy of the Nullius formal kernel (`nullius/NulliusKernel.lean` in the Nullius
 repository), wrapped in `namespace NulliusKernel` so its names do not collide with
 Mathlib or Stoodfast. Nothing between the namespace lines has been changed.
 SHA-256 of the original file: f36f67eeabacd5db02a5611956b166598045544270b535183315d254d3a3513d
 (`scripts/check-kernel-copy.sh` re-checks this.)
+
+Because the text between the namespace lines must stay byte-for-byte identical to the
+original, the docstring linter is switched off for this file only; the declarations are
+documented in `Stoodfast.Bridge.Kernel`, which proves they agree with the units library.
+
+## Main definitions
+
+* `NulliusKernel.Ex`: the expression language candidate laws are transcribed into.
+* `NulliusKernel.homogeneous`: the kernel's verdict that both sides of `lhs = rhs` have the
+  same physical dimension.
 -/
+
+set_option linter.missingDocs false
 
 namespace NulliusKernel
 

@@ -41,6 +41,9 @@ jobs:
       - name: Download Mathlib's prebuilt files
         run: lake exe cache get
 
+      - name: Documentation check (headers, module docstrings, docstrings)
+        run: python3 scripts/check-docs.py
+
       - name: Build and check for sorry
         run: scripts/check-sorry.sh
 

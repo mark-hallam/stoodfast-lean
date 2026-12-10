@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Physics layer · thermodynamics · van der Waals compressibility factor
 
 The van der Waals equation `p = R T/(V − b) − a/V²` (J. D. van der Waals 1873; P. Atkins,
@@ -13,19 +18,37 @@ Eq. 1C.5a — to check), written for the compressibility factor `Z = pV/(RT)` wi
 With `V = Z R T/p`, `R T/(V − b) = p/(Z − B)` and `a/V² = p A/Z²`, so for `Z > B` the
 cubic is equivalent to `ψ(Z) = 1/(Z − B) − A/Z² = 1`.
 
-**What is proved.**
-* `vdwCubic_eq_zero_iff` — the cubic and the van der Waals equation (in `Z`) agree for `Z > B`;
-  `vdwCubic_neg_of_le` — the cubic has no real root `Z ≤ B`.
-* `vdwRoot_existsUnique` — above the critical temperature (`A/B < 27/8`, i.e.
-  `T > 8a/(27 R b)`) the cubic has exactly one real root, and it lies in `(B, 1 + B]`.
-  `vdwZ` (the spec `van-der-waals-compressibility`, exact form) is that root.
-* `tendsto_vdwZ_low_p` — `(Z − 1)/p → (b − a/(RT))/(RT)` as `p → 0⁺` (second virial
-  coefficient `b − a/(RT)`); `tendsto_vdwZ_high_p` — `Z/(1 + bp/(RT)) → 1` as `p → ∞`.
+## Main definitions
 
-**What is assumed.** The van der Waals equation (a model); `a, b, R, T > 0`, `T > T_c`.
-**Not proved.** The subcritical (three-root) region.
+* `vdwCubic`: the cubic `Z³ − (1 + B) Z² + A Z − A B`.
+* `vdwPsi`: `ψ(Z) = 1/(Z − B) − A/Z²`.
+* `vdwZ`: the spec `van-der-waals-compressibility` (exact form), the real root of the cubic.
+
+## Main results
+
+* `vdwCubic_eq`: `Z³ − (1 + B) Z² + A Z − A B = Z² (Z − 1 − B) + A (Z − B)`.
+* `vdwCubic_eq_zero_iff`: the cubic and the van der Waals equation (in `Z`) agree for
+  `Z > B`.
+* `vdw_pressure_eq`: the van der Waals pressure at `V = Z R T/p` is `p ψ(Z)`.
+* `vdwCubic_neg_of_le`: the cubic has no real root `Z ≤ B`.
+* `vdwPsi_strictAntiOn`: above the critical temperature `ψ` is strictly decreasing on
+  `(B, ∞)`.
+* `vdwRoot_existsUnique`: above the critical temperature (`A/B < 27/8`, i.e.
+  `T > 8a/(27 R b)`) the cubic has exactly one real root, and it lies in `(B, 1 + B]`.
+* `vdwZ_spec`: if the cubic has a root, `vdwZ` is one, and `B < vdwZ ≤ 1 + B`.
+* `vdw_supercritical`: `T > 8a/(27 R b)` gives `8A < 27B`.
+* `tendsto_vdwZ_low_p`: `(Z − 1)/p → (b − a/(RT))/(RT)` as `p → 0⁺` (second virial
+  coefficient `b − a/(RT)`).
+* `tendsto_vdwZ_high_p`: `Z/(1 + bp/(RT)) → 1` as `p → ∞`.
+
+## Assumptions
+
+The van der Waals equation (a model); `a, b, R, T > 0`, `T > T_c`.
+
+## Not proved
+
+The subcritical (three-root) region.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -39,6 +62,7 @@ def vdwCubic (A B z : ℝ) : ℝ := z ^ 3 - (1 + B) * z ^ 2 + A * z - A * B
 /-- `ψ(Z) = 1/(Z − B) − A/Z²` (the van der Waals equation divided by `p`). -/
 def vdwPsi (A B z : ℝ) : ℝ := 1 / (z - B) - A / z ^ 2
 
+/-- The cubic regrouped: `Z³ − (1 + B) Z² + A Z − A B = Z² (Z − 1 − B) + A (Z − B)`. -/
 theorem vdwCubic_eq (A B z : ℝ) : vdwCubic A B z = z ^ 2 * (z - 1 - B) + A * (z - B) := by
   unfold vdwCubic; ring
 

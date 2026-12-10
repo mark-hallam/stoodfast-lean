@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Chemistry.Electrolyte
+import Stoodfast.Physics.Kinetics.ForwardUniqueness
 
+/-!
 # Chemistry layer · the Grahame equation (surface charge of a flat double layer)
 
 **Model (Gouy–Chapman).** A flat charged wall at `x = 0` in a symmetric `z:z` electrolyte of
@@ -18,22 +24,27 @@ Sources: D. C. Grahame, *Chem. Rev.* 41 (1947) 441–501; J. N. Israelachvili, *
 and Surface Forces*, 3rd ed. (2011), section 14.6 (section to check); R. J. Hunter,
 *Foundations of Colloid Science*, 2nd ed., ch. 7 (to check).
 
-What is proved:
-* `chargeDensity_zz` — `ρ(ψ) = −2 z e N_A c sinh(zeψ/(k_B T))`.
-* `pb_first_integral` — along any solution, the "energy"
+## Main results
+
+* `chargeDensity_zz`: `ρ(ψ) = −2 z e N_A c sinh(zeψ/(k_B T))`.
+* `pb_first_integral`: along any solution, the "energy"
   `(ε/2) ψ'² − 2 c N_A k_B T (cosh(zeψ/(k_B T)) − 1)` is zero for all `x ≥ 0` (it is constant
   by the equation and vanishes far away).
-* `spec_grahame_derived` — the spec's Grahame equation, derived from the first integral, when
+* `spec_grahame_derived`: the spec's Grahame equation, derived from the first integral, when
   the field at the wall points away from a like-signed wall (`ψ'(0) ψ(0) ≤ 0`).
-* `spec_grahame_low_potential`, `spec_grahame_high_potential` — the two stated limits as
+* `spec_grahame_low_potential`, `spec_grahame_high_potential`: the two stated limits as
   ratios tending to 1 (`ψ₀ → 0⁺` and `ψ₀ → ∞`).
-What is assumed: mean-field Poisson–Boltzmann electrostatics, point ions, uniform `ε_r`,
-a symmetric electrolyte, and the sign condition above.
-Not proved: that the sign condition follows from decay (it does, by a monotonicity argument
-not formalised here); Stern-layer corrections.
+
+## Assumptions
+
+Mean-field Poisson–Boltzmann electrostatics, point ions, uniform `ε_r`, a symmetric
+electrolyte, and the sign condition above.
+
+## Not proved
+
+That the sign condition follows from decay (it does, by a monotonicity argument not
+formalised here); Stern-layer corrections.
 -/
-import Stoodfast.Chemistry.Electrolyte
-import Stoodfast.Physics.Kinetics.ForwardUniqueness
 
 noncomputable section
 
@@ -121,7 +132,8 @@ theorem spec_grahame_derived {eps0 eps_r c N_A z e k_B T : ℝ} {ψ ψ' : ℝ �
     rw [mul_pow, hS2]
     have : eps0 * eps_r / 2 * ψ' 0 ^ 2 = 2 * c * N_A * (k_B * T) * (2 * sinh u ^ 2) := by
       linarith
-    have h2 : (eps0 * eps_r) ^ 2 * ψ' 0 ^ 2 = 8 * eps0 * eps_r * c * N_A * k_B * T * sinh u ^ 2 := by
+    have h2 : (eps0 * eps_r) ^ 2 * ψ' 0 ^ 2 =
+        8 * eps0 * eps_r * c * N_A * k_B * T * sinh u ^ 2 := by
       linear_combination (2 * (eps0 * eps_r)) * this
     linear_combination h2
   have hσψ : 0 ≤ (-(eps0 * eps_r * ψ' 0)) * ψ 0 := by

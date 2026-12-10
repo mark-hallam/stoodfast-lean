@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Chemistry layer · Marcus–Hush–Chidsey electrode kinetics: the large-overpotential limit
 
 The reduction rate constant at a metal electrode, integrating Marcus' Gaussian over the
@@ -11,15 +16,18 @@ Fermi–Dirac occupation of the metal states (energies in units of `k_B T`):
 Source: C. E. D. Chidsey, *Science* 251 (1991) 919–922; N. S. Hush, *J. Chem. Phys.* 28 (1958)
 962; R. A. Marcus, *J. Chem. Phys.* 24 (1956) 966 (to check).
 
-What is proved:
-* `spec_mhc_saturation` — as the (cathodic) overpotential `η → ∞` the rate saturates at
+## Main results
+
+* `spec_mhc_saturation`: as the (cathodic) overpotential `η → ∞` the rate saturates at
   `A √(4π λ/(k_B T))`: there is no Marcus inverted region at a metal electrode. Proof: shift
   the variable to the centre of the Gaussian, then dominated convergence (the Gaussian
   dominates, the Fermi factor tends to 1 pointwise), then the Gaussian integral.
-Not proved: the Marcus–Gerischer (large-`λ`) limit with its `π/sin` prefactor (a second-order
+
+## Not proved
+
+The Marcus–Gerischer (large-`λ`) limit with its `π/sin` prefactor (a second-order
 saddle-point expansion); the microscopic derivation of the integrand.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -50,8 +58,9 @@ theorem spec_mhc_saturation {A lam k_B T e : ℝ} (hl : 0 < lam) (hk : 0 < k_B) 
       (4 * lam / (k_B * T))) / (1 + exp x) =
       ∫ v, exp (-b * v ^ 2) / (1 + exp (v + s eta)) := by
     intro eta
-    rw [← integral_add_right_eq_self (fun x => exp (-(x - lam / (k_B * T) + e * eta / (k_B * T)) ^ 2 /
-      (4 * lam / (k_B * T))) / (1 + exp x)) (s eta)]
+    rw [← integral_add_right_eq_self
+      (fun x => exp (-(x - lam / (k_B * T) + e * eta / (k_B * T)) ^ 2 /
+        (4 * lam / (k_B * T))) / (1 + exp x)) (s eta)]
     congr 1; funext v
     congr 2
     simp only [hs, hb, hℓ]

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Air pressure with height when temperature falls linearly (barometric formula, lapse rate)
 
 **What the formula says.** In an atmosphere of ideal gas (molar mass `M`) in hydrostatic
@@ -11,37 +16,49 @@ balance under constant gravity `g`, whose temperature falls linearly with height
 
 where `p0` is the pressure at `h = 0` and `R` is the molar gas constant.
 
-**The model (definitions, not axioms).**
+## The model
+
+Definitions, not axioms:
 * hydrostatic balance `dp/dh = −ρ g`;
 * ideal-gas density `ρ = p M / (R T)`;
 * linear temperature profile `T(h) = T0 − L h`.
-Sources: *U.S. Standard Atmosphere, 1976* (NOAA-S/T 76-1562), Part 1, §1.3 (hydrostatic equation, equation of state,
-pressure in a layer of constant lapse rate; equation numbers to be traced);
+
+## References
+
+*U.S. Standard Atmosphere, 1976* (NOAA-S/T 76-1562), Part 1, §1.3 (hydrostatic equation,
+equation of state, pressure in a layer of constant lapse rate; equation numbers to be traced);
 J. M. Wallace and P. V. Hobbs, *Atmospheric Science: An Introductory Survey*, 2nd ed.
 (Academic Press, 2006), §3.2 (the hydrostatic equation) and §3.1 (gas laws).
 
-**What is proved.**
-* `pressure_solves_hydrostatic` (main existence theorem): for `h < T0/L` the formula satisfies
-  `dp/dh = −ρ g` with `ρ = p M /(R T(h))`, i.e. `dp/dh = −p M g /(R (T0 − L h))`, and `p(0) = p0`.
-* `pressure_unique` (main uniqueness theorem): any pressure profile obeying hydrostatic balance
-  with the ideal-gas density on `[0, H]` (with `H < T0/L`) and `p(0) = p0` equals the formula
-  there. Proof: `p(h) · (1 − L h/T0)^(−gM/(RL))` has zero derivative.
+## Main results
+
+* `pressure_solves_hydrostatic` (main existence theorem): for `h < T0/L` the formula
+  satisfies `dp/dh = −ρ g` with `ρ = p M /(R T(h))`, i.e. `dp/dh = −p M g /(R (T0 − L h))`,
+  and `p(0) = p0`.
+* `pressure_unique` (main uniqueness theorem): any pressure profile obeying hydrostatic
+  balance with the ideal-gas density on `[0, H]` (with `H < T0/L`) and `p(0) = p0` equals
+  the formula there. Proof: `p(h) · (1 − L h/T0)^(−gM/(RL))` has zero derivative.
 * `pressure_tendsto_isothermal`: as `L → 0⁺` the formula tends to the isothermal law
   `p0 · exp(−g M h /(R T0))`.
-* `standardAtmosphere_solves`: the existence theorem with the exact SI values of `g_n` and `R`.
-* Units: `exponent_dimensionless` (`g M/(R L)` is a pure number) and
-  `lapse_term_dimensionless` (`L h / T0` is a pure number), plus the hydrostatic equation is
-  dimensionally consistent.
+* `standardAtmosphere_solves`: the existence theorem with the exact SI values of `g_n`
+  and `R`.
+* `exponent_dimensionless` (`g M/(R L)` is a pure number) and `lapse_term_dimensionless`
+  (`L h / T0` is a pure number): units.
+* `dim_density`, `dim_hydrostatic`: the ideal-gas density is a mass density and the
+  hydrostatic equation is dimensionally consistent.
 
-**Assumptions.** Real numbers; `g, M, R, T0, L > 0` (and `p0` arbitrary). Constant gravity,
+## Assumptions
+
+Real numbers; `g, M, R, T0, L > 0` (and `p0` arbitrary). Constant gravity,
 geopotential height, dry ideal gas of fixed `M`, linear `T`: these are the definitions of the
 model, not axioms. The formula is only meaningful below `h = T0/L`, where `T` would reach 0.
 
-**Not proved.** The isothermal case as a separate ODE theorem (only obtained as a limit); the
+## Not proved
+
+The isothermal case as a separate ODE theorem (only obtained as a limit); the
 small-height linear limit; the 1976 Standard Atmosphere numerical table values; the layers
 above 11 km (other lapse rates).
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -93,7 +110,7 @@ theorem pressure_hasDerivAt {p0 T0 L g M R h : ℝ} (hT0 : 0 < T0) (hL : 0 < L) 
     have := (((hasDerivAt_id' h).const_mul L).div_const T0).const_sub 1
     convert this using 1; ring
   have := (hlin.rpow_const (p := n) (Or.inl hx.ne')).const_mul p0
-  show HasDerivAt (fun y => p0 * (1 - L * y / T0) ^ n) _ h
+  change HasDerivAt (fun y => p0 * (1 - L * y / T0) ^ n) _ h
   convert this using 1
   unfold pressure
   rw [rpow_sub_one hx.ne']

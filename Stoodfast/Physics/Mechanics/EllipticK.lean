@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # The complete elliptic integral of the first kind near zero parameter
 
 **What this file says.** The large-amplitude pendulum, the Duffing oscillator and the
@@ -14,14 +19,22 @@ NIST DLMF 19.2.8). Here `K` is defined by that integral and bounded near `m = 0`
 
   `π/2 + m π/8 ≤ K(m) ≤ π/2 + m π/8 + m² π/2`   for `0 ≤ m ≤ 1/2`.
 
-**What is proved.** `ellipticK_lower`, `ellipticK_upper`, hence `ellipticK_tendsto_zero`
-(`K(m) → π/2` as `m → 0` from either side within `m ≥ 0`), and
-`ellipticK_first_order` (`(K(m) − π/2)/m → π/8` as `m → 0⁺`), plus monotonicity bounds
-for `0 ≤ m < 1` (`π/2 ≤ K(m) ≤ π/(2√(1 − m))`).
+## Main definitions
 
-**Not proved.** The behaviour as `m → 1` (the logarithmic singularity).
+* `ellipticK`: `K(m) = ∫₀^{π/2} dt / √(1 − m sin² t)`.
+
+## Main results
+
+* `ellipticK_lower`: `π/2 + m π/8 ≤ K(m)` for `0 ≤ m ≤ 1/2`.
+* `ellipticK_upper`: `K(m) ≤ π/2 + m π/8 + m² π/2` for `0 ≤ m ≤ 1/2`.
+* `ellipticK_tendsto_zero`: `K(m) → π/2` as `m → 0` within `m ≥ 0`.
+* `ellipticK_first_order`: `(K(m) − π/2)/m → π/8` as `m → 0⁺`.
+
+## Not proved
+
+The behaviour as `m → 1` (the logarithmic singularity). The bounds
+`π/2 ≤ K(m) ≤ π/(2√(1 − m))` on all of `0 ≤ m < 1` are not proved in this file.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -33,6 +46,7 @@ open Real Set Filter Topology intervalIntegral
 `K(m) = ∫₀^{π/2} 1/√(1 − m sin² t) dt` (Abramowitz & Stegun 17.3.1). -/
 def ellipticK (m : ℝ) : ℝ := ∫ t in (0:ℝ)..(π / 2), 1 / √(1 - m * sin t ^ 2)
 
+/-- The integrand `t ↦ 1/√(1 − m sin² t)` of `K(m)` is continuous for `m < 1`. -/
 theorem integrand_continuous {m : ℝ} (hm : m < 1) :
     Continuous (fun t => 1 / √(1 - m * sin t ^ 2)) := by
   apply Continuous.div continuous_const (by fun_prop)
@@ -59,12 +73,15 @@ theorem inv_sqrt_bounds {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 2) :
     have : 1 ≤ ((1 + x / 2 + x ^ 2) * √(1 - x)) ^ 2 := by
       rw [mul_pow, hs2]
       nlinarith [mul_nonneg h0 (sq_nonneg x), mul_nonneg (mul_nonneg h0 h0) (mul_nonneg h0 h0),
-        pow_le_pow_left₀ h0 h1 3, sq_nonneg x, mul_nonneg (sq_nonneg x) (by linarith : (0:ℝ) ≤ 1/2 - x)]
+        pow_le_pow_left₀ h0 h1 3, sq_nonneg x,
+        mul_nonneg (sq_nonneg x) (by linarith : (0:ℝ) ≤ 1/2 - x)]
     nlinarith [mul_pos hp hs]
 
+/-- `∫₀^{π/2} sin² t dt = π/4`. -/
 theorem integral_sin_sq_half_pi : ∫ t in (0:ℝ)..(π / 2), sin t ^ 2 = π / 4 := by
   rw [integral_sin_sq]; simp; ring
 
+/-- `∫₀^{π/2} sin⁴ t dt ≤ π/2` (a crude bound, from `sin⁴ t ≤ 1`). -/
 theorem integral_sin_sq_sq_le : ∫ t in (0:ℝ)..(π / 2), (sin t ^ 2) ^ 2 ≤ π / 2 := by
   have h : ∫ t in (0:ℝ)..(π / 2), (sin t ^ 2) ^ 2 ≤ ∫ t in (0:ℝ)..(π / 2), (1:ℝ) := by
     apply integral_mono_on (by linarith [pi_pos])
@@ -107,7 +124,8 @@ theorem ellipticK_upper {m : ℝ} (h0 : 0 ≤ m) (h1 : m ≤ 1 / 2) :
       | exact (by fun_prop : Continuous fun t => m * sin t ^ 2 / 2).intervalIntegrable _ _
       | exact (by fun_prop : Continuous fun t => 1 + m * sin t ^ 2 / 2).intervalIntegrable _ _
       | exact (by fun_prop : Continuous fun t => m ^ 2 * (sin t ^ 2) ^ 2).intervalIntegrable _ _
-  have hle : ellipticK m ≤ ∫ t in (0:ℝ)..(π / 2), (1 + m * sin t ^ 2 / 2 + m ^ 2 * (sin t ^ 2) ^ 2) := by
+  have hle : ellipticK m ≤
+      ∫ t in (0:ℝ)..(π / 2), (1 + m * sin t ^ 2 / 2 + m ^ 2 * (sin t ^ 2) ^ 2) := by
     apply integral_mono_on (by linarith [pi_pos])
     · exact (integrand_continuous (by linarith)).intervalIntegrable _ _
     · exact (by fun_prop : Continuous fun t =>

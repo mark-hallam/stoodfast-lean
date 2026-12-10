@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Chemistry layer · Bjerrum ion-pair association constant
 
   `K_A = 4π N_A L³ ∫₂^{L/a} e^y / y⁴ dy`,   `L = |z₁z₂| e² / (4π ε₀ ε_r k_B T)`,
@@ -11,18 +16,24 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
 Source: N. Bjerrum, *K. Dan. Vidensk. Selsk. Mat.-Fys. Medd.* 7 (1926) no. 9; R. A. Robinson
 and R. H. Stokes, *Electrolyte Solutions*, 2nd ed., ch. 14 (to check).
 
-What is proved:
-* `bjerrum_threshold` — near the threshold (`a → q⁻`, `q = L/2`), `K_A` divided by the spec's
+## Main results
+
+* `bjerrum_threshold`: near the threshold (`a → q⁻`, `q = L/2`), `K_A` divided by the spec's
   threshold form `4π N_A e² q² (q − a)` tends to 1 (fundamental theorem of calculus: the
   integrand at the lower limit `y = 2` is `e²/16`).
-* `bjerrum_q_eq` — `L/2 = |z₁z₂| e²/(8π ε₀ ε_r k_B T)` (the spec's `q`).
-* `dim_bjerrum` — `N_A L³` has the units of an association constant (m³ mol⁻¹).
-Not proved: the strong-association limit `K_A → 4π N_A a⁴ e^{L/a}/L` as `L/a → ∞` (an ∞/∞
+* `bjerrum_q_eq`: `L/2 = |z₁z₂| e²/(8π ε₀ ε_r k_B T)` (the spec's `q`).
+* `dim_bjerrum`: `N_A L³` has the units of an association constant (m³ mol⁻¹).
+
+## Not proved
+
+The strong-association limit `K_A → 4π N_A a⁴ e^{L/a}/L` as `L/a → ∞` (an ∞/∞
 asymptotic for which Mathlib has no L'Hôpital rule; it needs a dominated-convergence or
-explicit-bound argument, left for later). Assumed: Bjerrum's model (ions as charged spheres
-in a continuum, a sharp pairing cutoff at `q`).
+explicit-bound argument, left for later).
+
+## Assumptions
+
+Bjerrum's model (ions as charged spheres in a continuum, a sharp pairing cutoff at `q`).
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -61,17 +72,19 @@ theorem bjerrum_threshold {N_A L : ℝ} (hN : 0 < N_A) (hL : 0 < L) :
     apply tendsto_nhdsWithin_iff.mpr
     constructor
     · have hc : ContinuousAt (fun a => L / a - 2) (L / 2) :=
-        (continuousAt_const.div continuousAt_id (by show L / 2 ≠ 0; positivity)).sub continuousAt_const
+        (continuousAt_const.div continuousAt_id (by change L / 2 ≠ 0; positivity)).sub
+          continuousAt_const
       have := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Iio (L / 2)))
       simpa [show L / (L / 2) - 2 = 0 by field_simp; norm_num] using this
     · filter_upwards [Ioo_mem_nhdsLT (show L / 4 < L / 2 by linarith)] with a ha
       have ha0 : 0 < a := by linarith [ha.1]
       rw [Set.mem_Ioi, sub_pos, lt_div_iff₀ ha0]; linarith [ha.2]
   -- the prefactor `8L/(e² a) → 16/e²`
-  have hpre : Tendsto (fun a => 8 * L / (exp 2 * a)) (𝓝[<] (L / 2)) (𝓝 (8 * L / (exp 2 * (L / 2)))) := by
+  have hpre : Tendsto (fun a => 8 * L / (exp 2 * a)) (𝓝[<] (L / 2))
+      (𝓝 (8 * L / (exp 2 * (L / 2)))) := by
     have hc : ContinuousAt (fun a => 8 * L / (exp 2 * a)) (L / 2) :=
       continuousAt_const.div (continuousAt_const.mul continuousAt_id)
-        (by show exp 2 * (L / 2) ≠ 0; positivity)
+        (by change exp 2 * (L / 2) ≠ 0; positivity)
     exact hc.tendsto.mono_left nhdsWithin_le_nhds
   have h := hpre.mul (hs.comp ht)
   rw [show 8 * L / (exp 2 * (L / 2)) * (exp 2 / 2 ^ 4) = 1 by field_simp; norm_num] at h

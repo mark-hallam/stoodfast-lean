@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Biology (population genetics) · the Hardy–Weinberg equilibrium
 
 One gene with `n` alleles in a diploid population. Write `G i j` for the frequency of the
@@ -17,26 +22,39 @@ gametes, so the next generation's ordered genotype frequencies are `G' i j = p�
 the genotype frequencies are `pᵢ²` (homozygotes) and `2 pᵢ pⱼ` (heterozygotes) and stay there:
 they are a fixed point of random mating. With two alleles: `p²`, `2pq`, `q²`.
 
-Sources:
+## Main definitions
+
+* `alleleFreq`: allele frequency among the gametes, `pᵢ = Σⱼ G i j`.
+* `randomMating`: random union of gametes, `G' i j = pᵢ pⱼ`.
+
+## Main results
+
+* `alleleFreq_randomMating`: random mating preserves allele frequencies (when the genotype
+  frequencies sum to 1).
+* `total_randomMating`: the new frequencies sum to 1.
+* `hardy_weinberg_fixed`: one generation of random mating reaches a fixed point:
+  `randomMating (randomMating G) = randomMating G`.
+* `hardy_weinberg_symm`: the result is symmetric, so heterozygote `{i, j}` has frequency
+  `2 pᵢ pⱼ`.
+* Two alleles: `hw2_next` (`(p², 2pq, q²)` from any `(x, y, z)`), `hw2_allele`
+  (`p` preserved), `hw2_fixed` (fixed point), `hw2_sum`.
+
+## Assumptions
+
+The idealised random-mating model above (as a definition).
+
+## Not proved
+
+That any real population mates at random; finite-population drift,
+selection, mutation, migration; sex-linked genes; the approach in overlapping generations.
+
+## References
+
 * G. H. Hardy, *Science* 28, 49 (1908); W. Weinberg, *Jahresh. Ver. vaterl. Naturkd. Württ.*
   64, 368 (1908).
 * D. L. Hartl and A. G. Clark, *Principles of Population Genetics*, 4th ed. (Sinauer, 2007),
   ch. 2 (to check).
-
-**What is proved.**
-* `alleleFreq_randomMating` — random mating preserves allele frequencies (when the genotype
-  frequencies sum to 1); `total_randomMating` — the new frequencies sum to 1.
-* `hardy_weinberg_fixed` — one generation of random mating reaches a fixed point:
-  `randomMating (randomMating G) = randomMating G`; `hardy_weinberg_symm` — the result is
-  symmetric, so heterozygote `{i, j}` has frequency `2 pᵢ pⱼ`.
-* Two alleles: `hw2_next` (`(p², 2pq, q²)` from any `(x, y, z)`), `hw2_allele`
-  (`p` preserved), `hw2_fixed` (fixed point), `hw2_sum`.
-
-**What is assumed.** The idealised random-mating model above (as a definition).
-**What is NOT proved.** That any real population mates at random; finite-population drift,
-selection, mutation, migration; sex-linked genes; the approach in overlapping generations.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -53,6 +71,7 @@ def alleleFreq (G : Fin n → Fin n → ℝ) (i : Fin n) : ℝ := ∑ j, G i j
 def randomMating (G : Fin n → Fin n → ℝ) : Fin n → Fin n → ℝ :=
   fun i j => alleleFreq G i * alleleFreq G j
 
+/-- The allele frequencies sum to the total genotype frequency, `Σᵢ pᵢ = Σᵢ Σⱼ G i j`. -/
 theorem sum_alleleFreq (G : Fin n → Fin n → ℝ) : ∑ i, alleleFreq G i = ∑ i, ∑ j, G i j := rfl
 
 /-- The offspring genotype frequencies sum to 1 when the parents' do. -/

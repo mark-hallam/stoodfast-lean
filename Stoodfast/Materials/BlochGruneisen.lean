@@ -1,29 +1,42 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.PhononIntegrals
 
+/-!
 # Materials · Bloch–Grüneisen resistivity: the two limits
 
 The Bloch–Grüneisen formula for the phonon-limited resistivity of a metal is
 
   `ρ(T) = A (T/Θ)⁵ ∫₀^{Θ/T} t⁵ eᵗ/(eᵗ − 1)² dt`.
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `high_temperature`: `ρ ÷ (A T/(4Θ)) → 1` as `T → ∞` (spec limit 1, linear in `T`), from
   `PhononIntegrals.tendsto_integral_kernel_zero`.
 * `low_temperature`: `ρ ÷ (120 ζ(5) A (T/Θ)⁵) → 1` as `T → 0⁺` (spec limit 2, Bloch `T⁵`),
   from `∫₀^∞ t⁵ eᵗ/(eᵗ−1)² dt = 5! ζ(5)` (`PhononIntegrals.integral_kernel_five`, termwise
   integration of `eᵗ/(eᵗ−1)² = Σ n e^{−nt}`; `ζ` is Mathlib's `riemannZeta`).
 
-**Assumed.** The formula itself, as the spec states it (with `A ≠ 0`, `Θ > 0`).
+## Assumptions
 
-**NOT proved.** The derivation of the formula from the Boltzmann equation with electron–
+The formula itself, as the spec states it (with `A ≠ 0`, `Θ > 0`).
+
+## Not proved
+
+The derivation of the formula from the Boltzmann equation with electron–
 phonon scattering (Bloch's variational argument and the Debye phonon model); that real
 metals follow it.
 
-Sources: F. Bloch, *Z. Phys.* 59, 208 (1930); E. Grüneisen, *Ann. Phys.* 16, 530 (1933);
+## References
+
+F. Bloch, *Z. Phys.* 59, 208 (1930); E. Grüneisen, *Ann. Phys.* 16, 530 (1933);
 J. M. Ziman, *Electrons and Phonons* (1960), ch. 9 — equation numbers to check.
 -/
-import Stoodfast.Physics.StatMech.PhononIntegrals
 
 noncomputable section
 

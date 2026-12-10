@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Newton's second law on a line, and the simple harmonic oscillator
 
 **What this file says.** A point mass `m` moving along a line under a force `F` obeys
@@ -13,7 +18,9 @@ velocity `v`, which is the rate of change of the position `x`). For a spring (Ho
 which repeats after the period `T = 2π √(m/k)` and conserves the energy
 `E = m v²/2 + k x²/2`.
 
-**The model (definitions, not axioms).**
+## Main definitions
+
+The model (definitions, not axioms):
 * `NewtonSecondLaw`: `m ẍ = F(t, x, ẋ)` as a predicate on a position, velocity and
   acceleration function (L. D. Landau and E. M. Lifshitz, *Mechanics*, 3rd ed., §5 (the
   equations of motion `m dv/dt = −∂U/∂r`); H. Goldstein, C. Poole, J. Safko, *Classical
@@ -21,25 +28,32 @@ which repeats after the period `T = 2π √(m/k)` and conserves the energy
 * `hookeForce`: `F = −k x` (Landau & Lifshitz, *Mechanics*, §21, free oscillations in one
   dimension).
 
-**What is proved.**
+## Main results
+
 * `sho_solves`: the formula above obeys Newton's second law with Hooke's force for all time
   and has `x(0) = x0`, `v(0) = v0`.
 * `sho_energy_conserved`: every solution of the oscillator equation keeps
   `m v²/2 + k x²/2` constant.
 * `sho_unique`: any solution with the same initial position and velocity equals the formula
   for all time (proof by energy: the difference of two solutions has zero energy).
-* `sho_periodic`: the formula repeats after `2π √(m/k)`; `sho_period_minimal`: a motion that
-  is not identically at rest has no shorter positive period.
-* Units: `dim_newton` (mass × acceleration is a force), `dim_sho_period` (`√(m/k)` is a
-  time), `dim_sho_energy`.
+* `sho_periodic`: the formula repeats after `2π √(m/k)`.
+* `sho_period_minimal`: a motion that is not identically at rest has no shorter positive
+  period.
+* `dim_newton`: mass × acceleration is a force.
+* `dim_hooke`: Hooke's force `k x` is a force.
+* `dim_sho_period`: `√(m/k)` is a time.
+* `dim_sho_energy`: both terms of the energy, `m v²` and `k x²`, are energies.
 
-**Assumptions.** Real-number model; `m > 0`, `k > 0`; the motion is defined for all time.
+## Assumptions
 
-**Not proved.** Newton's law itself (it is the definition of the model); motion in more than
+Real-number model; `m > 0`, `k > 0`; the motion is defined for all time.
+
+## Not proved
+
+Newton's law itself (it is the definition of the model); motion in more than
 one dimension (see `TwoBody.lean` for planar circular orbits); damping or driving (see
 `DrivenOscillator.lean`).
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -89,9 +103,11 @@ def shoPeriod (m k : ℝ) : ℝ := 2 * π * √(m / k)
 
 /-! ## Basic facts -/
 
+/-- The angular frequency `ω = √(k/m)` is positive for `m, k > 0`. -/
 theorem shoOmega_pos {m k : ℝ} (hm : 0 < m) (hk : 0 < k) : 0 < shoOmega m k :=
   sqrt_pos.2 (div_pos hk hm)
 
+/-- `ω² = k/m` for `m, k > 0`. -/
 theorem shoOmega_sq {m k : ℝ} (hm : 0 < m) (hk : 0 < k) : shoOmega m k ^ 2 = k / m :=
   sq_sqrt (div_pos hk hm).le
 
@@ -118,6 +134,7 @@ theorem hasDerivAt_cos_sin (ω A B t : ℝ) :
     -(A * ω) * sin (ω * t) + B * ω * cos (ω * t) by ring)
   exact h
 
+/-- The derivative of the oscillator position formula is the velocity formula (`ω ≠ 0`). -/
 theorem shoPosition_hasDerivAt (m k x0 v0 t : ℝ) (hω : shoOmega m k ≠ 0) :
     HasDerivAt (shoPosition m k x0 v0) (shoVelocity m k x0 v0 t) t := by
   have h := hasDerivAt_cos_sin (shoOmega m k) x0 (v0 / shoOmega m k) t
@@ -126,6 +143,7 @@ theorem shoPosition_hasDerivAt (m k x0 v0 t : ℝ) (hω : shoOmega m k ≠ 0) :
     unfold shoVelocity; field_simp
   rw [e]; exact h
 
+/-- The derivative of the oscillator velocity formula is the acceleration formula. -/
 theorem shoVelocity_hasDerivAt (m k x0 v0 t : ℝ) :
     HasDerivAt (shoVelocity m k x0 v0) (shoAcceleration m k x0 v0 t) t := by
   have h := hasDerivAt_cos_sin (shoOmega m k) v0 (-(x0 * shoOmega m k)) t
@@ -253,7 +271,8 @@ theorem sho_period_minimal {m k : ℝ} (hm : 0 < m) (hk : 0 < k) {x0 v0 T : ℝ}
   have hωT : 0 < ω * T := mul_pos hω hT
   have hn1 : (1 : ℤ) ≤ n := by
     by_contra hlt
-    have : (n : ℝ) ≤ 0 := by exact_mod_cast (not_le.1 hlt |> Int.lt_add_one_iff.1 |> fun h => by omega : n ≤ 0)
+    have : (n : ℝ) ≤ 0 := by
+      exact_mod_cast (not_le.1 hlt |> Int.lt_add_one_iff.1 |> fun h => by omega : n ≤ 0)
     nlinarith [pi_pos]
   have hn1' : (1 : ℝ) ≤ n := by exact_mod_cast hn1
   have h2 : 2 * π ≤ ω * T := by nlinarith [pi_pos]

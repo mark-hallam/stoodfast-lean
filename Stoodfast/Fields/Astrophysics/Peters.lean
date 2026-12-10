@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Astrophysics spec: Peters' inspiral time of an eccentric binary — the near-circular limit
 
 **What this file says.** The spec `peters-eccentric-inspiral-time` is
@@ -11,14 +16,22 @@ with `c₀ = a₀ (1 − e₀²) e₀^{−12/19} (1 + (121/304) e₀²)^{−870/
 `β = (64/5) G³ m₁ m₂ (m₁ + m₂)/c⁵` (P. C. Peters, Phys. Rev. 136, B1224 (1964), eqs. (5.10)
 and (5.14), to check).
 
-**What is proved.** `peters_circular`: as `e₀ → 0⁺`, `T/(a₀⁴/(4β)) → 1`, the circular
-inspiral time. The integrand is squeezed between `t^{29/19}` and `M(e₀) t^{29/19}` with
-`M(e₀) → 1`, and `∫₀^e t^{29/19} dt = (19/48) e^{48/19}`.
+## Main results
 
-**Assumed.** Peters' orbit-averaged evolution equations (behind the spec's integral).
-**Not proved.** Those equations; the high-eccentricity limit.
+* `peters_circular`: as `e₀ → 0⁺`, `T/(a₀⁴/(4β)) → 1`, the circular inspiral time.
+* `peters_integral_bounds`: the integral lies between `(19/48) e^{48/19}` and `M(e)` times
+  it, since the integrand is squeezed between `t^{29/19}` and `M(e₀) t^{29/19}`.
+* `petersM_tendsto`: `M(e₀) → 1` as `e₀ → 0⁺`.
+* `integral_t_pow`: `∫₀^e t^{29/19} dt = (19/48) e^{48/19}`.
+
+## Assumptions
+
+Peters' orbit-averaged evolution equations (behind the spec's integral).
+
+## Not proved
+
+Those equations; the high-eccentricity limit.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -32,6 +45,7 @@ def petersG (t : ℝ) : ℝ := (1 + 121 / 304 * t ^ 2) ^ (1181 / 2299 : ℝ) / (
 /-- Upper bound of the integrand's correction on `[0, e]`. -/
 def petersM (e : ℝ) : ℝ := (1 + 121 / 304 * e ^ 2) ^ (1181 / 2299 : ℝ) / (1 - e ^ 2) ^ (3 / 2 : ℝ)
 
+/-- For `0 ≤ t ≤ e < 1`, Peters' integrand satisfies `1 ≤ petersG t ≤ petersM e`. -/
 theorem petersG_bounds {e t : ℝ} (he : e < 1) (ht0 : 0 ≤ t) (hte : t ≤ e) :
     1 ≤ petersG t ∧ petersG t ≤ petersM e := by
   have ht1 : t ^ 2 ≤ e ^ 2 := pow_le_pow_left₀ ht0 hte 2
@@ -51,6 +65,7 @@ theorem petersG_bounds {e t : ℝ} (he : e < 1) (ht0 : 0 ≤ t) (hte : t ≤ e) 
       (rpow_pos_of_pos hde _)
       (rpow_le_rpow hde.le (by linarith) (by norm_num))
 
+/-- The bound `petersM e` tends to `1` as `e → 0⁺`. -/
 theorem petersM_tendsto : Tendsto petersM (𝓝[>] 0) (𝓝 1) := by
   have hc : ContinuousAt petersM 0 := by
     unfold petersM
@@ -63,6 +78,9 @@ theorem petersM_tendsto : Tendsto petersM (𝓝[>] 0) (𝓝 1) := by
   have h := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0))
   rwa [show petersM 0 = 1 by unfold petersM; norm_num] at h
 
+-- the statement is kept stable; an unused hypothesis stays in the signature
+set_option linter.unusedVariables false in
+/-- `∫₀^e t^{29/19} dt = (19/48) e^{48/19}`. -/
 theorem integral_t_pow (e : ℝ) (he : 0 ≤ e) :
     ∫ t in (0:ℝ)..e, t ^ (29 / 19 : ℝ) = 19 / 48 * e ^ (48 / 19 : ℝ) := by
   rw [integral_rpow (Or.inl (by norm_num)), zero_rpow (by norm_num)]
@@ -86,7 +104,8 @@ theorem peters_integral_bounds {e : ℝ} (he0 : 0 < e) (he1 : e < 1) :
     · exact (rpow_pos_of_pos hd _).ne'
   have hcontP : Continuous fun t : ℝ => t ^ (29 / 19 : ℝ) :=
     continuous_id.rpow_const (fun _ => Or.inr (by norm_num))
-  have hint : IntervalIntegrable (fun t => t ^ (29 / 19 : ℝ) * petersG t) MeasureTheory.volume 0 e :=
+  have hint :
+      IntervalIntegrable (fun t => t ^ (29 / 19 : ℝ) * petersG t) MeasureTheory.volume 0 e :=
     ((hcontP.continuousOn).mul hcontG).intervalIntegrable_of_Icc he0.le
   have hintP : IntervalIntegrable (fun t : ℝ => t ^ (29 / 19 : ℝ)) MeasureTheory.volume 0 e :=
     hcontP.intervalIntegrable _ _
@@ -106,7 +125,8 @@ theorem peters_integral_bounds {e : ℝ} (he0 : 0 < e) (he1 : e < 1) :
 
 /-- The spec's inspiral time (with `β` the radiation-reaction constant). -/
 def petersT (a0 e β : ℝ) : ℝ :=
-  12 / 19 * (a0 * (1 - e ^ 2) * e ^ (-12 / 19 : ℝ) * (1 + 121 / 304 * e ^ 2) ^ (-870 / 2299 : ℝ)) ^ 4 /
+  12 / 19 *
+    (a0 * (1 - e ^ 2) * e ^ (-12 / 19 : ℝ) * (1 + 121 / 304 * e ^ 2) ^ (-870 / 2299 : ℝ)) ^ 4 /
     β * ∫ t in (0:ℝ)..e, t ^ (29 / 19 : ℝ) * (1 + 121 / 304 * t ^ 2) ^ (1181 / 2299 : ℝ) /
       (1 - t ^ 2) ^ (3 / 2 : ℝ)
 
@@ -115,7 +135,8 @@ def petersT (a0 e β : ℝ) : ℝ :=
 theorem peters_circular {a0 β : ℝ} (ha : 0 < a0) (hβ : 0 < β) :
     Tendsto (fun e => petersT a0 e β / (a0 ^ 4 / (4 * β))) (𝓝[>] 0) (𝓝 1) := by
   -- prefactor P(e) = (1 − e²)⁴ (1 + k e²)^(−4r) → 1
-  have hP : Tendsto (fun e : ℝ => (1 - e ^ 2) ^ 4 * (1 + 121 / 304 * e ^ 2) ^ (-(4 * 870) / 2299 : ℝ))
+  have hP : Tendsto
+      (fun e : ℝ => (1 - e ^ 2) ^ 4 * (1 + 121 / 304 * e ^ 2) ^ (-(4 * 870) / 2299 : ℝ))
       (𝓝[>] 0) (𝓝 1) := by
     generalize (-(4 * 870) / 2299 : ℝ) = c
     have h1 : Tendsto (fun e : ℝ => (1 - e ^ 2) ^ 4) (𝓝 0) (𝓝 ((1 - 0 ^ 2) ^ 4)) :=
@@ -136,10 +157,12 @@ theorem peters_circular {a0 β : ℝ} (ha : 0 < a0) (hβ : 0 < β) :
       (19 / 48 * e ^ (48 / 19 : ℝ))) (𝓝[>] 0) (𝓝 1) := by
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds petersM_tendsto
     · filter_upwards [hev] with e h
-      have hpos : 0 < 19 / 48 * e ^ (48 / 19 : ℝ) := by have := rpow_pos_of_pos h.1 (48 / 19 : ℝ); positivity
+      have hpos : 0 < 19 / 48 * e ^ (48 / 19 : ℝ) := by
+        have := rpow_pos_of_pos h.1 (48 / 19 : ℝ); positivity
       rw [le_div_iff₀ hpos, one_mul]; exact (peters_integral_bounds h.1 h.2).1
     · filter_upwards [hev] with e h
-      have hpos : 0 < 19 / 48 * e ^ (48 / 19 : ℝ) := by have := rpow_pos_of_pos h.1 (48 / 19 : ℝ); positivity
+      have hpos : 0 < 19 / 48 * e ^ (48 / 19 : ℝ) := by
+        have := rpow_pos_of_pos h.1 (48 / 19 : ℝ); positivity
       rw [div_le_iff₀ hpos]; exact (peters_integral_bounds h.1 h.2).2
   have := hP.mul hI
   rw [one_mul] at this
@@ -149,7 +172,8 @@ theorem peters_circular {a0 β : ℝ} (ha : 0 < a0) (hβ : 0 < β) :
   have hk : 0 < 1 + 121 / 304 * e ^ 2 := by positivity
   have hE : 0 < e ^ (48 / 19 : ℝ) := rpow_pos_of_pos he0 _
   -- rewrite the prefactor's fourth power
-  have h4 : (a0 * (1 - e ^ 2) * e ^ (-12 / 19 : ℝ) * (1 + 121 / 304 * e ^ 2) ^ (-870 / 2299 : ℝ)) ^ 4 =
+  have h4 :
+      (a0 * (1 - e ^ 2) * e ^ (-12 / 19 : ℝ) * (1 + 121 / 304 * e ^ 2) ^ (-870 / 2299 : ℝ)) ^ 4 =
       a0 ^ 4 * ((1 - e ^ 2) ^ 4 * (1 + 121 / 304 * e ^ 2) ^ (-(4 * 870) / 2299 : ℝ)) /
         e ^ (48 / 19 : ℝ) := by
     rw [mul_pow, mul_pow, mul_pow, ← rpow_natCast (e ^ (-12 / 19 : ℝ)), ← rpow_mul he0.le,

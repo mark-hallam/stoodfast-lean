@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · fluids · Prandtl–Meyer expansion angle
 
 **The formula.** For a perfect gas with `γ > 1`, the Prandtl–Meyer function is
@@ -17,17 +22,20 @@ H. W. Liepmann and A. Roshko, *Elements of Gasdynamics*, 1957, §4.9; numbers to
 differential relation is taken as the definition (its derivation from the isentropic relations
 and the geometry of Mach waves is not formalised here).
 
-**What is proved.**
+## Main results
+
 * `pm_hasDerivAt`: the spec expression satisfies the model equation at every `M > 1`.
-* `pm_one`: `ν(1) = 0`; `pm_continuousOn`: `ν` is continuous on `[1, ∞)`.
+* `pm_one`: `ν(1) = 0`.
+* `pm_continuousOn`: `ν` is continuous on `[1, ∞)`.
 * `pm_unique` (solves the model): any function continuous on `[1, ∞)`, vanishing at `M = 1` and
   satisfying the model equation for `M > 1` equals the spec expression on `[1, ∞)`.
 * `pm_hypersonic` (limit): `ν(M) → (π/2)(√((γ + 1)/(γ − 1)) − 1)` as `M → ∞`.
 
-**Not proved.** The weakly supersonic limit `ν ≈ 2/(3(γ + 1)) (M² − 1)^{3/2}` (needs a
+## Not proved
+
+The weakly supersonic limit `ν ≈ 2/(3(γ + 1)) (M² − 1)^{3/2}` (needs a
 third-order expansion of `arctan`).
 -/
-import Mathlib
 
 noncomputable section
 
@@ -43,6 +51,8 @@ def prandtlMeyer (M γ : ℝ) : ℝ :=
 /-- The model equation's right-hand side `√(M² − 1)/(M (1 + (γ − 1)M²/2))`. -/
 def pmRate (M γ : ℝ) : ℝ := sqrt (M ^ 2 - 1) / (M * (1 + (γ - 1) / 2 * M ^ 2))
 
+/-- For `γ > 1` and `M > 1` the Prandtl–Meyer function satisfies the model equation
+`dν/dM = √(M² − 1)/(M (1 + (γ − 1)M²/2))`. -/
 theorem pm_hasDerivAt {γ M : ℝ} (hγ : 1 < γ) (hM : 1 < M) :
     HasDerivAt (fun M => prandtlMeyer M γ) (pmRate M γ) M := by
   have hγ1 : 0 < γ - 1 := by linarith
@@ -90,8 +100,10 @@ theorem pm_hasDerivAt {γ M : ℝ} (hγ : 1 < γ) (hM : 1 < M) :
   field_simp
   linear_combination (-2) * hS2
 
+/-- `ν(1) = 0`: a sonic stream has not turned. -/
 theorem pm_one (γ : ℝ) : prandtlMeyer 1 γ = 0 := by simp [prandtlMeyer]
 
+/-- The Prandtl–Meyer function is continuous on `[1, ∞)`. -/
 theorem pm_continuousOn (γ : ℝ) : ContinuousOn (fun M => prandtlMeyer M γ) (Ici 1) := by
   apply Continuous.continuousOn
   unfold prandtlMeyer

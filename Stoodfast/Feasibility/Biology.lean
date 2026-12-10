@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Force to extend a freely jointed chain (feasibility formalisation)
 
 **What the formula says.** A polymer is modelled as a freely jointed chain: `N` rigid
@@ -10,36 +15,45 @@ random direction, pulled by a force `f` at temperature `T`. Its mean extension i
 spec inverts this: the force that holds the chain at fractional extension
 `u = ⟨x⟩/(N b)` is `f = (k T / b) · L⁻¹(u)`.
 
-**What is proved here (no `sorry`, no new axioms).**
-* (a) `integral_exp_mul`, `segmentZ_eq`: `∫_{-1}^{1} e^{y t} dt = 2 sinh(y)/y` (y ≠ 0), so the
+## Main results
+
+No `sorry`, no new axioms.
+
+* `integral_exp_mul`, `segmentZ_eq`: `∫_{-1}^{1} e^{y t} dt = 2 sinh(y)/y` (y ≠ 0), so the
   one-segment partition function `∫ exp(β f b cos θ) dΩ` is `4π sinh(y)/y`, `y = β f b`.
-* (b) `meanExtension_eq`: the mean extension, *defined* as `(1/β) ∂ ln Z_N/∂f` with
+* `meanExtension_eq`: the mean extension, *defined* as `(1/β) ∂ ln Z_N/∂f` with
   `Z_N = z^N` (independent segments), equals `N b L(β f b)` (for `f ≠ 0`).
-* (c) `langevin_strictMonoOn`, `langevin_pos`, `langevin_lt_one`, `langevin_bijOn`:
+* `langevin_strictMonoOn`, `langevin_pos`, `langevin_lt_one`, `langevin_bijOn`:
   `L` is strictly increasing on `(0, ∞)` and maps `(0, ∞)` one-to-one *onto* `(0, 1)`. So
   `L⁻¹(u)` is well defined for every `u ∈ (0, 1)`: this is the well-posedness of the spec.
-* (c′) `meanExtension_fjcForce`, `force_unique`: the spec's force
+* `meanExtension_fjcForce`, `force_unique`: the spec's force
   `f = (kT/b) L⁻¹(u)` produces mean extension exactly `N b u`, and it is the only positive
   force that does.
-* (d, partial) `langevin_lt_third`, `langevin_le_self`: `0 < L(y) < y/3` (and `≤ y`) for
+* `langevin_lt_third`, `langevin_le_self` (partial): `0 < L(y) < y/3` (and `≤ y`) for
   `y > 0`, so `L(y) → 0` as `y → 0⁺` and `L` never exceeds the Gaussian-spring line.
   The matching lower bound, i.e. the asymptotic `L(y) ~ y/3`, is NOT proved.
-* (e) `dim_fb_over_kT`, `dim_kT_over_b`: `f b/(k T)` is dimensionless and `k T / b` is a force.
+* `dim_fb_over_kT`, `dim_kT_over_b`: `f b/(k T)` is dimensionless and `k T / b` is a
+  force.
 
-**What is assumed (as definitions or hypotheses, never axioms).** Segment orientations
+## Assumptions
+
+As definitions or hypotheses, never axioms: segment orientations
 independent and uniform on the sphere, with the solid-angle element `dΩ = dφ d(cos θ)`
 (the `φ` integral gives `2π`, written into the definition); Boltzmann weight
 `exp(β f b cos θ)` for a segment at angle `θ` to the force (potential energy `−f b cos θ`);
 `Z_N = z^N`; `⟨x⟩ = (1/β) ∂ ln Z_N/∂f` (the fixed-force, Gibbs ensemble); `β = 1/(k T)`;
 positivity of `k, T, b`.
 
-**What is NOT proved.** The surface integral over the sphere itself (it is reduced by hand
+## Not proved
+
+The surface integral over the sphere itself (it is reduced by hand
 to the integral over `cos θ` in the definition); that a fixed-force ensemble gives the same
 force–extension curve as a fixed-extension one (true only for long chains); the
 small-extension asymptotic `L(y) ~ y/3`, the near-full-extension law `f ≈ kT/(b(1−u))`, and
 any numerical value. Real polymers (excluded volume, bending stiffness) are outside the model.
 
-Sources:
+## References
+
 * P. Langevin, "Magnétisme et théorie des électrons", Ann. Chim. Phys. 5, 70 (1905) —
   the function `coth y − 1/y` (for paramagnetism) — to check page numbers.
 * W. Kuhn and F. Grün, Kolloid-Zeitschrift 101, 248–271 (1942) — the inverse-Langevin
@@ -49,7 +63,6 @@ Sources:
   force–extension (Langevin) relation.
 * L. R. G. Treloar, *The Physics of Rubber Elasticity*, 3rd ed. (Oxford, 1975) — to check.
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -98,6 +111,7 @@ theorem segmentZ_eq {β f b : ℝ} (hy : β * f * b ≠ 0) :
 
 /-! ## (b) Mean extension = N b L(β f b) -/
 
+/-- `sinh y ≠ 0` whenever `y ≠ 0` (`sinh` is injective with `sinh 0 = 0`). -/
 lemma sinh_ne_zero_of_ne {y : ℝ} (hy : y ≠ 0) : sinh y ≠ 0 := fun h =>
   hy (Real.sinh_injective (h.trans sinh_zero.symm))
 
@@ -156,6 +170,7 @@ lemma cosh_sub_one_lt {y : ℝ} (hy : 0 < y) : cosh y - 1 < y * sinh y := by
   have := (((hasDerivAt_id' x).mul (hasDerivAt_sinh x)).sub (hasDerivAt_cosh x)).add_const 1
   convert this using 1; ring
 
+/-- For `y > 0`, `L(y)` as a single fraction: `(y cosh y − sinh y) / (y sinh y)`. -/
 lemma langevin_eq_div {y : ℝ} (hy : 0 < y) :
     langevin y = (cosh y * y - sinh y * 1) / (sinh y * y) := by
   rw [langevin, div_sub_div _ _ (sinh_pos_iff.2 hy).ne' hy.ne']
@@ -222,6 +237,7 @@ lemma hasDerivAt_langevin {y : ℝ} (hy : y ≠ 0) :
     rw [← sq, ← sq]; linarith [cosh_sq_sub_sinh_sq y]
   rw [hc]; ring
 
+/-- The Langevin function is continuous on `(0, ∞)`. -/
 lemma langevin_continuousOn : ContinuousOn langevin (Ioi 0) := fun _x hx =>
   (hasDerivAt_langevin (ne_of_gt hx)).continuousAt.continuousWithinAt
 
@@ -260,10 +276,12 @@ theorem langevin_bijOn : BijOn langevin (Ioi 0) (Ioo 0 1) :=
 /-- The inverse Langevin function on `(0, 1)` (well defined by `langevin_bijOn`). -/
 def invLangevin (u : ℝ) : ℝ := Function.invFunOn langevin (Ioi 0) u
 
+/-- For `u ∈ (0, 1)`, `L⁻¹(u)` is positive and `L(L⁻¹(u)) = u`. -/
 theorem invLangevin_spec {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) :
     0 < invLangevin u ∧ langevin (invLangevin u) = u :=
   Function.invFunOn_pos (langevin_surjOn hu)
 
+/-- For `u ∈ (0, 1)`, the only `y > 0` with `L(y) = u` is `L⁻¹(u)`. -/
 theorem invLangevin_unique {u y : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) (hy : 0 < y)
     (h : langevin y = u) : y = invLangevin u :=
   langevin_strictMonoOn.injOn hy (invLangevin_spec hu).1 (h.trans (invLangevin_spec hu).2.symm)

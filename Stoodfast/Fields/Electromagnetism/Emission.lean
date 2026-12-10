@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.Planck
 
+/-!
 # Fields · electromagnetism · electron emission, gas breakdown, thermal noise, diode circuits
 
 Five specs. Physical constants (`ε₀`, `e`, `m_e`, `k_B`, `h`) appear as positive real parameters.
@@ -31,8 +36,24 @@ Five specs. Physical constants (`ε₀`, `e`, `m_e`, `k_B`, `h`) appear as posit
    uniqueness proved here), `I` satisfies the Shockley equation with series resistance
    `I = I_s (exp(e (V − I R)/(n k T)) − 1)`, and that equation has only this solution.
    NOT proved: the three stated limits.
+
+## Main results
+
+* `johnson_derived`: Nyquist's `S = 4 R ε(f)` with the oscillator thermal energy is the spec
+  Johnson–Nyquist expression.
+* `johnson_classical`: `S → 4 k_B T R` as `f → 0⁺`.
+* `johnson_wien`: `S / (4 R h f e^{−hf/(k_B T)}) → 1` as `f → ∞`.
+* `paschen_iff`: a positive `V` meets Townsend's breakdown criterion iff it is the Paschen voltage.
+* `paschen_left`: `V / (B p d/(A p d/ln(1 + 1/γ) − 1)) → 1` at the left asymptote.
+* `paschen_large`: `V / (B p d/ln(A p d)) → 1` as `d → ∞`.
+* `childLangmuir_zero`: `U₀ → 0⁺` gives the Child–Langmuir law.
+* `childLangmuir_large`: `J / (2 ε₀ √(2e/m) V √U₀ / d²) → 1` as `U₀ → ∞`.
+* `schottky_zeroField`: `E → 0⁺` gives the Richardson–Dushman current.
+* `schottky_firstOrder`: `(J − J₀) / (J₀ Δ/(k T)) → 1` as `E → 0⁺`.
+* `lambertW_existsUnique`: for `z ≥ 0` there is exactly one `w ≥ 0` with `w eʷ = z`.
+* `diode_solves`: the spec diode current satisfies the Shockley equation with series resistance.
+* `diode_unique`: that equation has at most one solution.
 -/
-import Stoodfast.Physics.StatMech.Planck
 
 noncomputable section
 
@@ -196,7 +217,8 @@ theorem paschen_large {A B γ p : ℝ} (hA : 0 < A) (hB : 0 < B) (hγ : 0 < γ) 
                                   linarith)
   apply h.congr'
   filter_upwards [eventually_gt_atTop (max 1 (2 * K / (A * p)) ), hlog.eventually_gt_atTop 0,
-    (tendsto_log_atTop.comp (tendsto_id.const_mul_atTop (by positivity : 0 < A * p / K))).eventually_gt_atTop 0]
+    (tendsto_log_atTop.comp
+      (tendsto_id.const_mul_atTop (by positivity : 0 < A * p / K))).eventually_gt_atTop 0]
     with d hd hl hl2
   have hd0 : 0 < d := lt_of_lt_of_le one_pos (le_max_left _ _) |>.trans hd
   have hl2 : 0 < log (A * p * d / K) := by
@@ -221,7 +243,8 @@ theorem childLangmuir_zero (ε₀ e m d : ℝ) {V : ℝ} (hV : 0 ≤ V) :
   have hc : Continuous fun U₀ => childLangmuir ε₀ e m V U₀ d := by
     unfold childLangmuir; fun_prop
   have h := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi 0))
-  have hv : childLangmuir ε₀ e m V 0 d = 4 * ε₀ / 9 * sqrt (2 * e / m) * V ^ (3 / 2 : ℝ) / d ^ 2 := by
+  have hv : childLangmuir ε₀ e m V 0 d =
+      4 * ε₀ / 9 * sqrt (2 * e / m) * V ^ (3 / 2 : ℝ) / d ^ 2 := by
     unfold childLangmuir
     simp only [add_zero, sqrt_zero, sub_zero, mul_zero]
     rw [show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, rpow_add' hV (by norm_num), rpow_one,
@@ -234,7 +257,8 @@ theorem childLangmuir_zero (ε₀ e m d : ℝ) {V : ℝ} (hV : 0 ≤ V) :
 `U₀ → ∞`. -/
 theorem childLangmuir_large {ε₀ e m V d : ℝ} (hε : 0 < ε₀) (he : 0 < e) (hm : 0 < m) (hV : 0 < V)
     (hd : d ≠ 0) :
-    Tendsto (fun U₀ => childLangmuir ε₀ e m V U₀ d / (2 * ε₀ * sqrt (2 * e / m) * V * sqrt U₀ / d ^ 2))
+    Tendsto (fun U₀ => childLangmuir ε₀ e m V U₀ d /
+        (2 * ε₀ * sqrt (2 * e / m) * V * sqrt U₀ / d ^ 2))
       atTop (𝓝 1) := by
   -- `q = √(1 + V/U₀) → 1`
   have hq : Tendsto (fun U₀ : ℝ => sqrt (1 + V * U₀⁻¹)) atTop (𝓝 1) := by
@@ -278,6 +302,7 @@ def schottkyCurrent (lam m e k h T φ E ε₀ εr : ℝ) : ℝ :=
 def richardson (lam m e k h T φ : ℝ) : ℝ :=
   lam * 4 * π * m * e * k ^ 2 / h ^ 3 * T ^ 2 * exp (-(e * φ) / (k * T))
 
+/-- The Schottky current factors as the Richardson–Dushman current times `exp(Δ/(k T))`. -/
 lemma schottky_factor (lam m e k h T φ E ε₀ εr : ℝ) :
     schottkyCurrent lam m e k h T φ E ε₀ εr =
       richardson lam m e k h T φ * exp (schottkyLowering e ε₀ εr E / (k * T)) := by
@@ -287,6 +312,7 @@ lemma schottky_factor (lam m e k h T φ E ε₀ εr : ℝ) :
     rw [← exp_add]; congr 1; field_simp; ring
   rw [this]; ring
 
+/-- The barrier lowering `Δ = √(e³ E/(4π ε₀ ε_r))` tends to `0` as `E → 0⁺`. -/
 lemma schottkyLowering_tendsto (e ε₀ εr : ℝ) :
     Tendsto (fun E => schottkyLowering e ε₀ εr E) (𝓝[>] 0) (𝓝 0) := by
   have : Continuous fun E => schottkyLowering e ε₀ εr E := by
@@ -344,7 +370,7 @@ theorem lambertW_existsUnique {z : ℝ} (hz : 0 ≤ z) : ∃! w, 0 ≤ w ∧ w *
   have hz' : z ≤ z * exp z := by
     have := add_one_le_exp z
     nlinarith [exp_pos z]
-  obtain ⟨w, hw, hwz⟩ := intermediate_value_Icc hz hc ⟨by simp; exact hz, hz'⟩
+  obtain ⟨w, hw, hwz⟩ := intermediate_value_Icc hz hc ⟨by simpa using hz, hz'⟩
   refine ⟨w, ⟨hw.1, hwz⟩, fun y ⟨hy, hyz⟩ => ?_⟩
   have hmono : StrictMonoOn (fun w => w * exp w) (Ici 0) := by
     intro a ha b hb hab

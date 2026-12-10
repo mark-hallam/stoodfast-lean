@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Dimension
 
+/-!
 # Physics layer · continuum mechanics · steady circular Couette flow between rotating cylinders
 
 **The model.** An incompressible Newtonian fluid of viscosity `μ` fills the gap `r₁ ≤ r ≤ r₂`
@@ -21,22 +26,26 @@ Example 3.6-3 (tangential annular flow; example number to check).
 The equation is written in derivative-pair form: `v` has derivative `v'` and
 `v' + v/r` (that is `(1/r) d/dr (r v)`) has derivative `0` on `[r₁, r₂]`.
 
-**What is proved.**
+## Main results
+
 * `couette_unique`: two solutions with the same wall values agree on `[r₁, r₂]`, and so do
   their derivatives.
 * `couetteProfile_solves`, `couetteProfile_noSlip`: `v = A r + B/r` with
   `A = (Ω₂ r₂² − Ω₁ r₁²)/(r₂² − r₁²)`, `B = (Ω₁ − Ω₂) r₁² r₂²/(r₂² − r₁²)` is a solution.
 * `couette_torque_eq` (main theorem): for every solution, at every radius of the gap,
   `T = 4π μ L (Ω₁ − Ω₂) r₁² r₂² / (r₂² − r₁²)`.
-* Units: `dim_torque`.
+* `dim_torque`: units.
 
-**What is assumed.** The reduced equation and no slip (definitions); `0 < r₁ < r₂`; end
-effects neglected (infinitely long cylinders, torque per length `L`).
+## Assumptions
 
-**Not proved.** The reduction from Navier–Stokes; stability (Taylor vortices appear above a
-critical speed and the formula then fails).
+The reduced equation and no slip (definitions); `0 < r₁ < r₂`; end effects neglected
+(infinitely long cylinders, torque per length `L`).
+
+## Not proved
+
+The reduction from Navier–Stokes; stability (Taylor vortices appear above a critical speed
+and the formula then fails).
 -/
-import Stoodfast.Units.Dimension
 
 noncomputable section
 
@@ -125,6 +134,7 @@ def couetteProfile (Ω₁ Ω₂ r₁ r₂ : ℝ) (r : ℝ) : ℝ :=
 def couetteProfile' (Ω₁ Ω₂ r₁ r₂ : ℝ) (r : ℝ) : ℝ :=
   couetteA Ω₁ Ω₂ r₁ r₂ - couetteB Ω₁ Ω₂ r₁ r₂ / r ^ 2
 
+/-- The profile `v = A r + B/r` solves the reduced Couette equation on `[r₁, r₂]`. -/
 theorem couetteProfile_solves (Ω₁ Ω₂ : ℝ) {r₁ r₂ : ℝ} (h1 : 0 < r₁) :
     SolvesCouette (couetteProfile Ω₁ Ω₂ r₁ r₂) (couetteProfile' Ω₁ Ω₂ r₁ r₂) r₁ r₂ := by
   intro r hr
@@ -133,7 +143,7 @@ theorem couetteProfile_solves (Ω₁ Ω₂ : ℝ) {r₁ r₂ : ℝ} (h1 : 0 < r�
   set B := couetteB Ω₁ Ω₂ r₁ r₂
   constructor
   · have := ((hasDerivAt_id' r).const_mul A).add ((hasDerivAt_inv hr0.ne').const_mul B)
-    show HasDerivAt (fun s => A * s + B / s) _ r
+    change HasDerivAt (fun s => A * s + B / s) _ r
     convert this using 1
     · funext s; simp [div_eq_mul_inv]
     · simp only [couetteProfile', A, B]; field_simp; ring
@@ -146,6 +156,8 @@ theorem couetteProfile_solves (Ω₁ Ω₂ : ℝ) {r₁ r₂ : ℝ} (h1 : 0 < r�
       ring
     exact (hasDerivAt_const r (2 * A)).congr_of_eventuallyEq hev
 
+/-- The profile `v = A r + B/r` meets the no-slip conditions `v(r₁) = Ω₁ r₁`,
+`v(r₂) = Ω₂ r₂`. -/
 theorem couetteProfile_noSlip (Ω₁ Ω₂ : ℝ) {r₁ r₂ : ℝ} (h1 : 0 < r₁) (h12 : r₁ < r₂) :
     couetteProfile Ω₁ Ω₂ r₁ r₂ r₁ = Ω₁ * r₁ ∧ couetteProfile Ω₁ Ω₂ r₁ r₂ r₂ = Ω₂ * r₂ := by
   have hd : r₂ ^ 2 - r₁ ^ 2 ≠ 0 := by nlinarith

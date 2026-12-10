@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.Oscillator
 
+/-!
 # Materials · the Debye–Waller factor: the two limits
 
 In the Debye model the Debye–Waller factor that damps a Bragg reflection at scattering
@@ -8,7 +13,10 @@ variable `s = sin θ/λ` is
 
   `W(T) = exp(−16π² s² (3ħ²T/(m k Θ²)) ((T/Θ) ∫₀^{Θ/T} t/(eᵗ − 1) dt + Θ/(4T)))`.
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `high_temperature`: `W(T) ÷ exp(−16π² s² · 3ħ²T/(m k Θ²)) → 1` as `T → ∞` (spec limit 1:
   classical equipartition, linear in `T`). This is a genuine ratio limit, and it needs the
   second-order behaviour of the integral: `t/(eᵗ−1) = 1 − t/2 + O(t²)` (`abs_bose_sub_le`,
@@ -16,15 +24,20 @@ variable `s = sin θ/λ` is
 * `low_temperature`: `W(T) → exp(−16π² s² · 3ħ²/(4 m k Θ))` as `T → 0⁺` (spec limit 2:
   zero-point motion only), since `0 ≤ ∫₀^{Θ/T} t/(eᵗ−1) dt ≤ Θ/T`.
 
-**Assumed.** The formula as the spec states it (`m, k, Θ > 0`).
+## Assumptions
 
-**NOT proved.** The derivation of the formula from the Debye density of states and the
+The formula as the spec states it (`m, k, Θ > 0`).
+
+## Not proved
+
+The derivation of the formula from the Debye density of states and the
 oscillator mean square displacement; that real crystals follow it.
 
-Sources: P. Debye, *Ann. Phys.* 43, 49 (1914); I. Waller, *Z. Phys.* 17, 398 (1923);
+## References
+
+P. Debye, *Ann. Phys.* 43, 49 (1914); I. Waller, *Z. Phys.* 17, 398 (1923);
 B. E. Warren, *X-Ray Diffraction* (1969), ch. 11 — equation numbers to check.
 -/
-import Stoodfast.Physics.StatMech.Oscillator
 
 noncomputable section
 
@@ -40,11 +53,13 @@ def dwFactor (s hbar m k_B Theta T : ℝ) : ℝ :=
   exp (-16 * π ^ 2 * s ^ 2 * (3 * hbar ^ 2 * T / (m * k_B * Theta ^ 2)) *
     ((T / Theta) * (∫ t in (0 : ℝ)..Theta / T, t / (exp t - 1)) + Theta / (4 * T)))
 
+/-- `t/(eᵗ − 1) ≥ 0` for `t ≥ 0`. -/
 lemma bose_nonneg {t : ℝ} (ht : 0 ≤ t) : 0 ≤ bose t := by
   unfold bose
   have : 0 ≤ exp t - 1 := by linarith [add_one_le_exp t]
   positivity
 
+/-- `t/(eᵗ − 1) ≤ 1` for `t ≥ 0`. -/
 lemma bose_le_one {t : ℝ} (ht : 0 ≤ t) : bose t ≤ 1 := by
   unfold bose
   rcases ht.eq_or_lt with h | h
@@ -52,8 +67,10 @@ lemma bose_le_one {t : ℝ} (ht : 0 ≤ t) : bose t ≤ 1 := by
   have hpos : 0 < exp t - 1 := by linarith [add_one_lt_exp h.ne']
   rw [div_le_one hpos]; linarith [add_one_le_exp t]
 
+/-- The Bose kernel is measurable. -/
 lemma measurable_bose : Measurable bose := by unfold bose; fun_prop
 
+/-- The Bose kernel is integrable on `[0, σ]` for `σ ≥ 0`. -/
 lemma intervalIntegrable_bose {σ : ℝ} (hσ : 0 ≤ σ) : IntervalIntegrable bose volume 0 σ := by
   refine (intervalIntegrable_const (c := (1 : ℝ))).mono_fun' measurable_bose.aestronglyMeasurable ?_
   rw [uIoc_of_le hσ]
@@ -61,9 +78,11 @@ lemma intervalIntegrable_bose {σ : ℝ} (hσ : 0 ≤ σ) : IntervalIntegrable b
   rw [Real.norm_eq_abs, abs_of_nonneg (bose_nonneg ht.1.le)]
   exact bose_le_one ht.1.le
 
+/-- `∫₀^σ t/(eᵗ − 1) dt ≥ 0` for `σ ≥ 0`. -/
 lemma integral_bose_nonneg {σ : ℝ} (hσ : 0 ≤ σ) : 0 ≤ ∫ t in (0 : ℝ)..σ, bose t :=
   intervalIntegral.integral_nonneg hσ fun _ ht => bose_nonneg ht.1
 
+/-- `∫₀^σ t/(eᵗ − 1) dt ≤ σ` for `σ ≥ 0`. -/
 lemma integral_bose_le {σ : ℝ} (hσ : 0 ≤ σ) : ∫ t in (0 : ℝ)..σ, bose t ≤ σ := by
   have := intervalIntegral.integral_mono_on hσ (intervalIntegrable_bose hσ)
     (intervalIntegrable_const (c := (1 : ℝ))) fun t ht => bose_le_one ht.1

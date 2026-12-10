@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Astrophysics spec: the age of a flat ΛCDM universe
 
 **What this file says.** In a spatially flat universe with matter (density parameter `Ω_m`)
@@ -12,21 +17,26 @@ rate `H(a) = H₀ √(Ω_m a⁻³ + 1 − Ω_m)` at scale factor `a = 1/(1 + z)`
 
 which at `a = 1/(1 + z)` is the spec `flat-lcdm-age-of-universe`.
 
-**What is proved.**
-* `lcdm_age_hasDerivAt`: `t'(a) = 1/(a H(a))` for every `a > 0`, and `lcdm_age_zero`:
-  `t(a) → 0` as `a → 0⁺` (solves the model);
-* `lcdm_age_unique`: any function with these two properties equals `t` on `(0, ∞)`;
-* `lcdm_age_spec`: `t(1/(1 + z))` is the spec's expression;
-* limits: `lcdm_high_z` (ratio to `2/(3 H₀ √Ω_m) (1 + z)^(−3/2)` tends to 1 as `z → ∞`) and
-  `lcdm_eds` (the expression tends to `2/(3 H₀) (1 + z)^(−3/2)` as `Ω_m → 1⁻`).
+## Main results
 
-**Assumed.** The Friedmann equation for a flat matter-plus-Λ universe (radiation neglected)
+* `lcdm_age_hasDerivAt`: `t'(a) = 1/(a H(a))` for every `a > 0` (solves the model).
+* `lcdm_age_zero`: `t(a) → 0` as `a → 0⁺`.
+* `lcdm_age_unique`: any function with these two properties equals `t` on `(0, ∞)`.
+* `lcdm_age_spec`: `t(1/(1 + z))` is the spec's expression.
+* `lcdm_high_z`: the ratio of the spec's expression to `2/(3 H₀ √Ω_m) (1 + z)^(−3/2)` tends
+  to 1 as `z → ∞`.
+* `lcdm_eds`: the expression tends to `2/(3 H₀) (1 + z)^(−3/2)` as `Ω_m → 1⁻`.
+
+## Assumptions
+
+The Friedmann equation for a flat matter-plus-Λ universe (radiation neglected)
 (P. J. E. Peebles, *Principles of Physical Cosmology* (1993), §13, to check; S. Weinberg,
 *Cosmology* (2008), eq. (1.5.42), to check).
 
-**Not proved.** The Friedmann equation itself (from general relativity).
+## Not proved
+
+The Friedmann equation itself (from general relativity).
 -/
-import Mathlib
 
 noncomputable section
 
@@ -184,7 +194,7 @@ theorem lcdm_eds {H0 z : ℝ} (hH : 0 < H0) (hz : 0 < 1 + z) :
       have h0' : 0 < Om := h0
       have : 0 < √(1 - Om) := sqrt_pos.2 (by linarith)
       have : 0 < √Om := sqrt_pos.2 h0'
-      show √(1 - Om) / √Om * y ≠ 0
+      change √(1 - Om) / √Om * y ≠ 0
       positivity
   have hlim := ((arsinh_div_self.comp hw).mul ((hO.inv₀ one_ne_zero).const_mul y)).const_mul
     (2 / (3 * H0))

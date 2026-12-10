@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · nuclear · relativistic threshold of an endothermic reaction
 
 **Model.** A projectile of mass `m_a` and kinetic energy `T` hits a target of mass `m_A` at
@@ -9,18 +14,22 @@ rest. The invariant `s = (m_a² + m_A²) c⁴ + 2 (T + m_a c²) m_A c²` must at
 (standard special-relativistic kinematics: e.g. D. Griffiths, *Introduction to Elementary
 Particles*, 2nd ed., ch. 3, to check). The threshold is the `T` with equality.
 
-**What is proved (no `sorry`, no new axioms).**
-* `threshold_invariant`, `threshold_unique`: the spec's `T = c² Δm (2(m_a + m_A) + Δm)/(2 m_A)`
-  solves the invariant-mass condition and is its only solution (derived from the invariant).
+## Main results
+
+No `sorry`, no new axioms.
+* `threshold_invariant`: the spec's `T = c² Δm (2(m_a + m_A) + Δm)/(2 m_A)` solves the
+  invariant-mass condition (derived from the invariant).
+* `threshold_unique`: it is the only solution of that condition.
 * `threshold_nonrel`: `T/(Δm c²(1 + m_a/m_A)) → 1` as `Δm → 0⁺` (classical law
   `T = −Q(1 + m_a/m_A)`).
 * `threshold_heavy_target`: `T/(Δm c²) → 1` as `m_A → ∞` (no recoil).
 * `threshold_heavy_products`: `T/((m_a + m_A + Δm)² c²/(2 m_A)) → 1` as `Δm → ∞`
   (particle-production regime).
 
-**What is NOT proved.** That `s` is Lorentz invariant (taken from special relativity).
+## Not proved
+
+That `s` is Lorentz invariant (taken from special relativity).
 -/
-import Mathlib
 
 noncomputable section
 
@@ -34,12 +43,14 @@ def threshold (c ma mA dm : ℝ) : ℝ := c ^ 2 * dm * (2 * (ma + mA) + dm) / (2
 /-- The invariant mass squared (times `c⁴`) of projectile + target at lab kinetic energy `T`. -/
 def invariantS (c ma mA T : ℝ) : ℝ := (ma ^ 2 + mA ^ 2) * c ^ 4 + 2 * (T + ma * c ^ 2) * mA * c ^ 2
 
+/-- The spec's threshold `T` makes the invariant `s` equal to `(m_a + m_A + Δm)² c⁴`. -/
 theorem threshold_invariant {c ma mA dm : ℝ} (hc : c ≠ 0) (hA : mA ≠ 0) :
     invariantS c ma mA (threshold c ma mA dm) = (ma + mA + dm) ^ 2 * c ^ 4 := by
   unfold invariantS threshold
   field_simp
   ring
 
+/-- Uniqueness: any `T` with `s = (m_a + m_A + Δm)² c⁴` is the spec's threshold. -/
 theorem threshold_unique {c ma mA dm T : ℝ} (hc : c ≠ 0) (hA : mA ≠ 0)
     (h : invariantS c ma mA T = (ma + mA + dm) ^ 2 * c ^ 4) : T = threshold c ma mA dm := by
   have h2 := threshold_invariant (ma := ma) (dm := dm) hc hA

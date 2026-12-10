@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Transport.Boltzmann
 
+/-!
 # Transport layer · the thermoelectric formulas of the Stoodfast library
 
 Each theorem here states the `exact` expression of a Stoodfast spec and proves it from the
@@ -18,17 +23,32 @@ Specs linked (Nullius ledger library, `thermoelectrics/`):
 * `seebeck-mass`,
 * `weighted-mobility`.
 
-**What is proved.** For each spec, the two sides of its parametric definition (the input as
+## Main results
+
+For each spec, the two sides of its parametric definition (the input as
 a function of the reduced chemical potential `η`, and the target as a function of `η`) are
 exactly the Boltzmann-transport quantities. For `pisarenko`, the carrier density is also
 proved strictly increasing in `η`, so `η` is determined by `n`.
 
-**What is NOT proved.** (1) That the Seebeck coefficient is strictly monotone in `η`, which
+* `spec_lorenz_seebeck_input`, `spec_lorenz_seebeck_target`: spec `lorenz-seebeck` (`s = 1`).
+* `spec_lorenz_polar_input`, `spec_lorenz_polar_target`: spec `lorenz-polar` (`s = 2`).
+* `spec_lorenz_impurity_input`, `spec_lorenz_impurity_target`: spec `lorenz-impurity`
+  (`s = 3`).
+* `fermi_strictMono`, `carrierDensity_strictMono`: `F_j` (`j > 0`) and the carrier density
+  are strictly increasing in `η`.
+* `spec_pisarenko_input`, `spec_pisarenko_target`: spec `pisarenko`.
+* `spec_hall_factor_target`: spec `hall-factor`.
+* `density_mass_eq`, `spec_seebeck_mass_target`: spec `seebeck-mass`.
+* `spec_weighted_mobility_target`: spec `weighted-mobility`.
+* `dim_seebeck`, `dim_lorenz`: units of the Seebeck coefficient and the Lorenz number.
+
+## Not proved
+
+(1) That the Seebeck coefficient is strictly monotone in `η`, which
 the "from the Seebeck coefficient" specs need for `η` to be determined by `S`. (2) The
 specs' limits are in `ThermoelectricLimits.lean` where reached. (3) The transport model
 itself (see `Boltzmann.lean`).
 -/
-import Stoodfast.Transport.Boltzmann
 
 noncomputable section
 
@@ -124,11 +144,13 @@ theorem spec_hall_factor_target (η : ℝ) :
 /-- Electron density of a parabolic band of mass `m` written with Planck's constant:
 `n = 4π (2 m k_B T / h²)^{3/2} F_{1/2}(η)`. This is `carrierDensity` with
 `N_c = 2 (2π m k_B T/h²)^{3/2}` (Sze & Ng, §1.4.1), see `density_mass_eq`. -/
-def densityOfMass (h kB T m η : ℝ) : ℝ := 4 * π * (2 * m * kB * T / h ^ 2) ^ (3 / 2 : ℝ) * fermi (1 / 2) η
+def densityOfMass (h kB T m η : ℝ) : ℝ :=
+  4 * π * (2 * m * kB * T / h ^ 2) ^ (3 / 2 : ℝ) * fermi (1 / 2) η
 
 /-- The two ways of writing the density agree. -/
 theorem density_mass_eq (h kB T m η : ℝ) (hh : 0 < h) (hkB : 0 < kB) (hT : 0 < T) (hm : 0 < m) :
-    carrierDensity (2 * (2 * π * m * kB * T / h ^ 2) ^ (3 / 2 : ℝ)) η = densityOfMass h kB T m η := by
+    carrierDensity (2 * (2 * π * m * kB * T / h ^ 2) ^ (3 / 2 : ℝ)) η =
+      densityOfMass h kB T m η := by
   simp only [carrierDensity, densityOfMass]
   have hA : 0 ≤ 2 * m * kB * T / h ^ 2 := by positivity
   rw [show 2 * π * m * kB * T / h ^ 2 = π * (2 * m * kB * T / h ^ 2) by ring,

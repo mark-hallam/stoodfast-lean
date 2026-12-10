@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.MassAction
+import Stoodfast.Physics.Kinetics.ForwardUniqueness
 
+/-!
 # Physics layer · kinetics · second-order reaction `A + B → P` with unequal starting amounts
 
 One elementary bimolecular step `A + B → P`. By the law of mass action (`massActionRate`)
@@ -16,22 +22,28 @@ Sources:
   (topic letter to check).
 * K. J. Laidler, *Chemical Kinetics*, 3rd ed. (Harper & Row, 1987), section 2.3 (to check).
 
-What is proved here (for `0 ≤ A₀ < B₀`, `k ≥ 0`):
-* `secondOrder_conservation` — `A₀ − A(t) = B₀ − B(t)` (each event removes one `A` and one `B`),
-  *derived* from the two rate equations, not assumed.
-* `secondOrder_solves` — the explicit solution with `Δ = B₀ − A₀`,
-  `A(t) = A₀ Δ e^{−Δ k t} / (B₀ − A₀ e^{−Δ k t})`, `B(t) = B₀ Δ / (B₀ − A₀ e^{−Δ k t})`.
-* `secondOrder_unique` — it is the only solution on `t ≥ 0`: the difference `u = A − A_explicit`
-  obeys `u' = −k (A + A_explicit + Δ) u`, `u(0) = 0`, so `u = 0` by Grönwall's inequality
-  (`eq_zero_of_hasDerivAt_mul_Ici`).
-* `secondOrder_integrated` — the textbook integrated law `ln (A₀ B / (B₀ A)) = (B₀ − A₀) k t`.
+## Main results
 
-What is assumed: the step is elementary and obeys mass action (ideal, dilute, well mixed,
-isothermal). Not proved: the case `A₀ = B₀` (a different closed form) and `A₀ > B₀`
-(the same formula with the roles of `A` and `B` swapped).
+For `0 ≤ A₀ < B₀`, `k ≥ 0`:
+
+* `secondOrder_conservation`: `A₀ − A(t) = B₀ − B(t)` (each event removes one `A` and one
+  `B`), *derived* from the two rate equations, not assumed.
+* `secondOrder_solves`: the explicit solution with `Δ = B₀ − A₀`,
+  `A(t) = A₀ Δ e^{−Δ k t} / (B₀ − A₀ e^{−Δ k t})`, `B(t) = B₀ Δ / (B₀ − A₀ e^{−Δ k t})`.
+* `secondOrder_unique`: it is the only solution on `t ≥ 0`: the difference
+  `u = A − A_explicit` obeys `u' = −k (A + A_explicit + Δ) u`, `u(0) = 0`, so `u = 0` by
+  Grönwall's inequality (`eq_zero_of_hasDerivAt_mul_Ici`).
+* `secondOrder_integrated`: the textbook integrated law `ln (A₀ B / (B₀ A)) = (B₀ − A₀) k t`.
+
+## Assumptions
+
+The step is elementary and obeys mass action (ideal, dilute, well mixed, isothermal).
+
+## Not proved
+
+The case `A₀ = B₀` (a different closed form) and `A₀ > B₀` (the same formula with the roles
+of `A` and `B` swapped).
 -/
-import Stoodfast.Physics.Kinetics.MassAction
-import Stoodfast.Physics.Kinetics.ForwardUniqueness
 
 noncomputable section
 
@@ -65,6 +77,7 @@ theorem soDen_pos {k A₀ B₀ t : ℝ} (hA : 0 ≤ A₀) (hAB : A₀ < B₀) (h
   unfold soDen
   nlinarith
 
+/-- Where the denominator is nonzero, `B(t) = A(t) + (B₀ − A₀)` for the explicit pair. -/
 theorem soB_eq_soA_add {k A₀ B₀ t : ℝ} (hd : soDen k A₀ B₀ t ≠ 0) :
     soB k A₀ B₀ t = soA k A₀ B₀ t + (B₀ - A₀) := by
   unfold soDen at hd
@@ -73,13 +86,14 @@ theorem soB_eq_soA_add {k A₀ B₀ t : ℝ} (hd : soDen k A₀ B₀ t ≠ 0) :
   field_simp
   ring
 
+/-- Derivative of `s ↦ exp(−(B₀ − A₀) k s)`. -/
 theorem hasDerivAt_soExp (k A₀ B₀ t : ℝ) :
     HasDerivAt (fun s => exp (-(B₀ - A₀) * k * s))
       (exp (-(B₀ - A₀) * k * t) * (-(B₀ - A₀) * k)) t := by
   have := ((hasDerivAt_id' t).const_mul (-(B₀ - A₀) * k)).exp
   simpa using this
 
-/-- Derivatives of the explicit pair. -/
+/-- Derivative of the explicit `A`: `A' = −k A B` (where the denominator is nonzero). -/
 theorem soA_hasDerivAt {k A₀ B₀ t : ℝ} (hd : soDen k A₀ B₀ t ≠ 0) :
     HasDerivAt (soA k A₀ B₀) (-(massActionRate k [soA k A₀ B₀ t, soB k A₀ B₀ t])) t := by
   have hE := hasDerivAt_soExp k A₀ B₀ t
@@ -94,6 +108,7 @@ theorem soA_hasDerivAt {k A₀ B₀ t : ℝ} (hd : soDen k A₀ B₀ t ≠ 0) :
     field_simp
     ring
 
+/-- Derivative of the explicit `B`: `B' = −k A B` (where the denominator is nonzero). -/
 theorem soB_hasDerivAt {k A₀ B₀ t : ℝ} (hd : soDen k A₀ B₀ t ≠ 0) :
     HasDerivAt (soB k A₀ B₀) (-(massActionRate k [soA k A₀ B₀ t, soB k A₀ B₀ t])) t := by
   have hE := hasDerivAt_soExp k A₀ B₀ t

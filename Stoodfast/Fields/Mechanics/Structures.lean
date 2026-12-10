@@ -1,36 +1,57 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Mechanics specs from elasticity of structures: Lamé cylinder, secant formula, rotating
 # disk, Belleville spring, Saint-Venant torsion of a rectangle
 
-**What is proved (spec by spec).**
-* `lame-thick-walled-cylinder` (derived): the Lamé stresses `σ_r = A − B/r²`,
-  `σ_θ = A + B/r²` satisfy radial equilibrium `dσ_r/dr + (σ_r − σ_θ)/r = 0`; the boundary
-  conditions `σ_r(a) = −p`, `σ_r(a + t) = 0` fix `A`, `B` uniquely, and then
-  `σ_θ(a) = p*((a + t)**2 + a**2)/((a + t)**2 - a**2)` (`lame_bore_hoop`). Limits: thin wall
-  `σ/(p a/t) → 1` as `t → 0⁺`; thick wall `σ → p` as `t → ∞`.
-* `secant-formula-eccentric-column` (derived): the deflection
-  `y = e (cos(k(x − L/2))/cos(kL/2) − 1)`, `k² = P/(E I)`, solves the beam-column equation
-  `E I y'' + P (y + e) = 0` with `y(0) = y(L) = 0` (`secant_deflection_solves`); the peak
-  moment `P (e + y(L/2)) = P e / cos(kL/2)` and `σ = P/A + M c/I` with `I = A r²` give the
-  spec's `P/A*(1 + e*c/r**2/cos(L/(2*r)*sqrt(P/(E_m*A))))` (`secant_stress`). Limits:
-  `σ/(P/A (1 + e c/r²)) → 1` as `P → 0⁺` and `σ → P/A` as `e → 0`.
-* `rotating-disk-stress` (limits): the spec's hoop stress tends to the thin-ring value
-  `ρ ω² b² s²` as `(α, s) → (1, 1)` and to the solid-disk field as `α → 0`.
-* `belleville-spring-load` (limits): the ratio of the spec's load to its small-deflection
-  (linear-rate) form tends to 1 as `δ → 0`.
-* `saint-venant-rectangular-torsion` (limits): the torsion constant divided by `a b³/3`
-  tends to 1 as `a → ∞` (thin strip).
+## Main results
 
-**Assumed.** Linear elasticity results quoted by the specs: the Lamé stress family, the
+Spec `lame-thick-walled-cylinder` (derived):
+* `lame_equilibrium`: the Lamé stresses `σ_r = A − B/r²`, `σ_θ = A + B/r²` satisfy radial
+  equilibrium `dσ_r/dr + (σ_r − σ_θ)/r = 0`.
+* `lame_bore_hoop`: the boundary conditions `σ_r(a) = −p`, `σ_r(a + t) = 0` fix `A`, `B`
+  uniquely, and then `σ_θ(a) = p*((a + t)**2 + a**2)/((a + t)**2 - a**2)`.
+* `lame_thin`: thin wall, `σ/(p a/t) → 1` as `t → 0⁺`.
+* `lame_thick`: thick wall, `σ → p` as `t → ∞`.
+
+Spec `secant-formula-eccentric-column` (derived):
+* `secant_deflection_solves`: the deflection `y = e (cos(k(x − L/2))/cos(kL/2) − 1)`,
+  `k² = P/(E I)`, solves the beam-column equation `E I y'' + P (y + e) = 0` with
+  `y(0) = y(L) = 0`.
+* `secant_stress`: the peak moment `P (e + y(L/2)) = P e / cos(kL/2)` and `σ = P/A + M c/I`
+  with `I = A r²` give the spec's `P/A*(1 + e*c/r**2/cos(L/(2*r)*sqrt(P/(E_m*A))))`.
+* `secant_small_load`: `σ/(P/A (1 + e c/r²)) → 1` as `P → 0⁺`.
+* `secant_no_eccentricity`: `σ → P/A` as `e → 0`.
+
+Spec `rotating-disk-stress` (limits):
+* `disk_thin_ring`: the spec's hoop stress tends to the thin-ring value `ρ ω² b² s²` as
+  `(α, s) → (1, 1)`.
+* `disk_pinhole`: it tends to the solid-disk field as `α → 0`.
+
+Spec `belleville-spring-load` (limits):
+* `belleville_small`: the ratio of the spec's load to its small-deflection (linear-rate) form
+  tends to 1 as `δ → 0`.
+
+Spec `saint-venant-rectangular-torsion` (limits):
+* `sv_thin_strip`: the torsion constant divided by `a b³/3` tends to 1 as `a → ∞`
+  (thin strip).
+
+## Assumptions
+
+Linear elasticity results quoted by the specs: the Lamé stress family, the
 pin-ended beam-column equation with end moment `P e`, the rotating-disk and Almen–László and
 Saint-Venant series formulas.
 
-**Not proved.** The plane-elasticity derivations of the rotating-disk, Belleville and
+## Not proved
+
+The plane-elasticity derivations of the rotating-disk, Belleville and
 Saint-Venant formulas; the thin-strip end correction with `ζ(5)`.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -81,7 +102,8 @@ theorem lame_thin {p a : ℝ} (hp : 0 < p) (ha : 0 < a) :
       (𝓝 (((a + 0) ^ 2 + a ^ 2) / (a * (2 * a + 0)))) := by
     apply ContinuousAt.tendsto
     exact ContinuousAt.div (f := fun t : ℝ => (a + t) ^ 2 + a ^ 2)
-      (g := fun t : ℝ => a * (2 * a + t)) (by fun_prop) (by fun_prop) (by simp; positivity)
+      (g := fun t : ℝ => a * (2 * a + t)) (by fun_prop) (by fun_prop)
+      (by simp only [add_zero]; positivity)
   rw [show ((a + 0) ^ 2 + a ^ 2) / (a * (2 * a + 0)) = 1 by field_simp; ring] at h
   apply (h.mono_left nhdsWithin_le_nhds).congr'
   filter_upwards [self_mem_nhdsWithin] with t ht
@@ -125,7 +147,8 @@ theorem secant_deflection_solves {E I P e L k : ℝ} (hEI : E * I ≠ 0) (hk : k
   have hlin : HasDerivAt (fun x => k * (x - L / 2)) k x := by
     simpa using ((hasDerivAt_id x).sub_const (L / 2)).const_mul k
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · have h := ((((hasDerivAt_cos _).comp x hlin).div_const (cos (k * L / 2))).sub_const 1).const_mul e
+  · have h := ((((hasDerivAt_cos _).comp x hlin).div_const (cos (k * L / 2))).sub_const 1).const_mul
+      e
     refine h.congr_deriv ?_
     field_simp
   · have h := (((hasDerivAt_sin _).comp x hlin).const_mul (-(e * k))).div_const (cos (k * L / 2))
@@ -144,6 +167,8 @@ theorem secant_deflection_solves {E I P e L k : ℝ} (hEI : E * I ≠ 0) (hk : k
 def secantStress (P A e c r L Em : ℝ) : ℝ :=
   P / A * (1 + e * c / r ^ 2 / cos (L / (2 * r) * √(P / (Em * A))))
 
+-- the statement is kept stable; an unused hypothesis stays in the signature
+set_option linter.unusedVariables false in
 /-- **Spec `secant-formula-eccentric-column`, derived.** With `I = A r²`,
 `k = √(P/(E A r²))`, the peak moment `P (e + y(L/2)) = P e/cos(kL/2)` at mid-height gives the
 extreme-fibre stress `P/A + M c/I`, which is the spec's expression. -/
@@ -155,8 +180,8 @@ theorem secant_stress {P A e c r L Em : ℝ} (hA : 0 < A) (hr : 0 < r) (hP : 0 �
   intro k y
   have hk : k * L / 2 = L / (2 * r) * √(P / (Em * A)) := by
     simp only [k]
-    rw [show P / (Em * (A * r ^ 2)) = P / (Em * A) / r ^ 2 by field_simp, sqrt_div' _ (by positivity),
-      sqrt_sq hr.le]
+    rw [show P / (Em * (A * r ^ 2)) = P / (Em * A) / r ^ 2 by field_simp,
+      sqrt_div' _ (by positivity), sqrt_sq hr.le]
     field_simp
   simp only [y]
   rw [show k * (L / 2 - L / 2) = 0 by ring, cos_zero]
@@ -165,6 +190,8 @@ theorem secant_stress {P A e c r L Em : ℝ} (hA : 0 < A) (hr : 0 < r) (hP : 0 �
   field_simp
   ring
 
+-- the statement is kept stable; an unused hypothesis stays in the signature
+set_option linter.unusedVariables false in
 /-- **Limit "small load".** `σ/(P/A (1 + e c/r²)) → 1` as `P → 0⁺` (`e c ≥ 0`). -/
 theorem secant_small_load {A e c r L Em : ℝ} (hA : 0 < A) (hr : 0 < r) (hE : 0 < Em)
     (hec : 0 ≤ e * c) :
@@ -245,8 +272,8 @@ theorem belleville_small {Ey h t D d ν : ℝ} (ht : 0 < t)
     Tendsto (fun δ => bellevilleLoad Ey δ h t D d ν /
       (4 * Ey * δ * (h ^ 2 * t + t ^ 3) * π * ((D / d) / (D / d - 1)) ^ 2 *
         ((D / d + 1) / (D / d - 1) - 2 / log (D / d)) / ((1 - ν ^ 2) * D ^ 2))) (𝓝[≠] 0) (𝓝 1) := by
-  set C := 4 * Ey * π * ((D / d) / (D / d - 1)) ^ 2 * ((D / d + 1) / (D / d - 1) - 2 / log (D / d)) /
-      ((1 - ν ^ 2) * D ^ 2) with hCdef
+  set C := 4 * Ey * π * ((D / d) / (D / d - 1)) ^ 2 *
+      ((D / d + 1) / (D / d - 1) - 2 / log (D / d)) / ((1 - ν ^ 2) * D ^ 2) with hCdef
   have hq : 0 < h ^ 2 * t + t ^ 3 := by positivity
   have h1 : Tendsto (fun δ : ℝ => ((h - δ) * (h - δ / 2) * t + t ^ 3) / (h ^ 2 * t + t ^ 3)) (𝓝 0)
       (𝓝 (((h - 0) * (h - 0 / 2) * t + t ^ 3) / (h ^ 2 * t + t ^ 3))) := by
@@ -269,12 +296,14 @@ theorem belleville_small {Ey h t D d ν : ℝ} (ht : 0 < t)
 /-- The Saint-Venant series term. -/
 def svTerm (a b : ℝ) (n : ℕ) : ℝ := tanh ((2 * n + 1) * π * a / (2 * b)) / (2 * n + 1) ^ 5
 
+/-- For `a ≥ 0` and `b > 0`, every term of the Saint-Venant series is non-negative. -/
 theorem svTerm_nonneg {a b : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (n : ℕ) : 0 ≤ svTerm a b n := by
   unfold svTerm
   apply div_nonneg _ (by positivity)
   rw [tanh_eq_sinh_div_cosh]
   exact div_nonneg (sinh_nonneg_iff.2 (by positivity)) (cosh_pos _).le
 
+/-- The `n`-th Saint-Venant term is at most `1/(n + 1)⁵`. -/
 theorem svTerm_le {a b : ℝ} (n : ℕ) : svTerm a b n ≤ 1 / ((n:ℝ) + 1) ^ 5 := by
   unfold svTerm
   have ht : tanh ((2 * n + 1) * π * a / (2 * b)) ≤ 1 := by
@@ -286,6 +315,7 @@ theorem svTerm_le {a b : ℝ} (n : ℕ) : svTerm a b n ≤ 1 / ((n:ℝ) + 1) ^ 5
         div_le_div_of_nonneg_right ht (by positivity)
     _ ≤ 1 / ((n:ℝ) + 1) ^ 5 := one_div_le_one_div_of_le (by positivity) hp
 
+/-- The bounding series `∑ 1/(n + 1)⁵` is summable. -/
 theorem summable_bound : Summable (fun n : ℕ => 1 / ((n:ℝ) + 1) ^ 5) := by
   have := (summable_nat_add_iff 1).2 (Real.summable_one_div_nat_pow.2 (by norm_num : 1 < 5))
   simpa using this

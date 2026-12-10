@@ -4,6 +4,11 @@ defaultTargets = ["Stoodfast"]
 
 [leanOptions]
 autoImplicit = false
+# Mathlib's style linters (the set Mathlib itself builds with), plus Lean's missing-docstring
+# linter. The `weak.` prefix lets Lean accept the options before Mathlib has defined them.
+weak.linter.mathlibStandardSet = true
+weak.linter.style.longFile = 1500
+linter.missingDocs = true
 
 [[require]]
 name = "mathlib"

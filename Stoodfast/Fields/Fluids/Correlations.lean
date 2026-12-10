@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · fluids · drag and friction correlations: well-posedness and limits only
 
 Two specs whose formulas are not derived from a model here.
@@ -10,18 +15,24 @@ Two specs whose formulas are not derived from a model here.
    interpolation between the smooth- and rough-pipe laws), so only its mathematical
    well-posedness and a stated limit are proved. With `x = 1/√f` the spec solves
    `x + 2 ln(r/3.7 + 2.51 x/Re)/ln 10 = 0` for `x` and returns `f = 1/x²`.
-   * `colebrook_existsUnique`: for `Re > 0` and `0 < r < 3.7` the equation has exactly one
-     positive root.
-   * `colebrook_rough` (limit): as `Re → ∞`, `f → 1/(2 ln(3.7/r)/ln 10)²` (von Kármán–Nikuradse
-     fully rough law).
-   * NOT proved: the smooth-wall limit (it is stated through the Lambert W function, which is
-     not available here).
 2. **Oseen drag on a sphere** (C. W. Oseen, 1910; Lamb, *Hydrodynamics*, 6th ed., §343, to
    check): `C_D = 24/Re · (1 + 3 Re/16)`. NOT derived (Oseen's linearisation is not
-   formalised); proved: `oseen_stokes` — `C_D / (24/Re) → 1` as `Re → 0⁺` (Stokes drag), and the
-   algebraic form `oseen_eq` `C_D = 24/Re + 9/2`.
+   formalised).
+
+## Main results
+
+* `colebrook_existsUnique`: for `Re > 0` and `0 < r < 3.7` the Colebrook equation has
+  exactly one positive root.
+* `colebrook_rough` (limit): as `Re → ∞`, `f → 1/(2 ln(3.7/r)/ln 10)²` (von
+  Kármán–Nikuradse fully rough law).
+* `oseen_stokes`: `C_D / (24/Re) → 1` as `Re → 0⁺` (Stokes drag).
+* `oseen_eq`: the algebraic form `C_D = 24/Re + 9/2`.
+
+## Not proved
+
+The Colebrook smooth-wall limit (it is stated through the Lambert W function, which is
+not available here); Oseen's linearisation.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -34,8 +45,10 @@ open Real Set Filter Topology
 /-- The Colebrook residual in `x = 1/√f`: `x + 2 ln(r/3.7 + 2.51 x/Re)/ln 10`. -/
 def colebrookResidual (r Re x : ℝ) : ℝ := x + 2 * log (r / 3.7 + 2.51 * x / Re) / log 10
 
+/-- `ln 10 > 0`. -/
 lemma log10_pos : 0 < log 10 := log_pos (by norm_num)
 
+/-- For `r, Re > 0` the Colebrook residual is strictly increasing on `[0, ∞)`. -/
 lemma colebrookResidual_strictMonoOn {r Re : ℝ} (hr : 0 < r) (hRe : 0 < Re) :
     StrictMonoOn (colebrookResidual r Re) (Ici 0) := by
   intro x hx y hy hxy
@@ -51,6 +64,7 @@ lemma colebrookResidual_strictMonoOn {r Re : ℝ} (hr : 0 < r) (hRe : 0 < Re) :
     log10_pos.le
   linarith
 
+/-- For `r, Re > 0` the Colebrook residual is continuous on `[0, ∞)`. -/
 lemma colebrookResidual_continuousOn {r Re : ℝ} (hr : 0 < r) (hRe : 0 < Re) :
     ContinuousOn (colebrookResidual r Re) (Ici 0) := by
   unfold colebrookResidual
@@ -68,7 +82,8 @@ theorem colebrook_existsUnique {r Re : ℝ} (hr : 0 < r) (hr' : r < 3.7) (hRe : 
     ∃! x, 0 < x ∧ colebrookResidual r Re x = 0 := by
   have h0 : colebrookResidual r Re 0 < 0 := by
     unfold colebrookResidual
-    have : log (r / 3.7) < 0 := log_neg (by positivity) (by rw [div_lt_one (by norm_num)]; exact hr')
+    have : log (r / 3.7) < 0 :=
+      log_neg (by positivity) (by rw [div_lt_one (by norm_num)]; exact hr')
     simp only [mul_zero, zero_div, add_zero, zero_add]
     exact div_neg_of_neg_of_pos (by linarith) log10_pos
   set x1 := max 1 (Re / 2.51)
@@ -88,7 +103,8 @@ theorem colebrook_existsUnique {r Re : ℝ} (hr : 0 < r) (hr' : r < 3.7) (hRe : 
     have := log_nonneg harg
     have := div_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) this) log10_pos.le
     linarith
-  have hcont := (colebrookResidual_continuousOn hr hRe).mono (fun x hx => hx.1 : Icc (0:ℝ) x1 ⊆ Ici 0)
+  have hcont := (colebrookResidual_continuousOn hr hRe).mono
+    (fun x hx => hx.1 : Icc (0:ℝ) x1 ⊆ Ici 0)
   obtain ⟨x, hxI, hx⟩ := intermediate_value_Icc hx1.le hcont ⟨h0.le, hF1.le⟩
   have hxpos : 0 < x := by
     rcases eq_or_lt_of_le hxI.1 with h | h
@@ -107,6 +123,8 @@ def colebrookRoot (r Re : ℝ) : ℝ :=
 /-- Spec `colebrook-friction-factor`: `f = 1/x²` with `x` the Colebrook root. -/
 def colebrookFactor (Re r : ℝ) : ℝ := 1 / colebrookRoot r Re ^ 2
 
+/-- For `Re > 0` and `0 < r < 3.7`, `colebrookRoot r Re` is a positive root of the Colebrook
+residual. -/
 lemma colebrookRoot_spec {r Re : ℝ} (hr : 0 < r) (hr' : r < 3.7) (hRe : 0 < Re) :
     0 < colebrookRoot r Re ∧ colebrookResidual r Re (colebrookRoot r Re) = 0 := by
   have hex : ∃ x, 0 < x ∧ colebrookResidual r Re x = 0 :=

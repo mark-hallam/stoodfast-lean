@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Mechanics spec: descent time along the brachistochrone (cycloid)
 
 **What this file says.** The spec `brachistochrone-descent-time` is
@@ -11,17 +16,23 @@ the time to slide from rest along the cycloid `x = a(θ − sin θ)`, `y = a(1 �
 the end point at horizontal distance `X` and drop `Y` (Johann Bernoulli, Acta Eruditorum
 (1696–1697); the cycloid's parameter `θ*` fixes `a = Y/(1 − cos θ*)`).
 
-**What is proved.**
+## Main results
+
 * `cycloidRatio_strictMonoOn`: `φ(θ) = (θ − sin θ)/(1 − cos θ)` is strictly increasing on
-  `(0, 2π)` (its derivative is `(2 − 2cos θ − θ sin θ)/(1 − cos θ)² > 0`), and
-  `brach_root_existsUnique`: for every `X/Y > 0` the equation `φ(θ) = X/Y` has exactly one
-  root in `(0, 2π)` — so the spec's root is well defined;
+  `(0, 2π)` (its derivative is `(2 − 2cos θ − θ sin θ)/(1 − cos θ)² > 0`).
+* `brach_root_existsUnique`: for every `X/Y > 0` the equation `φ(θ) = X/Y` has exactly one
+  root in `(0, 2π)` — so the spec's root is well defined.
 * `brach_free_fall`: as `X/Y → 0⁺` the descent time tends to the free-fall time `√(2Y/g)`.
 
-**Assumed.** The spec's formula (the cycloid is the brachistochrone; the descent time along it
-is `θ* √(a/g)`). **Not proved.** The variational derivation of the cycloid.
+## Assumptions
+
+The spec's formula (the cycloid is the brachistochrone; the descent time along it
+is `θ* √(a/g)`).
+
+## Not proved
+
+The variational derivation of the cycloid.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -32,15 +43,18 @@ open Real Set Filter Topology
 /-- `φ(θ) = (θ − sin θ)/(1 − cos θ)`, the ratio `x/y` along the cycloid. -/
 def cycloidRatio (θ : ℝ) : ℝ := (θ - sin θ) / (1 - cos θ)
 
+/-- `1 − cos θ = 2 sin²(θ/2)`. -/
 theorem one_sub_cos_eq (θ : ℝ) : 1 - cos θ = 2 * sin (θ / 2) ^ 2 := by
   have h := cos_two_mul (θ / 2)
   rw [show 2 * (θ / 2) = θ by ring] at h
   have h2 := sin_sq_add_cos_sq (θ / 2)
   linarith
 
+/-- `sin(θ/2) > 0` for `0 < θ < 2π`. -/
 theorem sin_half_pos {θ : ℝ} (h0 : 0 < θ) (h1 : θ < 2 * π) : 0 < sin (θ / 2) :=
   sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
 
+/-- `1 − cos θ > 0` for `0 < θ < 2π`. -/
 theorem one_sub_cos_pos {θ : ℝ} (h0 : 0 < θ) (h1 : θ < 2 * π) : 0 < 1 - cos θ := by
   rw [one_sub_cos_eq]; have := sin_half_pos h0 h1; positivity
 
@@ -67,6 +81,7 @@ theorem brach_num_pos {θ : ℝ} (h0 : 0 < θ) (h1 : θ < 2 * π) : 0 < 2 - 2 * 
     linear_combination (-4) * this
   rw [e]; positivity
 
+/-- On `(0, 2π)`, `φ'(θ) = (2 − 2 cos θ − θ sin θ)/(1 − cos θ)²`. -/
 theorem cycloidRatio_hasDerivAt {θ : ℝ} (h0 : 0 < θ) (h1 : θ < 2 * π) :
     HasDerivAt cycloidRatio ((2 - 2 * cos θ - θ * sin θ) / (1 - cos θ) ^ 2) θ := by
   have hd := one_sub_cos_pos h0 h1
@@ -78,6 +93,7 @@ theorem cycloidRatio_hasDerivAt {θ : ℝ} (h0 : 0 < θ) (h1 : θ < 2 * π) :
   field_simp
   linear_combination this
 
+/-- `φ(θ) = (θ − sin θ)/(1 − cos θ)` is strictly increasing on `(0, 2π)`. -/
 theorem cycloidRatio_strictMonoOn : StrictMonoOn cycloidRatio (Ioo 0 (2 * π)) := by
   apply strictMonoOn_of_deriv_pos (convex_Ioo 0 (2 * π))
   · intro θ hθ
@@ -105,6 +121,7 @@ theorem cycloidRatio_le {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ 1) : cycloidRatio 
   have a2 := (abs_le.1 hb2).2
   nlinarith [mul_le_mul_of_nonneg_left h4' h0.le]
 
+/-- `φ(θ) → ∞` as `θ → 2π⁻`. -/
 theorem cycloidRatio_tendsto_top : Tendsto cycloidRatio (𝓝[<] (2 * π)) atTop := by
   -- numerator → 2π > 0, denominator → 0⁺
   have hnum : Tendsto (fun θ => θ - sin θ) (𝓝[<] (2 * π)) (𝓝 (2 * π - sin (2 * π))) :=
@@ -137,7 +154,8 @@ theorem brach_root_existsUnique {ρ : ℝ} (hρ : 0 < ρ) :
   obtain ⟨θ2, hhi, hθ2I⟩ := ((cycloidRatio_tendsto_top.eventually (eventually_gt_atTop ρ)).and
     (Ioo_mem_nhdsLT (show (1:ℝ) < 2 * π by linarith))).exists
   have hlt : θ1 ≤ θ2 := by linarith [hθ2I.1]
-  have hsub : Icc θ1 θ2 ⊆ Ioo 0 (2 * π) := fun θ hθ => ⟨by linarith [hθ.1], by linarith [hθ.2, hθ2I.2]⟩
+  have hsub : Icc θ1 θ2 ⊆ Ioo 0 (2 * π) := fun θ hθ =>
+    ⟨by linarith [hθ.1], by linarith [hθ.2, hθ2I.2]⟩
   have hcont : ContinuousOn cycloidRatio (Icc θ1 θ2) := fun θ hθ =>
     (cycloidRatio_hasDerivAt (hsub hθ).1 (hsub hθ).2).continuousAt.continuousWithinAt
   obtain ⟨θ, hθ, hθv⟩ := intermediate_value_Icc hlt hcont ⟨hlo.le, hhi.le⟩
@@ -145,11 +163,13 @@ theorem brach_root_existsUnique {ρ : ℝ} (hρ : 0 < ρ) :
   exact cycloidRatio_strictMonoOn.injOn hφ (hsub hθ) (by linarith)
 
 /-- The root `θ*(ρ)` (junk value `0` for `ρ ≤ 0`). -/
-def brachRoot (ρ : ℝ) : ℝ := if h : 0 < ρ then Classical.choose (brach_root_existsUnique h).exists else 0
+def brachRoot (ρ : ℝ) : ℝ :=
+  if h : 0 < ρ then Classical.choose (brach_root_existsUnique h).exists else 0
 
+/-- For `ρ > 0`, `θ*(ρ)` lies in `(0, 2π)` and satisfies `φ(θ*(ρ)) = ρ`. -/
 theorem brachRoot_spec {ρ : ℝ} (hρ : 0 < ρ) :
     brachRoot ρ ∈ Ioo 0 (2 * π) ∧ cycloidRatio (brachRoot ρ) = ρ := by
-  unfold brachRoot; rw [dif_pos hρ]
+  unfold brachRoot; rw [dite_eq_left hρ]
   obtain ⟨h1, h2⟩ := Classical.choose_spec (brach_root_existsUnique hρ).exists
   exact ⟨h1, by linarith⟩
 
@@ -208,7 +228,8 @@ theorem brach_free_fall {Y g : ℝ} (hY : 0 < Y) (hg : 0 < g) :
       (𝓝[>] 0) (𝓝 (√(2 * Y / g))) := by
   have hρ : Tendsto (fun X => X / Y) (𝓝[>] 0) (𝓝[>] 0) := by
     apply tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-    · have := ((continuous_id.div_const Y).tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0:ℝ)))
+    · have := ((continuous_id.div_const Y).tendsto 0).mono_left
+        (nhdsWithin_le_nhds (s := Ioi (0:ℝ)))
       simpa using this
     · filter_upwards [self_mem_nhdsWithin] with X hX
       exact Set.mem_Ioi.2 (div_pos hX hY)
@@ -216,7 +237,8 @@ theorem brach_free_fall {Y g : ℝ} (hY : 0 < Y) (hg : 0 < g) :
   have h := ((sq_div_one_sub_cos.comp hθ).const_mul (Y / g)).sqrt
   rw [show Y / g * 2 = 2 * Y / g by ring] at h
   apply h.congr'
-  filter_upwards [hθ.eventually self_mem_nhdsWithin, hρ.eventually self_mem_nhdsWithin] with X hX hX2
+  filter_upwards [hθ.eventually self_mem_nhdsWithin, hρ.eventually self_mem_nhdsWithin]
+    with X hX hX2
   obtain ⟨hI, -⟩ := brachRoot_spec (show (0:ℝ) < X / Y from hX2)
   simp only [Function.comp]
   generalize brachRoot (X / Y) = θ at hI ⊢

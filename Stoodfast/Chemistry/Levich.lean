@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Chemistry layer · the Levich rotating-disk limiting current
 
 The spec writes the mass-transport-limited current density at a rotating disk as
@@ -22,14 +27,22 @@ Sources: V. G. Levich, *Physicochemical Hydrodynamics* (Prentice-Hall, 1962), ch
 (eq. 9.3.22) (to check); T. von Kármán, *Z. Angew. Math. Mech.* 1 (1921) 233 (the velocity
 field).
 
-What is proved: `levich_integral` (the Gamma-function evaluation) and `spec_levich_closed_form`
-(the spec's exact expression equals the closed form), `dim_levich` (units).
-What is assumed: the spec's integral representation (leading order in `Sc^{-1/3}`).
-Not proved: the convective-diffusion boundary-layer derivation itself; von Kármán's constant
+## Main results
+
+* `levich_integral`: the Gamma-function evaluation `∫₀^∞ e^{−b t³} dt = b^{−1/3} Γ(4/3)`.
+* `spec_levich_closed_form`: the spec's exact expression equals the closed form.
+* `dim_levich`: units.
+
+## Assumptions
+
+The spec's integral representation (leading order in `Sc^{-1/3}`).
+
+## Not proved
+
+The convective-diffusion boundary-layer derivation itself; von Kármán's constant
 `0.510232618867` (a numerical solution of the von Kármán ODEs, taken as given); Newman's
 finite-Schmidt-number correction (an independent fit, not a limit of the exact expression).
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -59,17 +72,19 @@ theorem spec_levich_closed_form {n F c D nu omega : ℝ} (hD : 0 < D) (hnu : 0 <
   have hβ : 0 < β := by norm_num [β]
   set b := β / 3 * nu * D⁻¹ with hbdef
   have hb : 0 < b := by positivity
-  have hint : ∫ t in Ioi (0:ℝ), exp (-β * (nu / D) * t ^ 3 / 3) = b ^ (-(1:ℝ) / 3) * Gamma (4 / 3) := by
+  have hint : ∫ t in Ioi (0:ℝ), exp (-β * (nu / D) * t ^ 3 / 3) =
+      b ^ (-(1:ℝ) / 3) * Gamma (4 / 3) := by
     rw [← levich_integral hb]
     congr 1; funext t; congr 1; rw [hbdef]; field_simp
   rw [hint]
   -- rpow bookkeeping
-  have hb3 : b ^ (-(1:ℝ) / 3) = (3 / β) ^ ((1:ℝ) / 3) * D ^ ((1:ℝ) / 3) * nu ^ (-(1:ℝ) / 3) := by
+  have hb3 : b ^ (-(1:ℝ) / 3) =
+      (3 / β) ^ ((1:ℝ) / 3) * D ^ ((1:ℝ) / 3) * nu ^ (-(1:ℝ) / 3) := by
     rw [hbdef, mul_rpow (by positivity) (by positivity), mul_rpow (by positivity) (by positivity),
       inv_rpow hD.le, ← rpow_neg hD.le, show -(-(1:ℝ) / 3) = 1 / 3 by ring,
       show (β / 3) ^ (-(1:ℝ) / 3) = (3 / β) ^ ((1:ℝ) / 3) by
-        rw [show -(1:ℝ) / 3 = -(1 / 3) by ring, rpow_neg (by positivity), ← inv_rpow (by positivity),
-          inv_div]]
+        rw [show -(1:ℝ) / 3 = -(1 / 3) by ring, rpow_neg (by positivity),
+          ← inv_rpow (by positivity), inv_div]]
     ring
   have hsq : sqrt (nu / omega) = nu ^ ((1:ℝ) / 2) * (omega ^ ((1:ℝ) / 2))⁻¹ := by
     rw [sqrt_eq_rpow, div_rpow hnu.le homega.le, div_eq_mul_inv]

@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Transport.Thermoelectrics
+import Stoodfast.Physics.StatMech.Sommerfeld
 
+/-!
 # Transport layer · metal (Sommerfeld) limits of the thermoelectric formulas
 
 Chain of dependence:
@@ -9,35 +15,38 @@ Chain of dependence:
   → Boltzmann kinetic integrals (`Boltzmann.lean`) → spec formulas (`Thermoelectrics.lean`)
   → their degenerate limits (this file).
 
-**What is proved.**
+## Main results
+
 * `spec_lorenz_seebeck_metal_limit`, `spec_lorenz_polar_metal_limit`,
-  `spec_lorenz_impurity_metal_limit` — for acoustic-phonon (`s = 1`), polar-optical (`s = 2`)
+  `spec_lorenz_impurity_metal_limit`: for acoustic-phonon (`s = 1`), polar-optical (`s = 2`)
   and ionised-impurity (`s = 3`) scattering, the single-parabolic-band Lorenz number tends to
   the Sommerfeld value `π²/3 (k_B/e)²` as the reduced chemical potential `η → +∞`.
-* `spec_seebeck_acoustic_metal_limit` — the Mott form `η · S → π²/3 · k_B/e`.
-* `thermalConductivity_eq_lorenz_mul` — in the Boltzmann relaxation-time model the
+* `spec_seebeck_acoustic_metal_limit`: the Mott form `η · S → π²/3 · k_B/e`.
+* `thermalConductivity_eq_lorenz_mul`: in the Boltzmann relaxation-time model the
   electronic thermal conductivity is exactly `κ_e = L σ T` (the definition of the Lorenz
   number, derived here from `σ = e² K_0` and `κ_e = (1/T)(K_2 − K_1²/K_0)`).
-* `spec_wiedemann_franz_metal_limit`, `spec_wiedemann_franz_ratio_tendsto` — the
+* `spec_wiedemann_franz_metal_limit`, `spec_wiedemann_franz_ratio_tendsto`: the
   Wiedemann–Franz law `κ = π²/3 (k_B/e)² σ T` (G. Wiedemann and R. Franz,
   *Ann. Phys.* 165, 497 (1853); Lorenz value from Sommerfeld 1928) holds as the degenerate
   limit: `κ_e/(σT) → π²/3 (k_B/e)²` and `κ_e / (π²/3 (k_B/e)² σ T) → 1` as `η → +∞`, for each
   of the three scattering exponents.
-* `dim_wiedemann_franz` — `(k_B/e)² σ T` has the dimension of a thermal conductivity.
+* `dim_wiedemann_franz`: `(k_B/e)² σ T` has the dimension of a thermal conductivity.
 
-**What is assumed.** The Boltzmann transport equation in the relaxation-time approximation,
+## Assumptions
+
+The Boltzmann transport equation in the relaxation-time approximation,
 a single parabolic band, a power-law scattering time and elastic scattering
 (Ashcroft and Mermin, *Solid State Physics* (1976), Ch. 13; equation numbers to check). These
 enter as the definitions of `Boltzmann.lean` and of `conductivity`, `thermalConductivity`.
 
-**What is NOT proved.** The Wiedemann–Franz law is NOT proved as an exact identity: at finite
+## Not proved
+
+The Wiedemann–Franz law is NOT proved as an exact identity: at finite
 `η` the Lorenz number differs from `π²/3 (k_B/e)²` (it tends to `2, 3, 4 (k_B/e)²` in the
 non-degenerate limit, see `FermiDiracLimits.lean`). Inelastic scattering, which breaks the
 law in real metals at intermediate temperatures, is outside the model. (The free-electron heat
 capacity limit is in `Stoodfast/Materials/FreeElectronHeatCapacity.lean`.)
 -/
-import Stoodfast.Transport.Thermoelectrics
-import Stoodfast.Physics.StatMech.Sommerfeld
 
 noncomputable section
 

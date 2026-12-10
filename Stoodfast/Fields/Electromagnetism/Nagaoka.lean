@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · electromagnetism · inductance of a finite solenoid (Nagaoka): the long-coil limit
 
 **The spec.** A single-layer coil (current sheet) of `N` turns, radius `a`, length `l` has
@@ -13,15 +18,19 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
 Sci. Tokyo* 27 (1909) 18; E. B. Rosa and F. W. Grover, *Bull. Bur. Standards* 8 (1912) 1; to
 check). The formula itself is NOT derived here.
 
-**What is proved.** `nagaoka_long` (limit): for the long solenoid,
-`L / (μ₀ N² π a²/l) → 1` as `l → ∞` (the ideal infinite-solenoid inductance). The parametric
-integral is continuous in `κ` (dominated by continuity on a compact interval) and equals
-`∫₀^{π/2} (sin²t + 1) dt = 3π/4` at `κ = 0`.
+## Main results
 
-**Not proved.** Nagaoka's first end correction `1 − 8a/(3π l)` (it needs the next order of the
+* `nagaoka_long` (limit): for the long solenoid, `L / (μ₀ N² π a²/l) → 1` as `l → ∞` (the ideal
+  infinite-solenoid inductance).
+
+The parametric integral is continuous in `κ` (dominated by continuity on a compact interval) and
+equals `∫₀^{π/2} (sin²t + 1) dt = 3π/4` at `κ = 0`.
+
+## Not proved
+
+Nagaoka's first end correction `1 − 8a/(3π l)` (it needs the next order of the
 elliptic integrals).
 -/
-import Mathlib
 
 noncomputable section
 
@@ -41,6 +50,7 @@ def nagaokaL (μ₀ N a l : ℝ) : ℝ :=
 def F (κ t : ℝ) : ℝ :=
   (1 - κ) * sin t ^ 2 / sqrt (max (1 - κ * sin t ^ 2) (1 / 2)) + sqrt (1 - κ * sin t ^ 2)
 
+/-- The integrand `F(κ, t)` is jointly continuous in `(κ, t)`. -/
 lemma F_continuous : Continuous (Function.uncurry F) := by
   have hpos : ∀ p : ℝ × ℝ, sqrt (max (1 - p.1 * sin p.2 ^ 2) (1 / 2)) ≠ 0 := fun p =>
     (sqrt_pos.2 (lt_of_lt_of_le (by norm_num) (le_max_right _ _))).ne'

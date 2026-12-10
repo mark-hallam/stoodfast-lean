@@ -1,17 +1,24 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Fields.Electromagnetism.Lines
 
+/-!
 # Fields · electromagnetism · finite solenoid: the far-field (magnetic dipole) limit on the axis
 
 Continues `Stoodfast.Fields.EM.Lines` (spec `finite-solenoid-axial-field`).
 
-**What is proved.** `solenoid_far`: for `L, a > 0`,
-`B(z) / (μ₀ n I L a²/(2 z³)) → 1` as `z → ∞` — the solenoid looks like a magnetic dipole of
-moment `n I L π a²`. Proof: by the mean value theorem the bracket of the spec equals
+## Main results
+
+* `solenoid_far`: for `L, a > 0`, `B(z) / (μ₀ n I L a²/(2 z³)) → 1` as `z → ∞` — the solenoid
+  looks like a magnetic dipole of moment `n I L π a²`.
+
+Proof: by the mean value theorem the bracket of the spec equals
 `L a²/(ξ² + a²)^{3/2}` for some `ξ` within `L/2` of `z`; the ratio is then squeezed between two
 functions of `z` that both tend to `1`.
 -/
-import Stoodfast.Fields.Electromagnetism.Lines
 
 noncomputable section
 
@@ -88,6 +95,7 @@ lemma solenoid_ratio_mvt {μ₀ n I L a z : ℝ} (hk : μ₀ * n * I ≠ 0) (hL 
   field_simp
   exact div_self hk
 
+/-- `x ↦ x √x` is monotone on positive reals: `0 < A ≤ B` gives `A √A ≤ B √B`. -/
 lemma phi_mono {A B : ℝ} (hA : 0 < A) (hAB : A ≤ B) : A * sqrt A ≤ B * sqrt B :=
   mul_le_mul hAB (sqrt_le_sqrt hAB) (sqrt_nonneg _) (by linarith)
 

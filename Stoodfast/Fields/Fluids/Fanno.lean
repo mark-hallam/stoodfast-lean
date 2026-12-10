@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Fields.Fluids.Compressible
 
+/-!
 # Fields · fluids · Fanno flow: length of duct to choking
 
 **The spec.** `L* = D/(4f) ((1 − M²)/(γ M²) + (γ + 1)/(2γ) ln((γ + 1) M²/(2 + (γ − 1) M²)))`.
@@ -12,18 +17,21 @@ factor `f`, hydraulic diameter `D`), written for the remaining length to choking
 *The Dynamics and Thermodynamics of Compressible Fluid Flow*, vol. 1, 1953, ch. 6; numbers to
 check). The equation is taken as the definition of the model.
 
-**What is proved.**
-* `fannoLength_solves`, `fannoLength_one`, `fannoLength_unique` (solves the model): the spec is
-  the unique function on `M > 0` with `L*(1) = 0` satisfying the Fanno equation.
-* Limits: `fannoLength_lowMach` (`L* / (D/(4 f γ M²)) → 1` as `M → 0⁺`),
-  `fannoLength_nearSonic` (`L* / (D/(4f) (M² − 1)²/(γ(γ + 1))) → 1` as `M → 1`, by L'Hôpital's
-  rule), `fannoLength_hypersonic` (`L* → D/(4f)((γ + 1)/(2γ) ln((γ + 1)/(γ − 1)) − 1/γ)` as
-  `M → ∞`).
+## Main results
 
-**Not proved.** The derivation of the Fanno equation from the conservation laws with wall
+* `fannoLength_solves`, `fannoLength_one`, `fannoLength_unique` (solves the model): the spec
+  is the unique function on `M > 0` with `L*(1) = 0` satisfying the Fanno equation.
+* `fannoLength_lowMach`: `L* / (D/(4 f γ M²)) → 1` as `M → 0⁺`.
+* `fannoLength_nearSonic`: `L* / (D/(4f) (M² − 1)²/(γ(γ + 1))) → 1` as `M → 1`, by
+  L'Hôpital's rule.
+* `fannoLength_hypersonic`: `L* → D/(4f)((γ + 1)/(2γ) ln((γ + 1)/(γ − 1)) − 1/γ)` as
+  `M → ∞`.
+
+## Not proved
+
+The derivation of the Fanno equation from the conservation laws with wall
 friction; constancy of `f`.
 -/
-import Stoodfast.Fields.Fluids.Compressible
 
 noncomputable section
 
@@ -49,7 +57,8 @@ def FannoODE (D f γ : ℝ) (L : ℝ → ℝ) : Prop :=
     (-(D / (4 * f)) * (2 * (1 - M ^ 2) / (γ * M ^ 3 * (1 + (γ - 1) / 2 * M ^ 2)))) M
 
 /-- The spec expression satisfies the Fanno equation. -/
-theorem fannoLength_solves (D f : ℝ) {γ : ℝ} (hγ : 1 < γ) : FannoODE D f γ (fun M => fannoLength D f M γ) := by
+theorem fannoLength_solves (D f : ℝ) {γ : ℝ} (hγ : 1 < γ) :
+    FannoODE D f γ (fun M => fannoLength D f M γ) := by
   intro M hM
   have hγ0 : 0 < γ := by linarith
   have hγ1 : 0 < γ - 1 := by linarith
@@ -88,7 +97,8 @@ theorem fannoLength_unique {D f γ : ℝ} (hγ : 1 < γ) {L : ℝ → ℝ} (hL :
     have := (hL x hx).sub (fannoLength_solves D f hγ x hx)
     rwa [sub_self] at this
   have hc := IsOpen.is_const_of_deriv_eq_zero (s := Ioi (0:ℝ)) isOpen_Ioi
-    (convex_Ioi (0:ℝ)).isPreconnected (fun x hx => (hd x hx).differentiableAt.differentiableWithinAt)
+    (convex_Ioi (0:ℝ)).isPreconnected
+    (fun x hx => (hd x hx).differentiableAt.differentiableWithinAt)
     (fun x hx => (hd x hx).deriv) hM (Set.mem_Ioi.2 one_pos)
   simp only [h1, fannoLength_one D f hγ, sub_self] at hc
   linarith

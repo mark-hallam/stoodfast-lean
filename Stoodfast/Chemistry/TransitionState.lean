@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Chemistry.Equilibrium
 
+/-!
 # Chemistry layer · transition-state theory: the Eyring equation
 
 **Definitions.** Transition-state theory writes the rate constant as the universal frequency
@@ -12,18 +17,26 @@ Topic 18C, Eq. 18C.10 and 18C.12 — to check; the transmission coefficient is t
 activation energy is defined by `E_a = R T² d ln k/dT` (Atkins Topic 17D, Eq. 17D.3 — to
 check).
 
-**What is proved.**
-* `eyringRate` (spec `eyring-transition-state-rate`, exact form) and `eyringRate_eq_tst`
-  (it is `(k_B T/h) K‡`).
-* `log_eyringRate_hasDerivAt`, `eyring_activation_energy` — `E_a = Δ‡H + R T`.
-* Limits: `eyring_no_barrier` (`Δ‡H = Δ‡S = 0` gives `k_B T/h`) and
-  `tendsto_eyring_high_T` (`k/((k_B T/h) e^{Δ‡S/R}) → 1` as `T → ∞`).
+## Main definitions
 
-**What is assumed.** Transition-state theory with unit transmission coefficient;
-temperature-independent `Δ‡H`, `Δ‡S`.
-**Not proved.** Transition-state theory itself (quasi-equilibrium, no recrossing).
+* `eyringRate`: the spec `eyring-transition-state-rate`, exact form.
+
+## Main results
+
+* `eyringRate_eq_tst`: `eyringRate` is `(k_B T/h) K‡`.
+* `log_eyringRate_hasDerivAt`, `eyring_activation_energy`: `E_a = Δ‡H + R T`.
+* `eyring_no_barrier`: `Δ‡H = Δ‡S = 0` gives `k_B T/h`.
+* `tendsto_eyring_high_T`: `k/((k_B T/h) e^{Δ‡S/R}) → 1` as `T → ∞`.
+
+## Assumptions
+
+Transition-state theory with unit transmission coefficient; temperature-independent `Δ‡H`,
+`Δ‡S`.
+
+## Not proved
+
+Transition-state theory itself (quasi-equilibrium, no recrossing).
 -/
-import Stoodfast.Chemistry.Equilibrium
 
 noncomputable section
 

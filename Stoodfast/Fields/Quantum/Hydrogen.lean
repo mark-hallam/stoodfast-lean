@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Mechanics.TwoBody
 
+/-!
 # The hydrogen-like energy levels with the reduced mass (Bohr model)
 
 **What this file says.** An electron (mass `m`) and a nucleus (mass `M`, charge `Z e`)
@@ -12,20 +17,24 @@ angular momentum is `n h/(2π)`. Then the energy is
 
 the spec `hydrogen`, with the reduced mass `μ = m M/(m + M)`.
 
-**What is proved.**
+## Main results
+
 * `hydrogen_bohr`: the formula above, derived from Newton's laws for both bodies, the Coulomb
   force and Bohr's quantisation (N. Bohr, Phil. Mag. 26, 1 (1913); the reduced-mass
   correction: Landau & Lifshitz, *Quantum Mechanics*, §36, to check).
 * `hydrogen_infinite_nuclear_mass`: as `M → ∞` the levels tend to
   `−m Z² e⁴/(8 ε₀² h² n²)` (spec limit "infinite nuclear mass").
 
-**Assumed.** The Bohr model: circular orbits and the quantisation postulate `L = n h/(2π)`.
+## Assumptions
 
-**Not proved.** The Schrödinger-equation derivation of the same levels (the Coulomb problem
+The Bohr model: circular orbits and the quantisation postulate `L = n h/(2π)`.
+
+## Not proved
+
+The Schrödinger-equation derivation of the same levels (the Coulomb problem
 in quantum mechanics, with its separation of variables and Laguerre polynomials) is out of
 reach here; that the Bohr model agrees with it is a known fact we do not prove.
 -/
-import Stoodfast.Physics.Mechanics.TwoBody
 
 noncomputable section
 
@@ -37,6 +46,8 @@ open Real Set Filter Topology Stoodfast.Physics.Mechanics
 def hydrogenLevel (m M Z e ε0 h n : ℝ) : ℝ :=
   -(m * M / (m + M)) * Z ^ 2 * e ^ 4 / (8 * ε0 ^ 2 * h ^ 2 * n ^ 2)
 
+-- The hypothesis `hω` is unused by the proof but kept: the statement is kept stable.
+set_option linter.unusedVariables false in
 /-- **Spec `hydrogen`, derived in the Bohr model.** Let the electron (`m`) and nucleus (`M`)
 move on circles of radii `r₁`, `r₂` with angular speed `ω > 0` under the Coulomb attraction
 `K = Z e²/(4π ε₀)` (both obey Newton's law, `TwoBodyLaw`), and let the total angular momentum

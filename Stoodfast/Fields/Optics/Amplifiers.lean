@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · optics · saturated pulse amplification (Frantz–Nodvik)
 
 **Formula (cited definition).** For a short pulse in a homogeneously broadened, lossless
@@ -11,16 +16,21 @@ amplifier with small-signal gain `G₀` and saturation fluence `F_sat`, the outp
 (L. M. Frantz and J. S. Nodvik, *J. Appl. Phys.* 34, 2346 (1963); A. E. Siegman, *Lasers*
 (1986), ch. 10). It is NOT derived here from the rate equations.
 
-**What is proved (no `sorry`, no new axioms).**
-* `hasDerivAt_output_zero`: `dF_out/dF_in = G₀` at `F_in = 0`; hence `output_small_signal`:
-  `F_out/(G₀ F_in) → 1` as `F_in → 0` (the spec's small-signal limit `G₀ F_in`).
+## Main results
+
+No `sorry`, no new axioms.
+* `hasDerivAt_output_zero`: `dF_out/dF_in = G₀` at `F_in = 0`.
+* `output_small_signal`: hence `F_out/(G₀ F_in) → 1` as `F_in → 0` (the spec's small-signal
+  limit `G₀ F_in`).
 * `output_deep_saturation`: `F_out − (F_in + F_sat ln G₀) → 0` as `F_in → ∞` (the spec's
   deep-saturation limit: every stored joule is extracted).
-* `output_zero`, `output_pos`: no input, no output; positive input gives positive output.
+* `output_zero`: no input, no output.
+* `output_pos`: positive input gives positive output.
 
-**What is NOT proved.** The rate-equation derivation; amplifier loss; spectral effects.
+## Not proved
+
+The rate-equation derivation; amplifier loss; spectral effects.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -31,8 +41,10 @@ open Real Filter Topology
 /-- Frantz–Nodvik output fluence `F_sat ln(1 + G₀(e^{F_in/F_sat} − 1))`. -/
 def output (Fsat G0 Fin : ℝ) : ℝ := Fsat * log (1 + G0 * (exp (Fin / Fsat) - 1))
 
+/-- No input, no output: `F_out(0) = 0`. -/
 theorem output_zero (Fsat G0 : ℝ) : output Fsat G0 0 = 0 := by simp [output]
 
+/-- For `F_sat, G₀ > 0`, a positive input fluence gives a positive output fluence. -/
 theorem output_pos {Fsat G0 Fin : ℝ} (hF : 0 < Fsat) (hG : 0 < G0) (hin : 0 < Fin) :
     0 < output Fsat G0 Fin := by
   unfold output
@@ -40,11 +52,13 @@ theorem output_pos {Fsat G0 Fin : ℝ} (hF : 0 < Fsat) (hG : 0 < G0) (hin : 0 < 
   have : 0 < G0 * (exp (Fin / Fsat) - 1) := mul_pos hG (by linarith)
   exact mul_pos hF (log_pos (by linarith))
 
+/-- The small-signal gain: `dF_out/dF_in = G₀` at `F_in = 0` (for `F_sat ≠ 0`). -/
 theorem hasDerivAt_output_zero {Fsat G0 : ℝ} (hF : Fsat ≠ 0) :
     HasDerivAt (output Fsat G0) G0 0 := by
-  have h1 : HasDerivAt (fun x => 1 + G0 * (exp (x / Fsat) - 1)) (G0 * (exp (0 / Fsat) * (1 / Fsat))) 0 :=
-    ((((hasDerivAt_id (0 : ℝ)).div_const Fsat).exp.sub_const 1).const_mul G0).const_add 1 |>.congr_deriv
-      (by simp)
+  have h1 : HasDerivAt (fun x => 1 + G0 * (exp (x / Fsat) - 1))
+      (G0 * (exp (0 / Fsat) * (1 / Fsat))) 0 :=
+    ((((hasDerivAt_id (0 : ℝ)).div_const Fsat).exp.sub_const 1).const_mul G0).const_add 1
+      |>.congr_deriv (by simp)
   have h2 := (h1.log (by simp)).const_mul Fsat
   convert h2 using 1
   · rfl

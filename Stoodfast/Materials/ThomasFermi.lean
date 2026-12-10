@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.FermiGas
+import Stoodfast.Physics.StatMech.FermiDiracLimits
 
+/-!
 # Materials · Thomas–Fermi (and Debye–Hückel) screening length of an electron gas
 
 A small electrostatic potential `φ` shifts the local chemical potential by `−eφ`; linearising
@@ -14,7 +20,10 @@ For a parabolic band (`FermiGas.lean`, free-electron prefactor, effective mass `
 
   `λ = sqrt(ε_r ε₀ kT / (e² (2 (m* kT/(2πħ²))^{3/2}/√π) F_{−1/2}(η)))`.
 
-**What is proved (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `hasDerivAt_carrierDensity`: `∂n/∂μ` at `μ = kTη`, from `fermi_hasDerivAt`
   (`F_{1/2}' = F_{−1/2}/2`) and the density integral of `FermiGas.lean`.
 * `screeningLength_eq`: the `materials/thomas-fermi-screening-length` spec expression, derived.
@@ -23,18 +32,22 @@ For a parabolic band (`FermiGas.lean`, free-electron prefactor, effective mass `
 * `degenerate_limit`: `λ ÷ λ_TF → 1` as `η → +∞`, with the spec's Thomas–Fermi form
   `λ_TF = sqrt(ε_r ε₀ π² ħ³/(e² m* sqrt(2 m* kT η)))` (uses `F_{−1/2}/η^{1/2} → 2`).
 
-**Assumed (definitions).** Linear screening `λ⁻² = (e²/(ε_r ε₀)) ∂n/∂μ` (Thomas–Fermi /
+## Assumptions
+
+As definitions: linear screening `λ⁻² = (e²/(ε_r ε₀)) ∂n/∂μ` (Thomas–Fermi /
 Debye–Hückel linearisation); the parabolic band with spin degeneracy 2 and one valley.
 
-**NOT proved.** The linearised Poisson equation itself; that real semiconductors or metals
+## Not proved
+
+The linearised Poisson equation itself; that real semiconductors or metals
 follow the model.
 
-Sources: L. H. Thomas, *Proc. Camb. Phil. Soc.* 23, 542 (1927); E. Fermi, *Rend. Accad.
+## References
+
+L. H. Thomas, *Proc. Camb. Phil. Soc.* 23, 542 (1927); E. Fermi, *Rend. Accad.
 Lincei* 6, 602 (1927); P. Debye and E. Hückel, *Phys. Z.* 24, 185 (1923); N. W. Ashcroft and
 N. D. Mermin, *Solid State Physics* (1976), ch. 17 (Eq. (17.50), number to check).
 -/
-import Stoodfast.Physics.StatMech.FermiGas
-import Stoodfast.Physics.StatMech.FermiDiracLimits
 
 noncomputable section
 
@@ -54,6 +67,8 @@ def specExact (eps_r eps0 e m hbar k T η : ℝ) : ℝ :=
   sqrt (eps_r * eps0 * k * T /
     (e ^ 2 * (2 * (m * k * T / (2 * π * hbar ^ 2)) ^ (3 / 2 : ℝ) / sqrt π) * fermi (-1 / 2) η))
 
+/-- `∂n/∂μ` at `μ = kTη`: the carrier density has derivative
+`N (kT)^{3/2} · (1/2) F_{−1/2}(η) · 1/(kT)` there, `N` the density-of-states prefactor. -/
 theorem hasDerivAt_carrierDensity {m hbar k T : ℝ} (hk : 0 < k) (hT : 0 < T) (η : ℝ) :
     HasDerivAt (carrierDensity m hbar k T)
       (dosPrefactor m hbar * (k * T) ^ (3 / 2 : ℝ) * (1 / 2 * fermi (1 / 2 - 1) η * (1 / (k * T))))
@@ -89,6 +104,7 @@ def specDH (eps_r eps0 e m hbar k T η : ℝ) : ℝ :=
 def specTF (eps_r eps0 e m hbar k T η : ℝ) : ℝ :=
   sqrt (eps_r * eps0 * π ^ 2 * hbar ^ 3 / (e ^ 2 * m * sqrt (2 * m * k * T * η)))
 
+/-- `√x / √y = √(x/y)` for `x ≥ 0`. -/
 lemma sqrt_div_sqrt_eq {x y : ℝ} (hx : 0 ≤ x) : sqrt x / sqrt y = sqrt (x / y) :=
   (sqrt_div hx y).symm
 

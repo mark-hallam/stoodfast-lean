@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · electromagnetism · capacitance of a sphere above a grounded plane: far-field limit
 
 **The spec.** A conducting sphere of radius `R` whose lowest point is a gap `d` above a grounded
@@ -12,18 +17,20 @@ conducting plane has, by the method of images (an infinite sequence of image cha
 *Classical Electrodynamics*, 3rd ed., ch. 2 problems; to check). The image construction is NOT
 formalised; the series is taken as given.
 
-**What is proved.**
+## Main results
+
 * `summable_series`: the series converges for `α > 0`.
 * `capacitance_split`: `C/(4π ε₀ R) = 1 + R/(2(R + d)) + ρ(d)`, exactly: the first term is the
   isolated sphere and the second (the `n = 2` term, `sinh α / sinh 2α = 1/(2 cosh α)`) is the
   first image correction.
 * `spherePlane_far` (limit): the correction beyond the isolated sphere is asymptotically the
-  first image term, `(C/(4π ε₀ R) − 1) / (R/(2(R + d))) → 1` as `d → ∞`; in particular
-  `C / (4π ε₀ R (1 + R/(2(R + d)))) → 1`.
+  first image term, `(C/(4π ε₀ R) − 1) / (R/(2(R + d))) → 1` as `d → ∞`.
+* `spherePlane_far_ratio`: in particular `C / (4π ε₀ R (1 + R/(2(R + d)))) → 1`.
 
-**Not proved.** The near-contact logarithmic limit; the image-charge derivation of the series.
+## Not proved
+
+The near-contact logarithmic limit; the image-charge derivation of the series.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -56,6 +63,7 @@ lemma ratio_le {α : ℝ} (hα : 0 < α) (n : ℕ) :
   have he : exp (-(n * α)) * exp (n * α) = 1 := by rw [← exp_add]; simp
   nlinarith [exp_pos (-(n * α))]
 
+/-- Geometric bound on the terms: `1/sinh((n + 1) α) ≤ (2/sinh α) e^{−α n}` for `α > 0`. -/
 lemma term_le {α : ℝ} (hα : 0 < α) (n : ℕ) :
     1 / sinh ((n + 1) * α) ≤ 2 / sinh α * exp (-α) ^ n := by
   have hs : 0 < sinh α := sinh_pos_iff.2 hα
@@ -67,9 +75,11 @@ lemma term_le {α : ℝ} (hα : 0 < α) (n : ℕ) :
   rw [e, le_div_iff₀ hs]
   linarith
 
+/-- Each term `1/sinh((n + 1) α)` of the series is positive for `α > 0`. -/
 lemma term_pos {α : ℝ} (hα : 0 < α) (n : ℕ) : 0 < 1 / sinh ((n + 1) * α) :=
   one_div_pos.2 (sinh_pos_iff.2 (by positivity))
 
+/-- The series `Σ_{n ≥ 1} 1/sinh(n α)` converges for `α > 0`. -/
 theorem summable_series {α : ℝ} (hα : 0 < α) :
     Summable (fun n : ℕ => 1 / sinh ((n + 1) * α)) := by
   have hg : Summable (fun n : ℕ => 2 / sinh α * exp (-α) ^ n) :=
@@ -79,6 +89,7 @@ theorem summable_series {α : ℝ} (hα : 0 < α) :
 /-- The remainder `sinh α · Σ_{n ≥ 3} 1/sinh(n α)`. -/
 def remainder (α : ℝ) : ℝ := sinh α * ∑' n : ℕ, 1 / sinh ((n + 3) * α)
 
+/-- Splitting off the first two terms: `sinh α · Σ = 1 + 1/(2 cosh α) + remainder α`. -/
 lemma series_split {α : ℝ} (hα : 0 < α) :
     sinh α * series α = 1 + 1 / (2 * cosh α) + remainder α := by
   have hs : 0 < sinh α := sinh_pos_iff.2 hα
@@ -93,6 +104,7 @@ lemma series_split {α : ℝ} (hα : 0 < α) :
   have hc : 0 < cosh α := cosh_pos α
   field_simp
 
+/-- The remainder `sinh α · Σ_{n ≥ 3} 1/sinh(n α)` is nonnegative for `α > 0`. -/
 lemma remainder_nonneg {α : ℝ} (hα : 0 < α) : 0 ≤ remainder α := by
   unfold remainder
   apply mul_nonneg (sinh_pos_iff.2 hα).le
@@ -100,6 +112,7 @@ lemma remainder_nonneg {α : ℝ} (hα : 0 < α) : 0 ≤ remainder α := by
   intro n
   exact one_div_nonneg.2 (sinh_pos_iff.2 (by positivity)).le
 
+/-- Bound on the remainder: `remainder α ≤ 2 e^{−2α}/(1 − e^{−α})` for `α > 0`. -/
 lemma remainder_le {α : ℝ} (hα : 0 < α) :
     remainder α ≤ 2 * exp (-(2 * α)) / (1 - exp (-α)) := by
   have hs : 0 < sinh α := sinh_pos_iff.2 hα

@@ -1,9 +1,16 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Fields · fluids · linear water waves on a layer of finite depth (dispersion relation)
 
-**The model (linear potential theory).** Small waves on still water of depth `h` under gravity `g`
+## The model
+
+Linear potential theory. Small waves on still water of depth `h` under gravity `g`
 are described by a velocity potential `φ(x, z, t)` (`z` upward, free surface at `z = 0`, bed at
 `z = −h`) with
 
@@ -11,27 +18,33 @@ are described by a velocity potential `φ(x, z, t)` (`z` upward, free surface at
 * no flow through the bed, `φ_z = 0` at `z = −h`;
 * the combined linearised free-surface condition `φ_tt + g φ_z = 0` at `z = 0`.
 
-Sources: H. Lamb, *Hydrodynamics*, 6th ed. (Cambridge, 1932), §228 (to check);
+## References
+
+H. Lamb, *Hydrodynamics*, 6th ed. (Cambridge, 1932), §228 (to check);
 J. Lighthill, *Waves in Fluids* (Cambridge, 1978), §3.1–3.2 (to check);
 P. K. Kundu, I. M. Cohen, D. R. Dowling, *Fluid Mechanics*, 6th ed. (2016), §8.2 (to check).
 
-**What is proved.** For the travelling mode `φ = cosh(k(z + h)) cos(k x − ω t)` with
-`k, h, g, ω > 0`:
+## Main results
+
+For the travelling mode `φ = cosh(k(z + h)) cos(k x − ω t)` with `k, h, g, ω > 0`:
 * `mode_laplace`, `mode_bed`: Laplace's equation holds everywhere and `φ_z = 0` on the bed;
-* `mode_surface_iff` (main theorem): the free-surface condition holds at every `x, t` **iff** the
-  phase speed `ω/k` equals the spec expression `√(g/k · tanh(k h))`.
-* Limits: `phaseSpeed_shallow` — `c → √(g h)` as `k → 0⁺`; `phaseSpeed_deep` —
-  `c → √(g/k)` as `h → ∞`.
+* `mode_surface_iff` (main theorem): the free-surface condition holds at every `x, t` **iff**
+  the phase speed `ω/k` equals the spec expression `√(g/k · tanh(k h))`.
+* `phaseSpeed_shallow`: `c → √(g h)` as `k → 0⁺`.
+* `phaseSpeed_deep`: `c → √(g/k)` as `h → ∞`.
 * `phaseSpeed_standard`: the formula with the standard acceleration of gravity
   `g_n = 9.80665 m s⁻²` (the spec's `g_n`).
 
-**Assumed.** Linear (small-amplitude) theory, inviscid irrotational flow, flat bed, no surface
+## Assumptions
+
+Linear (small-amplitude) theory, inviscid irrotational flow, flat bed, no surface
 tension (all part of the model above).
 
-**Not proved.** Nonlinear (Stokes) corrections; that every solution is a superposition of such
+## Not proved
+
+Nonlinear (Stokes) corrections; that every solution is a superposition of such
 modes.
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -45,24 +58,28 @@ def phaseSpeed (g k h : ℝ) : ℝ := sqrt (g / k * tanh (k * h))
 /-- The travelling mode `φ(x, z, t) = cosh(k(z + h)) cos(k x − ω t)`. -/
 def mode (k h ω : ℝ) (x z t : ℝ) : ℝ := cosh (k * (z + h)) * cos (k * x - ω * t)
 
+/-- `d/ds cos(a s + b) = −a sin(a s + b)`. -/
 lemma deriv_cos_lin (a b : ℝ) :
     deriv (fun s => cos (a * s + b)) = fun s => -(a * sin (a * s + b)) := by
   funext s
   have := ((hasDerivAt_id' s).const_mul a |>.add_const b).cos
   rw [this.deriv]; ring
 
+/-- `d/ds sin(a s + b) = a cos(a s + b)`. -/
 lemma deriv_sin_lin (a b : ℝ) :
     deriv (fun s => sin (a * s + b)) = fun s => a * cos (a * s + b) := by
   funext s
   have := ((hasDerivAt_id' s).const_mul a |>.add_const b).sin
   rw [this.deriv]; ring
 
+/-- `d/ds cosh(a s + b) = a sinh(a s + b)`. -/
 lemma deriv_cosh_lin (a b : ℝ) :
     deriv (fun s => cosh (a * s + b)) = fun s => a * sinh (a * s + b) := by
   funext s
   have := ((hasDerivAt_id' s).const_mul a |>.add_const b).cosh
   rw [this.deriv]; ring
 
+/-- `d/ds sinh(a s + b) = a cosh(a s + b)`. -/
 lemma deriv_sinh_lin (a b : ℝ) :
     deriv (fun s => sinh (a * s + b)) = fun s => a * cosh (a * s + b) := by
   funext s
@@ -82,6 +99,7 @@ lemma mode_xx (k h ω x z t : ℝ) :
   rw [e1, deriv_const_mul _ (by fun_prop), deriv_sin_lin]
   simp only [mode, sub_eq_add_neg]; ring
 
+/-- `φ_z = k sinh(k(z + h)) cos(k x − ω t)`. -/
 lemma mode_z (k h ω x z t : ℝ) :
     deriv (fun z => mode k h ω x z t) z = k * sinh (k * (z + h)) * cos (k * x - ω * t) := by
   have e : (fun z => mode k h ω x z t) =
@@ -90,6 +108,7 @@ lemma mode_z (k h ω x z t : ℝ) :
   rw [e, deriv_const_mul _ (by fun_prop), deriv_cosh_lin]
   ring_nf
 
+/-- `φ_zz = k² φ`. -/
 lemma mode_zz (k h ω x z t : ℝ) :
     deriv (deriv (fun z => mode k h ω x z t)) z = k ^ 2 * mode k h ω x z t := by
   have e : deriv (fun z => mode k h ω x z t) =
@@ -98,6 +117,7 @@ lemma mode_zz (k h ω x z t : ℝ) :
   rw [e, deriv_const_mul _ (by fun_prop), deriv_sinh_lin]
   simp only [mode]; ring_nf
 
+/-- `φ_tt = −ω² φ`. -/
 lemma mode_tt (k h ω x z t : ℝ) :
     deriv (deriv (fun t => mode k h ω x z t)) t = -(ω ^ 2) * mode k h ω x z t := by
   have e : (fun t => mode k h ω x z t) =

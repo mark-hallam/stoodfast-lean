@@ -1,12 +1,18 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Fields.Electromagnetism.Dielectrics
 
+/-!
 # Fields · electromagnetism · demagnetising factor of a spheroid: closed forms and limits
 
 Continues `Stoodfast.Fields.EM.Dielectrics` (spec `ellipsoid-demagnetizing-factor`,
 `N_z(m) = ∫₀¹ t²/(m² + (1 − m²) t²) dt`, `m = c/a` the aspect ratio).
 
-**What is proved.**
+## Main results
+
 * `demag_oblate` (closed form, `0 < m < 1`): `N_z = 1/k − m/(k s) · arctan(s/m)` with
   `k = 1 − m²`, `s = √k` (E. C. Stoner, *Phil. Mag.* 36 (1945) 803; J. A. Osborn,
   *Phys. Rev.* 67 (1945) 351; to check).
@@ -16,7 +22,6 @@ Continues `Stoodfast.Fields.EM.Dielectrics` (spec `ellipsoid-demagnetizing-facto
   `N_z = 1 − π m/2 + o(m)`.
 * `demag_needle` (long-rod limit): `N_z / ((ln(2m) − 1)/m²) → 1` as `m → ∞`.
 -/
-import Stoodfast.Fields.Electromagnetism.Dielectrics
 
 noncomputable section
 
@@ -24,7 +29,10 @@ namespace Stoodfast.Fields.EM.Dielectrics
 
 open Real Set Filter Topology intervalIntegral
 
-lemma demag_den_pos {m t : ℝ} (hm : 0 < m) (ht : t ∈ Icc (0:ℝ) 1) : 0 < m ^ 2 + (1 - m ^ 2) * t ^ 2 := by
+/-- The denominator of the demagnetising integrand is positive: for `m > 0` and `t ∈ [0, 1]`,
+`0 < m² + (1 − m²) t²`. -/
+lemma demag_den_pos {m t : ℝ} (hm : 0 < m) (ht : t ∈ Icc (0 : ℝ) 1) :
+    0 < m ^ 2 + (1 - m ^ 2) * t ^ 2 := by
   have ht2 : t ^ 2 ≤ 1 := by nlinarith [ht.1, ht.2]
   have ht0 : 0 ≤ t ^ 2 := sq_nonneg t
   rcases le_or_gt m 1 with h | h
@@ -33,8 +41,11 @@ lemma demag_den_pos {m t : ℝ} (hm : 0 < m) (ht : t ∈ Icc (0:ℝ) 1) : 0 < m 
     positivity
   · nlinarith [mul_nonneg (by nlinarith : (0:ℝ) ≤ m ^ 2 - 1) (by linarith : (0:ℝ) ≤ 1 - t ^ 2)]
 
+/-- For `m > 0` the demagnetising integrand `t²/(m² + (1 − m²) t²)` is interval integrable
+on `[0, 1]`. -/
 lemma demag_integrable {m : ℝ} (hm : 0 < m) :
-    IntervalIntegrable (fun t => t ^ 2 / (m ^ 2 + (1 - m ^ 2) * t ^ 2)) MeasureTheory.volume 0 1 := by
+    IntervalIntegrable (fun t => t ^ 2 / (m ^ 2 + (1 - m ^ 2) * t ^ 2))
+      MeasureTheory.volume 0 1 := by
   apply ContinuousOn.intervalIntegrable
   rw [uIcc_of_le zero_le_one]
   intro t ht
@@ -183,7 +194,8 @@ theorem demag_needle :
       have hs0 : 0 < s m := sqrt_pos.2 hk
       have hs2 : s m ^ 2 = m ^ 2 - 1 := sq_sqrt hk.le
       have hsm' : s m < m := by nlinarith
-      have hlog : log (m + s m) ≤ m + s m := (log_le_sub_one_of_pos (by linarith)).trans (by linarith)
+      have hlog : log (m + s m) ≤ m + s m :=
+        (log_le_sub_one_of_pos (by linarith)).trans (by linarith)
       have hdiff : m / s m - 1 = 1 / (s m * (m + s m)) := by
         field_simp
         nlinarith [hs2]

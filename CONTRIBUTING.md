@@ -25,13 +25,31 @@ A formula in an upper layer imports the layer below and reuses its theorems; it 
 * **Real analysis in ℝ; units as separate dimension theorems** proved with `by dim_eq`
   (see `Stoodfast/Units/Dimension.lean`).
 * **Nothing private**: no personal names, emails, or machine paths in any file.
-* Each file starts with the copyright line and a module docstring like the existing files.
+* **Mathlib style.** Each file starts with the standard header
+
+  ```
+  /-
+  Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+  Released under Apache 2.0 license as described in the file LICENSE.
+  Authors: Stoodfast contributors
+  -/
+  ```
+
+  then its imports, then a module docstring `/-! ... -/` with a title, a `## Main results`
+  list (theorem names with one-line statements; add `## Main definitions` where useful), and
+  `## Assumptions` / `## Not proved` sections. Every public `def`, `theorem` and `lemma` has
+  a `/-- ... -/` docstring. Mathlib's style linters (`linter.mathlibStandardSet`) and Lean's
+  `linter.missingDocs` are on for the whole library (`lakefile.toml`), so `lake build` shows
+  any warning; a build must have none. `python3 scripts/check-docs.py` checks the headers and
+  docstrings, including theorem docstrings, which the Lean linter does not cover.
 
 ## Checking
 
 ```
 export PATH=$HOME/.elan/bin:$PATH
-lake env lean Stoodfast/Path/To/File.lean     # check one file (about 30-60 s)
+lake env lean -Dweak.linter.mathlibStandardSet=true -Dlinter.missingDocs=true \
+  Stoodfast/Path/To/File.lean                 # check one file with the linters (30-60 s)
+python3 scripts/check-docs.py Stoodfast/Path/To/File.lean
 lake build Stoodfast.Path.To.Module           # build one module so others can import it
 ```
 

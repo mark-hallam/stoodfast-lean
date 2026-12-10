@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.Canonical
 
+/-!
 # Physics layer · statistical mechanics · the quantum harmonic oscillator
 
 A quantum harmonic oscillator of angular frequency `ω` has the levels `E_n = (n + 1/2) ε`,
@@ -8,7 +13,10 @@ A quantum harmonic oscillator of angular frequency `ω` has the levels `E_n = (n
 ensemble of `Stoodfast/Physics/StatMech/Canonical.lean` and reads off everything the
 phonon, photon and Einstein-solid formulas need.
 
-**What is proved here (no `sorry`, no new axioms).**
+## Main results
+
+No `sorry`, no new axioms.
+
 * `hasSum_partitionFunction`, `partitionFunction_eq`: `Z = Σ_n exp(−β E_n)` is a geometric
   series with sum `e^{−βε/2} / (1 − e^{−βε})`.
 * `meanEnergy_eq`: the canonical mean energy (the Boltzmann-weighted average
@@ -19,26 +27,31 @@ phonon, photon and Einstein-solid formulas need.
 * `hasDerivAt_meanEnergy_T`: at `β = 1/(kT)`, `dU/dT = k x² eˣ/(eˣ − 1)²` with `x = ε/(kT)`
   (the heat capacity of one oscillator; `heatCapacity_eq` with the `heatCapacity` of
   `Canonical.lean`).
-* Limits of the two kernels: `tendsto_einsteinFn_zero` (`x² eˣ/(eˣ−1)² → 1` as `x → 0`),
-  `einsteinFn_div_tendsto_atTop` (`x² eˣ/(eˣ−1)² ÷ x² e^{−x} → 1` as `x → ∞`),
-  `mul_planckOcc_tendsto_zero` (`x/(eˣ − 1) → 1` as `x → 0`),
-  `planckOcc_div_tendsto_atTop` (`(1/(eˣ − 1)) ÷ e^{−x} → 1` as `x → ∞`), and the bounds
-  `0 < einsteinFn x ≤ 1` for `x > 0`.
+* Limits of the two kernels:
+  * `tendsto_einsteinFn_zero`: `x² eˣ/(eˣ−1)² → 1` as `x → 0`;
+  * `einsteinFn_div_tendsto_atTop`: `x² eˣ/(eˣ−1)² ÷ x² e^{−x} → 1` as `x → ∞`;
+  * `mul_planckOcc_tendsto_zero`: `x/(eˣ − 1) → 1` as `x → 0`;
+  * `planckOcc_div_tendsto_atTop`: `(1/(eˣ − 1)) ÷ e^{−x} → 1` as `x → ∞`.
+* `einsteinFn_pos`, `einsteinFn_le_one`: the bounds `0 < einsteinFn x ≤ 1` for `x > 0`.
 
-**What is assumed (definitions, never axioms).** The level ladder `(n + 1/2) ε` with `ε > 0`
+## Assumptions
+
+As definitions, never axioms: the level ladder `(n + 1/2) ε` with `ε > 0`
 (standard quantum mechanics); the canonical ensemble of `Canonical.lean` with `β > 0`.
 
-**What is NOT proved.** That a real vibration mode is harmonic; the quantum mechanics that
+## Not proved
+
+That a real vibration mode is harmonic; the quantum mechanics that
 produces the ladder.
 
-Sources:
+## References
+
 * M. Planck, *Ann. Phys.* 4, 553 (1901) — the mean oscillator energy `ε/(e^{ε/kT} − 1)`.
 * F. Reif, *Fundamentals of Statistical and Thermal Physics* (1965), ch. 7 (harmonic
   oscillator in the canonical ensemble) — section number to check.
 * C. Kittel and H. Kroemer, *Thermal Physics*, 2nd ed. (1980), ch. 4 (Planck distribution,
   `⟨s⟩ = 1/(e^{ħω/τ} − 1)`).
 -/
-import Stoodfast.Physics.StatMech.Canonical
 
 noncomputable section
 
@@ -57,11 +70,15 @@ def planckOcc (x : ℝ) : ℝ := 1 / (exp x - 1)
 /-- The Einstein kernel `x² eˣ/(eˣ − 1)²`: the heat capacity of one mode in units of `k`. -/
 def einsteinFn (x : ℝ) : ℝ := x ^ 2 * exp x / (exp x - 1) ^ 2
 
+/-- The oscillator levels are non-negative (stated as `−0 ≤ E_n`, the lower bound `−m` with
+`m = 0` used by `Canonical.lean`). -/
 lemma level_nonneg {ε : ℝ} (hε : 0 < ε) (n : ℕ) : -0 ≤ level ε n := by
   unfold level; rw [neg_zero]; positivity
 
 /-! ## Partition function -/
 
+/-- The Boltzmann series of the oscillator is geometric:
+`Σ_n exp(−β E_n) = e^{−βε/2}/(1 − e^{−βε})` for `β, ε > 0`. -/
 theorem hasSum_partitionFunction {ε β : ℝ} (hβ : 0 < β) (hε : 0 < ε) :
     HasSum (fun n : ℕ => exp (-β * level ε n)) (exp (-β * ε / 2) / (1 - exp (-β * ε))) := by
   have hr : exp (-β * ε) < 1 := by rw [exp_lt_one_iff]; nlinarith
@@ -72,6 +89,7 @@ theorem hasSum_partitionFunction {ε β : ℝ} (hβ : 0 < β) (hε : 0 < ε) :
   rw [← exp_nat_mul, ← exp_add, level]
   congr 1; ring
 
+/-- The Boltzmann series `Σ_n exp(−β E_n)` of the oscillator converges for `β, ε > 0`. -/
 theorem summable_boltzmann {ε β : ℝ} (hβ : 0 < β) (hε : 0 < ε) :
     Summable (fun n : ℕ => exp (-β * level ε n)) :=
   (hasSum_partitionFunction hβ hε).summable
@@ -169,9 +187,11 @@ theorem heatCapacity_eq {ε k T : ℝ} (hε : 0 < ε) (hk : 0 < k) (hT : 0 < T) 
 
 /-! ## Bounds and limits of the kernels -/
 
+/-- `eˣ − 1 > 0` for `x > 0`. -/
 lemma exp_sub_one_pos {x : ℝ} (hx : 0 < x) : 0 < exp x - 1 := by
   linarith [one_lt_exp_iff.2 hx]
 
+/-- The Einstein kernel is positive for `x > 0`. -/
 theorem einsteinFn_pos {x : ℝ} (hx : 0 < x) : 0 < einsteinFn x := by
   unfold einsteinFn; have := exp_sub_one_pos hx; positivity
 

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Thermodynamics.PhaseEquilibrium
 
+/-!
 # Chemistry layer · chemical equilibrium: equilibrium constant, van 't Hoff, Kirchhoff
 
 **Definitions (from the textbook; none is an axiom).**
@@ -12,24 +17,36 @@ Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence
 * Heat-capacity change `dΔ_rH°/dT = Δ_rC_p` (Kirchhoff's law, Atkins Topic 2C, Eq. 2C.7a —
   to check) and `dΔ_rS°/dT = Δ_rC_p/T` (Atkins Topic 3B — to check).
 
-**What is proved.**
-* `neg_RT_log_K` — `Δ_rG° = −R T ln K` holds for the definition (round trip).
-* `vant_hoff` — the general van 't Hoff equation `d ln K/dT = Δ_rH°(T)/(R T²)` for any heat
-  capacity, re-homed on the physics-layer Gibbs–Helmholtz relation.
-* `vantHoffK` (the Stoodfast spec `vant-hoff-equilibrium-constant`, exact form),
-  `vantHoffK_eq` (integral evaluated), `vantHoffK_of_gibbs` (the spec follows from the
-  definitions with constant `Δ_rC_p`), `vantHoffK_unique` (only solution of the van 't Hoff
-  differential equation), `vantHoffK_const_enthalpy` and `tendsto_vantHoffK_dCp` (the
-  `Δ_rC_p → 0` limit, exactly and as a limit).
-* `kirchhoffH` (the spec `kirchhoff-reaction-enthalpy`, exact form), `kirchhoffH_eq`
-  (integral evaluated), `kirchhoffH_unique` (the only `Δ_rH` with `dΔ_rH/dT = Δa + Δb T + Δc/T²`
-  and the given value at `T₀`), `kirchhoffH_const_cp`, `kirchhoffH_zero_cp` (its two limits).
+## Main definitions
 
-**What is assumed.** The definitions above; the heat-capacity change, where it enters, is the
-Maier–Kelley form `Δa + Δb T + Δc/T²` (constant if `Δb = Δc = 0`). No phase change.
-**Not proved.** Activity models and standard-state conventions behind `K`.
+* `lnK`, `equilibriumConstant`: `ln K = −Δ_rG°/(R T)` and `K = exp(ln K)`.
+* `vantHoffK`: the Stoodfast spec `vant-hoff-equilibrium-constant`, exact form.
+* `kirchhoffH`: the spec `kirchhoff-reaction-enthalpy`, exact form.
+
+## Main results
+
+* `neg_RT_log_K`: `Δ_rG° = −R T ln K` holds for the definition (round trip).
+* `vant_hoff`: the general van 't Hoff equation `d ln K/dT = Δ_rH°(T)/(R T²)` for any heat
+  capacity, re-homed on the physics-layer Gibbs–Helmholtz relation.
+* `vantHoffK_eq`: the integral in `vantHoffK` evaluated.
+* `vantHoffK_of_gibbs`: the spec follows from the definitions with constant `Δ_rC_p`.
+* `vantHoffK_unique`: the only solution of the van 't Hoff differential equation.
+* `vantHoffK_const_enthalpy`, `tendsto_vantHoffK_dCp`: the `Δ_rC_p → 0` limit, exactly and
+  as a limit.
+* `kirchhoffH_eq`: the integral in `kirchhoffH` evaluated.
+* `kirchhoffH_unique`: the only `Δ_rH` with `dΔ_rH/dT = Δa + Δb T + Δc/T²` and the given
+  value at `T₀`.
+* `kirchhoffH_const_cp`, `kirchhoffH_zero_cp`: its two limits.
+
+## Assumptions
+
+The definitions above; the heat-capacity change, where it enters, is the Maier–Kelley form
+`Δa + Δb T + Δc/T²` (constant if `Δb = Δc = 0`). No phase change.
+
+## Not proved
+
+Activity models and standard-state conventions behind `K`.
 -/
-import Stoodfast.Physics.Thermodynamics.PhaseEquilibrium
 
 noncomputable section
 

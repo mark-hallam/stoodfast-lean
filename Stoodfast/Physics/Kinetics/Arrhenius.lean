@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.MassAction
 
+/-!
 # Physics layer · kinetics · the Arrhenius law
 
 **Arrhenius law.** `k(T) = A · exp (−E_a / (R T))`, with pre-exponential factor `A > 0`,
@@ -18,12 +23,24 @@ motivation in transition-state theory, not proved here). Lean proves its consist
 IUPAC defining relation `d ln k / d (1/T) = −E_a / R` holds exactly for it, the equivalent
 form `d ln k / dT = E_a / (R T²)`, the two-temperature form, and the units.
 
-What is proved: `arrhenius_log`, `arrhenius_dlnk_dinvT`, `arrhenius_dlnk_dT`,
-`arrhenius_two_temperatures`, `arrhenius_activation_energy_from_two`, `dim_arrhenius_exponent`.
-What is assumed: the law itself, with `A`, `E_a` independent of `T`.
-Not proved: any microscopic derivation (collision or transition-state theory).
+## Main results
+
+* `arrhenius_log`: `ln k = ln A − E_a/(R T)`.
+* `arrhenius_dlnk_dinvT`: the IUPAC defining relation `d ln k / d (1/T) = −E_a / R`.
+* `arrhenius_dlnk_dT`: the equivalent form `d ln k / dT = E_a / (R T²)`.
+* `arrhenius_two_temperatures`: `ln (k₂/k₁) = −(E_a/R)(1/T₂ − 1/T₁)`.
+* `arrhenius_activation_energy_from_two`: `E_a` recovered from rate constants at two
+  temperatures.
+* `dim_arrhenius_exponent`: `E_a/(R T)` is dimensionless.
+
+## Assumptions
+
+The law itself, with `A`, `E_a` independent of `T`.
+
+## Not proved
+
+Any microscopic derivation (collision or transition-state theory).
 -/
-import Stoodfast.Physics.Kinetics.MassAction
 
 noncomputable section
 
@@ -34,6 +51,7 @@ open Real
 /-- **Arrhenius law** `k = A exp (−E_a/(R T))` (Arrhenius 1889; IUPAC Gold Book). -/
 def arrhenius (A Ea R T : ℝ) : ℝ := A * exp (-Ea / (R * T))
 
+/-- The Arrhenius rate constant is positive when `A > 0`. -/
 theorem arrhenius_pos {A Ea R T : ℝ} (hA : 0 < A) : 0 < arrhenius A Ea R T :=
   mul_pos hA (exp_pos _)
 

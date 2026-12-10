@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · nuclear · Gamow theory of alpha-decay half-lives
 
 **Formula (cited definition).** In the WKB (Gamow) model the alpha particle (reduced mass `μ`,
@@ -13,17 +18,21 @@ nuclear radius `R` to the turning point `b = Z_d e²/(2π ε₀ Q)`; with `x = R
 (1929); K. S. Krane, *Introductory Nuclear Physics* (1988), §8.4, to check). The WKB integral
 `∫_R^b √(b/r − 1) dr = b (arccos √x − √(x(1−x)))` is NOT re-derived here.
 
-**What is proved (no `sorry`, no new axioms).** Writing `B(x) = arccos √x − √(x(1 − x))`:
+## Main results
+
+No `sorry`, no new axioms. Writing `B(x) = arccos √x − √(x(1 − x))`:
 * `bracket_thin`: `(π/2 − B(x))/(2√x) → 1` as `x → 0⁺` (the Gamow expansion
-  `B ≈ π/2 − 2√x` behind the Geiger–Nuttall law), and `halfLife_thin`: the ratio of the exact
-  half-life to the spec's thin-nucleus form tends to 1 as `R → 0⁺`.
-* `bracket_top`: `B(x) / ((2/3)(1 − x)^{3/2}) → 1` as `x → 1⁻` (near the barrier top), and
-  `halfLife_top`: the ratio of the exact half-life to the spec's near-top form tends to 1 as
+  `B ≈ π/2 − 2√x` behind the Geiger–Nuttall law).
+* `halfLife_thin`: the ratio of the exact half-life to the spec's thin-nucleus form tends to 1
+  as `R → 0⁺`.
+* `bracket_top`: `B(x) / ((2/3)(1 − x)^{3/2}) → 1` as `x → 1⁻` (near the barrier top).
+* `halfLife_top`: the ratio of the exact half-life to the spec's near-top form tends to 1 as
   `R → b⁻`.
 
-**What is NOT proved.** The WKB derivation; preformation factors; real nuclei.
+## Not proved
+
+The WKB derivation; preformation factors; real nuclei.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -153,6 +162,7 @@ def halfLifeTop (nu mu Q hbar Zd e eps0 R : ℝ) : ℝ :=
   log 2 / nu * exp (2 * √(2 * mu * Q) / hbar * Zd * e ^ 2 / (2 * π * eps0 * Q) * (2 / 3) *
     (1 - 2 * π * eps0 * Q * R / (Zd * e ^ 2)) ^ (3 / 2 : ℝ))
 
+/-- The WKB bracket `B(x) = arccos √x − √(x(1 − x))` is continuous on `ℝ`. -/
 lemma bracket_continuous : Continuous bracket := by
   unfold bracket
   exact (continuous_arccos.comp continuous_sqrt).sub
@@ -163,7 +173,8 @@ theorem halfLife_thin {nu : ℝ} (hnu : nu ≠ 0) (mu Q hbar Zd e eps0 : ℝ) :
     Tendsto (fun R => halfLife nu mu Q hbar Zd e eps0 R / halfLifeThin nu mu Q hbar Zd e eps0 R)
       (𝓝 0) (𝓝 1) := by
   have hx : Continuous (fun R => 2 * π * eps0 * Q * R / (Zd * e ^ 2)) := by fun_prop
-  have hc : Continuous (fun R => exp ((2 * √(2 * mu * Q) / hbar * Zd * e ^ 2 / (2 * π * eps0 * Q)) * (bracket (2 * π * eps0 * Q * R / (Zd * e ^ 2)) -
+  have hc : Continuous (fun R => exp ((2 * √(2 * mu * Q) / hbar * Zd * e ^ 2 /
+      (2 * π * eps0 * Q)) * (bracket (2 * π * eps0 * Q * R / (Zd * e ^ 2)) -
       (π / 2 - 2 * √(2 * π * eps0 * Q * R / (Zd * e ^ 2)))))) := by
     have := bracket_continuous; fun_prop
   have h := hc.tendsto 0
@@ -185,7 +196,8 @@ theorem halfLife_top {nu : ℝ} (hnu : nu ≠ 0) (mu Q hbar Zd e eps0 : ℝ)
   set b := Zd * e ^ 2 / (2 * π * eps0 * Q)
   have hxb : 2 * π * eps0 * Q * b / (Zd * e ^ 2) = 1 := by
     simp only [b]; rw [mul_div_cancel₀ _ hb, div_self hZ]
-  have hc : ContinuousAt (fun R => exp ((2 * √(2 * mu * Q) / hbar * Zd * e ^ 2 / (2 * π * eps0 * Q)) * (bracket (2 * π * eps0 * Q * R / (Zd * e ^ 2)) -
+  have hc : ContinuousAt (fun R => exp ((2 * √(2 * mu * Q) / hbar * Zd * e ^ 2 /
+      (2 * π * eps0 * Q)) * (bracket (2 * π * eps0 * Q * R / (Zd * e ^ 2)) -
       2 / 3 * (1 - 2 * π * eps0 * Q * R / (Zd * e ^ 2)) ^ (3 / 2 : ℝ)))) b := by
     have hx : Continuous (fun R => 2 * π * eps0 * Q * R / (Zd * e ^ 2)) := by fun_prop
     have hr : ContinuousAt (fun R => (1 - 2 * π * eps0 * Q * R / (Zd * e ^ 2)) ^ (3 / 2 : ℝ)) b :=

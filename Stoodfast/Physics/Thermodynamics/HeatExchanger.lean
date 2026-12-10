@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Thermodynamics.SlopeLimits
+import Stoodfast.Physics.Thermodynamics.LinearODE
 
+/-!
 # Physics layer · thermodynamics · heat exchangers: log-mean temperature difference and
 # counter-flow effectiveness
 
@@ -15,21 +21,32 @@ the log-mean temperature difference `(ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂)`.
 The counter-flow effectiveness with `NTU = U A/C_min` and `C_r = C_min/C_max` is
 `ε = (1 − e^{−NTU(1−C_r)})/(1 − C_r e^{−NTU(1−C_r)})` (Incropera et al., Eq. 11.29a — to check).
 
-**What is proved.**
-* `mean_exp_eq_lmtd` — the mean of `ΔT₁ e^{−kx}` over `[0, A]` is the LMTD of its end
-  values (spec `log-mean-temperature-difference`, exact form), and `exp_profile_unique` —
-  `ΔT₁ e^{−kx}` is the only solution of `dΔT/dx = −k ΔT` with `ΔT(0) = ΔT₁` on `x > 0`.
-* LMTD limits: `tendsto_lmtd_balanced` (`LMTD/((ΔT₁+ΔT₂)/2) → 1` as `ΔT₁ → ΔT₂`) and
-  `tendsto_lmtd_pinched` (`LMTD/(ΔT₁/ln(ΔT₁/ΔT₂)) → 1` as `ΔT₂ → 0⁺`).
-* Effectiveness limits (spec `effectiveness-ntu-counterflow`): `tendsto_effectiveness_small`
-  (`ε/NTU → 1` as `NTU → 0`, `C_r ≠ 1`) and `tendsto_effectiveness_large`
-  (`ε → 1` as `NTU → ∞`, `0 ≤ C_r < 1`).
+## Main definitions
 
-**What is assumed.** Constant `U` and heat-capacity rates; the exponential profile.
-**Not proved.** The derivation of the effectiveness formula from the counter-flow equations.
+* `lmtd`: the log-mean temperature difference `(ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂)`.
+* `effectivenessCF`: the counter-flow effectiveness `ε(NTU, C_r)`.
+
+## Main results
+
+* `mean_exp_eq_lmtd`: the mean of `ΔT₁ e^{−kx}` over `[0, A]` is the LMTD of its end
+  values (spec `log-mean-temperature-difference`, exact form).
+* `exp_profile_unique`: `ΔT₁ e^{−kx}` is the only solution of `dΔT/dx = −k ΔT` with
+  `ΔT(0) = ΔT₁` on `x > 0`.
+* `tendsto_lmtd_balanced`: `LMTD/((ΔT₁+ΔT₂)/2) → 1` as `ΔT₁ → ΔT₂`.
+* `tendsto_lmtd_pinched`: `LMTD/(ΔT₁/ln(ΔT₁/ΔT₂)) → 1` as `ΔT₂ → 0⁺`.
+* `tendsto_effectiveness_small`: `ε/NTU → 1` as `NTU → 0` (`C_r ≠ 1`; spec
+  `effectiveness-ntu-counterflow`).
+* `tendsto_effectiveness_large`: `ε → 1` as `NTU → ∞` (`0 ≤ C_r < 1`; spec
+  `effectiveness-ntu-counterflow`).
+
+## Assumptions
+
+Constant `U` and heat-capacity rates; the exponential profile.
+
+## Not proved
+
+The derivation of the effectiveness formula from the counter-flow equations.
 -/
-import Stoodfast.Physics.Thermodynamics.SlopeLimits
-import Stoodfast.Physics.Thermodynamics.LinearODE
 
 noncomputable section
 

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Physics layer · statistical mechanics · the Fermi–Dirac integrals
 
 Fermions (electrons, for example) in thermal equilibrium occupy a state of reduced energy
@@ -19,14 +24,14 @@ This is the convention of Nullius (`fermi(j, eta)`) and of J. McDougall and E. C
 *Phil. Trans. R. Soc. A* 237, 67 (1938). The *normalised* integral is `F_j / Γ(j+1)`
 (J. S. Blakemore, *Solid-State Electron.* 25, 1067 (1982)).
 
-Main results of this file:
-* `fermi_integrableOn` — the integral converges for `j > −1`.
-* `fermi_pos` — `F_j(η) > 0`.
-* `moment_occ_deriv` — `∫₀^∞ x^a · (−∂f/∂x) dx = a · F_{a−1}(η)` for `a > 0` (integration by
+## Main results
+
+* `fermi_integrableOn`: the integral converges for `j > −1`.
+* `fermi_pos`: `F_j(η) > 0`.
+* `moment_occ_deriv`: `∫₀^∞ x^a · (−∂f/∂x) dx = a · F_{a−1}(η)` for `a > 0` (integration by
   parts; `−∂f/∂x = f(1 − f)`).
-* `fermi_hasDerivAt` — `dF_j/dη = j · F_{j−1}` for `j > 0`.
+* `fermi_hasDerivAt`: `dF_j/dη = j · F_{j−1}` for `j > 0`.
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -42,14 +47,17 @@ def occ (η x : ℝ) : ℝ := 1 / (1 + exp (x - η))
 `F_j(η) = ∫₀^∞ x^j / (1 + exp(x − η)) dx`. -/
 def fermi (j η : ℝ) : ℝ := ∫ x in Ioi (0:ℝ), x ^ j * occ η x
 
+/-- The Fermi–Dirac occupation is positive. -/
 lemma occ_pos (η x : ℝ) : 0 < occ η x := by unfold occ; positivity
 
+/-- Boltzmann tail bound: `occ η x ≤ exp η · exp(−x)`. -/
 lemma occ_le_exp (η x : ℝ) : occ η x ≤ exp η * exp (-x) := by
   unfold occ
   rw [div_le_iff₀ (by have := exp_pos (x - η); linarith), ← exp_add]
   have : exp (η + -x) * exp (x - η) = 1 := by rw [← exp_add]; ring_nf; exact exp_zero
   nlinarith [exp_pos (η + -x), exp_pos (x - η)]
 
+/-- The Fermi–Dirac occupation is at most `1`. -/
 lemma occ_le_one (η x : ℝ) : occ η x ≤ 1 := by
   unfold occ; rw [div_le_one (by positivity)]; linarith [exp_pos (x - η)]
 
@@ -75,6 +83,7 @@ lemma occ_hasDerivAt_x (η x : ℝ) :
   field_simp
   ring
 
+/-- The Fermi–Dirac occupation is continuous in `x`. -/
 lemma occ_continuous (η : ℝ) : Continuous (fun x => occ η x) := by
   unfold occ
   exact continuous_const.div (continuous_const.add (continuous_exp.comp
@@ -82,7 +91,7 @@ lemma occ_continuous (η : ℝ) : Continuous (fun x => occ η x) := by
 
 /-- Integrability of `x^a · exp(−x)`-dominated integrands on `(0, ∞)` for `a > −1`. -/
 lemma integrableOn_of_le_gamma {f : ℝ → ℝ} {a C : ℝ} (ha : -1 < a)
-    (hf : ContinuousOn f (Ioi 0)) (hb : ∀ x ∈ Ioi (0:ℝ), |f x| ≤ C * (exp (-x) * x ^ a)) :
+    (hf : ContinuousOn f (Ioi 0)) (hb : ∀ x ∈ Ioi (0 : ℝ), |f x| ≤ C * (exp (-x) * x ^ a)) :
     IntegrableOn f (Ioi 0) := by
   have hg : IntegrableOn (fun x => C * (exp (-x) * x ^ a)) (Ioi 0) := by
     have h := (GammaIntegral_convergent (s := a + 1) (by linarith)).const_mul C
@@ -264,6 +273,7 @@ theorem fermi_pos (j η : ℝ) (hj : -1 < j) : 0 < fermi j η := by
     exact (mul_pos (rpow_pos_of_pos hx j) (occ_pos η x)).le
   · exact fermi_integrableOn j η hj
 
+/-- `F_j(η) ≠ 0` for `j > −1`. -/
 theorem fermi_ne_zero (j η : ℝ) (hj : -1 < j) : fermi j η ≠ 0 := (fermi_pos j η hj).ne'
 
 end Stoodfast.Physics.FermiDirac

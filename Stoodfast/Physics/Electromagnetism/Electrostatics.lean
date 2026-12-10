@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Dimension
 
+/-!
 # Physics layer · electromagnetism · symmetric electrostatics (modest scope)
 
 **Scope.** The full Maxwell equations (vector fields, divergence theorem, boundary-value
@@ -15,23 +20,34 @@ Sources: D. J. Griffiths, *Introduction to Electrodynamics*, 4th ed. (Cambridge,
 example 2.11 (capacitors; numbers to check); J. D. Jackson, *Classical Electrodynamics*,
 3rd ed. (Wiley, 1999), §1.3–1.5 and §1.13.
 
-**What is proved.**
+## Main definitions
+
+* `coulombField`, `coulombPotential`: the point-charge field and potential.
+* `lineField`: the field of an infinite line charge.
+* `sheetField`: the field of an infinite charged sheet.
+
+## Main results
+
 * `gauss_sphere`: the Coulomb field `E = q/(4π ε r²)` has flux `4π r² E = q/ε` through every
   sphere (Gauss's law in spherical symmetry, as an identity).
 * `coulombPotential_hasDerivAt`: `V = q/(4π ε r)` satisfies `−dV/dr = E`.
 * `sphere_capacitance`: an isolated sphere of radius `R` has `C = q / V(R) = 4π ε R`.
-* `gauss_line`, `line_potentialDifference`: the line-charge field `λ/(2π ε r)` has flux `λ/ε`
-  per unit length and `∫_a^b E dr = λ/(2π ε) ln(b/a)`; `coaxial_capacitance`:
-  `C/ℓ = 2π ε / ln(b/a)`.
+* `gauss_line`: the line-charge field `λ/(2π ε r)` has flux `λ/ε` per unit length.
+* `line_potentialDifference`: `∫_a^b E dr = λ/(2π ε) ln(b/a)` for the line-charge field.
+* `coaxial_capacitance`: a coaxial capacitor has `C/ℓ = 2π ε / ln(b/a)`.
 * `parallelPlate_capacitance`: with the sheet field `E = σ/ε` and `V = E d`, `C = Q/V = ε A/d`.
-* Units: `dim_coulombField`, `dim_capacitance`.
+* `dim_coulombField`: the Coulomb field has the dimension of an electric field.
+* `dim_capacitance`: `ε A/d` has the dimension of a capacitance.
 
-**What is assumed.** The symmetric field formulas above (definitions); linear isotropic
-medium of permittivity `ε > 0`.
+## Assumptions
 
-**Not proved.** Maxwell's equations in general; fringing fields; anything time-dependent.
+The symmetric field formulas above (definitions); linear isotropic medium of permittivity
+`ε > 0`.
+
+## Not proved
+
+Maxwell's equations in general; fringing fields; anything time-dependent.
 -/
-import Stoodfast.Units.Dimension
 
 noncomputable section
 

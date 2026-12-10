@@ -1,27 +1,39 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Mechanics.Newton
 
+/-!
 # Mechanics specs solved as model equations: a body falling with quadratic drag, and the
 # capstan (belt-friction) equation
 
-**What is proved (spec by spec).**
-* `falling-body-quadratic-drag` (solves-model, unique): with terminal speed `v_t`, the motion
-  `x = v_t**2/g*log(cosh(g*t/v_t))`, `v = v_t tanh(g t/v_t)` obeys Newton's second law
-  `ẍ = g (1 − ẋ²/v_t²)` (`falling_solves`) from rest at the origin, and every solution from
-  rest at the origin equals it on any time interval `[0, T]` (`falling_unique`, by
-  Grönwall's inequality). Limits: `x/(g t²/2) → 1` as `t → 0⁺` (free fall) and
-  `x − (v_t t − (v_t²/g) log 2) → 0` as `t → ∞` (terminal speed).
-* `capstan-belt-friction` (solves-model, unique): the tension along the wrap with
-  `dT/dθ = μ T` (Euler–Eytelwein) is `T(θ) = T(0) exp(μ θ)` and nothing else, so
-  `T2/T1 = exp(mu*theta)`; limits `exp(x) = 1 + x + o(x)` (small `μ θ`) and
-  `exp(μ θ) → 1` as `μ → 0`.
+## Main results
 
-**Assumed.** The drag law `F = −m g v²/v_t²` (quadratic drag, constant `g`), and the belt
+Spec `falling-body-quadratic-drag` (solves-model, unique): with terminal speed `v_t`, the motion
+`x = v_t**2/g*log(cosh(g*t/v_t))`, `v = v_t tanh(g t/v_t)`:
+* `falling_solves`: obeys Newton's second law `ẍ = g (1 − ẋ²/v_t²)` from rest at the origin.
+* `falling_unique`: every solution from rest at the origin equals it on any time interval
+  `[0, T]` (by Grönwall's inequality, `linear_unique`).
+* `falling_early`: `x/(g t²/2) → 1` as `t → 0⁺` (free fall).
+* `falling_late`: `x − (v_t t − (v_t²/g) log 2) → 0` as `t → ∞` (terminal speed).
+
+Spec `capstan-belt-friction` (solves-model, unique):
+* `capstan`: the tension along the wrap with `dT/dθ = μ T` (Euler–Eytelwein) is
+  `T(θ) = T(0) exp(μ θ)` and nothing else, so `T2/T1 = exp(mu*theta)`.
+* `capstan_small`: `exp(x) = 1 + x + o(x)` (small `μ θ`).
+* `capstan_frictionless`: `exp(μ θ) → 1` as `μ → 0`.
+
+## Assumptions
+
+The drag law `F = −m g v²/v_t²` (quadratic drag, constant `g`), and the belt
 element balance `dT = μ T dθ` at impending slip.
 
-**Not proved.** That real bodies or belts obey these laws.
+## Not proved
+
+That real bodies or belts obey these laws.
 -/
-import Stoodfast.Physics.Mechanics.Newton
 
 noncomputable section
 
@@ -30,7 +42,8 @@ namespace Stoodfast.Fields.Mechanics
 open Real Set Filter Topology Stoodfast.Physics.Mechanics
 
 /-- A linear uniqueness lemma: on `[0, T]`, if `f(0) = 0` and `f' = h f` with `|h| ≤ K`, then
-`f = 0` (Grönwall's inequality, as in Mathlib's `eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right`). -/
+`f = 0` (Grönwall's inequality, as in Mathlib's
+`eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right`). -/
 theorem linear_unique {f f' h : ℝ → ℝ} {K T : ℝ}
     (hf : ∀ t ∈ Icc 0 T, HasDerivAt f (f' t) t) (hlin : ∀ t ∈ Icc 0 T, f' t = h t * f t)
     (hK : ∀ t ∈ Icc 0 T, |h t| ≤ K) (h0 : f 0 = 0) : ∀ t ∈ Icc 0 T, f t = 0 := by
@@ -56,6 +69,7 @@ def fallDistance (g v_t t : ℝ) : ℝ := v_t ^ 2 / g * log (cosh (g * t / v_t))
 /-- The speed, `v_t tanh(g t/v_t)`. -/
 def fallSpeed (g v_t t : ℝ) : ℝ := v_t * tanh (g * t / v_t)
 
+/-- The derivative of `tanh` at `x` is `1/cosh² x`. -/
 theorem hasDerivAt_tanh' (x : ℝ) : HasDerivAt tanh (1 / cosh x ^ 2) x := by
   have h := (hasDerivAt_sinh x).div (hasDerivAt_cosh x) (cosh_pos x).ne'
   have e : (sinh / cosh) = tanh := by funext y; simp [tanh_eq_sinh_div_cosh]

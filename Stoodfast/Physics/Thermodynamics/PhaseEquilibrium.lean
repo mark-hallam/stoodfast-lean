@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Thermodynamics.GibbsHelmholtz
+import Stoodfast.Physics.Thermodynamics.SlopeLimits
 
+/-!
 # Physics layer · thermodynamics · liquid–vapour equilibrium
 
 **Clausius–Clapeyron.** A liquid is in equilibrium with its vapour when the two molar Gibbs
@@ -23,24 +29,41 @@ Gibbs–Helmholtz relation, the Clausius–Clapeyron equation `d ln p/dT = L(T)/
 by `V_m · 2γ/r`, and equality with the perfect-gas vapour gives
 `R T ln(p/p₀) = 2 γ V_m / r` (Atkins Topic 5B? — to check; any surface-chemistry text).
 
-**What is proved.**
-* `log_pressure_of_coexistence`, `clausius_clapeyron` — the differential equation from equal
-  chemical potentials (for any heat-capacity function).
-* `vapourPressureCC` (the Stoodfast spec's exact integral form), `vapourPressureCC_eq`
-  (integral evaluated), `vapourPressure_of_coexistence` (the spec's formula follows from
-  equal chemical potentials with `L(T) = L₀ + ΔC_p (T − T₀)`), and
-  `clausius_clapeyron_unique` (it is the only solution of the differential equation).
-* Limits: `vapourPressureCC_const_latent` (`ΔC_p = 0` gives
-  `p₀ exp(−(L₀/R)(1/T − 1/T₀))`), `tendsto_vapourPressureCC_dCp` (continuity as `ΔC_p → 0`),
-  `vapourPressureCC_near_ref` (`p − p₀(1 + L₀(T − T₀)/(R T₀²)) = o(T − T₀)`).
-* Kelvin: `kelvin_of_equilibrium`, `kelvin_flat` (`p → p₀` as `r → ∞`),
-  `kelvin_large_droplet` (`(p − p₀)/(p₀ · 2γV_m/(rRT)) → 1` as `r → ∞`).
+## Main definitions
 
-**What is assumed.** The models above, stated as hypotheses or definitions.
-**Not proved.** Non-ideal vapour, finite liquid volume, curvature dependence of `γ`.
+* `ccExponent`: the closed-form exponent of the integrated Clausius–Clapeyron law.
+* `vapourPressureCC`: the Stoodfast spec's exact integral form of the vapour pressure.
+* `kelvinPressure`: `p₀ exp(2 γ V_m/(r R T))`.
+
+## Main results
+
+* `log_pressure_of_coexistence`: equal chemical potentials `μ_liq = μ°_vap + R T ln(p/p°)`
+  give `ln p = ln p° − (μ°_vap − μ_liq)/(R T)`.
+* `clausius_clapeyron`: the differential equation `d ln p/dT = L(T)/(R T²)` from equal
+  chemical potentials (for any heat-capacity function).
+* `vapourPressureCC_eq`: the spec's integral evaluated, `p = p₀ exp(ccExponent)`.
+* `ccExponent_hasDerivAt`: the exponent has derivative `(L₀ + ΔC_p (T − T₀))/(R T²)`.
+* `vapourPressure_of_coexistence`: the spec's formula follows from equal chemical
+  potentials with `L(T) = L₀ + ΔC_p (T − T₀)`.
+* `clausius_clapeyron_unique`: it is the only solution of the differential equation.
+* `vapourPressureCC_const_latent`: `ΔC_p = 0` gives `p₀ exp(−(L₀/R)(1/T − 1/T₀))`.
+* `tendsto_vapourPressureCC_dCp`: continuity as `ΔC_p → 0`.
+* `vapourPressureCC_near_ref`: `p − p₀(1 + L₀(T − T₀)/(R T₀²)) = o(T − T₀)`.
+* `kelvin_of_equilibrium`: from `R T ln(p/p₀) = V_m · 2γ/r` (equal chemical potentials),
+  `p = p₀ exp(2 γ V_m/(r R T))`.
+* `kelvin_flat`: `p → p₀` as `r → ∞`.
+* `kelvin_large_droplet`: `(p − p₀)/(p₀ · 2γV_m/(rRT)) → 1` as `r → ∞`.
+* `dim_latent_over_RT`: `L/(R T)` is dimensionless.
+* `dim_kelvin_exponent`: the Kelvin exponent `2 γ V_m/(r R T)` is dimensionless.
+
+## Assumptions
+
+The models above, stated as hypotheses or definitions.
+
+## Not proved
+
+Non-ideal vapour, finite liquid volume, curvature dependence of `γ`.
 -/
-import Stoodfast.Physics.Thermodynamics.GibbsHelmholtz
-import Stoodfast.Physics.Thermodynamics.SlopeLimits
 
 noncomputable section
 
@@ -87,15 +110,18 @@ theorem vapourPressureCC_eq (p₀ L₀ dCp R T₀ T : ℝ) (hR : R ≠ 0) (hT₀
     vapourPressureCC p₀ L₀ dCp R T₀ T = p₀ * exp (ccExponent R L₀ dCp T₀ T) := by
   rw [vapourPressureCC, integral_linear_enthalpy_div_sq R L₀ dCp T₀ T hR hT₀ hT, ccExponent]
 
+/-- The exponent vanishes at the reference temperature: `ccExponent … T₀ T₀ = 0`. -/
 theorem ccExponent_self (R L₀ dCp T₀ : ℝ) (hT₀ : T₀ ≠ 0) : ccExponent R L₀ dCp T₀ T₀ = 0 := by
   simp [ccExponent, div_self hT₀]
 
+/-- `d/dT ccExponent = (L₀ + ΔC_p (T − T₀))/(R T²)` for `T, T₀ > 0`: the exponent solves the
+Clausius–Clapeyron equation with a linear latent heat. -/
 theorem ccExponent_hasDerivAt (R L₀ dCp T₀ T : ℝ) (hR : R ≠ 0) (hT₀ : 0 < T₀) (hT : 0 < T) :
     HasDerivAt (ccExponent R L₀ dCp T₀) ((L₀ + dCp * (T - T₀)) / (R * T ^ 2)) T := by
   have hd : HasDerivAt (fun x => x / T₀) (1 / T₀) T := (hasDerivAt_id' T).div_const T₀
   have h := ((((hasDerivAt_inv hT.ne').neg).const_add (1 / T₀)).const_mul (L₀ / R)).add
-    ((((hd.log (div_pos hT hT₀).ne').add ((hasDerivAt_inv hT.ne').const_mul T₀)).sub_const 1).const_mul
-      (dCp / R))
+    ((((hd.log (div_pos hT hT₀).ne').add
+      ((hasDerivAt_inv hT.ne').const_mul T₀)).sub_const 1).const_mul (dCp / R))
   have hev : ccExponent R L₀ dCp T₀ =
       fun x => L₀ / R * (1 / T₀ + -x⁻¹) + dCp / R * (log (x / T₀) + T₀ * x⁻¹ - 1) := by
     funext x; simp only [ccExponent]; ring
@@ -195,6 +221,7 @@ theorem kelvin_of_equilibrium {p p₀ γ Vm r R T : ℝ} (hp : 0 < p) (hp₀ : 0
   rw [← hl, exp_log (div_pos hp hp₀)]
   field_simp
 
+/-- The Kelvin exponent `2 γ V_m/(r R T)` tends to `0` as `r → ∞`. -/
 theorem tendsto_kelvin_exponent (γ Vm R T : ℝ) :
     Tendsto (fun r => 2 * γ * Vm / (r * R * T)) atTop (𝓝 0) := by
   have h := tendsto_inv_atTop_zero.const_mul (2 * γ * Vm / (R * T))

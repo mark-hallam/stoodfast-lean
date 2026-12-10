@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Mechanics spec: sag of a hanging cable (catenary)
 
 **What this file says.** The spec `catenary-cable-sag` gives the mid-span sag of a uniform
@@ -11,17 +16,22 @@ cable of length `L + dS` hung between supports `L` apart at equal height:
 (`x = L/(2a)`, `a` the catenary parameter; J. Bernoulli, C. Huygens and G. W. Leibniz, Acta
 Eruditorum (1691)).
 
-**What is proved.**
-* `sinhc_strictMonoOn`: `ψ(x) = sinh x/x` is strictly increasing on `(0, ∞)`; with
-  `sinhc_root_existsUnique`, for every `dS/L > 0` the spec's equation has exactly one positive
-  root (well-posedness);
-* `catenary_taut`: `d/√(3 L dS/8) → 1` as `dS → 0⁺` (parabolic sag);
+## Main results
+
+* `sinhc_strictMonoOn`: `ψ(x) = sinh x/x` is strictly increasing on `(0, ∞)`.
+* `sinhc_root_existsUnique`: for every `dS/L > 0` the spec's equation has exactly one positive
+  root (well-posedness).
+* `catenary_taut`: `d/√(3 L dS/8) → 1` as `dS → 0⁺` (parabolic sag).
 * `catenary_slack`: `d/((L + dS)/2) → 1` as `dS → ∞` (two nearly vertical strands).
 
-**Assumed.** The spec's closed form (from the catenary `y = a cosh(x/a)`).
-**Not proved.** The derivation of the catenary from the cable's equilibrium.
+## Assumptions
+
+The spec's closed form (from the catenary `y = a cosh(x/a)`).
+
+## Not proved
+
+The derivation of the catenary from the cable's equilibrium.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -54,12 +64,14 @@ theorem sinh_ge {x : ℝ} (hx : 0 ≤ x) : (x + x ^ 2 / 2) / 2 ≤ sinh x := by
   have h2 : exp (-x) ≤ 1 := exp_le_one_iff.2 (by linarith)
   linarith
 
+/-- For `x > 0`, `ψ'(x) = (x cosh x − sinh x)/x²`. -/
 theorem sinhc_hasDerivAt {x : ℝ} (hx : 0 < x) :
     HasDerivAt sinhc ((x * cosh x - sinh x) / x ^ 2) x := by
   have h := (hasDerivAt_sinh x).div (hasDerivAt_id x) hx.ne'
   refine h.congr_deriv ?_
   simp only [id]; ring
 
+/-- `ψ(x) = sinh x/x` is strictly increasing on `(0, ∞)`. -/
 theorem sinhc_strictMonoOn : StrictMonoOn sinhc (Ioi 0) := by
   apply strictMonoOn_of_deriv_pos (convex_Ioi 0)
   · intro x hx; exact (sinhc_hasDerivAt hx).continuousAt.continuousWithinAt
@@ -79,6 +91,7 @@ theorem sinhc_tendsto_one : Tendsto sinhc (𝓝[>] 0) (𝓝 1) := by
   filter_upwards with x
   unfold sinhc; rw [div_eq_inv_mul]
 
+/-- `ψ(x) > 1` for `x > 0`. -/
 theorem one_lt_sinhc {x : ℝ} (hx : 0 < x) : 1 < sinhc x := by
   unfold sinhc
   rw [one_lt_div hx]
@@ -118,8 +131,9 @@ theorem sinhc_root_existsUnique {ρ : ℝ} (hρ : 0 < ρ) :
 def catRoot (ρ : ℝ) : ℝ :=
   if h : 0 < ρ then Classical.choose (sinhc_root_existsUnique h).exists else 0
 
+/-- For `ρ > 0`, the root `x(ρ)` is positive and satisfies `ψ(x(ρ)) = 1 + ρ`. -/
 theorem catRoot_spec {ρ : ℝ} (hρ : 0 < ρ) : 0 < catRoot ρ ∧ sinhc (catRoot ρ) = 1 + ρ := by
-  unfold catRoot; rw [dif_pos hρ]
+  unfold catRoot; rw [dite_eq_left hρ]
   obtain ⟨h1, h2⟩ := Classical.choose_spec (sinhc_root_existsUnique hρ).exists
   refine ⟨h1, ?_⟩
   have hpos : 0 < sinhc (Classical.choose (sinhc_root_existsUnique hρ).exists) :=
@@ -215,7 +229,8 @@ theorem catenary_taut {L : ℝ} (hL : 0 < L) :
     Tendsto (fun dS => catSag L dS / √(3 * L * dS / 8)) (𝓝[>] 0) (𝓝 1) := by
   have hρ : Tendsto (fun dS => dS / L) (𝓝[>] 0) (𝓝[>] 0) := by
     apply tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-    · have := ((continuous_id.div_const L).tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0:ℝ)))
+    · have := ((continuous_id.div_const L).tendsto 0).mono_left
+        (nhdsWithin_le_nhds (s := Ioi (0:ℝ)))
       simpa using this
     · filter_upwards [self_mem_nhdsWithin] with d hd
       exact Set.mem_Ioi.2 (div_pos hd hL)

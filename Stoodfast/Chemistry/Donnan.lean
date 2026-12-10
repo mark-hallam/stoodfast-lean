@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Chemistry.Electrolyte
 
+/-!
 # Chemistry layer · the Donnan membrane potential
 
 A charged membrane (fixed negative charge `X`, monovalent equivalents per unit pore volume)
@@ -19,15 +24,22 @@ Source: F. G. Donnan, *Z. Elektrochem.* 17 (1911) 572; T. Teorell, *Prog. Biophy
 305; Bard and Faulkner, *Electrochemical Methods*, 2nd ed. (Wiley, 2001), section 2.3
 (liquid-junction and membrane potentials) (section to check).
 
-What is proved:
-* `spec_donnan_iff` — electroneutrality with Boltzmann-distributed ions holds **if and only
+## Main results
+
+* `spec_donnan_iff`: electroneutrality with Boltzmann-distributed ions holds **if and only
   if** `ψ` equals the spec's expression (existence and uniqueness at once).
-* `spec_donnan_dilute` — `ψ / (−(RT/F) ln(X/c_s)) → 1` as `c_s → 0⁺` (strong exclusion).
-* `spec_donnan_concentrated` — `ψ / (−(RT/F) X/(2c_s)) → 1` as `c_s → ∞` (weak membrane).
-What is assumed: ideal (activity = concentration) mobile ions, a uniform membrane potential,
-complete dissociation of the fixed groups. Not proved: activity corrections, osmotic effects.
+* `spec_donnan_dilute`: `ψ / (−(RT/F) ln(X/c_s)) → 1` as `c_s → 0⁺` (strong exclusion).
+* `spec_donnan_concentrated`: `ψ / (−(RT/F) X/(2c_s)) → 1` as `c_s → ∞` (weak membrane).
+
+## Assumptions
+
+Ideal (activity = concentration) mobile ions, a uniform membrane potential, complete
+dissociation of the fixed groups.
+
+## Not proved
+
+Activity corrections, osmotic effects.
 -/
-import Stoodfast.Chemistry.Electrolyte
 
 noncomputable section
 
@@ -102,7 +114,7 @@ theorem tendsto_arsinh_div_log : Tendsto (fun y => arsinh y / log (2 * y)) atTop
       rw [← sqrt_mul (sq_nonneg _), sqrt_sq hy0.le]
       congr 1; field_simp; ring
     rw [this]; ring
-  show 1 + _ * (log (2 * y))⁻¹ = _
+  change 1 + _ * (log (2 * y))⁻¹ = _
   rw [hsplit]
   generalize log (2 * y) = L at hlog ⊢
   generalize log ((1 + sqrt (1 + (y⁻¹) ^ 2)) / 2) = M

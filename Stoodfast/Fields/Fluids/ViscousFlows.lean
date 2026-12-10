@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Continuum.CircularCouette
+import Stoodfast.Physics.Continuum.UnidirectionalFlow
 
+/-!
 # Fields · fluids · slow viscous flows built on the unidirectional-flow root
 
 Three specs, each tied to the continuum-mechanics root
@@ -23,16 +29,32 @@ Three specs, each tied to the continuum-mechanics root
    *Limit only*: `Q / (h³ w G/(12 μ)) → 1` as `w → ∞` (wide duct: plane Poiseuille flow per unit
    width, root `planePoiseuille_flowRate_eq`, times `w`).
 
-**Assumed.** The root models (definitions); for Washburn: fully developed Poiseuille flow behind
+## Main results
+
+* `couetteTorque_derived`: every no-slip circular Couette solution transmits the spec torque
+  across every cylinder of the gap.
+* `couetteTorque_thinGap`, `couetteTorque_wideGap`: the thin-gap (`r₂ → r₁⁺`) and wide-gap
+  (`r₂ → ∞`) limits of the torque.
+* `washburn_time_eq`: along every Washburn solution, the elapsed time is the spec expression
+  of the reached height.
+* `washburn_early`, `washburn_late`: the early-time (`x → 0⁺`) and late-time (`x → 1⁻`)
+  limits of the Washburn time.
+* `ductFlowRate_wide`: the wide-duct limit `Q / (h³ w G/(12 μ)) → 1` as `w → ∞`.
+* `duct_leading_eq_plane`: the leading term of the duct flow rate is the plane Poiseuille
+  flow rate times `w`.
+
+## Assumptions
+
+The root models (definitions); for Washburn: fully developed Poiseuille flow behind
 the meniscus, no inertia, constant contact angle (Lucas 1918, Washburn 1921; with gravity:
 N. Fries and M. Dreyer, *J. Colloid Interface Sci.* 320 (2008) 259, to check).
 
-**Not proved.** The rectangular-duct series itself (the 2D Poisson problem is not formalised) and
+## Not proved
+
+The rectangular-duct series itself (the 2D Poisson problem is not formalised) and
 its second (side-wall) limit; stability of Couette flow (Taylor vortices); the Washburn model's
 derivation beyond the stated momentum balance.
 -/
-import Stoodfast.Physics.Continuum.CircularCouette
-import Stoodfast.Physics.Continuum.UnidirectionalFlow
 
 noncomputable section
 
@@ -160,9 +182,13 @@ theorem washburnTime_hasDerivAt {μ γ θ ρ g r h : ℝ} (hμ : 0 < μ) (hρ : 
 `t > 0`, and rises at the Poiseuille mean speed `dh/dt = riseSpeed(h)` for `0 < t < t₁`
 (Washburn 1921 with the hydrostatic term; Fries & Dreyer 2008, to check). -/
 structure WashburnSolution (μ γ θ ρ g r t₁ : ℝ) (h : ℝ → ℝ) : Prop where
+  /-- The height is continuous on `[0, t₁]`. -/
   cont : ContinuousOn h (Icc 0 t₁)
+  /-- The column starts empty: `h(0) = 0`. -/
   start : h 0 = 0
+  /-- The height stays in `[0, h_eq)` on `[0, t₁]`. -/
   range : ∀ t ∈ Icc 0 t₁, 0 ≤ h t ∧ h t < jurinHeight γ θ ρ g r
+  /-- For `0 < t < t₁` the height is positive and rises at the Poiseuille mean speed. -/
   ode : ∀ t ∈ Ioo 0 t₁, 0 < h t ∧ HasDerivAt h (riseSpeed μ γ θ ρ g r (h t)) t
 
 /-- **Solves the model.** Along every Washburn solution, the elapsed time is the spec expression
@@ -185,7 +211,7 @@ theorem washburn_time_eq {μ γ θ ρ g r t₁ : ℝ} (hμ : 0 < μ) (hρ : 0 < 
     intro t ht
     have := (hs.range t ht).2
     have : h t / H < 1 := by rw [div_lt_one hH0]; exact this
-    show (1:ℝ) - h t / H ≠ 0
+    change (1:ℝ) - h t / H ≠ 0
     exact (sub_pos.2 this).ne'
   -- `F' = 0` inside.
   have hFd : ∀ t ∈ Ioo 0 t₁, HasDerivAt F 0 t := by
@@ -315,7 +341,8 @@ theorem ductFlowRate_wide {h μ G : ℝ} (hh : 0 < h) (hμ : μ ≠ 0) (hG : G �
     Tendsto (fun w => ductFlowRate h w μ G / (h ^ 3 * w * G / (12 * μ))) atTop (𝓝 1) := by
   set B := ∑' j : ℕ, 1 / ((2 * (j : ℝ) + 1) ^ 5)
   have hcorr : Tendsto (fun w => 192 * h / (π ^ 5 * w) * ductSeries h w) atTop (𝓝 0) := by
-    have hw : Tendsto (fun w : ℝ => 192 * h / π ^ 5 * B * w⁻¹) atTop (𝓝 (192 * h / π ^ 5 * B * 0)) :=
+    have hw : Tendsto (fun w : ℝ => 192 * h / π ^ 5 * B * w⁻¹) atTop
+        (𝓝 (192 * h / π ^ 5 * B * 0)) :=
       tendsto_const_nhds.mul tendsto_inv_atTop_zero
     rw [mul_zero] at hw
     apply squeeze_zero_norm' _ hw

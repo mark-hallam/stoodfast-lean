@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Units.Constants
 
+/-!
 # Heat capacity of an Einstein solid (feasibility formalisation)
 
 **What the formula says.** A crystal is modelled as `3N` independent quantum harmonic
@@ -11,31 +16,41 @@ capacity at constant volume is
 
 where `R = N_A k` is the molar gas constant.
 
-**What is proved here (no `sorry`, no new axioms).**
-* (a) `partitionFunction_eq`: the canonical partition function of one oscillator,
+## Main results
+
+No `sorry`, no new axioms.
+
+* `partitionFunction_eq`: the canonical partition function of one oscillator,
   `Z = Σₙ exp(−β Eₙ)`, sums (geometric series) to `e^{−βħω/2} / (1 − e^{−βħω})`.
-* (b) `meanEnergy_eq`: the mean energy, *defined* as `U = −∂ ln Z / ∂β`, equals
+* `meanEnergy_eq`: the mean energy, *defined* as `U = −∂ ln Z / ∂β`, equals
   `ħω (1/2 + 1/(e^{βħω} − 1))` (Planck's oscillator energy plus the zero-point energy).
   The derivative route was used (not the Boltzmann-weighted average).
-* (c) `hasDerivAt_molarEnergy`, `heatCapacity_eq`: the temperature derivative of the
+* `hasDerivAt_molarEnergy`, `heatCapacity_eq`: the temperature derivative of the
   molar energy `3 N_A U(β = 1/(kT))` is `3 R x² eˣ/(eˣ − 1)²` with `R = N_A k`, `x = Θ_E/T`.
-* (d) `dulong_petit`: `C_V → 3R` as `T → ∞`.
-* (e) `dim_x`, `dim_hbarω_over_kT`, `dim_cv`, `cvQ_val`: `Θ_E/T` and `ħω/(kT)` are
+* `dulong_petit`: `C_V → 3R` as `T → ∞`.
+* `dim_x`, `dim_hbarω_over_kT`, `dim_cv`, `cvQ_val`: `Θ_E/T` and `ħω/(kT)` are
   dimensionless, and the formula has the dimension of a molar heat capacity
   (J K⁻¹ mol⁻¹, `Dim.molarEntropy`).
 
-**What is assumed (as definitions or hypotheses, never axioms).** The energy levels
+## Assumptions
+
+As definitions or hypotheses, never axioms: the energy levels
 `Eₙ = (n + 1/2) ħω`; the canonical ensemble `Z = Σ exp(−βEₙ)` with `β = 1/(kT)`;
 `U = −∂ ln Z/∂β`; the Einstein model (3N_A independent identical oscillators per mole);
 `C_V = ∂U/∂T` at fixed volume (ω does not depend on T); positivity `ħω > 0`, `k > 0`, `T > 0`.
 
-**What is NOT proved.** That a real crystal behaves like this model (it does not at low
+## Not proved
+
+That a real crystal behaves like this model (it does not at low
 temperature: the Debye T³ law replaces Einstein's exponential freeze-out); the
 low-temperature asymptotic form in the spec; the numerical table value at `Θ_E/T = 1`;
 any link between the canonical ensemble and thermodynamic `C_V` beyond taking the
 definitions above.
 
-Sources (definitions used):
+## References
+
+Sources for the definitions used:
+
 * A. Einstein, "Die Plancksche Theorie der Strahlung und die Theorie der spezifischen
   Wärme", Ann. Phys. (Leipzig) 22, 180–190 (1907) — the model: 3N oscillators of one
   frequency with Planck's mean energy.
@@ -46,7 +61,6 @@ Sources (definitions used):
   solid) — to check exact section numbers.
 * P. L. Dulong and A. T. Petit, Ann. Chim. Phys. 10, 395 (1819) — the 3R limit.
 -/
-import Stoodfast.Units.Constants
 
 noncomputable section
 
@@ -84,6 +98,8 @@ def einsteinCv (R ΘE T : ℝ) : ℝ :=
 
 /-! ## (a) The partition function is a geometric series -/
 
+/-- **(a)** For `β > 0` and `ħω > 0` the series `Σₙ exp(−β Eₙ)` converges, with sum
+`e^{−βħω/2} / (1 − e^{−βħω})`. -/
 theorem hasSum_partitionFunction {hbar ω β : ℝ} (hβ : 0 < β) (hε : 0 < hbar * ω) :
     HasSum (fun n : ℕ => exp (-β * oscLevel hbar ω n))
       (exp (-β * (hbar * ω) / 2) / (1 - exp (-β * (hbar * ω)))) := by

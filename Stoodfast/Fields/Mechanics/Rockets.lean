@@ -1,31 +1,46 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Mechanics specs about rockets and relativistic kinematics
 
-**What is proved (spec by spec).**
-* `tsiolkovsky-gravity-loss` (derived): a rocket climbing vertically in uniform gravity `g`,
-  whose mass `m(t) > 0` and speed `v(t)` obey the rocket equation
-  `m v' = −v_e m' − g m` on `[0, t_burn]`, gains exactly
-  `v_e*log(m0/mf) - g_n*t_burn` (`tsiolkovsky_gravity_loss`). Limits: as `t_burn → 0` the
-  impulsive value `v_e log(m0/mf)`; as `m0 → mf` the error of `v_e (m0 − mf)/mf − g t` is
-  small compared with `(m0 − mf)/mf`.
-* `relativistic-velocity-addition` (derived): composing two Lorentz boosts of speeds `v` and
-  `u` (`|u|, |v| < c`) gives the boost of speed `(u + v)/(1 + u*v/c^2)`
-  (`boost_comp`); limits: `→ u + v` as `c → ∞`, and the derivative in `u` at `u = 0` is
-  `1 − v²/c²` (first order in small `u`).
-* `relativistic-rocket-equation` (identity + limits): `c*tanh((u/c)*log(R))` equals
-  `c*(R^2 - 1)/(R^2 + 1)` when `u = c` (photon rocket, exact), and tends to `u*log(R)` as
-  `c → ∞` (Tsiolkovsky).
+## Main results
 
-**Assumed.** The rocket equation `m v' = −v_e m' − g m` (Newton's second law for a body
+Spec `tsiolkovsky-gravity-loss` (derived):
+* `tsiolkovsky_gravity_loss`: a rocket climbing vertically in uniform gravity `g`, whose mass
+  `m(t) > 0` and speed `v(t)` obey the rocket equation `m v' = −v_e m' − g m` on
+  `[0, t_burn]`, gains exactly `v_e*log(m0/mf) - g_n*t_burn`.
+* `tsiolkovsky_short_burn`: as `t_burn → 0`, the impulsive value `v_e log(m0/mf)`.
+* `tsiolkovsky_small_fraction`: as `m0 → mf` the error of `v_e (m0 − mf)/mf − g t` is small
+  compared with `(m0 − mf)/mf`.
+
+Spec `relativistic-velocity-addition` (derived):
+* `boost_comp`: composing two Lorentz boosts of speeds `v` and `u` (`|u|, |v| < c`) gives the
+  boost of speed `(u + v)/(1 + u*v/c^2)`.
+* `velAdd_galilean`: `→ u + v` as `c → ∞`.
+* `velAdd_first_order`: the derivative in `u` at `u = 0` is `1 − v²/c²` (first order in
+  small `u`).
+
+Spec `relativistic-rocket-equation` (identity + limits):
+* `photon_rocket`: `c*tanh((u/c)*log(R))` equals `c*(R^2 - 1)/(R^2 + 1)` when `u = c`
+  (photon rocket, exact).
+* `relativistic_rocket_tsiolkovsky`: it tends to `u*log(R)` as `c → ∞` (Tsiolkovsky).
+
+## Assumptions
+
+The rocket equation `m v' = −v_e m' − g m` (Newton's second law for a body
 ejecting mass at relative speed `v_e`, with constant `g`); the Lorentz boost
 `(t, x) ↦ (γ(t − v x/c²), γ(x − v t))`.
 
-**Not proved.** The relativistic rocket formula itself (from momentum–energy conservation);
+## Not proved
+
+The relativistic rocket formula itself (from momentum–energy conservation);
 drag, varying gravity.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -110,6 +125,8 @@ def boost (c v : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
 /-- The spec's composed speed `(u + v)/(1 + u*v/c^2)`. -/
 def velAdd (c u v : ℝ) : ℝ := (u + v) / (1 + u * v / c ^ 2)
 
+/-- For `c > 0` and `1 + u v/c² > 0`, the composed speed `w = velAdd c u v` satisfies
+`1 − w²/c² = (1 − u²/c²)(1 − v²/c²)/(1 + u v/c²)²`. -/
 theorem one_sub_velAdd_sq {c u v : ℝ} (hc : 0 < c) (hd : 0 < 1 + u * v / c ^ 2) :
     1 - velAdd c u v ^ 2 / c ^ 2 =
       (1 - u ^ 2 / c ^ 2) * (1 - v ^ 2 / c ^ 2) / (1 + u * v / c ^ 2) ^ 2 := by

@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Chemistry layer · the BET multilayer adsorption isotherm
 
 **Model** (Brunauer, Emmett and Teller). Let `θᵢ` be the fraction of the surface covered by
@@ -19,17 +24,23 @@ Source: S. Brunauer, P. H. Emmett and E. Teller, *J. Am. Chem. Soc.* 60 (1938) 3
 eqs. (A)–(B) (equation labels to check); Atkins' *Physical Chemistry*, 11th ed., Topic 19C
 (to check).
 
-What is proved:
-* `bet_layers` — the layer balances force `θᵢ = c xⁱ θ₀` for `i ≥ 1` (induction).
-* `spec_bet_derived` — the spec's isotherm follows from the layer balances and the two
+## Main results
+
+* `bet_layers`: the layer balances force `θᵢ = c xⁱ θ₀` for `i ≥ 1` (induction).
+* `spec_bet_derived`: the spec's isotherm follows from the layer balances and the two
   geometric series (a genuine derivation, `kind = derived`).
-* `spec_bet_henry` — low pressure: `n / (n_m c P/P₀) → 1` as `P → 0⁺` (Henry's law).
-* `spec_bet_strong_binding` — `n → n_m/(1 − P/P₀)` as `c → ∞`.
-What is assumed: the BET layer balances (no lateral interactions, identical sites, layers
-above the first liquid-like, infinitely many layers), and `0 ≤ x < 1`.
-Not proved: the layer balances from statistical mechanics, the finite-layer (n-layer) BET.
+* `spec_bet_henry`: low pressure, `n / (n_m c P/P₀) → 1` as `P → 0⁺` (Henry's law).
+* `spec_bet_strong_binding`: `n → n_m/(1 − P/P₀)` as `c → ∞`.
+
+## Assumptions
+
+The BET layer balances (no lateral interactions, identical sites, layers above the first
+liquid-like, infinitely many layers), and `0 ≤ x < 1`.
+
+## Not proved
+
+The layer balances from statistical mechanics, the finite-layer (n-layer) BET.
 -/
-import Mathlib
 
 noncomputable section
 

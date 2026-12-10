@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Fields · optics · the relativistic Doppler shift
 
 **Formula (cited definition).** A source of rest frequency `f₀` moving at speed `β c`, seen at
@@ -11,17 +16,21 @@ angle `θ` (in the observer's frame) to its velocity, is received at
 (A. Einstein, *Ann. Phys.* 17, 891 (1905), §7; confirmed by H. E. Ives and G. R. Stilwell,
 *J. Opt. Soc. Am.* 28, 215 (1938)). It is NOT derived here from the Lorentz transformation.
 
-**What is proved (no `sorry`, no new axioms).**
-* `hasDerivAt_ratio_zero`, `doppler_low_speed`: `(f/f₀ − 1)/β → cos θ` as `β → 0`, i.e. the
-  spec's first-order law `f ≈ f₀(1 + β cos θ)`.
-* `doppler_head_on`, `doppler_ultrarelativistic`: at `θ = 0`,
-  `f / (2 f₀/√(1 − β²)) = (1 + β)/2` exactly, so the ratio tends to 1 as `β → 1⁻` (the
-  spec's ultrarelativistic head-on limit).
+## Main results
+
+No `sorry`, no new axioms.
+* `hasDerivAt_ratio_zero`: `d/dβ [√(1 − β²)/(1 − β cos θ)] = cos θ` at `β = 0`.
+* `doppler_low_speed`: hence `(f/f₀ − 1)/β → cos θ` as `β → 0`, i.e. the spec's first-order
+  law `f ≈ f₀(1 + β cos θ)`.
+* `doppler_head_on`: at `θ = 0`, `f / (2 f₀/√(1 − β²)) = (1 + β)/2` exactly.
+* `doppler_ultrarelativistic`: so the ratio tends to 1 as `β → 1⁻` (the spec's
+  ultrarelativistic head-on limit).
 * `doppler_transverse`: at `θ = π/2`, `f = f₀ √(1 − β²)` (pure time dilation).
 
-**What is NOT proved.** The derivation; aberration; media other than vacuum.
+## Not proved
+
+The derivation; aberration; media other than vacuum.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -32,6 +41,7 @@ open Real Filter Topology
 /-- `f = f₀ √(1 − β²)/(1 − β cos θ)`. -/
 def shifted (f0 β θ : ℝ) : ℝ := f0 * √(1 - β ^ 2) / (1 - β * cos θ)
 
+/-- The ratio `f/f₀ = √(1 − β²)/(1 − β cos θ)` has derivative `cos θ` in `β` at `β = 0`. -/
 theorem hasDerivAt_ratio_zero (θ : ℝ) :
     HasDerivAt (fun β => √(1 - β ^ 2) / (1 - β * cos θ)) (cos θ) 0 := by
   have hn : HasDerivAt (fun β : ℝ => √(1 - β ^ 2)) 0 0 := by

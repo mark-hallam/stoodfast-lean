@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.Kinetics.MassAction
 
+/-!
 # Physics layer · kinetics · consecutive first-order reactions `A → B → C`
 
 Two elementary first-order steps in series, `A → B` (rate constant `k₁`) and `B → C`
@@ -23,25 +28,30 @@ Sources:
   Topic 17E (consecutive elementary reactions; peak time `ln(k₂/k₁)/(k₂ − k₁)`; the
   steady-state approximation) (topic letter to check).
 
-What is proved here:
-* `consecutive_total` — `A + B + C = A₀` (derived from the rate equations).
-* `consecutive_solves`, `consecutive_unique` — the explicit triple solves the system and is
-  its only solution (uniqueness reuses `firstOrder_unique` twice).
-* `consB_deriv_eq_zero_iff`, `consB_le_peak`, `consB_peak_value` — the intermediate peaks at
-  `t_max = ln(k₂/k₁)/(k₂ − k₁)`, that is its global maximum on `[0, ∞)`, and the peak height is
-  `A₀ (k₁/k₂)^{k₂/(k₂ − k₁)}`.
-* `consB_tendsto_steady_state` — for fixed `t > 0`, `B / (A₀ (k₁/k₂) e^{−k₁ t}) → 1` as
-  `k₂ → ∞` (the steady-state approximation is the large-`k₂` limit).
-* `consB_tendsto_short_time` — `B / (A₀ k₁ t) → 1` as `t → 0⁺`.
-* `consB_tendsto_equal_rates` — `B → A₀ k₁ t e^{−k₁ t}` as `k₂ → k₁`.
-* `consB_integral` — `∫₀^∞ B dt = A₀ / k₂`.
+## Main results
 
-What is assumed: both steps are elementary and obey mass action (ideal, dilute, well mixed,
-isothermal); `k₁ ≠ k₂` for the explicit formula. What is NOT proved: that a real reaction is
-elementary; the equal-rate case is treated only as a limit of the formula, not solved
-separately.
+* `consecutive_total`: `A + B + C = A₀` (derived from the rate equations).
+* `consecutive_solves`, `consecutive_unique`: the explicit triple solves the system and is
+  its only solution (uniqueness reuses `firstOrder_unique` twice).
+* `consB_deriv_eq_zero_iff`, `consB_le_peak`, `consB_peak_value`: the intermediate peaks at
+  `t_max = ln(k₂/k₁)/(k₂ − k₁)`, that is its global maximum on `[0, ∞)`, and the peak height
+  is `A₀ (k₁/k₂)^{k₂/(k₂ − k₁)}`.
+* `consB_tendsto_steady_state`: for fixed `t > 0`, `B / (A₀ (k₁/k₂) e^{−k₁ t}) → 1` as
+  `k₂ → ∞` (the steady-state approximation is the large-`k₂` limit).
+* `consB_tendsto_short_time`: `B / (A₀ k₁ t) → 1` as `t → 0⁺`.
+* `consB_tendsto_equal_rates`: `B → A₀ k₁ t e^{−k₁ t}` as `k₂ → k₁`.
+* `consB_integral`: `∫₀^∞ B dt = A₀ / k₂`.
+
+## Assumptions
+
+Both steps are elementary and obey mass action (ideal, dilute, well mixed, isothermal);
+`k₁ ≠ k₂` for the explicit formula.
+
+## Not proved
+
+That a real reaction is elementary; the equal-rate case is treated only as a limit of the
+formula, not solved separately.
 -/
-import Stoodfast.Physics.Kinetics.MassAction
 
 noncomputable section
 
@@ -70,12 +80,15 @@ def consC (k₁ k₂ A₀ t : ℝ) : ℝ := A₀ - consA k₁ A₀ t - consB k�
 /-- Peak time of the intermediate, `t_max = ln(k₂/k₁)/(k₂ − k₁)`. -/
 def consTmax (k₁ k₂ : ℝ) : ℝ := log (k₂ / k₁) / (k₂ - k₁)
 
+/-- The reactant `A(t) = A₀ e^{−k₁ t}` has derivative `−k₁ A(t)`. -/
 theorem consA_hasDerivAt (k₁ A₀ t : ℝ) :
     HasDerivAt (consA k₁ A₀) (-(k₁ * consA k₁ A₀ t)) t := by
   have h : HasDerivAt (fun s => A₀ * exp (-k₁ * s)) (A₀ * (exp (-k₁ * t) * (-k₁ * 1))) t :=
     ((hasDerivAt_id' t).const_mul (-k₁)).exp.const_mul A₀
   exact h.congr_deriv (by simp only [consA]; ring)
 
+/-- The derivative of the Bateman function,
+`A₀ k₁/(k₂ − k₁) (−k₁ e^{−k₁ t} + k₂ e^{−k₂ t})`. -/
 theorem consB_hasDerivAt (k₁ k₂ A₀ t : ℝ) :
     HasDerivAt (consB k₁ k₂ A₀)
       (A₀ * k₁ / (k₂ - k₁) * (-k₁ * exp (-k₁ * t) + k₂ * exp (-k₂ * t))) t := by
@@ -140,6 +153,7 @@ theorem consecutive_unique {k₁ k₂ A₀ : ℝ} {A B C : ℝ → ℝ} (hk : k�
 
 /-! ## The peak of the intermediate -/
 
+/-- At the peak time, `exp((k₂ − k₁) t_max) = k₂/k₁` (for `k₁, k₂ > 0`, `k₁ ≠ k₂`). -/
 theorem consTmax_exp {k₁ k₂ : ℝ} (h₁ : 0 < k₁) (h₂ : 0 < k₂) (hk : k₁ ≠ k₂) :
     exp ((k₂ - k₁) * consTmax k₁ k₂) = k₂ / k₁ := by
   have : k₂ - k₁ ≠ 0 := sub_ne_zero.mpr (Ne.symm hk)
@@ -268,7 +282,8 @@ theorem consB_tendsto_steady_state {k₁ A₀ t : ℝ} (h₁ : 0 < k₁) (hA : A
     have := exp_pos (-k₁ * t)
     field_simp
   refine Tendsto.congr' hev ?_
-  have hsub : Tendsto (fun k₂ : ℝ => k₂ - k₁) atTop atTop := tendsto_atTop_add_const_right _ _ tendsto_id
+  have hsub : Tendsto (fun k₂ : ℝ => k₂ - k₁) atTop atTop :=
+    tendsto_atTop_add_const_right _ _ tendsto_id
   have hfrac : Tendsto (fun k₂ : ℝ => k₂ / (k₂ - k₁)) atTop (𝓝 1) := by
     have h : Tendsto (fun k₂ : ℝ => 1 + k₁ / (k₂ - k₁)) atTop (𝓝 (1 + 0)) :=
       tendsto_const_nhds.add (tendsto_const_nhds.div_atTop hsub)

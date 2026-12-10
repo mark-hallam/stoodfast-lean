@@ -1,6 +1,11 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Mathlib
 
+/-!
 # Quantum spec: bound states of a finite square well — the infinite-well limit
 
 **What this file says.** The spec `finite-square-well-bound-states` gives the `n`-th level of
@@ -11,16 +16,21 @@ a well of depth `V₀` and width `L` as `E = V₀ cos² θ`, where `θ ∈ (0, �
 (the even and odd matching conditions written as one equation in `θ`; e.g. D. J. Griffiths,
 *Introduction to Quantum Mechanics*, 2nd ed., §2.6, to check).
 
-**What is proved.**
+## Main results
+
 * `well_root_existsUnique`: for `z₀ > (n − 1)π/2` the equation has exactly one root in
-  `(0, π/2)` (well-posedness; the left side is strictly decreasing);
+  `(0, π/2)` (well-posedness; the left side is strictly decreasing).
 * `well_deep`: as `V₀ → ∞` the level divided by the infinite-well value
   `n² π² ħ²/(2 m_e L²)` tends to 1.
 
-**Assumed.** The spec's matching equation (from the Schrödinger equation).
-**Not proved.** Its derivation; the shallow (delta-well) limit.
+## Assumptions
+
+The spec's matching equation (from the Schrödinger equation).
+
+## Not proved
+
+Its derivation; the shallow (delta-well) limit.
 -/
-import Mathlib
 
 noncomputable section
 
@@ -31,7 +41,10 @@ open Real Set Filter Topology
 /-- The matching function `z₀ cos θ − θ − c`, `c = (n − 1)π/2`. -/
 def wellFn (z0 c θ : ℝ) : ℝ := z0 * cos θ - θ - c
 
-theorem wellFn_strictAntiOn {z0 c : ℝ} (hz : 0 < z0) : StrictAntiOn (wellFn z0 c) (Icc 0 (π / 2)) := by
+/-- For `z₀ > 0` the matching function `θ ↦ z₀ cos θ − θ − c` is strictly decreasing on
+`[0, π/2]`. -/
+theorem wellFn_strictAntiOn {z0 c : ℝ} (hz : 0 < z0) :
+    StrictAntiOn (wellFn z0 c) (Icc 0 (π / 2)) := by
   intro x hx y hy hxy
   unfold wellFn
   have : cos y < cos x := cos_lt_cos_of_nonneg_of_le_pi hx.1 (by linarith [hy.2, pi_pos]) hxy
@@ -59,9 +72,10 @@ theorem well_root_existsUnique {z0 c : ℝ} (hc : 0 ≤ c) (hzc : c < z0) :
 def wellRoot (c z0 : ℝ) : ℝ :=
   if h : 0 ≤ c ∧ c < z0 then Classical.choose (well_root_existsUnique h.1 h.2).exists else 0
 
+/-- For `0 ≤ c < z₀`, `wellRoot c z₀` lies in `(0, π/2)` and solves `z₀ cos θ − θ − c = 0`. -/
 theorem wellRoot_spec {c z0 : ℝ} (hc : 0 ≤ c) (hzc : c < z0) :
     wellRoot c z0 ∈ Ioo 0 (π / 2) ∧ wellFn z0 c (wellRoot c z0) = 0 := by
-  unfold wellRoot; rw [dif_pos ⟨hc, hzc⟩]
+  unfold wellRoot; rw [dite_eq_left ⟨hc, hzc⟩]
   exact Classical.choose_spec (well_root_existsUnique hc hzc).exists
 
 /-- `θ(z₀) → π/2` as `z₀ → ∞`. -/

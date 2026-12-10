@@ -1,6 +1,12 @@
 /-
-Copyright (c) 2026 Stoodfast contributors. Released under the Apache 2.0 licence.
+Copyright (c) 2026 Stoodfast contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Stoodfast contributors
+-/
+import Stoodfast.Physics.StatMech.FermiDiracLimits
+import Mathlib.NumberTheory.ZetaValues
 
+/-!
 # Physics layer · statistical mechanics · the Sommerfeld term of the Fermi–Dirac integrals
 
 This file continues `FermiDirac.lean` and `FermiDiracLimits.lean`, with the unnormalised
@@ -11,7 +17,9 @@ degenerate ("metal") limits of the transport combinations built from them
 (A. Sommerfeld, *Z. Phys.* 47, 1 (1928); N. W. Ashcroft and N. D. Mermin, *Solid State
 Physics* (1976), Appendix C, Eq. (C.8) — equation number to check).
 
-**Method.** Expanding `1/(eˣ + 1) = Σ_{n≥0} (−1)^n e^{−(n+1)x}` and integrating termwise
+## Method
+
+Expanding `1/(eˣ + 1) = Σ_{n≥0} (−1)^n e^{−(n+1)x}` and integrating termwise
 gives `F_j(0) = Γ(j+1) η(j+1)` with the Dirichlet eta function `η(s) = (1 − 2^{1−s}) ζ(s)`;
 Mathlib's `ζ(2) = π²/6` and `ζ(4) = π⁴/90` then give `F_1(0) = π²/12` and
 `F_3(0) = 7π⁴/120`. The derivative rule `F_j' = j F_{j−1}` and the closed form
@@ -19,14 +27,18 @@ Mathlib's `ζ(2) = π²/6` and `ζ(4) = π⁴/90` then give `F_1(0) = π²/12` a
 `F_j(η) + (−1)^{j+1} F_j(−η) = polynomial(η)`; the remainder `F_j(−η)` lies in
 `(0, Γ(j+1) e^{−η}]`.
 
-**What is proved** (nothing assumed beyond the definition of `F_j`):
-* `fermi_at_zero_eq_tsum` — `F_j(0) = Γ(j+1) Σ (−1)^n/(n+1)^{j+1}` for real `j > 0`.
-* `fermi_one_zero`, `fermi_three_zero` — `F_1(0) = π²/12`, `F_3(0) = 7π⁴/120`.
-* Reflection formulas (all real `η`): `fermi_zero_sub_neg` (`F_0(η) − F_0(−η) = η`),
-  `fermi_one_add_neg` (`F_1(η) + F_1(−η) = η²/2 + π²/6`),
-  `fermi_two_sub_neg` (`F_2(η) − F_2(−η) = η³/3 + π²η/3`),
-  `fermi_three_add_neg` (`F_3(η) + F_3(−η) = η⁴/4 + π²η²/2 + 7π⁴/60`),
-  `fermi_four_sub_neg` (`F_4(η) − F_4(−η) = η⁵/5 + 2π²η³/3 + 7π⁴η/15`).
+## Main results
+
+Nothing is assumed beyond the definition of `F_j`.
+
+* `fermi_at_zero_eq_tsum`: `F_j(0) = Γ(j+1) Σ (−1)^n/(n+1)^{j+1}` for real `j > 0`.
+* `fermi_one_zero`, `fermi_three_zero`: `F_1(0) = π²/12`, `F_3(0) = 7π⁴/120`.
+* Reflection formulas (all real `η`):
+  * `fermi_zero_sub_neg`: `F_0(η) − F_0(−η) = η`;
+  * `fermi_one_add_neg`: `F_1(η) + F_1(−η) = η²/2 + π²/6`;
+  * `fermi_two_sub_neg`: `F_2(η) − F_2(−η) = η³/3 + π²η/3`;
+  * `fermi_three_add_neg`: `F_3(η) + F_3(−η) = η⁴/4 + π²η²/2 + 7π⁴/60`;
+  * `fermi_four_sub_neg`: `F_4(η) − F_4(−η) = η⁵/5 + 2π²η³/3 + 7π⁴η/15`.
 * The Sommerfeld forms `fermi_zero_sommerfeld` … `fermi_four_sommerfeld`, the remainder
   bound `fermi_neg_pos_le`, explicit error bounds `abs_fermi_one_sub_sommerfeld_le`,
   `abs_fermi_two_sub_sommerfeld_le`, and `tendsto_pow_mul_fermi_neg` (`η^k F_j(−η) → 0`).
@@ -36,18 +48,19 @@ Mathlib's `ζ(2) = π²/6` and `ζ(4) = π⁴/90` then give `F_1(0) = π²/12` a
   `lorenz_r2_tendsto_atTop` (`(15F_2F_4 − 16F_3²)/(9F_2²)`), and the Mott form of the
   Seebeck combination `seebeck_acoustic_mul_tendsto_atTop` (`η (2F_1/F_0 − η) → π²/3`).
 
-**What is NOT proved here.** The Sommerfeld term for non-integer orders: the reflection
+## Not proved
+
+The Sommerfeld term for non-integer orders: the reflection
 trick works only for integer `j` (the second-order term for real `−1 < j ≤ 2`, as a limit, is
 in `SommerfeldExpansion.lean`). No statement that a real metal obeys the parabolic-band
 model.
 -/
-import Stoodfast.Physics.StatMech.FermiDiracLimits
-import Mathlib.NumberTheory.ZetaValues
 
 noncomputable section
 namespace Stoodfast.Physics.FermiDirac
 open Real MeasureTheory Set Filter Topology
 
+/-- Geometric expansion at `η = 0`: `1/(eˣ + 1) = Σ_{n≥0} (−1)^n e^{−(n+1)x}` for `x > 0`. -/
 lemma occ_zero_hasSum (x : ℝ) (hx : 0 < x) :
     HasSum (fun n : ℕ => (-1:ℝ) ^ n * exp (-(((n:ℝ) + 1) * x))) (occ 0 x) := by
   have hr : |(-exp (-x))| < 1 := by
@@ -55,7 +68,8 @@ lemma occ_zero_hasSum (x : ℝ) (hx : 0 < x) :
   have h := (hasSum_geometric_of_abs_lt_one hr).mul_left (exp (-x))
   convert h using 1
   · funext n
-    rw [neg_pow (exp (-x)), ← Real.exp_nat_mul, show -(((n:ℝ) + 1) * x) = -x + n * -x by ring, exp_add]
+    rw [neg_pow (exp (-x)), ← Real.exp_nat_mul,
+      show -(((n:ℝ) + 1) * x) = -x + n * -x by ring, exp_add]
     ring
   · rw [occ_eq]
     simp only [zero_sub, sub_neg_eq_add]
@@ -145,10 +159,12 @@ lemma hasSum_alternating_of_hasSum (p : ℕ) (S : ℝ)
   have := HasSum.even_add_odd (f := fun n : ℕ => (-1:ℝ) ^ n * (1 / ((n:ℝ) + 1) ^ p)) he' ho'
   convert this using 1; field_simp; ring
 
+/-- `Σ_{n≥0} 1/(n+1)² = π²/6`. -/
 lemma hasSum_zeta_two_succ : HasSum (fun n : ℕ => 1 / ((n:ℝ) + 1) ^ 2) (π ^ 2 / 6) := by
   have := (hasSum_nat_add_iff' 1).mpr hasSum_zeta_two
   simpa using this
 
+/-- `Σ_{n≥0} 1/(n+1)⁴ = π⁴/90`. -/
 lemma hasSum_zeta_four_succ : HasSum (fun n : ℕ => 1 / ((n:ℝ) + 1) ^ 4) (π ^ 4 / 90) := by
   have := (hasSum_nat_add_iff' 1).mpr hasSum_zeta_four
   simpa using this
@@ -193,6 +209,7 @@ theorem fermi_zero_sub_neg (η : ℝ) : fermi 0 η - fermi 0 (-η) = η := by
     log_mul (exp_pos _).ne' (by positivity), log_exp]
   ring
 
+/-- `d/dη F_j(−η) = −j F_{j−1}(−η)` for `j > 0`. -/
 lemma hasDerivAt_fermi_neg (j η : ℝ) (hj : 0 < j) :
     HasDerivAt (fun s => fermi j (-s)) (-(j * fermi (j - 1) (-η))) η := by
   have := (fermi_hasDerivAt j (-η) hj).comp η (hasDerivAt_neg η)
@@ -213,8 +230,8 @@ theorem fermi_one_add_neg (η : ℝ) : fermi 1 η + fermi 1 (-η) = η ^ 2 / 2 +
 /-- **Reflection formula, order 2.** `F_2(η) − F_2(−η) = η³/3 + π²η/3`. -/
 theorem fermi_two_sub_neg (η : ℝ) : fermi 2 η - fermi 2 (-η) = η ^ 3 / 3 + π ^ 2 * η / 3 := by
   refine eq_of_hasDerivAt_of_zero (f := fun s => fermi 2 s - fermi 2 (-s))
-    (g := fun s => s ^ 3 / 3 + π ^ 2 * s / 3) (f' := fun s => s ^ 2 + π ^ 2 / 3) (fun s => ?_) (fun s => ?_)
-    ?_ η
+    (g := fun s => s ^ 3 / 3 + π ^ 2 * s / 3) (f' := fun s => s ^ 2 + π ^ 2 / 3)
+    (fun s => ?_) (fun s => ?_) ?_ η
   · have h := (fermi_hasDerivAt 2 s two_pos).sub (hasDerivAt_fermi_neg 2 s two_pos)
     convert h using 1
     have := fermi_one_add_neg s
@@ -230,8 +247,8 @@ theorem fermi_two_sub_neg (η : ℝ) : fermi 2 η - fermi 2 (-η) = η ^ 3 / 3 +
 theorem fermi_three_add_neg (η : ℝ) :
     fermi 3 η + fermi 3 (-η) = η ^ 4 / 4 + π ^ 2 * η ^ 2 / 2 + 7 * π ^ 4 / 60 := by
   refine eq_of_hasDerivAt_of_zero (f := fun s => fermi 3 s + fermi 3 (-s))
-    (g := fun s => s ^ 4 / 4 + π ^ 2 * s ^ 2 / 2 + 7 * π ^ 4 / 60) (f' := fun s => s ^ 3 + π ^ 2 * s) (fun s => ?_) (fun s => ?_)
-    ?_ η
+    (g := fun s => s ^ 4 / 4 + π ^ 2 * s ^ 2 / 2 + 7 * π ^ 4 / 60)
+    (f' := fun s => s ^ 3 + π ^ 2 * s) (fun s => ?_) (fun s => ?_) ?_ η
   · have h := (fermi_hasDerivAt 3 s (by norm_num)).add (hasDerivAt_fermi_neg 3 s (by norm_num))
     convert h using 1
     have := fermi_two_sub_neg s
@@ -383,7 +400,6 @@ theorem lorenz_acoustic_tendsto_atTop :
     generalize fermi 0 (-η) = a
     field_simp
     ring
-
   rw [Pi.div_apply, hN, hD]
   field_simp
 
