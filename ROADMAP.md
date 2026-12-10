@@ -62,6 +62,18 @@ The same diagram in words (each line reads "builds on"):
 * **Medicine reuses it:** `Stoodfast/Feasibility/Medicine.lean` (`conc_via_chemistry`) obtains
   the drug-concentration curve from the layer's first-order theorem with no new calculus.
 
+## Status (11 December 2026, version 0.2.0)
+
+Version 0.2.0 made the library easier to read and to reuse, without changing what it
+proves: API documentation (doc-gen4, published by CI), Mathlib's style linters with a
+docstring on every public declaration, and general foundations that repeated facts now
+follow from: first-order linear equations and conservation laws (`Physics/ODE/`),
+mass-action reaction networks (`Physics/Kinetics/Network.lean`) and dimensional
+homogeneity with the Buckingham π theorem (`Units/Homogeneity.lean`). Next steps: outside
+review (`docs/zulip-draft.md`), offering general lemmas upstream
+(`docs/upstream-candidates.md`), turning more `units-only` and `limits` links into
+`derived` ones, and adopting Lean's module system.
+
 ## Status (10 December 2026, after the first overnight build)
 
 1,485 theorems in 157 Lean files; 167 of the 196 ledger specs linked (`docs/links.json`):
@@ -70,7 +82,7 @@ their stated limits proved, 8 with units only. Clean build, no `sorry`, standard
 
 | Layer | State |
 |---|---|
-| 1. Units | Done: dimensions group, quantities, exact SI constants, Nullius kernel bridge. |
+| 1. Units | Done: dimensions group, quantities, exact SI constants, Nullius kernel bridge; dimensional homogeneity and the Buckingham π theorem (0.2.0). |
 | 3. Physics | Statistical mechanics (canonical ensemble, oscillator, Planck, paramagnet, Fermi–Dirac integrals with limits and the Sommerfeld expansion, phonon integrals), thermodynamics, kinetics, continuum mechanics, electromagnetism (modest), classical mechanics, BCS gap equation. |
 | 4. Chemistry | Equilibrium, van 't Hoff, Kirchhoff, Nernst, Eyring, colligative properties, acid–base, electrolytes, Butler–Volmer and more, all on the physics layer. |
 | 5. Upper | Transport and thermoelectrics (every thermoelectric spec derived, with both limits), materials, biochemistry, medicine, and field files for fluids, electromagnetism, optics, nuclear, mechanics, astrophysics, quantum, geophysics. |

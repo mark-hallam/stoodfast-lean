@@ -9,7 +9,9 @@ Stoodfast is a public, agent-first reference of scientific formulas in exact for
 library is where those formulas are *proved*: each one is derived from cited textbook
 definitions, with its units checked, and nothing is assumed without being stated.
 
-**Status:** early, local only, not yet published.
+**Status:** version 0.2.0 (11 December 2026): about 1,536 theorems in 161 files, a clean
+build with Mathlib's style linters, a docstring on every public declaration, and API
+documentation built by CI. What changed in 0.2.0 is listed under "Version 0.2.0" below.
 
 ## What is here
 
@@ -18,9 +20,9 @@ belongs to, and the layers above import it (see `ROADMAP.md` for the diagram).
 
 | Layer | Folder | What it holds |
 |---|---|---|
-| 1. Units | `Stoodfast/Units/` | Physical dimensions over the seven SI base quantities, with rational exponents, proved to form a commutative group (`dim_eq` checks any dimension identity); quantities that carry their dimension; the exact SI constants. |
+| 1. Units | `Stoodfast/Units/` | Physical dimensions over the seven SI base quantities, with rational exponents, proved to form a commutative group (`dim_eq` checks any dimension identity); quantities that carry their dimension; the exact SI constants; dimensional homogeneity (`Homogeneity.lean`: `d/(k_B T)` is a pure number iff `d` is an energy, monomials of dimensions, the Buckingham π theorem). |
 | 2. Maths | Mathlib | Calculus, integrals, special functions. |
-| 3. Physics (the root) | `Stoodfast/Physics/` | Statistical mechanics (Fermi–Dirac integrals: convergence, positivity, derivative, non-degenerate and degenerate limits), kinetics (law of mass action), thermodynamics, and more as it lands. |
+| 3. Physics (the root) | `Stoodfast/Physics/` | First-order linear differential equations and linear conservation laws, proved once in `ODE/` and reused across the library; mass-action reaction networks (`Kinetics/Network.lean`); statistical mechanics (Fermi–Dirac integrals: convergence, positivity, derivative, non-degenerate and degenerate limits), kinetics (law of mass action), thermodynamics, and more as it lands. |
 | 4. Chemistry | `Stoodfast/Chemistry/` | Built on the physics layer. |
 | 5. Upper layers | `Stoodfast/Transport/`, `Stoodfast/Materials/`, `Stoodfast/Fields/` | Electron transport (Seebeck, Lorenz, Hall from Fermi–Dirac integrals), mass transfer, materials, and per-field formulas. |
 | Bridge | `Stoodfast/Bridge/` | A verbatim copy of the Nullius kernel, with a proof that it gives the same verdicts as this units library (`homogeneous_iff`). |
@@ -97,7 +99,7 @@ python3 scripts/axiom-audit.py
 ```
 
 The first builds the library and fails on any build error, any "declaration uses `sorry`"
-warning (an unfinished proof) or any `sorryAx`. The second runs `#print axioms` for every
+warning (an unfinished proof), any `sorryAx` or any linter warning. The second runs `#print axioms` for every
 theorem named in `docs/links.json` and fails if any depends on anything other than `propext`,
 `Classical.choice` and `Quot.sound`. Add `--batch-size N` to check N theorems per Lean run.
 
@@ -106,6 +108,21 @@ To confirm the bridge's kernel copy still matches Nullius:
 ```bash
 scripts/check-kernel-copy.sh path/to/nullius/nullius/NulliusKernel.lean
 ```
+
+## Version 0.2.0
+
+* **API documentation**: doc-gen4 setup (`docbuild/`), a GitHub Pages workflow
+  (`.github/workflows/docs.yml`) and a guide (`docs/index.md`).
+* **Style**: Mathlib's linter set and Lean's missing-docstring linter are on; every file has
+  the Mathlib header and a module docstring with its main results; every public definition
+  and theorem has a docstring (`scripts/check-docs.py`, run in CI).
+* **General foundations** (new API; no existing statement or name changed):
+  `Stoodfast.Physics.ODE` (first-order linear equations, conservation laws),
+  `Stoodfast.Physics.Kinetics.Network` (mass-action networks and their conservation laws),
+  `Stoodfast.Units.Homogeneity` (pure-number arguments, Buckingham π). Fourteen earlier
+  theorems and nine units checks are now corollaries of them.
+* **Outside review**: `docs/upstream-candidates.md` lists lemmas that could go to Mathlib or
+  Physlib; `docs/zulip-draft.md` is a draft request for review, for the owner to decide on.
 
 ## Licence
 
