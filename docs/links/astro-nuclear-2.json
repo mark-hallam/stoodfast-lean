@@ -1,0 +1,476 @@
+[
+ {
+  "spec": "bateman-decay-chain",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/DecayChains.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.DecayChains.bateman3_hasDerivAt",
+   "Stoodfast.Fields.Nuclear.DecayChains.bateman3_zero",
+   "Stoodfast.Fields.Nuclear.DecayChains.bateman3_unique",
+   "Stoodfast.Fields.Nuclear.DecayChains.bateman3_long_time"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's three-term Bateman sum solves N3' = lam2 N2 - lam3 N3 with N3(0) = 0, where N2 is the two-member Bateman function of the kinetics layer, and is the only solution. Long-time limit: N3(t) exp(lam1 t) -> N0 lam1 lam2/((lam2-lam1)(lam3-lam1)) when the parent is the longest lived.",
+  "assumed": "Constant decay constants, pairwise different; pure parent at t = 0.",
+  "not_proved": "The short-time t^2 law and the nearly-stable-granddaughter limit."
+ },
+ {
+  "spec": "transient-equilibrium-activity-ratio",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/DecayChains.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.DecayChains.activityRatio_eq",
+   "Stoodfast.Fields.Nuclear.DecayChains.activityRatio_tendsto",
+   "Stoodfast.Fields.Nuclear.DecayChains.activityRatio_hasDerivAt_zero"
+  ],
+  "kind": "derived",
+  "proved": "The spec's ratio equals lam2 N2/(lam1 N1) for the parent-daughter solution of the kinetics layer (which is proved there to be the unique solution of the chain equations). It tends to lam2/(lam2-lam1) as t -> infinity when lam2 > lam1, and starts at zero with slope lam2 (early growth lam2 t).",
+  "assumed": "Constant decay constants with lam1 != lam2, lam1 != 0; pure parent at t = 0.",
+  "not_proved": "The secular-equilibrium form as a limit in lam1."
+ },
+ {
+  "spec": "neutron-activation-saturation",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/DecayChains.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.DecayChains.product_hasDerivAt",
+   "Stoodfast.Fields.Nuclear.DecayChains.product_zero",
+   "Stoodfast.Fields.Nuclear.DecayChains.activation_eq",
+   "Stoodfast.Fields.Nuclear.DecayChains.activation_no_burnup"
+  ],
+  "kind": "solves-model",
+  "proved": "The product inventory per target nucleus solves P' = sigma_act phi exp(-sigma_a phi t) - lam P with P(0) = 0; the spec's activity is lam P(t_i) exp(-lam t_d). At sigma_a = 0 it is exactly the textbook saturation formula sigma_act phi (1 - exp(-lam t_i)) exp(-lam t_d).",
+  "assumed": "Constant flux during irradiation; target removed at rate sigma_a phi; product burnup left out (as the spec states); lam != sigma_a phi.",
+  "not_proved": "Uniqueness of the solution (it follows from the library's first-order theorem but is not stated here); the long- and short-irradiation limits."
+ },
+ {
+  "spec": "libby-radiocarbon-age",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/DecayChains.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.DecayChains.libby_age",
+   "Stoodfast.Fields.Nuclear.DecayChains.libby_hasDerivAt_one"
+  ],
+  "kind": "derived",
+  "proved": "If the activity obeys A' = -(ln 2/T) A, the time elapsed is exactly the spec's -(T/ln 2) ln(A(t)/A(0)), by the library's first-order uniqueness theorem. At activity ratio 1 the age is zero with slope -T/ln 2, so it is (T/ln 2)(1 - r) to first order on both sides.",
+  "assumed": "Simple first-order decay of the sample's activity from the modern-standard value, with the Libby half-life.",
+  "not_proved": "Reservoir effects, fractionation normalisation and calibration to calendar years."
+ },
+ {
+  "spec": "equilibrium-xenon-concentration",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/FissionPoisons.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.FissionPoisons.xenon_equilibrium",
+   "Stoodfast.Fields.Nuclear.FissionPoisons.xenonEq_high_flux",
+   "Stoodfast.Fields.Nuclear.FissionPoisons.xenonEq_no_burnout"
+  ],
+  "kind": "derived",
+  "proved": "Zero net rates in the iodine and xenon balance equations force the spec's N_Xe. High flux: N_Xe -> (y_I + y_Xe) Sigma_f/sig_Xe as phi -> infinity. With no burnout term the expression is exactly (y_I + y_Xe) Sigma_f phi/lam_Xe.",
+  "assumed": "One-group point balances: iodine made at y_I Sigma_f phi and lost by decay; xenon made directly and by iodine decay, lost by decay and by neutron capture.",
+  "not_proved": "That the steady state is reached (stability); spatial effects."
+ },
+ {
+  "spec": "equilibrium-samarium-concentration",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/FissionPoisons.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.FissionPoisons.samarium_equilibrium"
+  ],
+  "kind": "derived",
+  "proved": "Zero net rates in the promethium and samarium balance equations force N_Sm = gam Sigma_f/sigma_Sm for every non-zero flux: the flux cancels.",
+  "assumed": "One-group point balances: promethium made at gam Sigma_f phi and lost by decay; samarium made by promethium decay and lost only by neutron capture.",
+  "not_proved": "That the steady state is reached; the numerical U-235 yield."
+ },
+ {
+  "spec": "samarium-buildup-after-shutdown",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/FissionPoisons.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.FissionPoisons.samarium_shutdown_unique",
+   "Stoodfast.Fields.Nuclear.FissionPoisons.samariumShutdown_tendsto",
+   "Stoodfast.Fields.Nuclear.FissionPoisons.samariumShutdown_hasDerivAt_zero"
+  ],
+  "kind": "derived",
+  "proved": "Any solution of P' = -lam P, S' = lam P starting from the operating equilibrium P(0) = gam Sigma_f phi/lam, S(0) = gam Sigma_f/sigma_S has S(t) equal to the spec's expression (first-order uniqueness plus conservation of P + S). Both stated limits: the asymptote as t -> infinity and the initial slope gam Sigma_f phi.",
+  "assumed": "Flux drops to zero instantly at shutdown; the reactor was at promethium and samarium equilibrium.",
+  "not_proved": "The operating equilibrium itself (see equilibrium-samarium-concentration)."
+ },
+ {
+  "spec": "xenon-peak-after-shutdown",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/FissionPoisons.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.FissionPoisons.xenonAfter_hasDerivAt",
+   "Stoodfast.Fields.Nuclear.FissionPoisons.xenon_peak",
+   "Stoodfast.Fields.Nuclear.FissionPoisons.xenonPeak_spec"
+  ],
+  "kind": "derived",
+  "proved": "The post-shutdown xenon curve solves X' = lam_I I - lam_X X with I = I0 exp(-lam_I t). At the peak time lam_I I = lam_X X, so the derivative vanishes there. With the equilibrium inventories the peak time is the spec's expression (Sigma_f cancels).",
+  "assumed": "Zero flux after shutdown; equilibrium inventories before; the logarithm's argument is positive.",
+  "not_proved": "That the stationary point is the maximum; the high-flux limit."
+ },
+ {
+  "spec": "compton-edge-energy",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/PhotonKinematics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.compton_edge_backscatter",
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.compton_le_edge",
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.comptonEdge_high_energy",
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.comptonEdge_le_thomson"
+  ],
+  "kind": "derived",
+  "proved": "From the Compton formula, the electron's kinetic energy at 180 degrees is the spec's 2E^2/(m c^2 + 2E), and no angle gives more. E - T_max -> m c^2/2 as E -> infinity; T_max <= 2E^2/(m c^2).",
+  "assumed": "The Compton formula E' = E/(1 + (E/m c^2)(1 - cos theta)) for a free electron at rest, taken as the definition of the scattered energy.",
+  "not_proved": "The Compton formula from four-momentum conservation; the Klein-Nishina cross-section."
+ },
+ {
+  "spec": "gamma-emission-recoil-energy",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/PhotonKinematics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.gamma_recoil",
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.gammaRecoil_le"
+  ],
+  "kind": "derived",
+  "proved": "Relativistic energy and momentum conservation for a nucleus at rest emitting one photon give the recoil kinetic energy E^2/(2(M c^2 + E)) exactly. Upper bound E^2/(2 M c^2).",
+  "assumed": "Free nucleus at rest; one photon; nucleus energy sqrt((M c^2)^2 + (p c)^2) with p equal to the photon momentum.",
+  "not_proved": "The second-order expansion as a limit; recoil-free (Moessbauer) emission in a lattice."
+ },
+ {
+  "spec": "pair-production-threshold-nucleus",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/PhotonKinematics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.pair_threshold_eq",
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.pair_threshold_invariant",
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.pairThreshold_heavy"
+  ],
+  "kind": "derived",
+  "proved": "The spec's threshold is the library's general two-body reaction threshold with a massless projectile and created mass 2 m_e; at that photon energy the invariant mass is exactly (M + 2 m_e) c^2. Heavy-target limit 2 m_e c^2 as M -> infinity.",
+  "assumed": "Threshold means all final particles at rest in the centre-of-mass frame; target at rest in the lab.",
+  "not_proved": "The cross-section above threshold."
+ },
+ {
+  "spec": "rutherford-closest-approach",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/PhotonKinematics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.closestApproach_turning_point",
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.closestApproach_unique",
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.closestApproach_head_on",
+   "Stoodfast.Fields.Nuclear.PhotonKinematics.closestApproach_spec"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's distance is the unique positive solution of the turning-point equation E_k = E_k b^2/r^2 + q/r with q = Z1 Z2 e^2/(4 pi eps0); at b = 0 it is exactly q/E_k.",
+  "assumed": "Non-relativistic projectile, fixed point-charge centre, energy and angular-momentum conservation (the turning-point equation is the stated model).",
+  "not_proved": "The grazing-passage expansion; the hyperbolic orbit itself."
+ },
+ {
+  "spec": "two-group-critical-buckling",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/Criticality.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.Criticality.twoGroupBuckling_critical",
+   "Stoodfast.Fields.Nuclear.Criticality.twoGroupBuckling_unique",
+   "Stoodfast.Fields.Nuclear.Criticality.twoGroupBuckling_no_fast_migration",
+   "Stoodfast.Fields.Nuclear.Criticality.twoGroupBuckling_le"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's B^2 is the unique non-negative root of (1 + tau B^2)(1 + L2sq B^2) = k_inf for k_inf >= 1. At tau = 0 it is exactly (k_inf - 1)/L2sq; in general it is at most the modified one-group value (k_inf - 1)/(tau + L2sq).",
+  "assumed": "The two-group bare-reactor criticality condition without fast fission, as the spec states it.",
+  "not_proved": "The diffusion-theory derivation of the criticality condition; the near-critical ratio limit."
+ },
+ {
+  "spec": "subcritical-multiplication-factor",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/Criticality.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.Criticality.subcritical_hasSum",
+   "Stoodfast.Fields.Nuclear.Criticality.subcritical_first_order"
+  ],
+  "kind": "derived",
+  "proved": "1/(1 - k) is the sum of the generation series 1 + k + k^2 + ... for 0 <= k < 1. Exact remainder of the deeply-subcritical form: 1/(1 - k) = 1 + k + k^2/(1 - k).",
+  "assumed": "Each generation multiplies the neutron number by the same k_eff.",
+  "not_proved": "Source-geometry and detector-efficiency corrections to the measured multiplication."
+ },
+ {
+  "spec": "modified-one-group-keff",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/Criticality.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.Criticality.modifiedOneGroup_infinite",
+   "Stoodfast.Fields.Nuclear.Criticality.modifiedOneGroup_no_age",
+   "Stoodfast.Fields.Nuclear.Criticality.modifiedOneGroup_leakage",
+   "Stoodfast.Fields.Nuclear.Criticality.modifiedOneGroup_ge_twoGroup"
+  ],
+  "kind": "limits",
+  "proved": "All three stated limits: k_eff = k_inf at B^2 = 0; the one-group form at tau = 0; k_eff (L^2 + tau) B^2 -> k_inf as B^2 -> infinity. Also k_eff is never below the two-group value k_inf/((1 + tau B^2)(1 + L^2 B^2)).",
+  "assumed": "The modified one-group formula as the definition.",
+  "not_proved": "Its derivation from two-group theory beyond the inequality."
+ },
+ {
+  "spec": "wigner-rational-escape-probability",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/Criticality.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.Criticality.wigner_thin",
+   "Stoodfast.Fields.Nuclear.Criticality.wigner_thick"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits with explicit error bounds: 0 <= P - (1 - x) <= x^2 and 0 <= 1/x - P <= 1/x^2, with x = Sigma ell.",
+  "assumed": "The Wigner rational formula as the definition.",
+  "not_proved": "How close the rational approximation is to the exact first-flight escape probability of any body."
+ },
+ {
+  "spec": "nonparalyzable-dead-time-true-rate",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/Criticality.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.Criticality.deadTime_true_rate",
+   "Stoodfast.Fields.Nuclear.Criticality.deadTime_observed",
+   "Stoodfast.Fields.Nuclear.Criticality.deadTime_first_order"
+  ],
+  "kind": "derived",
+  "proved": "The spec's n = m/(1 - m tau) is the exact inverse of the non-paralyzable model m = n/(1 + n tau), in both directions. Exact remainder of the first-order form: n = m(1 + m tau) + m (m tau)^2/(1 - m tau).",
+  "assumed": "The non-paralyzable model m = n/(1 + n tau) (a fixed dead time after each recorded event).",
+  "not_proved": "The model from the counting process."
+ },
+ {
+  "spec": "hill-wheeler-fission-penetrability",
+  "field": "nuclear",
+  "lean_file": "Stoodfast/Fields/Nuclear/Criticality.lean",
+  "theorems": [
+   "Stoodfast.Fields.Nuclear.Criticality.hillWheeler_above",
+   "Stoodfast.Fields.Nuclear.Criticality.hillWheeler_below",
+   "Stoodfast.Fields.Nuclear.Criticality.hillWheeler_symm"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits: P -> 1 as E -> infinity and P/exp(2 pi E/hw) -> 1 as E -> -infinity; and the symmetry P(E) + P(-E) = 1.",
+  "assumed": "The Hill-Wheeler transmission formula as the definition; hw > 0.",
+  "not_proved": "The quantum-mechanical derivation for the inverted parabolic barrier."
+ },
+ {
+  "spec": "sobolev-escape-probability",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Radiative.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Radiative.sobolev_thin",
+   "Stoodfast.Fields.Astrophysics.Radiative.sobolev_thick",
+   "Stoodfast.Fields.Astrophysics.Radiative.sobolev_pos",
+   "Stoodfast.Fields.Astrophysics.Radiative.sobolev_le_one"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits: beta -> 1 as tau -> 0 and tau beta -> 1 as tau -> infinity; and 0 < beta <= 1 for tau > 0.",
+  "assumed": "The Sobolev escape formula as the definition.",
+  "not_proved": "The Sobolev approximation from radiative transfer."
+ },
+ {
+  "spec": "eddington-gray-atmosphere",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Radiative.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Radiative.eddington_top",
+   "Stoodfast.Fields.Astrophysics.Radiative.eddington_photosphere",
+   "Stoodfast.Fields.Astrophysics.Radiative.eddington_fourth_power"
+  ],
+  "kind": "limits",
+  "proved": "T(0) = T_eff/2^(1/4) exactly (stated limit); T(2/3) = T_eff; T^4 = (3/4) T_eff^4 (tau + 2/3).",
+  "assumed": "The Eddington gray temperature law as the definition.",
+  "not_proved": "Radiative equilibrium with the Eddington closure; the deep-atmosphere ratio limit."
+ },
+ {
+  "spec": "planck-brightness-temperature",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Radiative.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Radiative.radiance_brightnessTemp",
+   "Stoodfast.Fields.Astrophysics.Radiative.brightnessTemp_radiance",
+   "Stoodfast.Fields.Astrophysics.Radiative.brightnessTemp_pos"
+  ],
+  "kind": "derived",
+  "proved": "The spec's T_b is the exact two-sided inverse of the Planck radiance derived in the statistical-mechanics layer: B_nu(T_b(I)) = I and T_b(B_nu(T)) = T, for positive inputs.",
+  "assumed": "Blackbody radiance per unit frequency as derived in Stoodfast/Physics/StatMech/Planck.lean.",
+  "not_proved": "The Rayleigh-Jeans and Wien forms of T_b."
+ },
+ {
+  "spec": "shakura-sunyaev-disk-temperature",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Radiative.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Radiative.diskTemp_far",
+   "Stoodfast.Fields.Astrophysics.Radiative.diskTemp_inner_edge"
+  ],
+  "kind": "limits",
+  "proved": "The stated limit: T(r)/(3 G M Mdot/(8 pi sigma r^3))^(1/4) -> 1 as r -> infinity; and T = 0 at the inner edge r = r_in.",
+  "assumed": "The thin-disk temperature law as the definition; positive G, M, Mdot, sigma.",
+  "not_proved": "The viscous-dissipation derivation with the zero-torque boundary."
+ },
+ {
+  "spec": "isothermal-sphere-density-profile",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Halos.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Halos.sis_hydrostatic",
+   "Stoodfast.Fields.Astrophysics.Halos.sisMass_hasDerivAt",
+   "Stoodfast.Fields.Astrophysics.Halos.sis_flat_rotation"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's density, with enclosed mass 2 sigma^2 r/G, satisfies mass continuity M' = 4 pi r^2 rho and isothermal hydrostatic equilibrium sigma^2 rho' = -rho G M/r^2 at every r != 0; its circular speed squared is 2 sigma^2.",
+  "assumed": "Spherical symmetry; pressure P = sigma^2 rho with constant sigma; Newtonian gravity.",
+  "not_proved": "That the regular (finite-core) isothermal sphere approaches this profile at large radius."
+ },
+ {
+  "spec": "nfw-circular-velocity",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Halos.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Halos.nfw_virial",
+   "Stoodfast.Fields.Astrophysics.Halos.nfwMu_hasDerivAt",
+   "Stoodfast.Fields.Astrophysics.Halos.nfwMu_pos"
+  ],
+  "kind": "limits",
+  "proved": "The stated limit at the virial radius, exactly: v_c(r_200) = sqrt(G M_200/r_200). The mass function mu(x) = ln(1+x) - x/(1+x) is positive for x > 0 and has derivative x/(1+x)^2, the NFW density shape times x^2.",
+  "assumed": "The NFW circular-velocity expression as the definition.",
+  "not_proved": "The inner-cusp limit; that halos follow the NFW profile."
+ },
+ {
+  "spec": "point-lens-microlensing-magnification",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Halos.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Halos.pointLens_high",
+   "Stoodfast.Fields.Astrophysics.Halos.pointLens_weak",
+   "Stoodfast.Fields.Astrophysics.Halos.pointLens_sq",
+   "Stoodfast.Fields.Astrophysics.Halos.one_lt_pointLens"
+  ],
+  "kind": "limits",
+  "proved": "A u -> 1 as u -> 0 (the stated high-magnification limit) and A -> 1 as u -> infinity; A^2 = 1 + 4/(u^2 (u^2 + 4)), hence A > 1 always. Stated for w = u^2 = u0^2 + ((t - t0)/tE)^2.",
+  "assumed": "The point-lens magnification formula as the definition.",
+  "not_proved": "The lens equation and image magnifications; the second-order weak-lensing form 1 + 2/u^4."
+ },
+ {
+  "spec": "kerr-photon-orbit-radius",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/CompactObjects.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.CompactObjects.kerrPhoton_cubic",
+   "Stoodfast.Fields.Astrophysics.CompactObjects.kerrPhoton_zero",
+   "Stoodfast.Fields.Astrophysics.CompactObjects.kerrPhoton_one",
+   "Stoodfast.Fields.Astrophysics.CompactObjects.kerrPhoton_neg_one"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's radius satisfies the photon-orbit cubic r (r - 3 r_g)^2 = 4 chi^2 r_g^3 (r_g = G M/c^2) for all |chi| <= 1. Exact values: 3 r_g at chi = 0, r_g at chi = 1, 4 r_g at chi = -1.",
+  "assumed": "The equatorial circular-photon-orbit condition of the Kerr metric in the cubic form (Bardeen, Press and Teukolsky 1972, equation number to check).",
+  "not_proved": "The geodesic derivation of the cubic; which of its roots is the photon orbit for a given sign of chi; the slow-rotation and near-extremal expansions."
+ },
+ {
+  "spec": "kerr-isco-radius",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/CompactObjects.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.CompactObjects.kerrIsco_zero",
+   "Stoodfast.Fields.Astrophysics.CompactObjects.kerrIsco_one"
+  ],
+  "kind": "limits",
+  "proved": "Exact values of the spec's expression: 6 G M/c^2 at chi = 0 (the stated Schwarzschild limit) and G M/c^2 at chi = 1 (the endpoint of the near-extremal limit).",
+  "assumed": "The Bardeen-Press-Teukolsky ISCO expression as the definition.",
+  "not_proved": "That the expression solves the ISCO condition of the Kerr metric; the linear-in-spin and near-extremal expansions."
+ },
+ {
+  "spec": "schwarzschild-gravitational-redshift",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/CompactObjects.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.CompactObjects.redshift_weak_field",
+   "Stoodfast.Fields.Astrophysics.CompactObjects.redshift_identity"
+  ],
+  "kind": "limits",
+  "proved": "Weak field: as a function of x = G M/(R c^2), z = (1 - 2x)^(-1/2) - 1 has derivative 1 at x = 0 (and z(0) = 0), so z = G M/(R c^2) to first order. Identity (1 + z)^2 (1 - 2 G M/(R c^2)) = 1 outside the horizon.",
+  "assumed": "The Schwarzschild redshift formula as the definition.",
+  "not_proved": "The metric derivation of 1 + z = g_tt^(-1/2)."
+ },
+ {
+  "spec": "gravitational-wave-chirp-coalescence-time",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/CompactObjects.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.CompactObjects.integral_chirp",
+   "Stoodfast.Fields.Astrophysics.CompactObjects.chirpTime_eq",
+   "Stoodfast.Fields.Astrophysics.CompactObjects.chirpTime_hasDerivAt"
+  ],
+  "kind": "solves-model",
+  "proved": "The defining integral is 3/8, so the spec's expression equals (5/256)(pi f)^(-8/3)(G Mc/c^3)^(-5/3) (the stated closed form). This time obeys dt/df = -1/fdot with the quadrupole chirp rate fdot = (96/5) pi^(8/3) (G Mc/c^3)^(5/3) f^(11/3).",
+  "assumed": "The leading-order (Newtonian quadrupole) chirp rate for a circular binary, as the model equation.",
+  "not_proved": "The quadrupole formula; post-Newtonian corrections; that t -> 0 as f -> infinity fixes the integration constant (not stated as a theorem)."
+ },
+ {
+  "spec": "bi-elliptic-transfer-delta-v",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Flybys.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Flybys.biElliptic_eq_hohmann"
+  ],
+  "kind": "limits",
+  "proved": "The stated exact reduction: with rb = r2 the bi-elliptic total equals the Hohmann total (the expression derived from Newton's laws in Stoodfast/Fields/Astrophysics/Orbits.lean), for positive G M, r1, r2.",
+  "assumed": "The three-burn bi-elliptic expression as the definition.",
+  "not_proved": "The vis-viva derivation of the three burns; the bi-parabolic limit rb -> infinity."
+ },
+ {
+  "spec": "gravity-assist-turning-angle",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Flybys.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Flybys.flyby_dv",
+   "Stoodfast.Fields.Astrophysics.Flybys.flyby_eccentricity",
+   "Stoodfast.Fields.Astrophysics.Flybys.flyby_chord",
+   "Stoodfast.Fields.Astrophysics.Flybys.flybyDv_le_reversal",
+   "Stoodfast.Fields.Astrophysics.Flybys.flybyDv_le_impulse"
+  ],
+  "kind": "derived",
+  "proved": "From r_p = a(e - 1), v_inf^2 = mu/a and sin(delta/2) = 1/e, the velocity change 2 v_inf sin(delta/2) is the spec's expression; turning a planar velocity of size v through delta changes it by a vector of length 2 v sin(delta/2). Both stated limits hold as upper bounds: dv <= 2 v_inf and dv <= 2 mu/(r_p v_inf).",
+  "assumed": "Keplerian hyperbola about the planet: periapsis and excess-speed relations and the asymptote half-angle, taken as hypotheses.",
+  "not_proved": "The hyperbola geometry behind sin(delta/2) = 1/e; the limits as ratio limits."
+ },
+ {
+  "spec": "flat-lcdm-luminosity-distance",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Distances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Distances.luminosityDistance_deSitter",
+   "Stoodfast.Fields.Astrophysics.Distances.luminosityDistance_eds",
+   "Stoodfast.Fields.Astrophysics.Distances.comovingIntegral_eds"
+  ],
+  "kind": "limits",
+  "proved": "At Omega_m = 0 the spec's expression is exactly (1 + z) c z/H0 (the stated de Sitter limit, as the value at Omega_m = 0). At Omega_m = 1 the integral is evaluated: d_L = (1 + z)(2c/H0)(1 - 1/sqrt(1 + z)) for z >= 0 (Mattig).",
+  "assumed": "Flat matter-plus-Lambda universe, radiation neglected (the spec's definition).",
+  "not_proved": "Continuity in Omega_m at 0 (the limit is proved as the exact value there); the low-redshift Hubble law; the general elliptic case."
+ },
+ {
+  "spec": "flat-lcdm-comoving-volume",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Distances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Distances.comovingVolume_eds",
+   "Stoodfast.Fields.Astrophysics.Distances.comovingVolume_deSitter"
+  ],
+  "kind": "limits",
+  "proved": "Two stated limits as exact values: at Omega_m = 1, V = (4 pi/3)((2c/H0)(1 - 1/sqrt(1 + z)))^3 for z >= 0; at Omega_m = 0, V = (4 pi/3)(c z/H0)^3.",
+  "assumed": "Flat matter-plus-Lambda universe, radiation neglected (the spec's definition).",
+  "not_proved": "The low-redshift Euclidean limit; continuity in Omega_m at 0."
+ },
+ {
+  "spec": "flat-lcdm-lookback-time",
+  "field": "astrophysics",
+  "lean_file": "Stoodfast/Fields/Astrophysics/Distances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Astrophysics.Distances.lookbackTime_eds",
+   "Stoodfast.Fields.Astrophysics.Distances.integral_one_add_rpow"
+  ],
+  "kind": "limits",
+  "proved": "The stated Einstein-de Sitter limit as the exact value at Omega_m = 1: t = 2/(3 H0) (1 - (1 + z)^(-3/2)) for z >= 0, by evaluating the integral.",
+  "assumed": "Flat matter-plus-Lambda universe, radiation neglected (the spec's definition).",
+  "not_proved": "The low-redshift limit; the high-redshift (age) limit; continuity in Omega_m at 1."
+ }
+]

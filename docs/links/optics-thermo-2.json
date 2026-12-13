@@ -1,0 +1,449 @@
+[
+ {
+  "spec": "otto-cycle-efficiency",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/GasCycles.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.GasCycles.otto_efficiency",
+   "Stoodfast.Fields.Thermodynamics.GasCycles.tendsto_otto_large_r"
+  ],
+  "kind": "derived",
+  "proved": "eta = 1 - Q_out/Q_in = 1 - r^(1-gamma) for any two solutions of the adiabatic equation dT/dV = -(gamma-1) T/V joined by constant-volume heat addition and rejection; eta -> 1 as r -> infinity for gamma > 1 (the spec's limit).",
+  "assumed": "Ideal gas with constant heat capacities; reversible adiabats entering as the differential equation (solved in the physics layer); air-standard idealisation; non-zero heat input.",
+  "not_proved": "Anything about real engines (combustion, friction, heat loss)."
+ },
+ {
+  "spec": "brayton-cycle-efficiency",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/GasCycles.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.GasCycles.adiabat_Tp_const",
+   "Stoodfast.Fields.Thermodynamics.GasCycles.brayton_efficiency",
+   "Stoodfast.Fields.Thermodynamics.GasCycles.tendsto_brayton_large_rp"
+  ],
+  "kind": "derived",
+  "proved": "Every solution of dT/dp = c T/p has T p1^c = T(p1) p^c; hence eta = 1 - r_p^(-(k-1)/k) for any two solutions of the adiabatic equation in pressure form joined by constant-pressure heat addition and rejection; eta -> 1 as r_p -> infinity for k > 1 (a spec limit).",
+  "assumed": "Ideal gas with constant heat capacities; the reversible adiabat in the form dT/dp = ((k-1)/k) T/p as the model equation; air-standard idealisation; non-zero heat input.",
+  "not_proved": "That the pressure form of the adiabatic equation follows from the first law; the spec's small-pressure-ratio linearisation; real turbomachinery."
+ },
+ {
+  "spec": "dual-cycle-efficiency",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/GasCycles.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.GasCycles.dual_efficiency",
+   "Stoodfast.Fields.Thermodynamics.GasCycles.dual_unit_cutoff",
+   "Stoodfast.Fields.Thermodynamics.GasCycles.dual_unit_pressure_ratio"
+  ],
+  "kind": "derived",
+  "proved": "The spec's expression equals 1 - Q_out/Q_in for the five-leg ideal-gas cycle (adiabat, constant-volume heating with pressure ratio r_p, constant-pressure heating with cutoff r_c, adiabat, constant-volume rejection); at r_c = 1 it is exactly the Otto value and at r_p = 1 exactly the Diesel value (both spec limits).",
+  "assumed": "Ideal gas p V = n R T with constant heat capacities, C_p = gamma C_v; reversible adiabats as solutions of dT/dV = -(gamma-1) T/V; air-standard idealisation.",
+  "not_proved": "Anything about real engines."
+ },
+ {
+  "spec": "carnot-efficiency",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/SecondLaw.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.SecondLaw.carnot_efficiency",
+   "Stoodfast.Fields.Thermodynamics.SecondLaw.efficiency_le_carnot"
+  ],
+  "kind": "derived",
+  "proved": "With W = Q_h - Q_c and zero entropy generation (Q_h/T_h = Q_c/T_c), W/Q_h = 1 - T_c/T_h; with non-negative entropy generation, W/Q_h <= 1 - T_c/T_h (Carnot's theorem for two reservoirs).",
+  "assumed": "Two reservoirs at fixed absolute temperatures; cyclic or steady operation; first law and entropy balance; the second law as the hypothesis S_gen >= 0.",
+  "not_proved": "The second law itself; the spec's two limiting forms."
+ },
+ {
+  "spec": "carnot-refrigeration-cop",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/SecondLaw.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.SecondLaw.carnot_cop",
+   "Stoodfast.Fields.Thermodynamics.SecondLaw.cop_le_carnot"
+  ],
+  "kind": "derived",
+  "proved": "With W = Q_h - Q_c and zero entropy generation, Q_c/W = T_c/(T_h - T_c); with non-negative entropy generation and T_h > T_c, Q_c/W <= T_c/(T_h - T_c).",
+  "assumed": "Two reservoirs at fixed absolute temperatures; cyclic or steady operation; first law and entropy balance; the second law as the hypothesis S_gen >= 0.",
+  "not_proved": "The second law itself; the spec's two limiting forms."
+ },
+ {
+  "spec": "gouy-stodola-irreversibility",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/SecondLaw.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.SecondLaw.gouy_stodola"
+  ],
+  "kind": "derived",
+  "proved": "For an engine taking Q_h at T_h and rejecting Q_0 to the ambient at T_0 with S_gen = Q_0/T_0 - Q_h/T_h, the reversible work minus the actual work is exactly T_0 S_gen.",
+  "assumed": "Two-reservoir engine in cyclic or steady operation; first law and entropy balance.",
+  "not_proved": "The theorem for general control volumes with many heat and mass streams; the spec's Landauer one-bit value (a numerical instance)."
+ },
+ {
+  "spec": "joule-expansion-van-der-waals-cooling",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/VanDerWaalsExpansion.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.VanDerWaalsExpansion.vdw_internal_pressure",
+   "Stoodfast.Fields.Thermodynamics.VanDerWaalsExpansion.hasDerivAt_vdwEnergy",
+   "Stoodfast.Fields.Thermodynamics.VanDerWaalsExpansion.joule_expansion_cooling",
+   "Stoodfast.Fields.Thermodynamics.VanDerWaalsExpansion.tendsto_joule_expansion_unbounded"
+  ],
+  "kind": "derived",
+  "proved": "For the van der Waals equation T (dp/dT)_V - p = a n^2/V^2, and U = C_v T - a n^2/V has exactly that volume derivative; conservation of U then gives T2 - T1 = -(a n^2/C_v)(1/V1 - 1/V2); the limit V2 -> infinity is -a n^2/(C_v V1) (a spec limit).",
+  "assumed": "Van der Waals equation of state; C_v independent of temperature; the identity (dU/dV)_T = T (dp/dT)_V - p; free expansion conserves internal energy.",
+  "not_proved": "The thermodynamic identity itself; the spec's small-expansion linearisation."
+ },
+ {
+  "spec": "joule-thomson-coefficient-van-der-waals",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/VanDerWaalsExpansion.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.VanDerWaalsExpansion.hasDerivAt_vdwPressure_T",
+   "Stoodfast.Fields.Thermodynamics.VanDerWaalsExpansion.hasDerivAt_vdwPressure_V",
+   "Stoodfast.Fields.Thermodynamics.VanDerWaalsExpansion.joule_thomson_vdw"
+  ],
+  "kind": "derived",
+  "proved": "The partial derivatives of p = R T/(V-b) - a/V^2 are R/(V-b) and -R T/(V-b)^2 + 2a/V^3; with (dV/dT)_p = -p_T/p_V and C_p = C_v - T p_T^2/p_V, mu = (T (dV/dT)_p - V)/C_p equals the spec's closed form.",
+  "assumed": "Molar van der Waals equation; the general identities mu_JT = (T (dV/dT)_p - V)/C_p, the cyclic rule and C_p - C_v = -T p_T^2/p_V, entering as the definition of the quantity computed; p_V non-zero.",
+  "not_proved": "The thermodynamic identities themselves; the spec's low-density and high-temperature limits."
+ },
+ {
+  "spec": "joule-thomson-inversion-temperature",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/VanDerWaalsExpansion.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.VanDerWaalsExpansion.inversion_temperature",
+   "Stoodfast.Fields.Thermodynamics.VanDerWaalsExpansion.inversion_low_pressure",
+   "Stoodfast.Fields.Thermodynamics.VanDerWaalsExpansion.inversion_tip"
+  ],
+  "kind": "derived",
+  "proved": "At any van der Waals state with V >= 3b where the Joule-Thomson numerator vanishes (R T b V^2 = 2a (V-b)^2), T equals the spec's function of the pressure; that function is 2a/(R b) at p = 0 and 8a/(9 R b) at p = a/(3 b^2) (both spec limits, exact).",
+  "assumed": "Molar van der Waals equation; a, b, R positive; the upper branch V >= 3b; the inversion condition as the zero of the numerator proved in joule_thomson_vdw.",
+  "not_proved": "The lower inversion branch; that real gases follow the van der Waals inversion curve."
+ },
+ {
+  "spec": "contact-temperature-semi-infinite-solids",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/EnergyBalances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.EnergyBalances.contact_temperature",
+   "Stoodfast.Fields.Thermodynamics.EnergyBalances.contact_temperature_equal_effusivity"
+  ],
+  "kind": "derived",
+  "proved": "Equality of the two surface fluxes sqrt(k rho c)(T_i - T_s)/sqrt(pi t) at any t > 0 forces the effusivity-weighted mean, independent of time; equal effusivities give the arithmetic mean (a spec limit).",
+  "assumed": "Each solid's surface flux is that of a semi-infinite solid whose surface is held at T_s (the error-function solution); perfect contact; constant properties.",
+  "not_proved": "The error-function conduction solution; the two extreme-effusivity limits."
+ },
+ {
+  "spec": "rigid-tank-filling-temperature",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/EnergyBalances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.EnergyBalances.rigid_tank_filling",
+   "Stoodfast.Fields.Thermodynamics.EnergyBalances.rigid_tank_adiabatic"
+  ],
+  "kind": "derived",
+  "proved": "The energy balance m c_v T2 = m c_p T_line - Q with m = P2 V/(R_s T2), c_v = R_s/(gamma-1), c_p = gamma R_s/(gamma-1) gives the spec's T2; Q = 0 gives gamma T_line (a spec limit).",
+  "assumed": "Ideal gas with constant heat capacities; tank initially empty; uniform final state; negligible kinetic and potential energy; positive temperatures and P2 V.",
+  "not_proved": "The unsteady-flow energy equation itself; the gamma -> 1 limit."
+ },
+ {
+  "spec": "thermocouple-radiation-error",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/EnergyBalances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.EnergyBalances.thermocouple_gas_temperature",
+   "Stoodfast.Fields.Thermodynamics.EnergyBalances.tendsto_thermocouple_strong_convection"
+  ],
+  "kind": "derived",
+  "proved": "The steady bead balance h (T_g - T_b) = eps sigma (T_b^4 - T_w^4) gives T_g = T_b + eps sigma (T_b^4 - T_w^4)/h; the correction tends to zero as h -> infinity (a spec limit).",
+  "assumed": "Steady bead; grey emission to large surroundings at T_w; convection with a constant coefficient h; no lead-wire conduction.",
+  "not_proved": "The radiative exchange law; the cold-surroundings limit."
+ },
+ {
+  "spec": "transient-sphere-heat-loss-infinite-medium",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/EnergyBalances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.EnergyBalances.tendsto_sphere_flux_long_time"
+  ],
+  "kind": "limits",
+  "proved": "The spec's long-time limit: k dT/a (1 + a/sqrt(pi alpha t)) -> k dT/a as t -> infinity (alpha > 0).",
+  "assumed": "The spec's exact flux expression as a definition.",
+  "not_proved": "That the expression solves the heat equation outside a sphere; the short-time limit."
+ },
+ {
+  "spec": "square-well-second-virial-coefficient",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/EnergyBalances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.EnergyBalances.squareWell_virial",
+   "Stoodfast.Fields.Thermodynamics.EnergyBalances.squareWell_hard_sphere"
+  ],
+  "kind": "derived",
+  "proved": "B = -2 pi N_A (integral of f r^2) over the core [0, sigma] with f = -1 plus the well [sigma, lam sigma] with f = exp(eps/kT) - 1 equals the spec's closed form; lam = 1 gives the hard-sphere value (a spec limit).",
+  "assumed": "The classical expression B = -2 pi N_A int f(r) r^2 dr; the square-well Mayer function, zero beyond lam sigma, so the integral is the two finite pieces in the statement.",
+  "not_proved": "The statistical mechanics behind the virial expression; the high- and low-temperature asymptotic forms."
+ },
+ {
+  "spec": "poynting-liquid-fugacity",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/PressureCorrections.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.PressureCorrections.poynting_unique",
+   "Stoodfast.Fields.Thermodynamics.PressureCorrections.poynting_solves"
+  ],
+  "kind": "solves-model",
+  "proved": "Any f(P) with df/dP = (V_L/(R T)) f equals f(P_sat) exp(V_L (P - P_sat)/(R T)) (uniqueness, from the library's first-order linear theorem); the spec's expression solves the equation and equals f_sat at P_sat (a spec limit).",
+  "assumed": "Constant temperature; incompressible liquid (V_L independent of pressure); the relation (d ln f/dP)_T = V/(R T) as the model equation.",
+  "not_proved": "The thermodynamic relation itself; the small-overpressure linearisation."
+ },
+ {
+  "spec": "krichevsky-kasarnovsky-solubility",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/PressureCorrections.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.PressureCorrections.krichevsky_kasarnovsky"
+  ],
+  "kind": "solves-model",
+  "proved": "If Henry's constant obeys dH/dP = (V/(R T)) H and x = f/H(P), then x = f/H(P_s) exp(-V (P - P_s)/(R T)), the spec's expression.",
+  "assumed": "Constant temperature; partial molar volume of the solute independent of pressure; dilute solution obeying Henry's law x = f/H at each pressure.",
+  "not_proved": "The pressure dependence of Henry's constant from solution thermodynamics."
+ },
+ {
+  "spec": "nasa-polynomial-enthalpy",
+  "field": "thermodynamics",
+  "lean_file": "Stoodfast/Fields/Thermodynamics/PressureCorrections.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermodynamics.PressureCorrections.hasDerivAt_nasaEnthalpy",
+   "Stoodfast.Fields.Thermodynamics.PressureCorrections.nasaEnthalpy_zero",
+   "Stoodfast.Fields.Thermodynamics.PressureCorrections.nasaEnthalpy_unique"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's polynomial has derivative R (a1 + a2 T + a3 T^2 + a4 T^3 + a5 T^4) and value R a6 at T = 0, and is the only function with those two properties.",
+  "assumed": "dH/dT = C_p for an ideal gas; the NASA heat-capacity polynomial.",
+  "not_proved": "That the coefficients fit any substance; the high-temperature leading term as a separate limit."
+ },
+ {
+  "spec": "thin-lens-conjugate-equation",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/ParaxialImaging.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.ParaxialImaging.thin_lens_image",
+   "Stoodfast.Fields.Optics.ParaxialImaging.tendsto_thin_lens_distant"
+  ],
+  "kind": "derived",
+  "proved": "The Gaussian equation 1/s + 1/s' = 1/f gives s' = s f/(s - f); s' -> f as s -> infinity (the spec's limit).",
+  "assumed": "Paraxial thin lens; real-is-positive sign convention; s different from f.",
+  "not_proved": "The Gaussian equation from refraction at the two surfaces (see lensmaker-equation); aberrations."
+ },
+ {
+  "spec": "paraxial-spherical-mirror",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/ParaxialImaging.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.ParaxialImaging.mirror_image",
+   "Stoodfast.Fields.Optics.ParaxialImaging.tendsto_mirror_distant"
+  ],
+  "kind": "derived",
+  "proved": "The mirror equation 1/s + 1/s' = 2/R gives s' = s R/(2s - R); s' -> R/2 as s -> infinity (a spec limit).",
+  "assumed": "Paraxial rays; the mirror equation as hypothesis.",
+  "not_proved": "The mirror equation from the law of reflection; the plane-mirror limit; spherical aberration."
+ },
+ {
+  "spec": "lensmaker-equation",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/ParaxialImaging.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.ParaxialImaging.lensmaker"
+  ],
+  "kind": "derived",
+  "proved": "Adding the paraxial refraction equations of the two surfaces of a thin lens in a medium of index 1 gives 1/s + 1/s' = 1/f with f = 1/((n-1)(c1 - c2)), the spec's expression.",
+  "assumed": "Paraxial refraction at each spherical surface, 1/s + n/s1 = (n-1) c1 and -n/s1 + 1/s' = (1-n) c2; negligible thickness.",
+  "not_proved": "The single-surface refraction equation; thick lenses (linked separately)."
+ },
+ {
+  "spec": "achromatic-doublet-powers",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/ParaxialImaging.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.ParaxialImaging.achromat_crown_power",
+   "Stoodfast.Fields.Optics.ParaxialImaging.tendsto_achromat_dispersion_free"
+  ],
+  "kind": "derived",
+  "proved": "phi1 + phi2 = phi and phi1/V1 + phi2/V2 = 0 force phi1 = phi V1/(V1 - V2); phi1 -> phi as V1 -> infinity (a spec limit).",
+  "assumed": "Thin elements in contact; the achromatism condition for the C and F lines in terms of Abbe numbers.",
+  "not_proved": "The achromatism condition from the dispersion of each glass; secondary spectrum."
+ },
+ {
+  "spec": "fresnel-zone-plate-zone-radii",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/ParaxialImaging.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.ParaxialImaging.zone_plate_radius"
+  ],
+  "kind": "derived",
+  "proved": "The path condition sqrt(r^2 + f^2) = f + n lam/2 with r >= 0 gives r = sqrt(n lam f + n^2 lam^2/4), the spec's expression.",
+  "assumed": "Plane-wave illumination; zone edges defined by half-wavelength path steps to the focus.",
+  "not_proved": "The diffraction theory of the focus; the paraxial and short-focus limits."
+ },
+ {
+  "spec": "fresnel-drag-coefficient",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/ParaxialImaging.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.ParaxialImaging.fresnel_drag"
+  ],
+  "kind": "derived",
+  "proved": "The relativistic sum of c/n and the medium speed v equals c/n at v = 0 and has derivative 1 - 1/n^2 there: the first-order drag coefficient.",
+  "assumed": "Collinear relativistic velocity addition; non-dispersive medium.",
+  "not_proved": "The dispersion (Lorentz) correction; the spec's two limiting forms."
+ },
+ {
+  "spec": "laser-threshold-gain",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/ParaxialImaging.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.ParaxialImaging.laser_threshold_iff"
+  ],
+  "kind": "derived",
+  "proved": "For positive R1, R2, L the round-trip condition R1 R2 exp(2 (g - alpha) L) = 1 holds if and only if g = alpha + ln(1/(R1 R2))/(2L).",
+  "assumed": "Gain medium filling a two-mirror cavity; uniform gain and distributed loss; steady state.",
+  "not_proved": "The rate equations; the high-reflectivity and long-cavity approximations."
+ },
+ {
+  "spec": "incoherent-slab-transmittance",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/MultipleReflection.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.MultipleReflection.hasSum_slab_transmittance",
+   "Stoodfast.Fields.Optics.MultipleReflection.slab_transparent"
+  ],
+  "kind": "derived",
+  "proved": "The series of internally reflected passes (1-R)^2 e^(-alpha d) (R^2 e^(-2 alpha d))^k sums to the spec's closed form for 0 <= R < 1, alpha d >= 0; at alpha = 0 it equals (1-R)/(1+R) (a spec limit).",
+  "assumed": "Equal reflectance at both faces; intensities add (no interference); Beer-Lambert absorption per pass.",
+  "not_proved": "The coherent (Airy) case; the no-reflection and strong-absorption approximations."
+ },
+ {
+  "spec": "integrating-sphere-radiance-multiplier",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/MultipleReflection.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.MultipleReflection.hasSum_sphere_radiance"
+  ],
+  "kind": "derived",
+  "proved": "The radiance contributions Phi rho (rho (1-f))^k/(pi A) of successive wall reflections sum to Phi rho/(pi A (1 - rho (1-f))) for 0 <= rho (1-f) < 1.",
+  "assumed": "Lambertian wall with radiance F/(pi A) for reflected flux F; each reflection keeps the fraction rho (1-f); uniform irradiation after the first reflection.",
+  "not_proved": "The radiometry of a Lambertian sphere (uniform exchange factor); baffles and non-ideal ports."
+ },
+ {
+  "spec": "microring-resonator-transmission",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/MultipleReflection.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.MultipleReflection.microring_resonance",
+   "Stoodfast.Fields.Optics.MultipleReflection.microring_critical_coupling",
+   "Stoodfast.Fields.Optics.MultipleReflection.microring_full_cross_coupling",
+   "Stoodfast.Fields.Optics.MultipleReflection.microring_decoupled",
+   "Stoodfast.Fields.Optics.MultipleReflection.microring_nonneg",
+   "Stoodfast.Fields.Optics.MultipleReflection.microring_le_one"
+  ],
+  "kind": "identity",
+  "proved": "On resonance T = ((a-r)/(1-a r))^2, zero at critical coupling a = r; T = a^2 at r = 0 and T = 1 at r = 1 (two spec limits, exact); 0 <= T <= 1 for 0 <= a, r < 1.",
+  "assumed": "The all-pass ring transmission as a definition.",
+  "not_proved": "The coupled-mode derivation; the Lorentzian near-resonance approximation."
+ },
+ {
+  "spec": "lyot-filter-transmission",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/MultipleReflection.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.MultipleReflection.sin_sixteen_mul",
+   "Stoodfast.Fields.Optics.MultipleReflection.lyot_eq_sin_ratio",
+   "Stoodfast.Fields.Optics.MultipleReflection.lyot_peak"
+  ],
+  "kind": "identity",
+  "proved": "cos^2 x cos^2 2x cos^2 4x cos^2 8x = (sin 16x/(16 sin x))^2 wherever sin x is non-zero (the exact form behind the spec's sinc-squared passband), and T = 1 at every x = m pi.",
+  "assumed": "The four-stage product of cos^2 terms as a definition, x = pi dn d/lam.",
+  "not_proved": "The Jones calculus of the stages; the small-retardance Gaussian approximation; the sinc-squared form as an approximation of the exact ratio."
+ },
+ {
+  "spec": "snells-law",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/InterfacesAndBeams.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.snell_refraction_angle",
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.snell_unique",
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.snell_matched"
+  ],
+  "kind": "derived",
+  "proved": "arcsin(n_i sin theta_i/n_t) satisfies n_i sin theta_i = n_t sin theta_t and is the only angle in [-pi/2, pi/2] that does; equal indices give theta_t = theta_i (a spec limit).",
+  "assumed": "Snell's law as the defining equation; |n_i sin theta_i/n_t| <= 1.",
+  "not_proved": "Snell's law from Maxwell's equations or Fermat's principle; the paraxial and grazing limits."
+ },
+ {
+  "spec": "critical-angle",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/InterfacesAndBeams.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.critical_angle_grazing",
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.no_refraction_beyond_critical"
+  ],
+  "kind": "derived",
+  "proved": "At incidence arcsin(n2/n1) Snell's law gives sin theta_t = 1; for any incidence angle above it (up to pi/2) no real refraction angle satisfies Snell's law.",
+  "assumed": "Snell's law; 0 < n2 <= n1.",
+  "not_proved": "The evanescent field; the spec's two limiting forms."
+ },
+ {
+  "spec": "brewster-angle",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/InterfacesAndBeams.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.brewster_snell",
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.brewster_no_p_reflection"
+  ],
+  "kind": "derived",
+  "proved": "At incidence arctan(n2/n1) the refracted angle pi/2 - theta_B satisfies Snell's law, and the Fresnel p-amplitude (n2 cos theta_i - n1 cos theta_t)/(n2 cos theta_i + n1 cos theta_t) is zero.",
+  "assumed": "Snell's law and the Fresnel p-amplitude as definitions; non-absorbing, non-magnetic media.",
+  "not_proved": "The Fresnel equations themselves; the large-contrast asymptotic form."
+ },
+ {
+  "spec": "dielectric-escape-cone-fraction",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/InterfacesAndBeams.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.escape_cone_fraction",
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.escape_cone_matched"
+  ],
+  "kind": "derived",
+  "proved": "The solid-angle fraction (1/(4 pi)) int_0^theta_c 2 pi sin(theta) dtheta with theta_c = arcsin(n2/n1) equals (1 - sqrt(1 - (n2/n1)^2))/2; it is 1/2 at n2 = n1 (a spec limit).",
+  "assumed": "Isotropic internal emission; every ray inside the critical cone escapes (Fresnel losses ignored, as in the spec); one planar face.",
+  "not_proved": "Fresnel transmission inside the cone; the high-contrast approximation."
+ },
+ {
+  "spec": "gaussian-beam-aperture-transmission",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/InterfacesAndBeams.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.gaussian_aperture_fraction",
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.tendsto_gaussian_aperture_large"
+  ],
+  "kind": "derived",
+  "proved": "Integrating the unit-power TEM00 intensity (2/(pi w^2)) exp(-2 r^2/w^2) over the disc r <= a gives 1 - exp(-2 a^2/w^2); the fraction tends to 1 as a -> infinity (a spec limit).",
+  "assumed": "TEM00 Gaussian intensity profile; centred circular aperture in the plane where the beam radius is w.",
+  "not_proved": "The Gaussian mode from the paraxial wave equation; diffraction by the aperture edge; the small-aperture linearisation."
+ },
+ {
+  "spec": "gaussian-beam-radius",
+  "field": "optics",
+  "lean_file": "Stoodfast/Fields/Optics/InterfacesAndBeams.lean",
+  "theorems": [
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.beamRadius_waist",
+   "Stoodfast.Fields.Optics.InterfacesAndBeams.tendsto_beamRadius_far"
+  ],
+  "kind": "limits",
+  "proved": "Both spec limits: w(0) = w0 exactly, and w(z)/z -> lam/(pi w0) as z -> infinity (the far-field cone).",
+  "assumed": "The spec's beam-radius expression as a definition; w0 > 0.",
+  "not_proved": "That the expression follows from the paraxial wave equation."
+ }
+]

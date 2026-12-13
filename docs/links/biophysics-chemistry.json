@@ -1,0 +1,462 @@
+[
+ {
+  "spec": "one-to-one-binding-isotherm-exact",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Equilibria.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Equilibria.boundFraction_massAction",
+   "Stoodfast.Fields.Chemistry.Equilibria.boundFraction_bounds",
+   "Stoodfast.Fields.Chemistry.Equilibria.boundFraction_unique",
+   "Stoodfast.Fields.Chemistry.Equilibria.boundFraction_tight"
+  ],
+  "kind": "derived",
+  "proved": "The spec's bound fraction theta gives a complex concentration c = theta*H0 that satisfies (H0 - c)(G0 - c) = K_d c with 0 <= c <= min(H0, G0), and for K_d > 0 it is the only such value. At K_d = 0 with G0 <= H0, theta = G0/H0 exactly (the tight-binding limit).",
+  "assumed": "1:1 complex; mass-action dissociation equilibrium [H][G] = K_d [HG] with both mass balances; ideal solution.",
+  "not_proved": "The dilute-host and weak-binding limits; that a real host-guest pair is ideal and 1:1."
+ },
+ {
+  "spec": "solubility-common-ion-exact",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Equilibria.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Equilibria.commonIonSolubility_product",
+   "Stoodfast.Fields.Chemistry.Equilibria.commonIonSolubility_pos",
+   "Stoodfast.Fields.Chemistry.Equilibria.commonIonSolubility_unique",
+   "Stoodfast.Fields.Chemistry.Equilibria.commonIonSolubility_zero"
+  ],
+  "kind": "derived",
+  "proved": "s = 2 Ksp/(C + sqrt(C^2 + 4 Ksp)) is positive, satisfies s (s + C) = Ksp, and is the only positive solution; at C = 0 it equals sqrt(Ksp) exactly (the no-common-ion limit).",
+  "assumed": "1:1 salt; solubility product on the concentration scale with activity coefficients 1; Ksp > 0, C >= 0.",
+  "not_proved": "The excess-common-ion limit Ksp/C; activity corrections."
+ },
+ {
+  "spec": "edta-titration-curve",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Equilibria.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Equilibria.edtaFreeMetal_balance",
+   "Stoodfast.Fields.Chemistry.Equilibria.edtaFreeMetal_nonneg",
+   "Stoodfast.Fields.Chemistry.Equilibria.edtaFreeMetal_unique"
+  ],
+  "kind": "derived",
+  "proved": "The spec's free-metal concentration M satisfies Kf M (c_Y - c_M + M) = c_M - M, with c_M and c_Y the diluted totals, is non-negative, and is the only non-negative solution when metal is present.",
+  "assumed": "1:1 complex MY with conditional formation constant Kf; mass balances for metal and EDTA after dilution; Kf > 0, V0 > 0, V >= 0.",
+  "not_proved": "The three strong-complex limits (before, at and after equivalence); the conditional-constant treatment of pH and auxiliary ligands."
+ },
+ {
+  "spec": "gas-dissociation-degree-pressure",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Equilibria.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Equilibria.dissociation_iff",
+   "Stoodfast.Fields.Chemistry.Equilibria.dissociationDegree_mem"
+  ],
+  "kind": "derived",
+  "proved": "For A2 <=> 2A from pure A2 with a fraction a > 0 dissociated, the partial pressures p_A = 2a/(1+a) P and p_A2 = (1-a)/(1+a) P satisfy p_A^2 = K_p p_A2 if and only if a = sqrt(K_p/(K_p + 4P)); that value lies strictly between 0 and 1.",
+  "assumed": "Ideal gas mixture; pure A2 initially; K_p > 0, P > 0.",
+  "not_proved": "The high-pressure and low-pressure limiting forms."
+ },
+ {
+  "spec": "ammonia-synthesis-equilibrium-conversion",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Equilibria.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Equilibria.ammoniaConversion_equilibrium",
+   "Stoodfast.Fields.Chemistry.Equilibria.ammoniaConversion_mem"
+  ],
+  "kind": "derived",
+  "proved": "The spec's extent xi lies in [0, 1) and satisfies the mass-action law (y_NH3 P/P0)^2 = K (y_N2 P/P0)(y_H2 P/P0)^3 with K = exp(-dG/(RT)) and the mole fractions of a 1:3 feed at extent xi.",
+  "assumed": "Ideal gases; stoichiometric 1:3 feed; K = exp(-dG/(RT)); P >= 0, P0 > 0.",
+  "not_proved": "Uniqueness of the extent in [0, 1); the low-conversion and near-complete-conversion limits."
+ },
+ {
+  "spec": "lindemann-hinshelwood-falloff",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/RateLaws.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.RateLaws.lindemann_steady_state",
+   "Stoodfast.Fields.Chemistry.RateLaws.lindemann_high_pressure",
+   "Stoodfast.Fields.Chemistry.RateLaws.lindemann_low_pressure"
+  ],
+  "kind": "derived",
+  "proved": "From the Lindemann mechanism with the energised molecule in steady state, the product rate k2 [A*] equals k_uni [A] with the spec's k_uni at k0 = k1 and k_inf = k1 k2/k_-1. Limits: k_uni -> k_inf as [M] -> oo and k_uni/(k0 [M]) -> 1 as [M] -> 0+.",
+  "assumed": "Lindemann mechanism A + M <=> A* + M, A* -> P; steady state of A*; positive rate constants.",
+  "not_proved": "The steady-state approximation itself; Hinshelwood's and later corrections to k0."
+ },
+ {
+  "spec": "langmuir-hinshelwood-rate",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/RateLaws.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.RateLaws.langmuirHinshelwood_of_site_balance",
+   "Stoodfast.Fields.Chemistry.RateLaws.langmuirHinshelwood_strong_adsorption"
+  ],
+  "kind": "derived",
+  "proved": "Site balance theta_A + theta_B + theta_v = 1 with Langmuir equilibria theta_A = K_A P_A theta_v, theta_B = K_B P_B theta_v gives k theta_A theta_B equal to the spec's rate. Limit: rate/(k K_B P_B/(K_A P_A)) -> 1 as P_A -> oo.",
+  "assumed": "Identical sites; competitive adsorption at equilibrium; surface reaction rate k theta_A theta_B.",
+  "not_proved": "The low-coverage limit (a limit in two variables); non-ideal adsorption."
+ },
+ {
+  "spec": "reversible-first-order-relaxation",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/RateLaws.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.RateLaws.reversible_closed_form",
+   "Stoodfast.Fields.Chemistry.RateLaws.reversible_long_time",
+   "Stoodfast.Fields.Chemistry.RateLaws.reversibleA_irreversible"
+  ],
+  "kind": "solves-model",
+  "proved": "Every solution of the mass-action system A' = -k_f A + k_r B, B' = k_f A - k_r B with A(0) = A0, B(0) = 0 has A(t) equal to the spec's closed form (uniqueness, reusing the library's reversible-kinetics theorem). A(t) -> A0 k_r/(k_f + k_r) as t -> oo; at k_r = 0 the closed form is A0 exp(-k_f t).",
+  "assumed": "Elementary first-order steps in both directions; k_f + k_r non-zero (positive for the long-time limit).",
+  "not_proved": "The short-time linear form; that a real reaction is elementary."
+ },
+ {
+  "spec": "carothers-stoichiometric-imbalance",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/RateLaws.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.RateLaws.carothers_of_counting",
+   "Stoodfast.Fields.Chemistry.RateLaws.carothers_balanced",
+   "Stoodfast.Fields.Chemistry.RateLaws.carothers_complete",
+   "Stoodfast.Fields.Chemistry.RateLaws.carothers_zero"
+  ],
+  "kind": "derived",
+  "proved": "Counting monomer units (N_A + N_B)/2 and chain molecules (remaining end groups over two) with N_A = r N_B gives X_n = (1 + r)/(1 + r - 2 r p). Exact special cases: r = 1 gives 1/(1 - p); p = 1 gives (1 + r)/(1 - r); p = 0 gives 1.",
+  "assumed": "Linear A-A + B-B step growth; two end groups per molecule; p is the reacted fraction of the minority A groups.",
+  "not_proved": "Molecular-weight distribution; cyclisation and side reactions."
+ },
+ {
+  "spec": "flory-stockmayer-gel-point",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/RateLaws.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.RateLaws.gelPoint_condition",
+   "Stoodfast.Fields.Chemistry.RateLaws.gelPoint_unique"
+  ],
+  "kind": "derived",
+  "proved": "p_c = 1/sqrt(r (f_A - 1)(f_B - 1)) satisfies the gel condition r p^2 (f_A - 1)(f_B - 1) = 1 and is the only positive conversion that does.",
+  "assumed": "The mean-field gel condition (branching product equal to one) taken as the model; f_A, f_B > 1, r > 0.",
+  "not_proved": "The gel condition from branching theory; the high-functionality limit; loops and unequal reactivity."
+ },
+ {
+  "spec": "hixson-crowell-cube-root-dissolution",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/RateLaws.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.RateLaws.sphere_mass_hasDerivAt",
+   "Stoodfast.Fields.Chemistry.RateLaws.dissolutionTime_of_linear_radius",
+   "Stoodfast.Fields.Chemistry.RateLaws.dissolutionTime_complete"
+  ],
+  "kind": "solves-model",
+  "proved": "With radius r(t) = r0 - D Cs t/(h rho) the sphere's mass obeys the Noyes-Whitney rate dM/dt = -(D/h)(4 pi r^2) Cs; with f = 1 - (r/r0)^3 the spec's expression returns the elapsed time t while the particle exists. At f = 1 the time is h rho r0/(D Cs) exactly.",
+  "assumed": "Isotropic sphere; sink conditions; constant diffusion-layer thickness h.",
+  "not_proved": "The early-dissolution linear limit; uniqueness of the radius law; polydisperse powders."
+ },
+ {
+  "spec": "mayo-lewis-copolymer-composition",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/RateLaws.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.RateLaws.mayoLewis_of_rates",
+   "Stoodfast.Fields.Chemistry.RateLaws.mayoLewis_ideal",
+   "Stoodfast.Fields.Chemistry.RateLaws.mayoLewis_alternating"
+  ],
+  "kind": "derived",
+  "proved": "Consumption rates proportional to M1 (r1 M1 + M2) and M2 (M1 + r2 M2) give a copolymer fraction equal to the spec's F1 at f1 = M1/(M1 + M2). Exact special cases: r1 = r2 = 1 gives F1 = f1; r1 = r2 = 0 gives F1 = 1/2.",
+  "assumed": "Terminal model with the steady-state rate expressions; long chains.",
+  "not_proved": "The terminal-model rate expressions themselves; the dilute-monomer limit; penultimate effects."
+ },
+ {
+  "spec": "gibbs-equilibrium-constant",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Thermo.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsK_unique",
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsK_log",
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsK_high_temperature",
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsK_hasDerivAt_zero"
+  ],
+  "kind": "derived",
+  "proved": "K = exp(-dG/(RT)) is the only positive number with dG = -RT ln K. K -> 1 as T -> oo at fixed dG; the slope of K in dG at dG = 0 is -1/(RT), so the tangent there is 1 - dG/(RT).",
+  "assumed": "The defining relation dG = -RT ln K; R, T non-zero (R > 0 for the high-temperature limit).",
+  "not_proved": "Why dG = -RT ln K holds (chemical potentials and standard states)."
+ },
+ {
+  "spec": "hammett-substituent-effect",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Thermo.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Thermo.hammett_eq_rpow",
+   "Stoodfast.Fields.Chemistry.Thermo.hammett_logb",
+   "Stoodfast.Fields.Chemistry.Thermo.hammett_hasDerivAt_zero"
+  ],
+  "kind": "identity",
+  "proved": "exp(rho sigma ln 10) = 10^(rho sigma), so log10(k/k0) = rho sigma; the slope in sigma at sigma = 0 is rho ln 10, so the tangent there is 1 + rho sigma ln 10.",
+  "assumed": "The Hammett linear free-energy relation as the definition (empirical).",
+  "not_proved": "The Hammett relation itself; it is an empirical correlation."
+ },
+ {
+  "spec": "ideal-solubility-schroder-van-laar",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Thermo.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Thermo.idealSolubility_eq",
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsConstCp_eq",
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsConstCp_hasDerivAt",
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsConstCp_melting",
+   "Stoodfast.Fields.Chemistry.Thermo.idealSolubility_zero_dCp",
+   "Stoodfast.Fields.Chemistry.Thermo.idealSolubility_melting"
+  ],
+  "kind": "derived",
+  "proved": "The spec's solubility equals exp(-dG_fus(T)/(RT)), where dG_fus = dH(T) - T dS(T) is the free energy of fusion with dH' = dCp, dS' = dCp/T, d(dG)/dT = -dS and dG(T_m) = 0. Exact special cases: dCp = 0 gives exp(-dH/R (1/T - 1/T_m)); T = T_m gives x = 1.",
+  "assumed": "Ideal solution (ln x = -dG_fus/(RT)); constant dCp between T and T_m; T, T_m > 0.",
+  "not_proved": "The first-order form just below the melting point; non-ideal solutions; the triple-point correction."
+ },
+ {
+  "spec": "protein-stability-curve-gibbs-helmholtz",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Chemistry/Thermo.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsConstCp_eq",
+   "Stoodfast.Fields.Chemistry.Thermo.enthalpyConstCp_hasDerivAt",
+   "Stoodfast.Fields.Chemistry.Thermo.entropyConstCp_hasDerivAt",
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsConstCp_hasDerivAt",
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsConstCp_melting",
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsConstCp_hasDerivAt_melting",
+   "Stoodfast.Fields.Chemistry.Thermo.gibbsConstCp_zero_dCp"
+  ],
+  "kind": "derived",
+  "proved": "The spec's dG(T) equals dH(T) - T dS(T) with dH(T) = dH + dCp (T - Tm) and dS(T) = dH/Tm + dCp ln(T/Tm), where dH' = dCp, dS' = dCp/T, d(dG)/dT = -dS and dG(Tm) = 0. The slope at Tm is -dH/Tm (so the tangent is dH (Tm - T)/Tm, the near-melting limit); at dCp = 0, dG = dH (1 - T/Tm) exactly.",
+  "assumed": "Two-state unfolding; temperature-independent dCp; T, Tm > 0.",
+  "not_proved": "The cold-denaturation temperature; that a real protein is two-state with constant dCp."
+ },
+ {
+  "spec": "szyszkowski-surface-tension",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Thermo.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Thermo.szyszkowski_hasDerivAt",
+   "Stoodfast.Fields.Chemistry.Thermo.szyszkowski_gibbs_adsorption",
+   "Stoodfast.Fields.Chemistry.Thermo.szyszkowski_zero",
+   "Stoodfast.Fields.Chemistry.Thermo.szyszkowski_hasDerivAt_zero"
+  ],
+  "kind": "solves-model",
+  "proved": "d(gamma)/dc = -R T Gamma_max K/(1 + K c), so the Gibbs surface excess -(c/RT) d(gamma)/dc equals the Langmuir isotherm Gamma_max K c/(1 + K c), and gamma(0) = gamma0. The slope at c = 0 is -R T Gamma_max K (the dilute linear limit).",
+  "assumed": "Gibbs adsorption equation for a dilute non-ionic solute; Langmuir monolayer; 1 + K c non-zero.",
+  "not_proved": "Uniqueness of the integral; the near-saturation logarithmic limit; ionic surfactants."
+ },
+ {
+  "spec": "fenske-minimum-stages",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Thermo.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Thermo.fenske_iff"
+  ],
+  "kind": "derived",
+  "proved": "alpha^N x_B/(1 - x_B) = x_D/(1 - x_D) holds if and only if N is the spec's Fenske number (real N, alpha > 1, mole fractions strictly between 0 and 1).",
+  "assumed": "Each equilibrium stage at total reflux multiplies x/(1 - x) by the constant relative volatility alpha.",
+  "not_proved": "The stage relation from vapour-liquid equilibrium and the total-reflux operating line; the close-boiling and high-purity limiting forms."
+ },
+ {
+  "spec": "variable-volume-plug-flow-conversion",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Reactors.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Reactors.integral_pfr",
+   "Stoodfast.Fields.Chemistry.Reactors.pfrSpaceTime_eq",
+   "Stoodfast.Fields.Chemistry.Reactors.pfrSpaceTime_const_density"
+  ],
+  "kind": "identity",
+  "proved": "The spec's design integral is evaluated: integral_0^X (1 + eps x)/(1 - x) dx = -(1 + eps) ln(1 - X) - eps X for 0 <= X < 1, so tau = ((1 + eps) ln(1/(1 - X)) - eps X)/k. At eps = 0 it is ln(1/(1 - X))/k exactly.",
+  "assumed": "The plug-flow design integral for first-order kinetics with expansion factor eps, taken as the definition.",
+  "not_proved": "The design integral from the mole balance; the low-conversion limit."
+ },
+ {
+  "spec": "packed-column-transfer-units",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Reactors.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Reactors.integral_transfer",
+   "Stoodfast.Fields.Chemistry.Reactors.transferUnits_eq",
+   "Stoodfast.Fields.Chemistry.Reactors.transferUnits_unit_factor"
+  ],
+  "kind": "identity",
+  "proved": "The spec's integral is evaluated: N_OG = ln(1 + (1 - 1/A)(r - 1))/(1 - 1/A) for A not equal to 1, r >= 1 and a positive integrand denominator; at A = 1 it is r - 1 exactly.",
+  "assumed": "The transfer-unit integral with linear equilibrium and operating lines, taken as the definition.",
+  "not_proved": "The integral from the column balance; the large-absorption-factor and small-separation limits."
+ },
+ {
+  "spec": "debye-smoluchowski-ionic-rate",
+  "field": "chemistry",
+  "lean_file": "Stoodfast/Fields/Chemistry/Reactors.lean",
+  "theorems": [
+   "Stoodfast.Fields.Chemistry.Reactors.debyeSmoluchowski_eq",
+   "Stoodfast.Fields.Chemistry.Reactors.debyeSmoluchowski_neutral"
+  ],
+  "kind": "limits",
+  "proved": "k_D = 4 pi N_A D a w/(exp(w) - 1) with w the Coulomb energy at contact over k_B T, and k_D -> 4 pi N_A D a (the neutral Smoluchowski rate) as eps_r -> oo.",
+  "assumed": "The Debye-Smoluchowski expression as the definition; positive constants; non-zero charge product.",
+  "not_proved": "The expression from the Smoluchowski equation with a Coulomb potential; the strong-attraction and strong-repulsion limits."
+ },
+ {
+  "spec": "adair-hemoglobin-oxygen-saturation",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Biophysics/Binding.lean",
+  "theorems": [
+   "Stoodfast.Fields.Biophysics.Binding.adair_of_stepwise",
+   "Stoodfast.Fields.Biophysics.Binding.adair_identical_sites",
+   "Stoodfast.Fields.Biophysics.Binding.adair_low_pressure"
+  ],
+  "kind": "derived",
+  "proved": "Stepwise equilibria c_i = K_i p c_(i-1) give bound ligand per site equal to the Adair expression. With statistical constants K1 = 4k, K2 = 3k/2, K3 = 2k/3, K4 = k/4 the curve is exactly k p/(1 + k p). Y/(K1 p/4) -> 1 as p -> 0.",
+  "assumed": "Four binding sites; stepwise mass-action equilibria; ideal gas-phase ligand.",
+  "not_proved": "The high-pressure limit; the values of the Adair constants for real haemoglobin."
+ },
+ {
+  "spec": "monod-wyman-changeux-saturation",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Biophysics/Binding.lean",
+  "theorems": [
+   "Stoodfast.Fields.Biophysics.Binding.bindingPolynomial_hasDerivAt",
+   "Stoodfast.Fields.Biophysics.Binding.mwc_eq_binding_polynomial",
+   "Stoodfast.Fields.Biophysics.Binding.mwc_relaxed",
+   "Stoodfast.Fields.Biophysics.Binding.mwc_tense"
+  ],
+  "kind": "derived",
+  "proved": "The spec's saturation equals a Z'(a)/(4 Z(a)) for the binding polynomial Z(a) = (1 + a)^4 + L (1 + c a)^4 at a = p/K_R, with Z' proved. At L = 0 it is p/(p + K_R) exactly; as L -> oo it tends to c p/(K_R + c p).",
+  "assumed": "Concerted two-state tetramer with binding polynomial Z; mean occupancy a Z'/(4Z); K_R > 0, p >= 0, c >= 0.",
+  "not_proved": "The binding polynomial from statistical mechanics; the low-pressure limit."
+ },
+ {
+  "spec": "morrison-tight-binding-inhibition",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Biophysics/Binding.lean",
+  "theorems": [
+   "Stoodfast.Fields.Biophysics.Binding.morrison_eq",
+   "Stoodfast.Fields.Biophysics.Binding.morrison_massAction",
+   "Stoodfast.Fields.Biophysics.Binding.morrison_mem",
+   "Stoodfast.Fields.Biophysics.Binding.morrison_stoichiometric"
+  ],
+  "kind": "derived",
+  "proved": "The spec's fractional activity equals one minus the bound fraction of the exact 1:1 binding quadratic; the free enzyme e = (v/v0) E_t satisfies e (I_t - (E_t - e)) = K (E_t - e); the activity lies in [0, 1]; at K = 0 with I_t <= E_t it is 1 - I_t/E_t exactly.",
+  "assumed": "1:1 reversible enzyme-inhibitor binding at equilibrium; activity proportional to free enzyme; E_t > 0, I_t >= 0, K >= 0.",
+  "not_proved": "The classical no-depletion limit K/(K + I_t); slow-binding kinetics."
+ },
+ {
+  "spec": "tumor-control-probability-poisson",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Biophysics/Binding.lean",
+  "theorems": [
+   "Stoodfast.Fields.Biophysics.Binding.tcp_lower",
+   "Stoodfast.Fields.Biophysics.Binding.tcp_upper"
+  ],
+  "kind": "limits",
+  "proved": "With s = exp(-n(alpha d + beta d^2)) the exact value is bracketed by the spec's two limiting forms: 1 - N s <= (1 - s)^N <= exp(-N s), for N >= 1 and a positive exponent.",
+  "assumed": "Independent cell survival with the linear-quadratic surviving fraction, taken as the definition; N treated as a real number >= 1.",
+  "not_proved": "Convergence rates to the two limiting forms; the linear-quadratic model; repopulation."
+ },
+ {
+  "spec": "goldman-hodgkin-katz-current",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Biophysics/Membrane.lean",
+  "theorems": [
+   "Stoodfast.Fields.Biophysics.Membrane.ghkCurrent_reversal",
+   "Stoodfast.Fields.Biophysics.Membrane.ghkCurrent_nernst",
+   "Stoodfast.Fields.Biophysics.Membrane.ghkCurrent_depolarised"
+  ],
+  "kind": "limits",
+  "proved": "The GHK current vanishes at the Nernst potential (RT/zF) ln(c_o/c_i), and if it vanishes at a non-zero voltage that voltage is the Nernst potential. I/(P z^2 F^2 V c_i/(RT)) -> 1 as V -> oo (strong depolarisation, for zF/(RT) > 0).",
+  "assumed": "The GHK current equation as the definition; non-zero R, T, F, P, z; positive concentrations.",
+  "not_proved": "The constant-field solution of the Nernst-Planck equation; the vanishing-voltage (Fick) limit."
+ },
+ {
+  "spec": "goldman-hodgkin-katz-voltage",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Biophysics/Membrane.lean",
+  "theorems": [
+   "Stoodfast.Fields.Biophysics.Membrane.ghkVoltage_of_zero_current",
+   "Stoodfast.Fields.Biophysics.Membrane.ghkVoltage_potassium",
+   "Stoodfast.Fields.Biophysics.Membrane.ghkVoltage_chloride"
+  ],
+  "kind": "derived",
+  "proved": "If the GHK currents of K+, Na+ (valence +1) and Cl- (valence -1) sum to zero at a non-zero voltage V, then V is the spec's GHK voltage. Exact special cases: K-only membrane gives (RT/F) ln(K_o/K_i); Cl-only gives -(RT/F) ln(Cl_o/Cl_i).",
+  "assumed": "Each ion's current given by the GHK current equation; positive permeability-weighted sums; V non-zero.",
+  "not_proved": "The GHK current equation itself; the sodium-dominated limit as a limit (only the exact single-ion cases); electrogenic pumps."
+ },
+ {
+  "spec": "hille-access-resistance-ion-channel",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Biophysics/Membrane.lean",
+  "theorems": [
+   "Stoodfast.Fields.Biophysics.Membrane.hille_resistance",
+   "Stoodfast.Fields.Biophysics.Membrane.hille_short",
+   "Stoodfast.Fields.Biophysics.Membrane.hille_long"
+  ],
+  "kind": "limits",
+  "proved": "1/g = rho L/(pi a^2) + 2 rho/(4a) (pore plus two access resistances in series); at L = 0, g = 2a/rho exactly; g/(pi a^2/(rho L)) -> 1 as L -> oo.",
+  "assumed": "The Hille expression as the definition; rho, a > 0 for the long-pore limit.",
+  "not_proved": "The access resistance of a disk (Hall's result); surface charge and ion selectivity."
+ },
+ {
+  "spec": "berg-purcell-receptor-cluster-rate",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Biophysics/Membrane.lean",
+  "theorems": [
+   "Stoodfast.Fields.Biophysics.Membrane.bergPurcell_inv",
+   "Stoodfast.Fields.Biophysics.Membrane.bergPurcell_many",
+   "Stoodfast.Fields.Biophysics.Membrane.bergPurcell_few"
+  ],
+  "kind": "limits",
+  "proved": "1/J = 1/(4 pi D a c) + 1/(4 D c N s); J -> 4 pi D a c as N -> oo; J/(4 D c N s) -> 1 as N -> 0+.",
+  "assumed": "The Berg-Purcell expression as the definition; positive D, a, c, s.",
+  "not_proved": "The Berg-Purcell interpolation from the diffusion problem with absorbing patches."
+ },
+ {
+  "spec": "krogh-cylinder-oxygen-profile",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Biophysics/Profiles.lean",
+  "theorems": [
+   "Stoodfast.Fields.Biophysics.Profiles.krogh_hasDerivAt",
+   "Stoodfast.Fields.Biophysics.Profiles.krogh_flux_hasDerivAt",
+   "Stoodfast.Fields.Biophysics.Profiles.krogh_equation",
+   "Stoodfast.Fields.Biophysics.Profiles.krogh_wall",
+   "Stoodfast.Fields.Biophysics.Profiles.kroghGradient_edge",
+   "Stoodfast.Fields.Biophysics.Profiles.krogh_edge",
+   "Stoodfast.Fields.Biophysics.Profiles.krogh_no_consumption"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's profile has dP/dr = M r/(2K) - M R_t^2/(2K r), and r dP/dr has derivative M r/K, so K (1/r) d/dr (r dP/dr) = M; P(R_c) = P_c; dP/dr = 0 at R_t. At r = R_t the value is P_c - M R_t^2/(4K)(2 ln(R_t/R_c) - 1) - M R_c^2/(4K); at M = 0 the profile is P_c.",
+  "assumed": "Steady radial diffusion with zero-order consumption; fixed wall pressure; no flux at the cylinder edge; R_c, r > 0.",
+  "not_proved": "Uniqueness of the boundary-value solution; Michaelis-Menten consumption; the thin-capillary limit as a limit (the exact edge value is given instead)."
+ },
+ {
+  "spec": "pennes-bioheat-perfused-tissue-temperature",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Biophysics/Profiles.lean",
+  "theorems": [
+   "Stoodfast.Fields.Biophysics.Profiles.pennes_eq",
+   "Stoodfast.Fields.Biophysics.Profiles.pennesProfile_hasDerivAt",
+   "Stoodfast.Fields.Biophysics.Profiles.pennesGradient_hasDerivAt",
+   "Stoodfast.Fields.Biophysics.Profiles.pennes_equation",
+   "Stoodfast.Fields.Biophysics.Profiles.pennes_skin",
+   "Stoodfast.Fields.Biophysics.Profiles.pennes_core"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's profile has T'' = m^2 (T - T_a - q) with m = sqrt(w_b c_b/k), q = q_m/(w_b c_b), hence k T'' = w_b c_b (T - T_a) - q_m; T(0) = T_s and T(L) = T_c.",
+  "assumed": "Steady one-dimensional Pennes equation with constant properties; k > 0, w_b c_b > 0; sinh(L m) non-zero for the boundary values.",
+  "not_proved": "Uniqueness of the boundary-value solution; the vanishing-perfusion and thick-tissue limits."
+ },
+ {
+  "spec": "kratky-porod-end-to-end-distance",
+  "field": "biophysics",
+  "lean_file": "Stoodfast/Fields/Biophysics/Profiles.lean",
+  "theorems": [
+   "Stoodfast.Fields.Biophysics.Profiles.kratkyPorod_coil",
+   "Stoodfast.Fields.Biophysics.Profiles.kratkyPorod_rod"
+  ],
+  "kind": "limits",
+  "proved": "<R^2>/(2 P L) -> 1 as L -> oo (random coil) and <R^2>/L^2 -> 1 as L -> 0 (rigid rod), both from the exact expression.",
+  "assumed": "The Kratky-Porod formula as the definition; P > 0.",
+  "not_proved": "The worm-like-chain statistics behind the formula."
+ }
+]

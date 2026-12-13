@@ -1,0 +1,361 @@
+[
+ {
+  "spec": "scheil-gulliver-solidification",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/MicrostructureKinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.liquid_eq_of_balance",
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.scheil_of_balance",
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.scheil_zero",
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.scheil_k_one",
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.scheil_hasDerivAt_zero"
+  ],
+  "kind": "derived",
+  "proved": "If the liquid composition obeys the Scheil solute balance (1 - f) C_L' = (1 - k) C_L for f < 1 with C_L(0) = C_0, then C_L = C_0 (1 - f)^(k-1) and the solid forming at the interface, k C_L, is the spec's formula (uniqueness, from the general first-order linear ODE theorem). All three stated limits: value k C_0 at f_s = 0, value C_0 at k = 1, slope k C_0 (1 - k) at f_s = 0.",
+  "assumed": "Complete mixing in the liquid, no diffusion in the solid, constant partition coefficient, local interface equilibrium (the balance equation is a hypothesis).",
+  "not_proved": "That a real alloy obeys the Scheil assumptions."
+ },
+ {
+  "spec": "brody-flemings-microsegregation",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/MicrostructureKinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.brodyFlemings_alpha_zero",
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.brodyFlemings_lever",
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.brodyFlemings_zero"
+  ],
+  "kind": "limits",
+  "proved": "All three stated limits as exact identities: at alpha = 0 the formula equals the Scheil-Gulliver formula; at alpha = 1/2 (k != 1) it equals the lever rule C_0 k/(1 - (1 - k) f_s); at f_s = 0 it equals C_0 k.",
+  "assumed": "The Brody-Flemings formula as a definition.",
+  "not_proved": "The back-diffusion solute balance that leads to the formula."
+ },
+ {
+  "spec": "jmak-avrami-transformed-fraction",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/MicrostructureKinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.jmak_n_one",
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.jmak_tendsto_atTop",
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.jmak_div_tendsto_zero"
+  ],
+  "kind": "limits",
+  "proved": "All three stated limits: X = 1 - exp(-t/tau) at n = 1; X -> 1 as t -> infinity; X/(t/tau)^n -> 1 as t -> 0+ (tau > 0, n > 0).",
+  "assumed": "The JMAK formula as a definition.",
+  "not_proved": "The extended-volume (random nucleation and growth) derivation."
+ },
+ {
+  "spec": "kocks-mecking-dislocation-evolution",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/MicrostructureKinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.kmRoot_unique",
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.kocksMecking_of_evolution",
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.kocksMecking_hasDerivAt",
+   "Stoodfast.Fields.Materials.MicrostructureKinetics.kocksMecking_tendsto_atTop"
+  ],
+  "kind": "solves-model",
+  "proved": "If s = sqrt(rho) obeys s' = (k1 - k2 s)/2 with s(0) = sqrt(rho0) (k2 != 0), then s^2 is the spec's formula (uniqueness, from the general relaxation law); the formula solves rho' = k1 s - k2 s^2 with s the bracket of the formula; saturation rho -> (k1/k2)^2 as strain -> infinity (k2 > 0).",
+  "assumed": "The Kocks-Mecking storage-recovery law d rho/d eps = k1 sqrt(rho) - k2 rho, written for s = sqrt(rho).",
+  "not_proved": "The limit k2 -> 0 (pure storage); that the bracket stays non-negative (so that it equals sqrt(rho)) is not needed and not asserted."
+ },
+ {
+  "spec": "nabarro-herring-creep-rate",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/CreepElasticity.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.CreepElasticity.nabarroHerring_low_stress",
+   "Stoodfast.Fields.Materials.CreepElasticity.nabarroHerring_high_stress"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits: rate/sigma -> B D_v Omega/(d^2 k_B T) as sigma -> 0; rate divided by B D_v exp(sigma Omega/(k_B T))/(2 d^2) -> 1 as sigma -> infinity.",
+  "assumed": "The sinh creep law as a definition; Omega/(k_B T) > 0 and non-zero B, D_v, d for the high-stress limit.",
+  "not_proved": "The vacancy-diffusion derivation of the rate."
+ },
+ {
+  "spec": "garofalo-sinh-creep-rate",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/CreepElasticity.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.CreepElasticity.garofalo_low_stress",
+   "Stoodfast.Fields.Materials.CreepElasticity.garofalo_high_stress"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits as ratios tending to 1, for any real exponent n: against Norton's law A (alpha sigma)^n exp(-Q/(RT)) as sigma -> 0+, and against A 2^(-n) exp(n alpha sigma - Q/(RT)) as sigma -> infinity.",
+  "assumed": "The Garofalo law as a definition (empirical); A != 0, alpha > 0.",
+  "not_proved": "Nothing about the physical origin of the law."
+ },
+ {
+  "spec": "neo-hookean-uniaxial-stress",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/CreepElasticity.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.CreepElasticity.neoHookean_one",
+   "Stoodfast.Fields.Materials.CreepElasticity.neoHookean_hasDerivAt_one",
+   "Stoodfast.Fields.Materials.CreepElasticity.neoHookean_large_stretch"
+  ],
+  "kind": "limits",
+  "proved": "Small strain: the stress is 0 at stretch 1 with derivative 3 mu (Hooke's law with E = 3 mu); large stretch: stress/(mu lam^2) -> 1 as lam -> infinity.",
+  "assumed": "The neo-Hookean true-stress formula as a definition.",
+  "not_proved": "The strain-energy and incompressibility derivation."
+ },
+ {
+  "spec": "hashin-shtrikman-bulk-modulus-bounds",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/CreepElasticity.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.CreepElasticity.hsBulk_zero_shear",
+   "Stoodfast.Fields.Materials.CreepElasticity.hsBulk_eq",
+   "Stoodfast.Fields.Materials.CreepElasticity.hsBulk_tendsto_voigt",
+   "Stoodfast.Fields.Materials.CreepElasticity.hsBulk_f_zero"
+  ],
+  "kind": "limits",
+  "proved": "At G_ref = 0 the expression is exactly the Reuss bound; for positive moduli and 0 <= f <= 1 it equals (K1 K2 + (4G/3)((1-f)K1 + f K2))/((1-f)K2 + f K1 + 4G/3), and tends to the Voigt bound (1-f)K1 + f K2 as G_ref -> infinity; at f = 0 it is K1.",
+  "assumed": "The Hashin-Shtrikman expression as a definition.",
+  "not_proved": "The variational principle (that the expression bounds the effective modulus); the dilute-inclusion limit."
+ },
+ {
+  "spec": "williams-landel-ferry-shift-factor",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/CreepElasticity.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.CreepElasticity.wlf_reference",
+   "Stoodfast.Fields.Materials.CreepElasticity.wlf_tendsto_atTop"
+  ],
+  "kind": "limits",
+  "proved": "The shift factor is 1 at T = T_r and tends to 10^(-C_1) as T -> infinity.",
+  "assumed": "The WLF formula as a definition (empirical).",
+  "not_proved": "The near-reference linearisation; the free-volume argument."
+ },
+ {
+  "spec": "two-dimensional-fermi-gas-chemical-potential",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/CarrierStatistics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.CarrierStatistics.mu2D_of_density",
+   "Stoodfast.Fields.Materials.CarrierStatistics.mu2D_tendsto_fermi"
+  ],
+  "kind": "derived",
+  "proved": "If the density is n = (m/(pi hbar^2)) k_B T F_0(mu/(k_B T)), with F_0 the order-zero Fermi-Dirac integral of the statistical-mechanics layer, then mu is the spec's formula (uses the proved closed form F_0(eta) = log(1 + e^eta)). Degenerate limit: mu -> pi hbar^2 n/m as T -> 0+.",
+  "assumed": "One parabolic band in two dimensions with constant density of states m/(pi hbar^2) (spin included); Fermi-Dirac statistics.",
+  "not_proved": "The non-degenerate (Boltzmann) limit."
+ },
+ {
+  "spec": "semiconductor-fermi-dirac-carrier-density",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/CarrierStatistics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.CarrierStatistics.carrierDensity_nondegenerate",
+   "Stoodfast.Fields.Materials.CarrierStatistics.degenerate_identity",
+   "Stoodfast.Fields.Materials.CarrierStatistics.carrierDensity_degenerate"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits, from the general Fermi-Dirac limits of the statistical-mechanics layer: n/(N_c exp(E_F/(k_B T))) -> 1 as E_F -> -infinity; at fixed E_F > 0, n/((8 pi/3)(2 m E_F)^(3/2)/h^3) -> 1 as T -> 0+.",
+  "assumed": "The parabolic-band density n = N_c (2/sqrt(pi)) F_{1/2}(E_F/(k_B T)) as a definition; positive mass, temperature and constants.",
+  "not_proved": "The density-of-states integral that gives the formula."
+ },
+ {
+  "spec": "two-carrier-hall-coefficient",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/CarrierStatistics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.CarrierStatistics.hall_zero_field",
+   "Stoodfast.Fields.Materials.CarrierStatistics.hall_tendsto_atTop"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits: the exact value at B = 0, and R_H -> 1/(e (p - n)) as B -> infinity (p != n, non-zero mobilities).",
+  "assumed": "The two-carrier Hall formula as a definition.",
+  "not_proved": "The two-band Drude derivation."
+ },
+ {
+  "spec": "vina-band-gap-temperature",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/CarrierStatistics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.CarrierStatistics.vina_low_temperature",
+   "Stoodfast.Fields.Materials.CarrierStatistics.vina_high_temperature"
+  ],
+  "kind": "limits",
+  "proved": "E -> E_B - a_B as T -> 0+; at high temperature the shift E_B - E divided by 2 a_B T/Theta tends to 1 (leading order of the stated high-temperature form).",
+  "assumed": "The Vina law as a definition (empirical); Theta > 0.",
+  "not_proved": "That E - (E_B - 2 a_B T/Theta) itself tends to 0 (a second-order statement)."
+ },
+ {
+  "spec": "langevin-paramagnetic-magnetization",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/CarrierStatistics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.CarrierStatistics.langevin_saturation"
+  ],
+  "kind": "limits",
+  "proved": "High-field saturation: M -> n mu as B -> infinity (mu/(k_B T) > 0).",
+  "assumed": "The Langevin function as a definition.",
+  "not_proved": "The low-field Curie law n mu^2 B/(3 k_B T); the classical orientational average that gives the Langevin function."
+ },
+ {
+  "spec": "ising-chain-magnetization",
+  "field": "materials",
+  "lean_file": "Stoodfast/Fields/Materials/CarrierStatistics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Materials.CarrierStatistics.isingChain_zero_coupling",
+   "Stoodfast.Fields.Materials.CarrierStatistics.isingChain_weak_field"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits: at J = 0 the magnetisation is exactly tanh(h/(k_B T)); M/h -> exp(2J/(k_B T))/(k_B T) as h -> 0 (the zero-field susceptibility).",
+  "assumed": "The transfer-matrix result for the magnetisation as a definition.",
+  "not_proved": "The transfer-matrix solution itself."
+ },
+ {
+  "spec": "compton-scattering-wavelength-shift",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/ClosedFormLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.compton_backscatter",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.compton_small_angle"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits: the shift is exactly 2h/(m c) at theta = pi; shift/theta^2 -> h/(2 m c) as theta -> 0.",
+  "assumed": "The Compton formula as a definition.",
+  "not_proved": "The energy-momentum conservation derivation."
+ },
+ {
+  "spec": "bogoliubov-excitation-spectrum",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/ClosedFormLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.bogoliubov_factor",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.bogoliubov_phonon",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.bogoliubov_free_particle"
+  ],
+  "kind": "limits",
+  "proved": "E = hbar k sqrt(mu/m) sqrt(1 + hbar^2 k^2/(4 m mu)) exactly; phonon limit E/(hbar k sqrt(mu/m)) -> 1 as k -> 0+; free-particle limit E - (hbar^2 k^2/(2m) + mu) -> 0 as k -> infinity.",
+  "assumed": "The Bogoliubov dispersion as a definition; positive hbar, m, mu.",
+  "not_proved": "The Bogoliubov transformation that gives the dispersion."
+ },
+ {
+  "spec": "gaussian-wave-packet-spreading",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/ClosedFormLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.packetWidth_zero",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.packetWidth_long_time"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits: the width is sigma0 at t = 0; width/t -> hbar sqrt(1 + C^2)/(2 m sigma0) as t -> infinity.",
+  "assumed": "The width formula as a definition; positive hbar, m, sigma0.",
+  "not_proved": "The free Schrodinger evolution of the chirped Gaussian."
+ },
+ {
+  "spec": "lande-g-factor",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/ClosedFormLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.landeG_orbital",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.landeG_spin",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.landeG_stretched",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.landeG_large_L"
+  ],
+  "kind": "limits",
+  "proved": "All three stated limits: g = 1 for S = 0, J = L; g = 2 for L = 0, J = S; for J = L + S, g = 1 + S/(L + S) exactly, so (g - 1)/(S/L) -> 1 as L -> infinity.",
+  "assumed": "The Lande formula as a definition.",
+  "not_proved": "The vector-model or Wigner-Eckart derivation."
+ },
+ {
+  "spec": "power-broadened-linewidth",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/ClosedFormLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.powerWidth_zero",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.powerWidth_high_power"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits: width Gam at Omega = 0; width/(sqrt(2) Omega) -> 1 as Omega -> infinity (Gam > 0).",
+  "assumed": "The power-broadening formula as a definition.",
+  "not_proved": "The steady state of the optical Bloch equations."
+ },
+ {
+  "spec": "rabi-oscillation-detuned-probability",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/ClosedFormLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.rabi_resonance",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.rabi_nonneg",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.rabi_le_amplitude"
+  ],
+  "kind": "limits",
+  "proved": "On resonance (Delta = 0, Omega != 0) the probability is exactly sin^2(Omega t/2); for all parameters 0 <= P <= Omega^2/(Omega^2 + Delta^2).",
+  "assumed": "The Rabi formula as a definition.",
+  "not_proved": "The weak-drive limit; the two-level Schrodinger equation in the rotating-wave approximation."
+ },
+ {
+  "spec": "fine-structure-zeeman-intermediate-field",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/ClosedFormLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.zeemanLevel_zero_field",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.zeemanLevel_strong_field"
+  ],
+  "kind": "limits",
+  "proved": "At B = 0 the level is DE/3 (DE >= 0); strong field (Paschen-Back): the level minus g_s e hbar B/(4 m) tends to 0 as B -> infinity (g_s > 1).",
+  "assumed": "The closed-form level as a definition.",
+  "not_proved": "The weak-field (Lande) slope; the 2x2 diagonalisation that gives the formula."
+ },
+ {
+  "spec": "sommerfeld-coulomb-enhancement-factor",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/ClosedFormLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.sommerfeld_strong",
+   "Stoodfast.Fields.Quantum.ClosedFormLimits.sommerfeld_weak"
+  ],
+  "kind": "limits",
+  "proved": "In terms of the Sommerfeld parameter eta = z e^2/(4 pi eps0 hbar v): S/(2 pi eta) -> 1 as eta -> infinity (strong coupling, slow pair); S -> 1 as eta -> 0 (weak coupling, leading order).",
+  "assumed": "The Sommerfeld factor as a definition, written as a function of eta.",
+  "not_proved": "The first-order term 1 + pi eta at weak coupling; the Coulomb wave function at the origin."
+ },
+ {
+  "spec": "hydrogen-ground-state-radial-probability",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/AtomsOscillator.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.AtomsOscillator.hydrogenProb_eq",
+   "Stoodfast.Fields.Quantum.AtomsOscillator.cumulative1s_hasDerivAt",
+   "Stoodfast.Fields.Quantum.AtomsOscillator.cumulative1s_eq_integral",
+   "Stoodfast.Fields.Quantum.AtomsOscillator.hydrogenProb_hasDerivAt",
+   "Stoodfast.Fields.Quantum.AtomsOscillator.hydrogenProb_tendsto_one"
+  ],
+  "kind": "derived",
+  "proved": "The spec's formula is the integral from 0 to r of the 1s radial density: P(x) = integral_0^x 4 s^2 e^(-2s) ds in units of a0, and dP/dr = (4 r^2/a0^3) e^(-2r/a0); large-radius limit P -> 1 (normalisation).",
+  "assumed": "The hydrogen 1s radial probability density 4 r^2 e^(-2r/a0)/a0^3.",
+  "not_proved": "The Schrodinger ground state itself; the small-radius limit (4/3)(r/a0)^3."
+ },
+ {
+  "spec": "helium-variational-ground-state-energy",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/AtomsOscillator.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.AtomsOscillator.heliumTrial_ge",
+   "Stoodfast.Fields.Quantum.AtomsOscillator.heliumEnergy_eq_trial_min",
+   "Stoodfast.Fields.Quantum.AtomsOscillator.heliumEnergy_sub_unsold",
+   "Stoodfast.Fields.Quantum.AtomsOscillator.heliumEnergy_large_Z"
+  ],
+  "kind": "derived",
+  "proved": "The spec's formula is the minimum over the effective charge zeta of the trial energy E_h (zeta^2 - 2 Z zeta + 5 zeta/8), attained at zeta = Z - 5/16 (E_h = m e^4/(4 eps0^2 h^2) >= 0). It differs from first-order perturbation theory -E_h (Z^2 - 5Z/8) by exactly -(25/256) E_h, and energy/(-E_h Z^2) -> 1 as Z -> infinity.",
+  "assumed": "The expectation value of the two-electron Hamiltonian in a product of two 1s orbitals of effective charge zeta (taken as a definition).",
+  "not_proved": "The kinetic, nuclear-attraction and electron-repulsion integrals behind the trial energy."
+ },
+ {
+  "spec": "oscillator-thermal-position-variance",
+  "field": "quantum",
+  "lean_file": "Stoodfast/Fields/Quantum/AtomsOscillator.lean",
+  "theorems": [
+   "Stoodfast.Fields.Quantum.AtomsOscillator.half_add_planckOcc",
+   "Stoodfast.Fields.Quantum.AtomsOscillator.positionVariance_eq_meanEnergy",
+   "Stoodfast.Fields.Quantum.AtomsOscillator.positionVariance_low_temperature",
+   "Stoodfast.Fields.Quantum.AtomsOscillator.positionVariance_high_temperature"
+  ],
+  "kind": "derived",
+  "proved": "The spec's formula equals the canonical mean energy of the oscillator (levels (n + 1/2) hbar omega, proved in the statistical-mechanics layer) divided by m omega^2. Both stated limits: variance -> hbar/(2 m omega) as T -> 0+; variance/(k_B T/(m omega^2)) -> 1 as T -> infinity.",
+  "assumed": "Canonical ensemble over the oscillator levels; the virial relation <x^2> = <E>/(m omega^2).",
+  "not_proved": "The virial theorem for the oscillator."
+ }
+]

@@ -1,0 +1,513 @@
+[
+ {
+  "spec": "ambipolar-binary-electrolyte-diffusivity",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Electrolytes.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.ambipolar_of_zero_current",
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.ambipolar_equal",
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.ambipolar_tendsto_fast_cation",
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.ambipolar_symmetric_fast_cation"
+  ],
+  "kind": "derived",
+  "proved": "From the two Nernst-Planck ion fluxes, electroneutrality and zero current, the cation flux is -D_amb times the salt gradient with D_amb the spec's exact expression. Equal diffusivities give D; as D_p -> oo the value tends to (z_p+z_n) D_n/z_p, which is 2 D_n for a z:z salt.",
+  "assumed": "Dilute-solution Nernst-Planck flux law for each ion (a hypothesis of the theorem); positive charge numbers and diffusivities.",
+  "not_proved": "The thermodynamic (activity) factor; that real electrolytes obey the dilute Nernst-Planck law."
+ },
+ {
+  "spec": "born-solvation-energy",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Electrolytes.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.born_tendsto_conductor",
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.born_eq_self_energy_difference"
+  ],
+  "kind": "limits",
+  "proved": "As eps_r -> oo the exact expression tends to -z^2 e^2/(8 pi eps0 a) (the spec's conductor limit); the expression equals the charging energy in the solvent minus that in vacuum.",
+  "assumed": "The Born formula as a definition; e and eps0 as real parameters.",
+  "not_proved": "The continuum electrostatics that gives the charging energy of a sphere."
+ },
+ {
+  "spec": "marcus-outer-sphere-reorganization-energy",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Electrolytes.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.marcus_tendsto_far_apart",
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.marcus_tendsto_polar"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits as true limits: R -> oo gives e^2/(8 pi eps0)(1/a1+1/a2)(1/eps_op-1/eps_s); eps_s -> oo gives the expression with the Pekar factor replaced by 1/eps_op.",
+  "assumed": "The Marcus two-sphere formula as a definition.",
+  "not_proved": "The dielectric-continuum derivation of the formula."
+ },
+ {
+  "spec": "newman-disk-ohmic-resistance",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Electrolytes.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.newman_tendsto_distant",
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.newman_finite_distance"
+  ],
+  "kind": "limits",
+  "proved": "As xi_c -> oo the resistance tends to 1/(4 kappa r0); for xi_c > 0 it equals 1/(4 kappa r0) - arctan(1/xi_c)/(2 pi kappa r0) exactly, which gives the spec's second limit to first order in 1/xi_c.",
+  "assumed": "The arctan resistance formula as a definition; kappa, r0 > 0.",
+  "not_proved": "The potential problem in oblate-spheroidal coordinates; the thin-layer limit; the first-order statement arctan(1/xi) ~ 1/xi as a limit."
+ },
+ {
+  "spec": "peukert-law",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Electrolytes.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.peukert_exponent_one",
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.peukert_rated",
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.peukert_invariant"
+  ],
+  "kind": "limits",
+  "proved": "At k = 1 the time is C/I; at the rated current I = C/H it is H; and I^k t = H (C/H)^k at every current (Peukert's invariant).",
+  "assumed": "Peukert's empirical law as a definition; positive I, H and non-negative C for the invariant.",
+  "not_proved": "Peukert's law itself (empirical)."
+ },
+ {
+  "spec": "semi-infinite-warburg-impedance",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Electrolytes.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.warburg_symmetric",
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.warburg_tendsto_excess_reduced",
+   "Stoodfast.Fields.Electrochemistry.Electrolytes.warburg_eq"
+  ],
+  "kind": "limits",
+  "proved": "The sqrt(2) factors cancel exactly; a symmetric couple gives 2RT/(n^2 F^2 A C_O sqrt(D_O omega)); as C_R -> oo the value tends to RT/(n^2 F^2 A C_O sqrt(D_O omega)).",
+  "assumed": "The Warburg magnitude formula as a definition; D_O >= 0.",
+  "not_proved": "The semi-infinite diffusion problem behind the impedance."
+ },
+ {
+  "spec": "linearized-charge-transfer-resistance",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Kinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Kinetics.charge_transfer_slope",
+   "Stoodfast.Fields.Electrochemistry.Kinetics.current_hasDerivAt",
+   "Stoodfast.Fields.Electrochemistry.Kinetics.bv_hasDerivAt"
+  ],
+  "kind": "derived",
+  "proved": "For the Butler-Volmer current i = i0 (exp(alpha_a F eta/RT) - exp(-alpha_c F eta/RT)) with alpha_a + alpha_c = n, the derivative di/d eta at eta = 0 is exactly 1/R_ct with R_ct = RT/(n F i0), the spec's expression.",
+  "assumed": "Butler-Volmer kinetics (the library's Chemistry-layer definition) with transfer coefficients summing to n.",
+  "not_proved": "The Butler-Volmer law itself; the spec's single-electron case is the instance n = 1."
+ },
+ {
+  "spec": "wagner-number-current-distribution",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Kinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Kinetics.wagner_polarization_slope",
+   "Stoodfast.Fields.Electrochemistry.Kinetics.wagner_linear"
+  ],
+  "kind": "derived",
+  "proved": "At every overpotential the Butler-Volmer slope di/d eta equals kappa/(L Wa) with Wa the spec's exact expression, i.e. Wa = kappa (d eta/di)/L; at eta = 0 it is kappa RT/(L i0 F (alpha_a+alpha_c)).",
+  "assumed": "Butler-Volmer kinetics; positive kappa, R, T, L, i0, F and transfer coefficients.",
+  "not_proved": "The two Tafel-regime limits as limits; the link between Wa and the current distribution."
+ },
+ {
+  "spec": "tafel-equation",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Kinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Kinetics.tafel_iff"
+  ],
+  "kind": "derived",
+  "proved": "For positive parameters, j = j0 exp(alpha n F eta/(RT)) holds if and only if eta equals the spec's Tafel expression (exact inverse of the anodic branch).",
+  "assumed": "The anodic exponential branch of Butler-Volmer kinetics (reverse reaction neglected).",
+  "not_proved": "That the reverse branch is negligible (see the library's butler-volmer-overpotential Tafel limit)."
+ },
+ {
+  "spec": "saveant-catalytic-current",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Kinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Kinetics.saveant_tendsto_plateau",
+   "Stoodfast.Fields.Electrochemistry.Kinetics.saveant_tendsto_high_temperature",
+   "Stoodfast.Fields.Electrochemistry.Kinetics.saveant_half_wave"
+  ],
+  "kind": "limits",
+  "proved": "As the potential -> -oo the current tends to the plateau F A C_cat sqrt(D k2 C_sub); as T -> oo it tends to half the plateau; at the formal potential it is exactly half the plateau.",
+  "assumed": "The S-shaped catalytic wave as a definition; F, R, T > 0.",
+  "not_proved": "The reaction-diffusion derivation of the wave; the foot-of-the-wave limit."
+ },
+ {
+  "spec": "frumkin-double-layer-correction",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Kinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Kinetics.frumkin_no_diffuse_layer",
+   "Stoodfast.Fields.Electrochemistry.Kinetics.frumkin_tendsto_high_temperature",
+   "Stoodfast.Fields.Electrochemistry.Kinetics.frumkin_eq"
+  ],
+  "kind": "limits",
+  "proved": "At phi2 = 0 the rate is k0 exp(-alpha n F eta/RT); as T -> oo it tends to k0; and it equals the uncorrected rate times exp((alpha n - z) F phi2/RT).",
+  "assumed": "The Frumkin-corrected rate expression as a definition.",
+  "not_proved": "The double-layer model that gives phi2."
+ },
+ {
+  "spec": "thin-layer-cell-cv-peak-current",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Kinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Kinetics.thinLayer_le_peak",
+   "Stoodfast.Fields.Electrochemistry.Kinetics.thinLayer_at_formal"
+  ],
+  "kind": "derived",
+  "proved": "The reversible thin-layer wave (n^2 F^2 v V c/RT) e^x/(1+e^x)^2 is at most n^2 F^2 v V c/(4RT) at every potential and equals it at the formal potential: the spec's value is the true maximum.",
+  "assumed": "The sech-squared thin-layer wave as a definition; v, V, c >= 0 and R, T > 0.",
+  "not_proved": "The Nernstian thin-layer derivation of the wave."
+ },
+ {
+  "spec": "hebb-wagner-polarization-current",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Kinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Kinetics.hebbWagner_hasDerivAt_zero",
+   "Stoodfast.Fields.Electrochemistry.Kinetics.hebbWagner_zero",
+   "Stoodfast.Fields.Electrochemistry.Kinetics.hebbWagner_tendsto_electron_saturation"
+  ],
+  "kind": "limits",
+  "proved": "The current is zero at U = 0 with slope A (sigma_n+sigma_p)/L (the low-voltage ohmic limit); with sigma_p = 0 it tends to (A R T/(L F)) sigma_n as U -> oo (electron saturation).",
+  "assumed": "The Hebb-Wagner current expression as a definition.",
+  "not_proved": "The defect-chemistry derivation; the high-voltage hole-branch limit."
+ },
+ {
+  "spec": "heyrovsky-ilkovic-half-wave",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/Kinetics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.Kinetics.heyrovskyIlkovic_tendsto_plateau",
+   "Stoodfast.Fields.Electrochemistry.Kinetics.heyrovskyIlkovic_half_wave"
+  ],
+  "kind": "limits",
+  "proved": "As E -> -oo the current tends to i_d; at E = E0 - (RT/nF) ln sqrt(D_O/D_R) it is exactly i_d/2 (the half-wave potential).",
+  "assumed": "The reversible polarographic wave as a definition; positive n, F, R, T and diffusivities.",
+  "not_proved": "The diffusion derivation of the wave; the anodic-foot limit."
+ },
+ {
+  "spec": "cottrell-spherical-chronoamperometry",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/DiffusionCurrents.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.cottrellSphere_tendsto_long_time",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.cottrellSphere_tendsto_planar"
+  ],
+  "kind": "limits",
+  "proved": "As t -> oo the current tends to n F A D c/r0; as r0 -> oo it tends to the planar Cottrell current n F A c sqrt(D/(pi t)).",
+  "assumed": "The spherical Cottrell formula as a definition; D, t > 0.",
+  "not_proved": "The spherical diffusion problem it solves."
+ },
+ {
+  "spec": "anson-chronocoulometric-charge",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/DiffusionCurrents.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.anson_hasDerivAt",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.anson_tendsto_planar"
+  ],
+  "kind": "limits",
+  "proved": "The time derivative of the Anson charge is the spherical Cottrell current (so the charge is its time integral plus the constant terms); as r0 -> oo the charge tends to the planar Anson equation.",
+  "assumed": "The charge formula as a definition; D, t > 0 for the derivative.",
+  "not_proved": "The diffusion problem; the long-time microsphere limit."
+ },
+ {
+  "spec": "sand-chronopotentiometric-transition-time",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/DiffusionCurrents.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.sand_surface_concentration_zero",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.sand_constancy",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.sqrt_sandTime"
+  ],
+  "kind": "solves-model",
+  "proved": "With the constant-flux surface concentration c - 2 i sqrt(t)/(n F sqrt(pi D)), the surface concentration is exactly zero at the spec's Sand time; and i sqrt(tau)/c = n F sqrt(pi D)/2 at every current (Sand constancy).",
+  "assumed": "The surface-concentration law of semi-infinite planar diffusion at constant flux (stated in the theorem); positive parameters.",
+  "not_proved": "The solution of Fick's second law that gives the surface-concentration law."
+ },
+ {
+  "spec": "karaoglanoff-chronopotentiometric-potential",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/DiffusionCurrents.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.karaoglanoff_quarter",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.karaoglanoff_eq_early",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.karaoglanoff_tendsto_early"
+  ],
+  "kind": "limits",
+  "proved": "At t = tau/4 the potential is exactly E_q; for 0 < t < tau it equals E_q + (RT/(2nF)) ln(tau/t) + (RT/(nF)) ln(1 - sqrt(t/tau)), and the difference from the spec's early-time form tends to 0 as t -> 0+.",
+  "assumed": "The Karaoglanoff potential-time law as a definition.",
+  "not_proved": "The Sand surface concentrations behind it; the approach-to-Sand-time limit."
+ },
+ {
+  "spec": "migration-enhanced-limiting-current",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/DiffusionCurrents.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.migration_tendsto_excess",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.migration_binary"
+  ],
+  "kind": "limits",
+  "proved": "At r = 0 the limiting current is exactly 2 F D c_A/delta; as r -> oo it tends to F D c_A/delta.",
+  "assumed": "The migration-enhancement formula as a definition.",
+  "not_proved": "The Nernst-Planck boundary-layer problem that gives the enhancement factor."
+ },
+ {
+  "spec": "koutecky-levich-kinetic-current",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/DiffusionCurrents.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.kouteckyLevich_tendsto_fast_kinetics",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.kouteckyLevich_tendsto_fast_rotation",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.kouteckyLevich_lt_kinetic",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.kouteckyLevich_lt_levich"
+  ],
+  "kind": "limits",
+  "proved": "As i_k -> oo the current tends to the Levich current; as omega -> oo it tends to i_k; for positive currents it is below both.",
+  "assumed": "The reciprocal-sum law and the Levich current (with the spec's exact coefficient (0.510232618867/3)^(1/3)/Gamma(4/3)) as definitions.",
+  "not_proved": "The convective-diffusion problem (see levich-rotating-disk-current); the rounded value 0.62048 of the coefficient."
+ },
+ {
+  "spec": "concentration-overpotential-limiting-current",
+  "field": "electrochemistry",
+  "lean_file": "Stoodfast/Fields/Electrochemistry/DiffusionCurrents.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.concOverpotential_hasDerivAt_zero",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.concOverpotential_zero",
+   "Stoodfast.Fields.Electrochemistry.DiffusionCurrents.exp_concOverpotential"
+  ],
+  "kind": "limits",
+  "proved": "The overpotential is 0 at zero current with slope -RT/(n F i_L) (the spec's small-current limit); for i < i_L, exp(n F eta_c/RT) = 1 - i/i_L, the Nernst form for the surface-to-bulk concentration ratio.",
+  "assumed": "The logarithmic overpotential formula as a definition.",
+  "not_proved": "The Nernst diffusion-layer model that gives c_surface/c_bulk = 1 - i/i_L."
+ },
+ {
+  "spec": "bipolar-thermal-conductivity",
+  "field": "thermoelectrics",
+  "lean_file": "Stoodfast/Fields/Thermoelectrics/Devices.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermoelectrics.Devices.bipolar_tendsto_few_holes",
+   "Stoodfast.Fields.Thermoelectrics.Devices.bipolar_tendsto_few_electrons",
+   "Stoodfast.Fields.Thermoelectrics.Devices.bipolar_comm"
+  ],
+  "kind": "limits",
+  "proved": "As sigma_e -> oo the bipolar term tends to sigma_h (S_h-S_e)^2 T, and symmetrically as sigma_h -> oo: both stated limits.",
+  "assumed": "The two-band bipolar formula as a definition; the fixed conductivity non-negative.",
+  "not_proved": "The two-band transport derivation."
+ },
+ {
+  "spec": "engineering-figure-of-merit",
+  "field": "thermoelectrics",
+  "lean_file": "Stoodfast/Fields/Thermoelectrics/Devices.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermoelectrics.Devices.engineeringZT_eq",
+   "Stoodfast.Fields.Thermoelectrics.Devices.engineeringZT_const",
+   "Stoodfast.Fields.Thermoelectrics.Devices.integral_linear"
+  ],
+  "kind": "identity",
+  "proved": "The three integrals of the linear property profiles are evaluated: ZT_eng = (Th-Tc)((S_c+S_h)/2)^2/(((rho_c+rho_h)/2)((kappa_c+kappa_h)/2)); constant properties give S^2 (Th-Tc)/(rho kappa).",
+  "assumed": "Properties linear between their end values, as in the spec's exact expression.",
+  "not_proved": "That real properties are linear in temperature; the link to device efficiency."
+ },
+ {
+  "spec": "ettingshausen-cooler-max-delta-t",
+  "field": "thermoelectrics",
+  "lean_file": "Stoodfast/Fields/Thermoelectrics/Devices.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermoelectrics.Devices.ettingshausen_cold_root",
+   "Stoodfast.Fields.Thermoelectrics.Devices.ettingshausen_cold_unique",
+   "Stoodfast.Fields.Thermoelectrics.Devices.ettingshausen_drop_le",
+   "Stoodfast.Fields.Thermoelectrics.Devices.ettingshausen_drop_at_best_current"
+  ],
+  "kind": "solves-model",
+  "proved": "For the parabolic profile the drop is at most Z_E T_c^2/2, reached at J* = N B T_c/(rho L); the spec's expression equals Z_E T_c^2/2 with T_c = (sqrt(1+2 Z_E T_h)-1)/Z_E, 0 < T_c < T_h, and this T_c is the only positive solution of T_h - T_c = Z_E T_c^2/2.",
+  "assumed": "Constant properties and the parabolic temperature profile with zero heat flux at the cold face (stated in the theorem).",
+  "not_proved": "The energy balance that gives the parabolic profile."
+ },
+ {
+  "spec": "teg-load-matched-power",
+  "field": "thermoelectrics",
+  "lean_file": "Stoodfast/Fields/Thermoelectrics/Devices.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermoelectrics.Devices.tegPower_le_matched",
+   "Stoodfast.Fields.Thermoelectrics.Devices.tegPower_matched"
+  ],
+  "kind": "limits",
+  "proved": "At R_L = R_i the power is exactly (S dT)^2/(4 R_i) (the spec's matched-load limit), and for positive resistances no load gives more.",
+  "assumed": "The load-power formula of a Thevenin source as a definition.",
+  "not_proved": "The open-circuit and short-circuit limits; the thermal side of the generator."
+ },
+ {
+  "spec": "thermoelectric-generator-max-efficiency",
+  "field": "thermoelectrics",
+  "lean_file": "Stoodfast/Fields/Thermoelectrics/Devices.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermoelectrics.Devices.tegEfficiency_tendsto_carnot",
+   "Stoodfast.Fields.Thermoelectrics.Devices.tegEfficiency_lt_carnot"
+  ],
+  "kind": "limits",
+  "proved": "As Z -> oo the efficiency tends to the Carnot value 1 - Tc/Th, and for 0 < Tc < Th it is strictly below it at every Z.",
+  "assumed": "The constant-property maximum-efficiency formula as a definition.",
+  "not_proved": "The optimisation over load that gives the formula; the small-Z and small-difference limits."
+ },
+ {
+  "spec": "thermoelectric-cooler-max-cop",
+  "field": "thermoelectrics",
+  "lean_file": "Stoodfast/Fields/Thermoelectrics/Devices.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermoelectrics.Devices.tecCOP_tendsto_carnot"
+  ],
+  "kind": "limits",
+  "proved": "As Z -> oo the coefficient of performance tends to the Carnot value Tc/(Th-Tc).",
+  "assumed": "The constant-property maximum-COP formula as a definition; Th + Tc > 0.",
+  "not_proved": "The optimisation over current that gives the formula; the vanishing-lift limit."
+ },
+ {
+  "spec": "thermoelectric-compatibility-factor",
+  "field": "thermoelectrics",
+  "lean_file": "Stoodfast/Fields/Thermoelectrics/Devices.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermoelectrics.Devices.compatibility_tendsto_poor"
+  ],
+  "kind": "limits",
+  "proved": "s/zT -> 1/(2 S T) as zT -> 0, i.e. the spec's poor-thermoelectric limit s ~ zT/(2 S T) as a true limit.",
+  "assumed": "The compatibility-factor formula as a definition; S, T non-zero.",
+  "not_proved": "The reduced-current-density optimisation behind the formula; the large-zT limit."
+ },
+ {
+  "spec": "np-leg-area-ratio-optimum",
+  "field": "thermoelectrics",
+  "lean_file": "Stoodfast/Fields/Thermoelectrics/Devices.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermoelectrics.Devices.npAreaRatio_minimises"
+  ],
+  "kind": "derived",
+  "proved": "For positive properties the product K R = (rho_n/x + rho_p)(kappa_n x + kappa_p) at any area ratio x > 0 is at least its value at the spec's ratio sqrt(rho_n kappa_p/(rho_p kappa_n)); so that ratio maximises Z = (alpha_p - alpha_n)^2/(K R).",
+  "assumed": "Temperature-independent properties, equal leg lengths; K and R as the parallel conductance and series resistance of the two legs.",
+  "not_proved": "Uniqueness of the minimiser (it follows from the same square identity but is not stated)."
+ },
+ {
+  "spec": "thermocouple-emf-integral",
+  "field": "thermoelectrics",
+  "lean_file": "Stoodfast/Fields/Thermoelectrics/Devices.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermoelectrics.Devices.thermocoupleEMF_eq",
+   "Stoodfast.Fields.Thermoelectrics.Devices.thermocoupleEMF_eq_integral_seebeck"
+  ],
+  "kind": "identity",
+  "proved": "The spec's integral equals a dT + b dT^2/2 + c dT^3/3 with dT = T_m - T_r (its two limits are the cases b = c = 0 and c = 0), and equals the integral of the Seebeck coefficient a + b (T-T_r) + c (T-T_r)^2 from T_r to T_m.",
+  "assumed": "A relative Seebeck coefficient quadratic in temperature, as in the spec.",
+  "not_proved": "That a real thermocouple's Seebeck coefficient is quadratic."
+ },
+ {
+  "spec": "thomson-heat-leg-temperature-profile",
+  "field": "thermoelectrics",
+  "lean_file": "Stoodfast/Fields/Thermoelectrics/Devices.lean",
+  "theorems": [
+   "Stoodfast.Fields.Thermoelectrics.Devices.thomson_energy_balance",
+   "Stoodfast.Fields.Thermoelectrics.Devices.thomsonProfile_hasDerivAt",
+   "Stoodfast.Fields.Thermoelectrics.Devices.thomsonProfileDeriv_hasDerivAt",
+   "Stoodfast.Fields.Thermoelectrics.Devices.thomsonProfile_zero",
+   "Stoodfast.Fields.Thermoelectrics.Devices.thomsonProfile_one"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's profile has the stated first and second derivatives, satisfies k T'' - tau J T' + rho J^2 = 0 (in x = L s) at every point, and takes the values T0 at s = 0 and T1 at s = 1.",
+  "assumed": "Constant k, rho, tau; non-zero L, k, tau (and J for the s = 1 value).",
+  "not_proved": "Uniqueness of the solution; the two stated limits (small and large Thomson term)."
+ },
+ {
+  "spec": "casimir-ziman-boundary-scattering",
+  "field": "transport",
+  "lean_file": "Stoodfast/Fields/Transport/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Transport.ClosedForms.casimirZiman_eq",
+   "Stoodfast.Fields.Transport.ClosedForms.casimirZiman_diffuse"
+  ],
+  "kind": "identity",
+  "proved": "For 0 <= p < 1 the sum over reflections is the geometric series: L(1 + 2 sum_{n>=1} p^n) = L(1+p)/(1-p); at p = 0 it is L.",
+  "assumed": "The Berman-Foster-Ziman sum as a definition.",
+  "not_proved": "The phonon-reflection model behind the sum; the nearly-specular and first-order limits as limits."
+ },
+ {
+  "spec": "stefan-flow-correction-factor",
+  "field": "transport",
+  "lean_file": "Stoodfast/Fields/Transport/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Transport.ClosedForms.stefanCorrection_eq",
+   "Stoodfast.Fields.Transport.ClosedForms.stefanCorrection_zero",
+   "Stoodfast.Fields.Transport.ClosedForms.stefanCorrection_tendsto_one"
+  ],
+  "kind": "identity",
+  "proved": "The film integral is evaluated: 1/int_0^1 exp(Phi s) ds = Phi/(exp(Phi)-1) for Phi != 0; the factor is 1 at Phi = 0 and tends to 1 as Phi -> 0.",
+  "assumed": "The film-theory integral as a definition.",
+  "not_proved": "The film model; the strong-blowing and strong-suction limits; the first-order term -Phi/2."
+ },
+ {
+  "spec": "sutherland-einstein-slip-diffusivity",
+  "field": "transport",
+  "lean_file": "Stoodfast/Fields/Transport/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Transport.ClosedForms.sutherland_tendsto_perfect_slip",
+   "Stoodfast.Fields.Transport.ClosedForms.sutherland_no_slip"
+  ],
+  "kind": "limits",
+  "proved": "At b = 0 the value is k_B T/(6 pi eta a); as b -> oo it tends to k_B T/(4 pi eta a).",
+  "assumed": "The slip-corrected Stokes-Einstein formula as a definition; a > 0.",
+  "not_proved": "The Stokes flow with Navier slip that gives the friction coefficient."
+ },
+ {
+  "spec": "maxwell-eucken-effective-conductivity",
+  "field": "transport",
+  "lean_file": "Stoodfast/Fields/Transport/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Transport.ClosedForms.maxwellEucken_hasDerivAt_zero",
+   "Stoodfast.Fields.Transport.ClosedForms.maxwellEucken_insulating",
+   "Stoodfast.Fields.Transport.ClosedForms.maxwellEucken_zero",
+   "Stoodfast.Fields.Transport.ClosedForms.maxwellEucken_one"
+  ],
+  "kind": "limits",
+  "proved": "At v = 0 the value is k_c with slope 3 k_c (k_d-k_c)/(k_d+2 k_c) in v (the dilute limit); at k_d = 0 it is 2 k_c (1-v)/(2+v); at v = 1 it is k_d.",
+  "assumed": "The Maxwell-Eucken formula as a definition; non-zero denominators.",
+  "not_proved": "The dilute-sphere potential problem; the perfectly-conducting limit."
+ },
+ {
+  "spec": "stefan-maxwell-diffusion",
+  "field": "transport",
+  "lean_file": "Stoodfast/Fields/Transport/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Transport.ClosedForms.stefanMaxwell_solves",
+   "Stoodfast.Fields.Transport.ClosedForms.stefanMaxwell_equal"
+  ],
+  "kind": "solves-model",
+  "proved": "If the mole fractions sum to 1, the diffusion fluxes sum to 0 and the fluxes satisfy the Stefan-Maxwell equations for species 1 and 2, then J1 is the spec's exact expression (non-zero determinant); with equal diffusivities it is -c_t D g1.",
+  "assumed": "The Stefan-Maxwell equations for an ideal ternary mixture at constant pressure and temperature (hypotheses of the theorem).",
+  "not_proved": "The kinetic-theory origin of the equations; the trace-species and one-pair limits."
+ },
+ {
+  "spec": "danckwerts-surface-renewal-coefficient",
+  "field": "transport",
+  "lean_file": "Stoodfast/Fields/Transport/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Transport.ClosedForms.danckwerts_eq"
+  ],
+  "kind": "identity",
+  "proved": "The Gaussian integral is evaluated: sqrt(D s/pi) int_0^oo 2 exp(-v^2) dv = sqrt(D s) (both stated limits).",
+  "assumed": "The spec's integral form as a definition; D s >= 0.",
+  "not_proved": "The surface-age average of the penetration-theory flux that leads to the integral."
+ },
+ {
+  "spec": "knudsen-pore-diffusivity",
+  "field": "transport",
+  "lean_file": "Stoodfast/Fields/Transport/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Transport.ClosedForms.knudsen_eq"
+  ],
+  "kind": "identity",
+  "proved": "(2/3) r sqrt(8RT/(pi M)) = (4/3) r sqrt(2RT/(pi M)) for all real values: the form quoted in both of the spec's limits.",
+  "assumed": "The Knudsen formula as a definition.",
+  "not_proved": "The kinetic-theory derivation (mean speed and the 2r/3 path factor)."
+ }
+]

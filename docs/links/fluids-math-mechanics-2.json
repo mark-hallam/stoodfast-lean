@@ -1,0 +1,413 @@
+[
+ {
+  "spec": "hydraulic-jump-sequent-depth",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/JumpRelations.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.JumpRelations.sequentDepth_derived",
+   "Stoodfast.Fields.Fluids.JumpRelations.sequentDepth_critical"
+  ],
+  "kind": "derived",
+  "proved": "Mass balance V1 y1 = V2 y2 and momentum balance across a jump with y2 != y1 (both depths positive, g > 0) force y2 = y1 (sqrt(1 + 8 V1^2/(g y1)) - 1)/2; at Froude number one the formula returns y1.",
+  "assumed": "Horizontal frictionless rectangular channel, hydrostatic pressure and uniform velocity at both sections (the two balances are the hypotheses).",
+  "not_proved": "The head loss; the strong- and weak-jump expansions (limits[0], limits[1])."
+ },
+ {
+  "spec": "borda-carnot-expansion-loss",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/JumpRelations.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.JumpRelations.bordaCarnot_derived",
+   "Stoodfast.Fields.Fluids.JumpRelations.bordaCarnot_reservoir"
+  ],
+  "kind": "derived",
+  "proved": "Continuity, the momentum balance with the upstream pressure on the whole downstream area, and the mechanical-energy definition of head loss give h_L = v1^2/(2g) (1 - A1/A2)^2; h_L -> v1^2/(2g) as A2 -> infinity (limits[0]).",
+  "assumed": "Uniform velocities, upstream pressure acting on the full face of the expansion, no wall friction (stated as hypotheses).",
+  "not_proved": "The small-area-expansion form (limits[1]); validity of the Borda-Carnot pressure assumption."
+ },
+ {
+  "spec": "hugoniot-energy-jump",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/JumpRelations.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.JumpRelations.hugoniot_energy_derived"
+  ],
+  "kind": "derived",
+  "proved": "The momentum and energy jump conditions of a steady shock with mass flux m (velocities m v1, m v2) give e2 - e1 = (p1 + p2)(v1 - v2)/2, with no equation of state.",
+  "assumed": "The Rankine-Hugoniot momentum and energy jump conditions (hypotheses).",
+  "not_proved": "The jump conditions themselves; the strong- and weak-shock approximations."
+ },
+ {
+  "spec": "hagen-poiseuille-volume-flow",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/DuctFlows.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.DuctFlows.integral_profile",
+   "Stoodfast.Fields.Fluids.DuctFlows.hagenPoiseuilleSpec_eq",
+   "Stoodfast.Fields.Fluids.DuctFlows.hagenPoiseuilleSpec_derived"
+  ],
+  "kind": "derived",
+  "proved": "The spec's expression with its profile integral equals pi dP R^4/(8 mu L) (limits[0]); every solution of the axisymmetric momentum equation on the full pipe with G = dP/L and no slip carries exactly that flow rate (reusing the Physics-layer uniqueness theorem).",
+  "assumed": "Steady, fully developed, incompressible Newtonian flow; regularity on the axis; no slip at the wall.",
+  "not_proved": "The reduction of Navier-Stokes to the axisymmetric equation; entrance effects; turbulence."
+ },
+ {
+  "spec": "buckingham-reiner-pipe-flow",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/DuctFlows.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.DuctFlows.buckinghamReiner_factor",
+   "Stoodfast.Fields.Fluids.DuctFlows.buckinghamReiner_incipient",
+   "Stoodfast.Fields.Fluids.DuctFlows.buckinghamReiner_nonneg"
+  ],
+  "kind": "limits",
+  "proved": "The bracket factorises as (1 - xi)^2 (xi^2 + 2 xi + 3)/3 with xi = 2 tau_y L/(dP a); bracket/(2(1 - xi)^2) -> 1 as xi -> 1, which is the incipient-flow form (limits[1]); the flow rate is non-negative for positive data.",
+  "assumed": "The Buckingham-Reiner formula as the definition.",
+  "not_proved": "The plug-flow derivation from the Bingham constitutive law; that the formula applies only for xi <= 1."
+ },
+ {
+  "spec": "elliptical-duct-poiseuille-flow",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/DuctFlows.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.DuctFlows.ellipseProfile_poisson",
+   "Stoodfast.Fields.Fluids.DuctFlows.ellipseProfile_wall",
+   "Stoodfast.Fields.Fluids.DuctFlows.ellipseQ_circle",
+   "Stoodfast.Fields.Fluids.DuctFlows.ellipseQ_flat"
+  ],
+  "kind": "limits",
+  "proved": "For a = b the flow rate is exactly pi G a^4/(8 mu) (limits[0]); Q/(pi G a b^3/(4 mu)) -> 1 as b -> 0 (limits[1]); the quadratic velocity profile behind the formula satisfies mu (u_xx + u_yy) = -G and vanishes on the ellipse.",
+  "assumed": "Steady fully developed Newtonian flow; the flow-rate formula as the definition.",
+  "not_proved": "The integral of the profile over the ellipse, i.e. that the profile carries the stated flow rate."
+ },
+ {
+  "spec": "slip-flow-microchannel-poiseuille",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/DuctFlows.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.DuctFlows.slipProfile_solves",
+   "Stoodfast.Fields.Fluids.DuctFlows.slipProfile_wall",
+   "Stoodfast.Fields.Fluids.DuctFlows.slipFlowRate_eq"
+  ],
+  "kind": "solves-model",
+  "proved": "The profile u = G/(2 mu)(y(H - y) + l H) solves mu u'' = -G, satisfies Maxwell's slip condition u = +- l u' at both walls, and its integral over the gap is exactly the spec's flow rate with l = (2 - sigma_v)/sigma_v * lam.",
+  "assumed": "Plane fully developed flow; Maxwell's first-order slip condition with slip length (2 - sigma_v)/sigma_v times the mean free path.",
+  "not_proved": "Uniqueness of the slip solution; the kinetic-theory origin and range of validity of first-order slip."
+ },
+ {
+  "spec": "squeeze-film-disk-approach-time",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/DuctFlows.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.DuctFlows.squeezeTime_derived",
+   "Stoodfast.Fields.Fluids.DuctFlows.squeezeTime_largeGap"
+  ],
+  "kind": "derived",
+  "proved": "Every positive gap history obeying the Stefan law h' = -2 F h^3/(3 pi mu R^4) takes exactly t2 - t1 = 3 pi mu R^4/(4F) (1/h2^2 - 1/h1^2) between two instants; t -> 3 pi mu R^4/(4 F h2^2) as h1 -> infinity (limits[0]).",
+  "assumed": "The Stefan squeeze-film force law from lubrication theory (hypothesis); constant force; mu, R, F > 0.",
+  "not_proved": "The lubrication derivation of the Stefan law."
+ },
+ {
+  "spec": "rankine-vortex-velocity",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/VortexAndDropLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.rankine_core",
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.rankine_outside"
+  ],
+  "kind": "identity",
+  "proved": "The spec's single expression with an absolute value equals Gamma r/(2 pi a^2) exactly for 0 < r <= a and Gamma/(2 pi r) exactly for r >= a > 0 (limits[0] and limits[1] as identities on each branch).",
+  "assumed": "The Rankine combined-vortex model as the definition.",
+  "not_proved": "That real vortices follow the model."
+ },
+ {
+  "spec": "rayleigh-benard-critical-rayleigh-number",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/VortexAndDropLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.rayleighBenard_min",
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.rayleighBenard_critical",
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.rayleighBenard_longWave"
+  ],
+  "kind": "identity",
+  "proved": "The neutral curve (a^2 + pi^2)^3/a^2 is at least 27 pi^4/4 for every a != 0 and equals it when a^2 = pi^2/2: the critical Rayleigh number and wavenumber; a^2 Ra(a) -> pi^6 as a -> 0 (limits[0]).",
+  "assumed": "The free-free neutral curve as the definition.",
+  "not_proved": "The linear stability analysis giving the neutral curve; the short-wave limit (limits[1]); the rigid-rigid case."
+ },
+ {
+  "spec": "lockhart-martinelli-two-phase-multiplier",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/VortexAndDropLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.lockhartMartinelli_liquid",
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.lockhartMartinelli_gas"
+  ],
+  "kind": "limits",
+  "proved": "phi_L -> 1 as X -> infinity (limits[1]); X phi_L -> 1 as X -> 0+ (limits[0]).",
+  "assumed": "Chisholm's C-form of the correlation as the definition (empirical).",
+  "not_proved": "Anything about two-phase flow itself: the correlation is empirical."
+ },
+ {
+  "spec": "prandtl-lifting-line-lift-slope",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/VortexAndDropLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.liftSlope_infiniteAspect",
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.liftSlope_smallAspect"
+  ],
+  "kind": "limits",
+  "proved": "a -> a_0 as AR -> infinity (limits[0]); a/AR -> pi/(1 + tau) as AR -> 0+ for a_0 > 0, tau >= 0 (limits[1]).",
+  "assumed": "The lifting-line lift-slope formula as the definition.",
+  "not_proved": "Lifting-line theory itself."
+ },
+ {
+  "spec": "hadamard-rybczynski-drop-velocity",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/VortexAndDropLimits.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.hadamard_rigid",
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.hadamard_bubble",
+   "Stoodfast.Fields.Fluids.VortexAndDropLimits.hadamard_bounds"
+  ],
+  "kind": "limits",
+  "proved": "U -> 2 g R^2 drho/(9 mu) as mu_p -> infinity (limits[0]); at mu_p = 0 U is exactly g R^2 drho/(3 mu) = 3/2 of Stokes (limits[1]); for mu_p >= 0 the speed lies between Stokes' value and 3/2 of it.",
+  "assumed": "The Hadamard-Rybczynski formula as the definition; mu > 0.",
+  "not_proved": "The Stokes-flow solution inside and outside the drop."
+ },
+ {
+  "spec": "stokes-second-problem",
+  "field": "fluids",
+  "lean_file": "Stoodfast/Fields/Fluids/OscillatingPlate.lean",
+  "theorems": [
+   "Stoodfast.Fields.Fluids.OscillatingPlate.stokesSecond_solves",
+   "Stoodfast.Fields.Fluids.OscillatingPlate.stokesSecond_wall",
+   "Stoodfast.Fields.Fluids.OscillatingPlate.abs_stokesSecond_le"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's profile satisfies du/dt = nu d2u/dy2 exactly (first and second y-derivatives and the time derivative are computed), equals U0 cos(omega t) at the plate (limits[0]), and is bounded by |U0| exp(-y sqrt(omega/(2 nu))).",
+  "assumed": "Unidirectional viscous flow above an infinite plate: the diffusion equation with no slip; omega, nu > 0.",
+  "not_proved": "Uniqueness of the bounded periodic solution; the low-frequency limit (limits[1])."
+ },
+ {
+  "spec": "loan-amortization-payment",
+  "field": "mathematics",
+  "lean_file": "Stoodfast/Fields/Mathematics/Elementary.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mathematics.Elementary.balance_closed",
+   "Stoodfast.Fields.Mathematics.Elementary.payment_derived",
+   "Stoodfast.Fields.Mathematics.Elementary.payment_perpetuity"
+  ],
+  "kind": "derived",
+  "proved": "If the balance obeys B(k+1) = (1+r) B(k) - A with B(0) = P, r > 0, n >= 1, then B(n) = 0 if and only if A = P r/(1 - (1+r)^(-n)); A -> P r as n -> infinity (limits[1]).",
+  "assumed": "Interest charged on the outstanding balance once per period, payment at the end of each period.",
+  "not_proved": "The first-order small-rate form (limits[0])."
+ },
+ {
+  "spec": "rule-of-72-doubling-time",
+  "field": "mathematics",
+  "lean_file": "Stoodfast/Fields/Mathematics/Elementary.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mathematics.Elementary.doublingTime_derived",
+   "Stoodfast.Fields.Mathematics.Elementary.doublingTime_smallRate"
+  ],
+  "kind": "derived",
+  "proved": "For r > 0, (1+r)^t = 2 if and only if t = ln 2/ln(1+r); r t(r) -> ln 2 as r -> 0 (limits[1], the rule of 69.3).",
+  "assumed": "Compound growth at a fixed rate per period, with real (fractional) t.",
+  "not_proved": "The first correction ln 2/2 (limits[0]); the accuracy of the rule of 72."
+ },
+ {
+  "spec": "sagitta-of-circular-arc",
+  "field": "mathematics",
+  "lean_file": "Stoodfast/Fields/Mathematics/Elementary.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mathematics.Elementary.sagitta_derived",
+   "Stoodfast.Fields.Mathematics.Elementary.sagitta_chord",
+   "Stoodfast.Fields.Mathematics.Elementary.sagitta_bounds"
+  ],
+  "kind": "derived",
+  "proved": "Pythagoras (R - s)^2 + (c/2)^2 = R^2 with s <= R forces s = R - sqrt(R^2 - c^2/4); s(2R - s) = c^2/4; c^2/(8R) <= s <= c^2/(4R) whenever the chord fits.",
+  "assumed": "Euclidean geometry of the minor arc (the Pythagoras relation is the hypothesis).",
+  "not_proved": "The limit s/(c^2/(8R)) -> 1 and the next-order term (limits[0], limits[1]) beyond the two-sided bound."
+ },
+ {
+  "spec": "ellipse-perimeter-ramanujan",
+  "field": "mathematics",
+  "lean_file": "Stoodfast/Fields/Mathematics/Elementary.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mathematics.Elementary.ellipsePerimeter_circle",
+   "Stoodfast.Fields.Mathematics.Elementary.ellipsePerimeter_flat"
+  ],
+  "kind": "limits",
+  "proved": "The exact perimeter integral equals 2 pi a at b = a (the end point of limits[0], pi(a+b)) and 4a at b = 0 (the end point of limits[1]).",
+  "assumed": "The perimeter integral 4 * integral_0^(pi/2) sqrt(a^2 cos^2 + b^2 sin^2) as the definition; a >= 0.",
+  "not_proved": "Ramanujan's approximations and their error; continuity of the perimeter in b near the end points."
+ },
+ {
+  "spec": "stirling-factorial",
+  "field": "mathematics",
+  "lean_file": "Stoodfast/Fields/Mathematics/Elementary.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mathematics.Elementary.stirlingError_eq",
+   "Stoodfast.Fields.Mathematics.Elementary.stirlingError_tendsto_zero"
+  ],
+  "kind": "limits",
+  "proved": "Along the natural numbers the logarithmic error ln Gamma(n+1) - ln(2 pi n)/2 - n ln n + n tends to zero (from Mathlib's Stirling limit).",
+  "assumed": "loggamma read as the logarithm of the Gamma function; n a positive integer.",
+  "not_proved": "The 1/(12n) rate and the series (limits[0], limits[1]); non-integer n."
+ },
+ {
+  "spec": "log-decrement-damping-ratio",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/ExactInversions.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.ExactInversions.dampingRatio_derived",
+   "Stoodfast.Fields.Mechanics.ExactInversions.dampingRatio_inverse",
+   "Stoodfast.Fields.Mechanics.ExactInversions.dampingRatio_range"
+  ],
+  "kind": "derived",
+  "proved": "For 0 <= zeta < 1, delta = 2 pi zeta/sqrt(1 - zeta^2) implies zeta = delta/sqrt(4 pi^2 + delta^2); conversely the spec's zeta reproduces delta; for delta >= 0 the result lies in [0, 1).",
+  "assumed": "Free decay of a viscously damped single-degree-of-freedom oscillator, for which delta = 2 pi zeta/sqrt(1 - zeta^2).",
+  "not_proved": "The decrement relation itself (from the damped-oscillator solution); the light-damping and large-decrement expansions."
+ },
+ {
+  "spec": "dynamic-impact-load-factor",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/ExactInversions.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.ExactInversions.impactFactor_derived",
+   "Stoodfast.Fields.Mechanics.ExactInversions.impactFactor_sudden"
+  ],
+  "kind": "derived",
+  "proved": "The energy balance k delta_st (h + delta) = k delta^2/2 with delta > 0, h >= 0 forces delta/delta_st = 1 + sqrt(1 + 2h/delta_st); the factor is exactly 2 at h = 0 (limits[0]).",
+  "assumed": "Massless linearly elastic structure, weight W = k delta_st, no energy lost at impact.",
+  "not_proved": "The high-drop asymptote (limits[1])."
+ },
+ {
+  "spec": "double-pendulum-normal-modes",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/ExactInversions.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.ExactInversions.disc_nonneg",
+   "Stoodfast.Fields.Mechanics.ExactInversions.lowerMode_characteristic",
+   "Stoodfast.Fields.Mechanics.ExactInversions.lowerMode_heavyLowerBob"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's frequency satisfies the characteristic equation (m1+m2)(g - l1 w^2)(g - l2 w^2) - m2 l1 l2 w^4 = 0 of the linearised double pendulum for positive data; the inner square root is real; at m1 = 0 it is exactly sqrt(g/(l1+l2)) (end point of limits[0]).",
+  "assumed": "The linearised (small-angle) equations of motion of the planar double pendulum, whose normal-mode determinant is the characteristic equation.",
+  "not_proved": "That this root is the lower of the two; the light-lower-bob limit (limits[1]); the linearisation."
+ },
+ {
+  "spec": "slider-crank-piston-position",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/ExactInversions.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.ExactInversions.pistonPosition_derived",
+   "Stoodfast.Fields.Mechanics.ExactInversions.pistonPosition_tdc",
+   "Stoodfast.Fields.Mechanics.ExactInversions.pistonPosition_bdc"
+  ],
+  "kind": "derived",
+  "proved": "The rigid-rod constraint (x_p - r cos th)^2 + (r sin th)^2 = L^2 with x_p >= r cos th gives displacement (r + L) - x_p equal to the spec's formula; it is 0 at th = 0 and 2r at th = pi.",
+  "assumed": "In-line slider-crank, rigid rod, crank pin on a circle of radius r.",
+  "not_proved": "The long-rod and small-angle forms (limits[0], limits[1])."
+ },
+ {
+  "spec": "von-mises-equivalent-stress",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/StressClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.StressClosedForms.vonMises_eq_sqrt_three_J2",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.vonMises_uniaxial",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.vonMises_pureShear",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.vonMises_equibiaxial",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.vonMises_hydrostatic"
+  ],
+  "kind": "identity",
+  "proved": "sigma_v = sqrt(3 J2) with J2 the second invariant of the deviatoric principal stresses; uniaxial (s,0,0) gives s, pure shear (t,0,-t) gives sqrt(3) t, equibiaxial (s,s,0) gives s (limits[0..2], for non-negative s, t); a superposed pressure leaves it unchanged.",
+  "assumed": "Principal-stress form as the definition.",
+  "not_proved": "That yielding follows the von Mises criterion."
+ },
+ {
+  "spec": "kirsch-circular-hole-stress",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/StressClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.StressClosedForms.kirschHoop_edge_side",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.kirschHoop_edge_axis",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.kirschHoop_farField"
+  ],
+  "kind": "limits",
+  "proved": "At the hole edge the hoop stress is exactly 3 Sx - Sy at theta = pi/2 (3 Sx for Sy = 0, limits[1]) and 3 Sy - Sx at theta = 0; at theta = 0 it tends to Sy as r -> infinity (limits[0]).",
+  "assumed": "The Kirsch hoop-stress formula as the definition.",
+  "not_proved": "The elasticity solution (Airy stress function) behind the formula."
+ },
+ {
+  "spec": "mooney-rivlin-uniaxial-stress",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/StressClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.StressClosedForms.mooneyRivlin_unstretched",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.mooneyRivlin_smallStrain"
+  ],
+  "kind": "limits",
+  "proved": "The stress vanishes at lam = 1 and its derivative there is 6 (C1 + C2), which is the infinitesimal-stretch form (limits[0]).",
+  "assumed": "The Mooney-Rivlin uniaxial stress formula as the definition.",
+  "not_proved": "The derivation from the strain-energy function; the large-extension limit (limits[1])."
+ },
+ {
+  "spec": "autofrettage-elastic-plastic-cylinder",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/StressClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.StressClosedForms.autofrettage_firstYield",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.autofrettage_collapse",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.autofrettage_hasDerivAt",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.autofrettage_slope_nonneg"
+  ],
+  "kind": "limits",
+  "proved": "r_p = r_i gives sigma_Y (r_o^2 - r_i^2)/(2 r_o^2) (limits[0]); r_p = r_o gives sigma_Y ln(r_o/r_i) (limits[1]); dp/dr_p = sigma_Y (1/r_p - r_p/r_o^2) >= 0 for 0 < r_p <= r_o, so the pressure grows with the plastic zone.",
+  "assumed": "The elastic-plastic pressure formula as the definition.",
+  "not_proved": "The Tresca elastic-plastic stress analysis; the thick-wall limit (limits[2])."
+ },
+ {
+  "spec": "jkr-adhesive-contact-radius",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/StressClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.StressClosedForms.jkrLoad_quadratic",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.jkrRadius_cube",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.jkrRadius_hertz",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.jkrRadius_zeroLoad"
+  ],
+  "kind": "identity",
+  "proved": "The bracket P1 of the spec solves the JKR equation (P1 - P)^2 = 6 pi w R P1; a^3 = 3 R P1/(4 E*); w = 0 gives the Hertz radius exactly (limits[0]) and P = 0 gives (9 pi w R^2/(2 E*))^(1/3) exactly (limits[1]).",
+  "assumed": "The JKR closed form as the definition; non-negative R, w for the zero-load value.",
+  "not_proved": "The JKR energy balance leading to the load equation."
+ },
+ {
+  "spec": "gurson-porous-yield-surface",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/StressClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.StressClosedForms.gurson_yield",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.gurson_dense",
+   "Stoodfast.Fields.Mechanics.StressClosedForms.gurson_zeroMean"
+  ],
+  "kind": "identity",
+  "proved": "The spec's stress satisfies Gurson's yield condition (S_eq/s0)^2 + 2 f cosh(3 S_m/(2 s0)) - 1 - f^2 = 0 whenever the root is real; f = 0 gives s0 (limits[0]); S_m = 0 gives s0 (1 - f) for f <= 1 (limits[1]).",
+  "assumed": "Gurson's yield function (stated in the theorem).",
+  "not_proved": "Gurson's limit analysis of the voided cell."
+ },
+ {
+  "spec": "coriolis-falling-body-deflection",
+  "field": "mechanics",
+  "lean_file": "Stoodfast/Fields/Mechanics/RotatingFrame.lean",
+  "theorems": [
+   "Stoodfast.Fields.Mechanics.RotatingFrame.eastDeflection_solves",
+   "Stoodfast.Fields.Mechanics.RotatingFrame.released_from_rest"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's eastward deflection, with explicit east, north and up velocity components, satisfies the three equations of motion with the Coriolis force exactly and starts from rest at the origin.",
+  "assumed": "Uniform effective gravity, constant rotation rate omega != 0, rotation vector omega (0, cos lam, sin lam) in east-north-up axes, no drag.",
+  "not_proved": "Uniqueness of the solution; the slow- and fast-rotation limits."
+ }
+]

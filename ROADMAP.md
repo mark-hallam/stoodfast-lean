@@ -74,11 +74,13 @@ review, offering general lemmas upstream
 (`docs/upstream-candidates.md`), turning more `units-only` and `limits` links into
 `derived` ones, and adopting Lean's module system.
 
-## Status (10 December 2026, after the first overnight build)
+## Status (14 December 2026)
 
-1,485 theorems in 157 Lean files; 167 of the 196 ledger specs linked (`docs/links.json`):
-55 derived from a lower layer, 26 proved to solve their model, 9 identities, 68 with only
-their stated limits proved, 8 with units only. Clean build, no `sorry`, standard axioms only.
+2,229 theorems in 214 Lean files; 416 ledger specs linked (`docs/links.json`): 146 derived
+from a lower layer or a stated balance, 59 proved to solve their model, 32 identities, 171
+with stated limits proved, 8 with units only. Clean build, no `sorry`, standard axioms only.
+The 249 specs added on 14 December are in `Stoodfast/Fields/` (one file per topic) and the
+fragments `docs/links/*-2.json`, `acoustics-geophysics.json` and `biophysics-chemistry.json`.
 
 | Layer | State |
 |---|---|

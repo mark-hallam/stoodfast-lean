@@ -1,0 +1,400 @@
+[
+ {
+  "spec": "sabine-reverberation-time",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/RoomAcoustics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.RoomAcoustics.sabine_decay",
+   "Stoodfast.Fields.Acoustics.RoomAcoustics.sabine_millionfold",
+   "Stoodfast.Fields.Acoustics.RoomAcoustics.sabine_slope"
+  ],
+  "kind": "derived",
+  "proved": "If the room's sound energy obeys E' = -(c A/(4V)) E, then after the spec's time 24 ln10 V/(c A) the energy is exactly 10^-6 of its start (60 dB), by the library's first-order linear uniqueness theorem. The spec's two rewritings (4 ln(10^6) V/(cA) and 60*4 V ln10/(10 cA)) equal the same expression.",
+  "assumed": "Diffuse-field energy balance E' = -(c A/(4V)) E as a hypothesis; V, A, c > 0.",
+  "not_proved": "The diffuse-field theory (mean free path 4V/S) that gives the decay rate."
+ },
+ {
+  "spec": "eyring-reverberation-time",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/RoomAcoustics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.RoomAcoustics.eyring_div_sabine_tendsto",
+   "Stoodfast.Fields.Acoustics.RoomAcoustics.eyring_hard_walls"
+  ],
+  "kind": "limits",
+  "proved": "With no air absorption, Eyring time divided by the Sabine time 24 ln10 V/(c S alpha) tends to 1 as alpha -> 0; with alpha = 0 exactly the time is 24 ln10/(4 m c) (air absorption only).",
+  "assumed": "The Eyring-Norris formula with the air term as a definition; V, S, c non-zero.",
+  "not_proved": "The Eyring derivation from successive reflections."
+ },
+ {
+  "spec": "schroeder-frequency",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/RoomAcoustics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.RoomAcoustics.schroeder_modal_overlap",
+   "Stoodfast.Fields.Acoustics.RoomAcoustics.schroeder_from_condition"
+  ],
+  "kind": "identity",
+  "proved": "At f = sqrt(c^3 T60/(4 ln10 V)) the leading-order modal density 4 pi V f^2/c^3 times the half-power bandwidth 3 ln10/(pi T60) equals exactly 3; the spec's rewritten form equals the exact form.",
+  "assumed": "c, T60, V > 0; the modal density and bandwidth expressions are those stated in the spec.",
+  "not_proved": "The modal density of a room (Weyl law) and the bandwidth-decay relation."
+ },
+ {
+  "spec": "hopkins-stryker-room-level",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/RoomAcoustics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.RoomAcoustics.hopkinsStryker_direct",
+   "Stoodfast.Fields.Acoustics.RoomAcoustics.hopkinsStryker_reverberant"
+  ],
+  "kind": "limits",
+  "proved": "As the room constant Rc -> oo the level tends to Lw + 10 log10(S0 Q/(4 pi r^2)); as r -> oo it tends to Lw + 10 log10(4 S0/Rc).",
+  "assumed": "The Hopkins-Stryker formula as a definition; S0, Q, r, Rc > 0 as needed.",
+  "not_proved": "The diffuse reverberant-field model behind the 4/Rc term."
+ },
+ {
+  "spec": "rectangular-room-mode-frequency",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/RoomAcoustics.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.RoomAcoustics.roomMode_axial",
+   "Stoodfast.Fields.Acoustics.RoomAcoustics.roomMode_cubic"
+  ],
+  "kind": "limits",
+  "proved": "With ny = nz = 0 the frequency is exactly c nx/(2 Lx); in a cubic room it is exactly c sqrt(nx^2+ny^2+nz^2)/(2L).",
+  "assumed": "The rigid-wall mode formula as a definition; nx >= 0, lengths > 0.",
+  "not_proved": "That the modes solve the wave equation with rigid-wall boundary conditions; the large-transverse-dimension limit."
+ },
+ {
+  "spec": "normal-incidence-mass-law",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/Transmission.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.Transmission.massLaw_sub_tendsto",
+   "Stoodfast.Fields.Acoustics.Transmission.log_add_sub_log_tendsto"
+  ],
+  "kind": "limits",
+  "proved": "TL - 20 log10(pi f m/(rho c)) -> 0 as f -> oo (the mass-controlled 6 dB per octave law).",
+  "assumed": "The mass-law formula as a definition; m, rho, c > 0.",
+  "not_proved": "The limp-wall derivation; the negligible-mass (small-argument) limit."
+ },
+ {
+  "spec": "maekawa-barrier-insertion-loss",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/Transmission.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.Transmission.maekawa_sub_tendsto"
+  ],
+  "kind": "limits",
+  "proved": "10 log10(3 + 20N) - 10 log10(20N) -> 0 as the Fresnel number N -> oo (deep shadow).",
+  "assumed": "Maekawa's chart fit as a definition (empirical).",
+  "not_proved": "Any relation to exact half-plane diffraction."
+ },
+ {
+  "spec": "three-medium-layer-transmission",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/Transmission.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.Transmission.layerTransmission_zero",
+   "Stoodfast.Fields.Acoustics.Transmission.layerTransmission_quarter",
+   "Stoodfast.Fields.Acoustics.Transmission.layerTransmission_matched",
+   "Stoodfast.Fields.Acoustics.Transmission.layerTransmission_le_one"
+  ],
+  "kind": "limits",
+  "proved": "At kd = 0 the transmission is exactly 4 Z1 Z3/(Z1+Z3)^2; at kd = pi/2 it is exactly 4 Z1 Z3 Z2^2/(Z2^2+Z1 Z3)^2, which equals 1 when Z2^2 = Z1 Z3; for positive impedances T <= 1 at every kd.",
+  "assumed": "The three-medium normal-incidence formula as a definition; Z2 non-zero (positive impedances for the bound).",
+  "not_proved": "The derivation from pressure and velocity continuity; the thin heavy-partition (mass-law) limit."
+ },
+ {
+  "spec": "impedance-tube-two-microphone-absorption",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/Transmission.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.Transmission.tubeAbsorption_eq",
+   "Stoodfast.Fields.Acoustics.Transmission.tubeAbsorption_anechoic",
+   "Stoodfast.Fields.Acoustics.Transmission.tubeAbsorption_real"
+  ],
+  "kind": "identity",
+  "proved": "The spec's expression equals -4 H_i sin(ks)/((cos ks - H_r)^2 + (sin ks - H_i)^2) exactly (the nearly-rigid form with the full denominator); H = exp(-i k s) gives alpha = 1; a real H gives alpha = 0.",
+  "assumed": "The transfer-function expression for |R|^2 as a definition; denominator non-zero.",
+  "not_proved": "The plane-wave decomposition in the tube that gives R from H."
+ },
+ {
+  "spec": "exponential-horn-throat-impedance",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/Transmission.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.Transmission.hornResistance_tendsto",
+   "Stoodfast.Fields.Acoustics.Transmission.hornResistance_cutoff"
+  ],
+  "kind": "limits",
+  "proved": "The throat resistance tends to rho c as f -> oo and is exactly zero at the cutoff frequency f = m c/(4 pi).",
+  "assumed": "The infinite exponential-horn resistance formula as a definition; m, c > 0 for the cutoff value.",
+  "not_proved": "Webster's horn equation and its solution; the square-root onset just above cutoff."
+ },
+ {
+  "spec": "pulsating-sphere-radiation-impedance",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/Transmission.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.Transmission.sphereResistance_tendsto_atTop",
+   "Stoodfast.Fields.Acoustics.Transmission.sphereResistance_ratio_tendsto_zero"
+  ],
+  "kind": "limits",
+  "proved": "R -> rho c 4 pi a^2 as f -> oo; the ratio of R to rho c k^2 a^2 * 4 pi a^2 tends to 1 as f -> 0.",
+  "assumed": "The radiation-resistance formula as a definition; rho, c, a non-zero (c, a > 0 for the first limit).",
+  "not_proved": "The spherical-wave solution that gives the formula."
+ },
+ {
+  "spec": "wood-bubbly-liquid-sound-speed",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/Media.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.Media.wood_compressibility",
+   "Stoodfast.Fields.Acoustics.Media.wood_zero",
+   "Stoodfast.Fields.Acoustics.Media.wood_one"
+  ],
+  "kind": "identity",
+  "proved": "Wood's speed satisfies 1/(rho_mix c^2) = alpha/(rho_g c_g^2) + (1-alpha)/(rho_l c_l^2) with rho_mix = alpha rho_g + (1-alpha) rho_l; alpha = 0 gives exactly c_l and alpha = 1 gives exactly c_g.",
+  "assumed": "Wood's formula as a definition; 0 <= alpha <= 1, positive densities and speeds.",
+  "not_proved": "The homogeneous-mixture theory; the intermediate-void-fraction approximation."
+ },
+ {
+  "spec": "humid-air-sound-speed",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/Media.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.Media.humidAir_dry",
+   "Stoodfast.Fields.Acoustics.Media.humidAir_vapour"
+  ],
+  "kind": "limits",
+  "proved": "At x_w = 0 the speed is exactly sqrt(gam_a R T/M_a); at x_w = 1 it is exactly sqrt(gam_w R T/M_w).",
+  "assumed": "The ideal-gas mixture formula as a definition; heat-capacity ratios different from 1.",
+  "not_proved": "The mixing rule for the heat capacities and molar mass."
+ },
+ {
+  "spec": "minnaert-bubble-resonance",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/Media.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.Media.minnaert_no_tension",
+   "Stoodfast.Fields.Acoustics.Media.minnaert_tension_only"
+  ],
+  "kind": "limits",
+  "proved": "With sigma = 0 the frequency is exactly sqrt(3 kappa p0/rho)/(2 pi R); with p0 = 0 it is exactly sqrt((6 kappa - 2) sigma/(rho R^3))/(2 pi).",
+  "assumed": "The bubble-resonance formula with surface tension as a definition; R > 0 (R non-zero for the second).",
+  "not_proved": "The linearised Rayleigh-Plesset derivation."
+ },
+ {
+  "spec": "thorp-seawater-absorption",
+  "field": "acoustics",
+  "lean_file": "Stoodfast/Fields/Acoustics/Media.lean",
+  "theorems": [
+   "Stoodfast.Fields.Acoustics.Media.thorp_div_sq_tendsto_atTop",
+   "Stoodfast.Fields.Acoustics.Media.thorp_div_sq_tendsto_zero",
+   "Stoodfast.Fields.Acoustics.Media.thorp_div_sq"
+  ],
+  "kind": "limits",
+  "proved": "alpha(f)/f^2 -> 2.75e-4/0.9144 as f -> oo and -> (0.1 + 40/4100 + 2.75e-4)/0.9144 as f -> 0.",
+  "assumed": "Thorp's empirical formula as a definition (f in kHz, result in dB/km).",
+  "not_proved": "That the fit describes seawater; the relaxation chemistry behind it."
+ },
+ {
+  "spec": "cosmogenic-exposure-age-with-erosion",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/HeatAndDecay.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.exposureAge_of_model",
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.exposureAge_tendsto"
+  ],
+  "kind": "solves-model",
+  "proved": "If N' = P - (lam + rho eps/Lam) N with N(0) = 0, the spec's age formula applied to N(t) returns t (uses the library's affine first-order uniqueness theorem); the age tends to N/P as lam + rho eps/Lam -> 0.",
+  "assumed": "The build-up equation with constant production, decay and erosion rates and zero inheritance, as a hypothesis; P and the total rate non-zero.",
+  "not_proved": "The derivation of the erosion term rho eps/Lam from exponential attenuation with depth."
+ },
+ {
+  "spec": "variable-conductivity-geotherm",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/HeatAndDecay.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.condGeotherm_hasDerivAt",
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.condGeotherm_zero"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's T(z) has T(0) = T0 and T' = (1 + beta T)(q0 - Hr z)/k0, i.e. the conductive flux k0/(1+beta T) T' equals q0 - Hr z (steady conduction with uniform heat production).",
+  "assumed": "Fourier's law with k(T) = k0/(1 + beta T); steady one-dimensional conduction; beta non-zero.",
+  "not_proved": "Uniqueness of the solution; the beta -> 0 and shallow-depth limits."
+ },
+ {
+  "spec": "radiogenic-geotherm-exponential",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/HeatAndDecay.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.radGeotherm_hasDerivAt",
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.radGeotherm_flux_hasDerivAt",
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.radGeotherm_zero",
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.radGeotherm_surface_flux",
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.radGeotherm_flux_tendsto"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec's T(z) satisfies T(0) = T0, k T' = qm + A0 hr exp(-z/hr), and the derivative of that heat flow is -A0 exp(-z/hr) (so k T'' = -A(z)); surface heat flow is qm + A0 hr and the heat flow tends to qm at depth.",
+  "assumed": "Steady one-dimensional conduction with uniform k and heat production A0 exp(-z/hr); k, hr non-zero (hr > 0 for the deep limit).",
+  "not_proved": "Uniqueness; the spec's shallow and deep approximations of T itself."
+ },
+ {
+  "spec": "periodic-surface-temperature-penetration",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/HeatAndDecay.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.tempWave_heat_equation",
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.tempWave_hasDerivAt_time",
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.tempWave_hasDerivAt_depth",
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.tempWave_hasDerivAt_depth_depth",
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.tempWave_surface"
+  ],
+  "kind": "solves-model",
+  "proved": "theta = DT exp(-z/d) cos(omega t - z/d) has the stated time derivative and first and second depth derivatives, and with d = sqrt(2 kappa/omega) these satisfy d theta/dt = kappa d^2 theta/dz^2; at z = 0 theta = DT cos(omega t).",
+  "assumed": "One-dimensional heat conduction with constant diffusivity; kappa, omega > 0.",
+  "not_proved": "Uniqueness of the bounded periodic solution."
+ },
+ {
+  "spec": "rayleigh-isotope-fractionation",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/HeatAndDecay.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.HeatAndDecay.rayleigh_fractionation"
+  ],
+  "kind": "derived",
+  "proved": "If dR/df = (alpha - 1) R/f for all f > 0 and R(1) = R0, then R(f) = R0 f^(alpha-1) (from the library's variable-coefficient first-order uniqueness theorem on (0, oo)).",
+  "assumed": "The Rayleigh distillation equation with constant fractionation factor, as a hypothesis.",
+  "not_proved": "The derivation of that equation from the mass balance of the two isotopes; the spec's first-order limits."
+ },
+ {
+  "spec": "airy-heiskanen-root",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/Balances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.Balances.airy_root_iff"
+  ],
+  "kind": "derived",
+  "proved": "Equal column masses rho_c (h + r) = rho_m r hold if and only if r = rho_c h/(rho_m - rho_c).",
+  "assumed": "Local (Airy) isostatic balance of a crustal column against mantle; rho_m different from rho_c.",
+  "not_proved": "That the lithosphere is in local isostatic equilibrium."
+ },
+ {
+  "spec": "ghyben-herzberg-interface",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/Balances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.Balances.ghybenHerzberg_iff"
+  ],
+  "kind": "derived",
+  "proved": "Hydrostatic balance rho_s z = rho_f (z + h) holds if and only if z = rho_f/(rho_s - rho_f) h.",
+  "assumed": "Static sharp interface, hydrostatic pressure in both fluids; rho_s different from rho_f.",
+  "not_proved": "Flow effects and the mixing zone."
+ },
+ {
+  "spec": "wyllie-time-average-porosity",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/Balances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.Balances.wyllie_iff"
+  ],
+  "kind": "derived",
+  "proved": "dt = phi dt_f + (1 - phi) dt_ma holds if and only if phi = (dt - dt_ma)/(dt_f - dt_ma).",
+  "assumed": "The time-average equation as the model; dt_f different from dt_ma.",
+  "not_proved": "That real rocks obey the time-average equation (it is empirical)."
+ },
+ {
+  "spec": "gradient-wind-speed",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/Balances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.Balances.gradientWind_balance",
+   "Stoodfast.Fields.Geophysics.Balances.gradientWind_nonneg"
+  ],
+  "kind": "derived",
+  "proved": "The spec's speed satisfies V^2/R + 2 Omega sin(phi) V = G/rho and is non-negative.",
+  "assumed": "Gradient-wind balance (centrifugal + Coriolis = pressure-gradient force) as the model; R, rho > 0, G >= 0.",
+  "not_proved": "The geostrophic and cyclostrophic limits; uniqueness of the regular root."
+ },
+ {
+  "spec": "dix-interval-velocity",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/Balances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.Balances.dix_of_rms",
+   "Stoodfast.Fields.Geophysics.Balances.dix_surface",
+   "Stoodfast.Fields.Geophysics.Balances.dix_uniform"
+  ],
+  "kind": "derived",
+  "proved": "If V2^2 t2 = V1^2 t1 + v^2 (t2 - t1) with v >= 0 then v is the Dix interval velocity; t1 = 0 gives V2 and V1 = V2 gives V2.",
+  "assumed": "Additivity of V_rms^2 t over layers (definition of RMS velocity); t2 different from t1.",
+  "not_proved": "That stacking velocities equal RMS velocities (small-offset approximation)."
+ },
+ {
+  "spec": "somigliana-normal-gravity",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/Balances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.Balances.somigliana_equator",
+   "Stoodfast.Fields.Geophysics.Balances.somigliana_pole"
+  ],
+  "kind": "limits",
+  "proved": "gamma(0) = g_e and gamma(pi/2) = g_p exactly.",
+  "assumed": "Somigliana's closed form as a definition; a, b > 0.",
+  "not_proved": "The potential theory of the level ellipsoid; the Clairaut first-order form."
+ },
+ {
+  "spec": "darwin-radau-inertia-factor",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/Balances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.Balances.darwinRadau_homogeneous",
+   "Stoodfast.Fields.Geophysics.Balances.darwinRadau_condensed"
+  ],
+  "kind": "limits",
+  "proved": "f = 5q/4 gives exactly 2/5 and f = q/2 gives exactly 2/15.",
+  "assumed": "The Darwin-Radau relation as a definition; q non-zero.",
+  "not_proved": "The Clairaut-Radau theory behind the relation."
+ },
+ {
+  "spec": "bouguer-slab-correction",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/Balances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.Balances.bouguer_tendsto"
+  ],
+  "kind": "limits",
+  "proved": "The disk attraction 2 pi G rho h (1 - h/(R + sqrt(R^2+h^2))) tends to 2 pi G rho h as R -> oo.",
+  "assumed": "The on-axis disk attraction as a definition.",
+  "not_proved": "The gravity integral over the disk; the tall-column limit."
+ },
+ {
+  "spec": "omori-utsu-aftershock-count",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/Balances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.Balances.omori_integral",
+   "Stoodfast.Fields.Geophysics.Balances.omori_p_one",
+   "Stoodfast.Fields.Geophysics.Balances.omori_saturation"
+  ],
+  "kind": "identity",
+  "proved": "The count integral equals n0 c ((1+x)^(1-p) - 1)/(1-p) for p != 1 and n0 c ln(1+x) for p = 1 (x = t/c >= 0), and tends to n0 c/(p-1) as x -> oo when p > 1.",
+  "assumed": "The Omori-Utsu rate law (the spec's integral) as a definition.",
+  "not_proved": "The early-time linear limit; any statistical model of aftershocks."
+ },
+ {
+  "spec": "hypsometric-layer-thickness",
+  "field": "geophysics",
+  "lean_file": "Stoodfast/Fields/Geophysics/Balances.lean",
+  "theorems": [
+   "Stoodfast.Fields.Geophysics.Balances.hypsometric_closed_form",
+   "Stoodfast.Fields.Geophysics.Balances.hypsometric_isothermal"
+  ],
+  "kind": "identity",
+  "proved": "The spec's integral equals (T1/Gam)(1 - exp(-R Gam ln(p1/p2)/(M g))) for non-zero lapse rate, and R T1/(M g) ln(p1/p2) for Gam = 0.",
+  "assumed": "The spec's integral with a constant lapse rate of virtual temperature as a definition; R, M, g, Gam non-zero for the closed form.",
+  "not_proved": "The hydrostatic and ideal-gas derivation of the integral; the thin-layer limit."
+ }
+]

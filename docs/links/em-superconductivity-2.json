@@ -1,0 +1,345 @@
+[
+ {
+  "spec": "charged-disk-axial-field",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/AxialFields.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.AxialFields.diskField_wide",
+   "Stoodfast.Fields.Electromagnetism.AxialFields.diskField_far",
+   "Stoodfast.Fields.Electromagnetism.AxialFields.one_sub_div_sqrt"
+  ],
+  "kind": "limits",
+  "proved": "Both stated limits from the exact expression: E -> sigma/(2 eps0) as R -> oo (infinite sheet), and E divided by the point-charge form sigma R^2/(4 eps0 z^2) -> 1 as z -> oo.",
+  "assumed": "The on-axis closed form E = sigma/(2 eps0) (1 - z/sqrt(z^2+R^2)) as a definition; z > 0 on the far-field path.",
+  "not_proved": "The Coulomb integral over the disk that gives the closed form."
+ },
+ {
+  "spec": "cylindrical-magnet-axial-field",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/AxialFields.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.AxialFields.magnetField_long_rod",
+   "Stoodfast.Fields.Electromagnetism.AxialFields.magnetField_pole_face",
+   "Stoodfast.Fields.Electromagnetism.AxialFields.tendsto_div_sqrt_sq_add"
+  ],
+  "kind": "limits",
+  "proved": "As L -> oo, B -> (B_r/2)(1 - z/sqrt(z^2+R^2)) for every z; at the pole face z = 0 this is B_r/2 (the spec's long-rod limit).",
+  "assumed": "The on-axis closed form for a uniformly, axially magnetised cylinder as a definition.",
+  "not_proved": "The surface-current (or pole-charge) integral behind the closed form; the far-field dipole and thin-disk limits."
+ },
+ {
+  "spec": "finite-straight-wire-magnetic-field",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/AxialFields.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.AxialFields.wireField_infinite",
+   "Stoodfast.Fields.Electromagnetism.AxialFields.wireField_semi_infinite"
+  ],
+  "kind": "limits",
+  "proved": "B -> mu0 I/(2 pi rho) as both end distances go to infinity (joint limit), and B -> mu0 I/(4 pi rho) with one end at the foot (l1 = 0) and the other going to infinity.",
+  "assumed": "The Biot-Savart closed form for a finite straight current as a definition.",
+  "not_proved": "The Biot-Savart integral; the far-from-a-short-wire limit."
+ },
+ {
+  "spec": "finite-line-charge-electric-field",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/AxialFields.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.AxialFields.lineChargeField_arctan",
+   "Stoodfast.Fields.Electromagnetism.AxialFields.lineChargeField_infinite",
+   "Stoodfast.Fields.Electromagnetism.AxialFields.lineChargeField_semi_infinite"
+  ],
+  "kind": "identity",
+  "proved": "With end angles theta_i = arctan(l_i/r) the angle form equals lam/(4 pi eps0 r)(l1/sqrt(l1^2+r^2) + l2/sqrt(l2^2+r^2)); exact values lam/(2 pi eps0 r) at theta1 = theta2 = pi/2 and lam/(4 pi eps0 r) at theta1 = 0, theta2 = pi/2.",
+  "assumed": "The angle-form closed form as a definition; r > 0.",
+  "not_proved": "The Coulomb integral along the line; the short-line (small-angle) limit."
+ },
+ {
+  "spec": "maxwell-garnett-effective-permittivity",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/Mixtures.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.Mixtures.maxwellGarnett_clausius_mossotti",
+   "Stoodfast.Fields.Electromagnetism.Mixtures.maxwellGarnett_unique",
+   "Stoodfast.Fields.Electromagnetism.Mixtures.maxwellGarnett_conducting"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec formula satisfies the Clausius-Mossotti mixing relation (eps - eps_m)/(eps + 2 eps_m) = f (eps_i - eps_m)/(eps_i + 2 eps_m) and is its only solution; as eps_i -> oo it tends to eps_m (1+2f)/(1-f) (f != 1).",
+  "assumed": "The Clausius-Mossotti mean-field relation for spherical inclusions; real permittivities; eps_m != 0 and 1 - f beta != 0.",
+  "not_proved": "That a real composite obeys the mean-field relation; the dilute first-order form."
+ },
+ {
+  "spec": "bruggeman-effective-medium-permittivity",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/Mixtures.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.Mixtures.bruggeman_self_consistent",
+   "Stoodfast.Fields.Electromagnetism.Mixtures.bruggeman_unique",
+   "Stoodfast.Fields.Electromagnetism.Mixtures.bruggeman_pos",
+   "Stoodfast.Fields.Electromagnetism.Mixtures.bruggeman_quadratic"
+  ],
+  "kind": "solves-model",
+  "proved": "For positive eps1, eps2 the spec formula is positive, satisfies the symmetric Bruggeman condition f (eps1 - eps)/(eps1 + 2 eps) + (1 - f)(eps2 - eps)/(eps2 + 2 eps) = 0, and is the only positive solution of it.",
+  "assumed": "The symmetric Bruggeman self-consistency condition for spherical grains; real positive phase permittivities.",
+  "not_proved": "That a real composite obeys the condition; the dilute and conducting-inclusion limits."
+ },
+ {
+  "spec": "cavity-perturbation-frequency-shift",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/Mixtures.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.Mixtures.cavityShift_large_permittivity",
+   "Stoodfast.Fields.Electromagnetism.Mixtures.cavityShift_large_permittivity_nonmagnetic",
+   "Stoodfast.Fields.Electromagnetism.Mixtures.cavityShift_large_permeability"
+  ],
+  "kind": "limits",
+  "proved": "As eps_r -> oo the shift tends to -(F_e/N_e + magnetic term)/2, which is -F_e/(2 N_e) for mu_r = 1; as mu_r -> oo it tends to -(electric term + F_m/N_m)/2 (N_e, N_m != 0).",
+  "assumed": "The first-order cavity-perturbation formula with the quasistatic ellipsoid field as a definition.",
+  "not_proved": "The perturbation theory behind the formula; the low-contrast form."
+ },
+ {
+  "spec": "series-rlc-half-power-bandwidth",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.upperHalfPower_quadratic",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.upperHalfPower_pos",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.upperHalfPower_reactance",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.upperHalfPower_impedance_sq"
+  ],
+  "kind": "derived",
+  "proved": "The spec value is a positive root of omega^2 - (R/L) omega - 1/(LC) = 0; there the net reactance omega L - 1/(omega C) equals R, so the squared impedance is 2 R^2 (half power).",
+  "assumed": "Ideal lumped series RLC with impedance R + i(omega L - 1/(omega C)); R >= 0, L, C > 0.",
+  "not_proved": "The high-Q and low-Q approximations; the lower half-power frequency."
+ },
+ {
+  "spec": "chu-antenna-quality-factor",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.chuQ_small",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.chuQ_large"
+  ],
+  "kind": "limits",
+  "proved": "Q (ka)^3 -> 1 as k -> 0+ and Q ka -> 1 as k -> oo (a != 0): the two stated limits as exact asymptotic ratios.",
+  "assumed": "The Chu-McLean expression Q = 1/(ka)^3 + 1/(ka) as a definition.",
+  "not_proved": "The spherical-mode derivation of the bound."
+ },
+ {
+  "spec": "grounded-sphere-image-force",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.image_dist_sq",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.image_potential_zero",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.imageForce_eq_coulomb",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.imageForce_near"
+  ],
+  "kind": "derived",
+  "proved": "Kelvin's image charge -qR/D at R^2/D makes the potential zero at every point of the sphere; the spec formula equals the Coulomb force between the charge and that image (D = R + d); F divided by q^2/(16 pi eps0 d^2) -> 1 as d -> 0+.",
+  "assumed": "Coulomb's law and the method of images; 0 < R, d.",
+  "not_proved": "Uniqueness of the electrostatic solution (that the image field is the field); the far-from-a-small-sphere limit."
+ },
+ {
+  "spec": "eccentric-coax-impedance",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.arcosh_concentric",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.eccentricCoax_concentric",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.eccentricCoax_le_concentric"
+  ],
+  "kind": "limits",
+  "proved": "At zero offset the formula is exactly sqrt(mu0/(eps0 eps_r))/(2 pi) log(b/a) (0 < a <= b); for any offset with d^2 < a^2 + b^2 the impedance is at most the concentric value.",
+  "assumed": "The arcosh closed form of the eccentric line as a definition (Mathlib's Real.arcosh).",
+  "not_proved": "The conformal-map derivation; the thin-inner-wire limit."
+ },
+ {
+  "spec": "onderdonk-fusing-current",
+  "field": "electromagnetism",
+  "lean_file": "Stoodfast/Fields/Electromagnetism/ClosedForms.lean",
+  "theorems": [
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.hasDerivAt_adiabaticRise",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.adiabaticRise_zero",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.fusingCurrent_reaches",
+   "Stoodfast.Fields.Electromagnetism.ClosedForms.fusingCurrent_constant_resistivity"
+  ],
+  "kind": "solves-model",
+  "proved": "theta(tau) = (exp(rho_a alpha J^2 tau/C_v) - 1)/alpha starts at 0 and solves C_v theta' = rho_a (1 + alpha theta) J^2; with J = I/A and I the spec current, theta(t) = T_f - T_a exactly; as alpha -> 0 the current tends to A sqrt(C_v (T_f - T_a)/(rho_a t)).",
+  "assumed": "Adiabatic heating, resistivity linear in temperature, constant volumetric heat capacity; A != 0, positive t, C_v, rho_a, alpha, and T_f >= T_a.",
+  "not_proved": "Uniqueness of the heating solution (it follows from the library's first-order linear ODE theorem but is not stated here); heat loss, melting latent heat."
+ },
+ {
+  "spec": "gorter-casimir-superfluid-density",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/TwoFluid.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.TwoFluid.gorterCasimir_zero",
+   "Stoodfast.Fields.Superconductivity.TwoFluid.gorterCasimir_near_Tc"
+  ],
+  "kind": "limits",
+  "proved": "rho_s = 1 at T = 0; rho_s/(1 - T/Tc) -> 4 as T -> Tc (Tc != 0).",
+  "assumed": "The Gorter-Casimir law 1 - (T/Tc)^4 as a definition.",
+  "not_proved": "Any two-fluid free-energy derivation."
+ },
+ {
+  "spec": "two-fluid-parabolic-critical-field",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/TwoFluid.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.TwoFluid.parabolicHc_zero",
+   "Stoodfast.Fields.Superconductivity.TwoFluid.parabolicHc_near_Tc"
+  ],
+  "kind": "limits",
+  "proved": "H_c = H_0 at T = 0; H_c/(1 - T/T_c) -> 2 H_0 as T -> T_c (T_c != 0).",
+  "assumed": "The parabolic law H_0 (1 - (T/T_c)^2) as a definition.",
+  "not_proved": "Its thermodynamic origin."
+ },
+ {
+  "spec": "two-fluid-surface-resistance",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/TwoFluid.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.TwoFluid.surfaceResistance_normal"
+  ],
+  "kind": "limits",
+  "proved": "At normal fraction f_n = 1 the formula is exactly the classical skin-effect value sqrt(mu0 omega/(2 sigma_n)) (sigma_n > 0).",
+  "assumed": "The local two-fluid surface-resistance expression as a definition.",
+  "not_proved": "The dominant-superfluid limit; the surface-impedance derivation."
+ },
+ {
+  "spec": "pippard-effective-coherence-length",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/TwoFluid.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.TwoFluid.pippard_inv",
+   "Stoodfast.Fields.Superconductivity.TwoFluid.pippard_clean",
+   "Stoodfast.Fields.Superconductivity.TwoFluid.pippard_dirty"
+  ],
+  "kind": "derived",
+  "proved": "1/xi = 1/xi0 + 1/ell for positive lengths; xi -> xi0 as ell -> oo; xi -> ell as xi0 -> oo.",
+  "assumed": "Pippard's reciprocal-addition rule is the model; the spec formula is its closed form.",
+  "not_proved": "The non-local electrodynamics behind the rule."
+ },
+ {
+  "spec": "larkin-ovchinnikov-flux-flow-conductivity",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/TwoFluid.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.TwoFluid.larkinOvchinnikov_zero",
+   "Stoodfast.Fields.Superconductivity.TwoFluid.larkinOvchinnikov_le",
+   "Stoodfast.Fields.Superconductivity.TwoFluid.larkinOvchinnikov_fast"
+  ],
+  "kind": "limits",
+  "proved": "sigma = sigma_f at v = 0; sigma <= sigma_f for sigma_f >= 0; sigma/(sigma_f (v*/v)^2) -> 1 as v -> oo.",
+  "assumed": "The Larkin-Ovchinnikov expression as a definition.",
+  "not_proved": "The kinetic-equation derivation; the instability itself."
+ },
+ {
+  "spec": "morel-anderson-coulomb-pseudopotential",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/TwoFluid.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.TwoFluid.morelAnderson_inv",
+   "Stoodfast.Fields.Superconductivity.TwoFluid.morelAnderson_no_retardation",
+   "Stoodfast.Fields.Superconductivity.TwoFluid.morelAnderson_strong_retardation"
+  ],
+  "kind": "limits",
+  "proved": "1/mu* = 1/mu + log(omega_c/omega_ph); mu* = mu when the cutoffs coincide; mu* -> 1/log(omega_c/omega_ph) as mu -> oo (log > 0).",
+  "assumed": "The Morel-Anderson formula as a definition.",
+  "not_proved": "The ladder-sum (renormalisation) derivation; the vanishing-repulsion form."
+ },
+ {
+  "spec": "bean-critical-state-magnetization",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/CriticalState.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.CriticalState.beanM_full_reversal",
+   "Stoodfast.Fields.Superconductivity.CriticalState.beanM_partial",
+   "Stoodfast.Fields.Superconductivity.CriticalState.beanM_turning"
+  ],
+  "kind": "identity",
+  "proved": "The absolute-value expression equals J_c a/2 whenever H_m - H >= 2 J_c a, and equals the parabola -J_c a/2 + (H_m - H) - (H_m - H)^2/(4 J_c a) whenever H_m - H <= 2 J_c a (whose linear part is the spec's small-reversal form); it is -J_c a/2 at the turning field.",
+  "assumed": "The spec's closed expression for the descending branch as a definition; J_c a != 0.",
+  "not_proved": "The Bean field profiles and their volume average."
+ },
+ {
+  "spec": "anderson-kim-flux-creep",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/CriticalState.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.CriticalState.hasDerivAt_andersonKim",
+   "Stoodfast.Fields.Superconductivity.CriticalState.andersonKim_zero",
+   "Stoodfast.Fields.Superconductivity.CriticalState.andersonKim_high_barrier"
+  ],
+  "kind": "solves-model",
+  "proved": "The logarithmic decay starts at M_c and solves M' = -(M_c k_B T/(U_0 t_0)) exp(-U_0 (1 - M/M_c)/(k_B T)) for t >= 0; M -> M_c as U_0 -> oo.",
+  "assumed": "Thermally activated creep with a barrier falling linearly with magnetisation, U = U_0 (1 - M/M_c); t_0 > 0.",
+  "not_proved": "Uniqueness of the solution; the microscopic attempt rate behind t_0; the long-time and early-time forms."
+ },
+ {
+  "spec": "norris-strip-ac-loss",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/CriticalState.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.CriticalState.continuous_norrisQ",
+   "Stoodfast.Fields.Superconductivity.CriticalState.norrisQ_full_penetration",
+   "Stoodfast.Fields.Superconductivity.CriticalState.norrisQ_zero"
+  ],
+  "kind": "limits",
+  "proved": "The loss is continuous in the current ratio; as the ratio -> 1 from below it tends to mu0 Ic^2 (2 log 2 - 1)/pi; it is 0 at zero current.",
+  "assumed": "The Norris strip formula as a definition.",
+  "not_proved": "The conformal-map critical-state solution; the low-current ratio^4 law."
+ },
+ {
+  "spec": "tinkham-angular-critical-field",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/CriticalState.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.CriticalState.tinkham_equation",
+   "Stoodfast.Fields.Superconductivity.CriticalState.tinkham_parallel",
+   "Stoodfast.Fields.Superconductivity.CriticalState.tinkham_perpendicular"
+  ],
+  "kind": "solves-model",
+  "proved": "The spec formula satisfies Tinkham's equation B |sin theta|/B_perp + (B cos theta/B_par)^2 = 1 at every angle; B = B_par at theta = 0 and B = B_perp at theta = pi/2.",
+  "assumed": "Tinkham's thin-film equation is the model; positive B_perp, B_par.",
+  "not_proved": "The Ginzburg-Landau derivation of the equation; the extreme thin-film limit."
+ },
+ {
+  "spec": "kinetic-inductance-thin-film",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/CriticalState.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.CriticalState.tendsto_tanh_atTop",
+   "Stoodfast.Fields.Superconductivity.CriticalState.kineticInductance_zero_temperature"
+  ],
+  "kind": "limits",
+  "proved": "L_k -> hbar R_n/(pi Delta) as T -> 0+ (k_B, Delta > 0), from tanh x -> 1 as x -> oo.",
+  "assumed": "The dirty-limit low-frequency formula as a definition, with Delta held fixed.",
+  "not_proved": "The Mattis-Bardeen derivation; the small-gap limit."
+ },
+ {
+  "spec": "halperin-nelson-bkt-resistance",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/CriticalState.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.CriticalState.halperinNelson_high_temperature"
+  ],
+  "kind": "limits",
+  "proved": "R -> R_0 as T -> oo (T_BKT > 0).",
+  "assumed": "The Halperin-Nelson interpolation formula as a definition.",
+  "not_proved": "The vortex-unbinding theory; the small-b form."
+ },
+ {
+  "spec": "aslamazov-larkin-paraconductivity",
+  "field": "superconductivity",
+  "lean_file": "Stoodfast/Fields/Superconductivity/CriticalState.lean",
+  "theorems": [
+   "Stoodfast.Fields.Superconductivity.CriticalState.aslamazovLarkin_near_Tc"
+  ],
+  "kind": "limits",
+  "proved": "As T -> Tc from above, the log(T/Tc) form divided by e^2 Tc/(16 hbar d (T - Tc)) tends to 1.",
+  "assumed": "The two-dimensional Aslamazov-Larkin formula with reduced temperature log(T/Tc) as a definition; Tc > 0.",
+  "not_proved": "The fluctuation theory behind the formula."
+ }
+]
