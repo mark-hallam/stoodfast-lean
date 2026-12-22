@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build, sorry check, axiom audit
+    name: Build, sorry check, axiom audit, second checker
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -49,3 +49,8 @@ jobs:
 
       - name: Axiom audit (every theorem in docs/links.json)
         run: python3 scripts/axiom-audit.py
+
+      # nanoda, a checker written separately from Lean, verifies the same theorems again
+      - name: Second checker (every theorem in docs/links.json)
+        timeout-minutes: 45
+        run: python3 scripts/second-checker.py

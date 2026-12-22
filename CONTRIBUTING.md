@@ -53,6 +53,11 @@ python3 scripts/check-docs.py Stoodfast/Path/To/File.lean
 lake build Stoodfast.Path.To.Module           # build one module so others can import it
 ```
 
+CI also runs `python3 scripts/second-checker.py`: nanoda, a checker written separately from
+Lean, verifies every theorem named in `docs/links.json` again. It needs a finished build, cargo
+and about 6 GB of free memory. When `lean-toolchain` changes, change the `lean4export` commit
+pinned in that script to the matching release.
+
 When several agents work at once: build only your own modules by name, never a bare
 `lake build`, and never edit a file you did not create.
 
